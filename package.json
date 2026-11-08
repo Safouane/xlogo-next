@@ -1,0 +1,26 @@
+{
+  "name": "xlogo-next-monorepo",
+  "version": "0.1.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "packageManager": "pnpm@12.18.0",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "build": "pnpm --filter @xlogo-next/desktop run build",
+    "start": "pnpm --filter @xlogo-next/desktop run start",
+    "benchmark": "pnpm --filter @xlogo-next/desktop run benchmark",
+    "dist": "pnpm --filter @xlogo-next/desktop run dist",
+    "carry": "pnpm --filter @xlogo-next/desktop run carry",
+    "typecheck": "pnpm -r run typecheck",
+    "test": "vitest run",
+    "check:spdx": "node tools/check-spdx.mjs",
+    "check": "pnpm run check:spdx && pnpm run typecheck && pnpm run test"
+  },
+  "devDependencies": {
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  }
+}

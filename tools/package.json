@@ -1,0 +1,10 @@
+{
+  "name": "@xlogo-next/tools",
+  "version": "0.1.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "scripts": {
+    "typecheck": "node -e \"\""
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "name": "@xlogo-next/desktop",
+  "version": "0.1.0",
+  "private": true,
+  "description": "An educational Logo environment.",
+  "author": "XLogo-Next contributors",
+  "license": "Apache-2.0",
+  "main": "dist/main.cjs",
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "build": "pnpm --filter @xlogo-next/ui run build && node scripts/build-main.mjs",
+    "start": "electron .",
+    "benchmark": "electron . --benchmark",
+    "notices": "node scripts/third-party-notices.mjs",
+    "dist": "pnpm run build && pnpm run notices && electron-builder --win nsis --x64 --publish never",
+    "carry": "node scripts/make-carry.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "@xlogo-next/host-api": "workspace:*",
+    "electron": "catalog:",
+    "electron-builder": "catalog:",
+    "esbuild": "catalog:",
+    "typescript": "catalog:"
+  }
+}

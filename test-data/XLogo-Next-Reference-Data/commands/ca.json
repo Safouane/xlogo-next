@@ -1,0 +1,1071 @@
+{
+"absolute": [
+"abs",
+"absolut"
+],
+"additem": [
+"afegeix"
+],
+"alea": [
+"aleatori"
+],
+"and": [
+"i"
+],
+"animation": [
+"animació",
+"animacio"
+],
+"appendlineflow": [
+"afegeixlíniaflux",
+"afegeixliniaflux"
+],
+"arc": [
+"arc"
+],
+"arccosine": [
+"arccosinus",
+"acos",
+"arccos"
+],
+"arcsine": [
+"arcsinus",
+"asin",
+"arcsin"
+],
+"arctangent": [
+"arctangent",
+"atan",
+"arctg"
+],
+"axis": [
+"eixos"
+],
+"axiscolor": [
+"coloreixos"
+],
+"back": [
+"re",
+"recula",
+"retrocedeix"
+],
+"before?": [
+"abans?",
+"anterior?"
+],
+"black": [
+"negre"
+],
+"blue": [
+"blau"
+],
+"brown": [
+"marró",
+"marro"
+],
+"butfirst": [
+"mp",
+"menysprimer"
+],
+"butlast": [
+"mu",
+"menysúltim",
+"menysultim"
+],
+"bye": [
+"adéu",
+"adeu",
+"areveure"
+],
+"changedirectory": [
+"cd",
+"canviadirectori"
+],
+"character": [
+"car",
+"caràcter",
+"caracter"
+],
+"chattcp": [
+"chattcp"
+],
+"circle": [
+"cercle"
+],
+"clearscreen": [
+"ep",
+"esborrapantalla",
+"esborradibuix"
+],
+"cleartext": [
+"et",
+"esborratext"
+],
+"closeflow": [
+"tancaflux"
+],
+"contents": [
+"contingut"
+],
+"cosine": [
+"cos",
+"cosinus"
+],
+"count": [
+"compte"
+],
+"countdown": [
+"cronòmetre",
+"cronometre"
+],
+"cyan": [
+"cyan",
+"cian"
+],
+"darkblue": [
+"blaufosc"
+],
+"darkgreen": [
+"verdfosc"
+],
+"darkred": [
+"vermellfosc",
+"roigfosc"
+],
+"date": [
+"data"
+],
+"define": [
+"def",
+"defineix"
+],
+"deletesequence": [
+"esborraseqüència",
+"esborrasequencia"
+],
+"difference": [
+"diferència",
+"diferencia"
+],
+"digits": [
+"decimals"
+],
+"directory": [
+"dir",
+"directori"
+],
+"distance": [
+"distància",
+"distancia"
+],
+"divide": [
+"divideix",
+"div",
+"divisió",
+"divisio"
+],
+"dot": [
+"punt"
+],
+"downpitch": [
+"bn",
+"baixanas",
+"capcinejaavall"
+],
+"drawingquality": [
+"qdib",
+"qualitatdibuix"
+],
+"edit": [
+"ed",
+"edita"
+],
+"editall": [
+"edt",
+"editatot"
+],
+"empty?": [
+"buit?"
+],
+"endcountdown?": [
+"fitemps?"
+],
+"endflow?": [
+"fiflux?"
+],
+"equal?": [
+"iguals?"
+],
+"eraseall": [
+"esborratot"
+],
+"eraseprocedure": [
+"esbp",
+"esborraprocediment"
+],
+"erasepropertylist": [
+"esbllp",
+"esborrallistapropietats"
+],
+"eraseturtle": [
+"esborratortuga",
+"eliminatortuga"
+],
+"erasevariable": [
+"esbv",
+"esborravariable"
+],
+"executetcp": [
+"executatcp"
+],
+"exp": [
+"exp"
+],
+"externalcommand": [
+"comandaexterna",
+"instruccióexterna",
+"instruccioexterna"
+],
+"false": [
+"fals"
+],
+"fence": [
+"modegàbia",
+"modegabia"
+],
+"files": [
+"cat",
+"catàleg",
+"cataleg"
+],
+"fill": [
+"reomple",
+"omple"
+],
+"fillpolygon": [
+"omplepolígon",
+"omplepoligon"
+],
+"fillzone": [
+"reomplezona",
+"omplezona"
+],
+"findcolor": [
+"trobacolor"
+],
+"first": [
+"pr",
+"primer"
+],
+"fontjustify": [
+"fontjustificada"
+],
+"fontname": [
+"nf",
+"nomfont"
+],
+"fontsize": [
+"mf",
+"midafont"
+],
+"for": [
+"repeteixper"
+],
+"foreach": [
+"percada",
+"peracada"
+],
+"forever": [
+"repeteixsempre"
+],
+"forward": [
+"av",
+"avança"
+],
+"fput": [
+"pp",
+"posaprimer"
+],
+"getproperty": [
+"llprop",
+"llegeixpropietat"
+],
+"globalmake": [
+"fes",
+"sigui"
+],
+"gray": [
+"gris"
+],
+"green": [
+"verd"
+],
+"grid": [
+"quadrícula",
+"quadricula"
+],
+"grid?": [
+"quadrícula?",
+"quadricula"
+],
+"gridcolor": [
+"colorquadrícula",
+"colorquadricula"
+],
+"guiaction": [
+"accióigu",
+"accioigu"
+],
+"guibutton": [
+"botóigu",
+"botoigu"
+],
+"guidraw": [
+"dibuixaigu"
+],
+"guimenu": [
+"menúigu",
+"menuigu"
+],
+"guiposition": [
+"posicióigu",
+"posicioigu"
+],
+"guiremove": [
+"eliminaigu"
+],
+"heading": [
+"rumb"
+],
+"hideturtle": [
+"ot",
+"ocultatortuga"
+],
+"home": [
+"centre",
+"origen"
+],
+"if": [
+"si"
+],
+"ifelse": [
+"sisinó",
+"sisino"
+],
+"indexsequence": [
+"índexseqüència",
+"indexsequencia",
+"índexseq",
+"indexseq"
+],
+"instrument": [
+"instr",
+"instrument"
+],
+"integer": [
+"truncar",
+"trunca",
+"partentera"
+],
+"integer?": [
+"enter?"
+],
+"item": [
+"element"
+],
+"key?": [
+"tecla?"
+],
+"label": [
+"etiqueta",
+"rotula"
+],
+"labellength": [
+"le",
+"longitudetiqueta"
+],
+"last": [
+"últim",
+"ultim"
+],
+"left": [
+"ge",
+"giraesquerra"
+],
+"leftroll": [
+"be",
+"balancejaesquerra"
+],
+"lightgray": [
+"grisclar"
+],
+"lineend": [
+"filínia",
+"filinia"
+],
+"linestart": [
+"defineixlínia",
+"defineixlinia"
+],
+"list": [
+"llista"
+],
+"list?": [
+"llista?"
+],
+"listentcp": [
+"escoltatcp"
+],
+"listflow": [
+"llistaflux"
+],
+"load": [
+"carrega"
+],
+"loadimage": [
+"ci",
+"carregaimatge"
+],
+"local": [
+"local"
+],
+"localmake": [
+"feslocal",
+"siguilocal"
+],
+"log": [
+"ln",
+"logneperià",
+"logneperia"
+],
+"log10": [
+"log",
+"log10",
+"logaritme"
+],
+"lput": [
+"pu",
+"posaúltim",
+"posaultim"
+],
+"magenta": [
+"magenta"
+],
+"member": [
+"membre"
+],
+"member?": [
+"membre?"
+],
+"message": [
+"msg",
+"missatge"
+],
+"minus": [
+"menys",
+"cs",
+"canviasigne"
+],
+"modulo": [
+"mod",
+"mòdul",
+"modul"
+],
+"mouse?": [
+"ratolí?",
+"ratoli?"
+],
+"mouseposition": [
+"posratoli",
+"posicióratolí",
+"posicioratoli"
+],
+"mp3play": [
+"reprodueixmp3"
+],
+"mp3stop": [
+"aturamp3"
+],
+"not": [
+"no"
+],
+"number?": [
+"nombre?"
+],
+"openflow": [
+"obreflux"
+],
+"or": [
+"o",
+"ó"
+],
+"orange": [
+"taronja"
+],
+"orientation": [
+"orientació",
+"orientacio"
+],
+"output": [
+"torna"
+],
+"pasttime": [
+"temps",
+"tempspassat"
+],
+"pencolor": [
+"cll",
+"colorllapis"
+],
+"pendown": [
+"bll",
+"baixallapis"
+],
+"pendown?": [
+"bll?",
+"baixallapis?"
+],
+"penerase": [
+"goma",
+"agafagoma"
+],
+"penpaint": [
+"llapis",
+"agafallapis"
+],
+"penreverse": [
+"ill",
+"inverteixllapis"
+],
+"penshape": [
+"fll",
+"formallapis"
+],
+"penup": [
+"pll",
+"pujallapis",
+"aixecallapis"
+],
+"penwidth": [
+"gll",
+"grossorllapis"
+],
+"perspective": [
+"perspectiva"
+],
+"pi": [
+"pi"
+],
+"pick": [
+"escull",
+"tria"
+],
+"pink": [
+"rosa"
+],
+"pitch": [
+"capcineig"
+],
+"play": [
+"tocamúsica",
+"tocamusica"
+],
+"pointend": [
+"fipunt"
+],
+"pointstart": [
+"defineixpunt"
+],
+"polyend": [
+"fipolígon",
+"fipoligon"
+],
+"polystart": [
+"defineixpolígon",
+"defineixpoligon"
+],
+"polyview": [
+"vistapolígon",
+"vistapoligon",
+"vista3d"
+],
+"position": [
+"pos",
+"posició",
+"posicio"
+],
+"power": [
+"potència",
+"potencia"
+],
+"primitive?": [
+"prim?",
+"primitiva?"
+],
+"primitives": [
+"primitives"
+],
+"print": [
+"es",
+"escriu"
+],
+"procedure?": [
+"proc?",
+"procediment?"
+],
+"procedures": [
+"procs",
+"procediments",
+"llistaprocs",
+"llistaprocediments"
+],
+"product": [
+"producte"
+],
+"propertylist": [
+"llprop",
+"llistapropietats"
+],
+"propertylists": [
+"llistespropietats"
+],
+"purple": [
+"violeta"
+],
+"putproperty": [
+"posapropietat"
+],
+"quotient": [
+"quocient"
+],
+"random": [
+"atzar"
+],
+"read": [
+"llegeix",
+"llegeixteclat",
+"llegeixllista"
+],
+"readcharacter": [
+"llegeixcar",
+"llegeixcaràcter",
+"llegeixcaracter"
+],
+"readcharflow": [
+"llegeixcarflux",
+"llegeixcaràcterflux",
+"llegeixcaracterflux"
+],
+"readlineflow": [
+"llegeixlíniaflux",
+"llegeixliniaflux"
+],
+"readmouse": [
+"llegeixratolí",
+"llegeixratoli"
+],
+"red": [
+"vermell",
+"roig"
+],
+"refresh": [
+"refresca",
+"repinta"
+],
+"remainder": [
+"reste",
+"mòdul",
+"modul"
+],
+"remove": [
+"treu"
+],
+"removeproperty": [
+"esbprop",
+"esborrapropietat"
+],
+"repcount": [
+"comptador"
+],
+"repeat": [
+"repeteix"
+],
+"repeatuntil": [
+"repeteixfinsque"
+],
+"repeatwhile": [
+"repeteixmentre"
+],
+"resetall": [
+"init",
+"inicialitza"
+],
+"reverse": [
+"invers",
+"inverteix"
+],
+"right": [
+"gd",
+"giradreta"
+],
+"rightroll": [
+"balancejadreta"
+],
+"roll": [
+"balanceig"
+],
+"round": [
+"arrodoneix"
+],
+"run": [
+"executa"
+],
+"save": [
+"desa",
+"salva",
+"guarda"
+],
+"saved": [
+"desat",
+"salvat",
+"guardat",
+"guardatot"
+],
+"saveimage": [
+"desaimatge"
+],
+"screencolor": [
+"colorfons",
+"colorpaper"
+],
+"screensize": [
+"tp",
+"tamanypantalla",
+"tamanydibuix"
+],
+"sendtcp": [
+"enviatcp"
+],
+"sentence": [
+"fr",
+"frase"
+],
+"separation": [
+"sep",
+"separació",
+"separacio"
+],
+"sequence": [
+"seq",
+"seqüència",
+"sequencia"
+],
+"setaxiscolor": [
+"fixacoloreixos"
+],
+"setdigits": [
+"fixadecimals"
+],
+"setdirectory": [
+"fixadir",
+"fixadirectori"
+],
+"setdrawingquality": [
+"fixaqualitatdibuix"
+],
+"setfontjustify": [
+"fixajustificaciofont",
+"justificafont"
+],
+"setfontname": [
+"fixanomfont"
+],
+"setfontsize": [
+"fixamidafont"
+],
+"setgridcolor": [
+"fixacolorquadrícula",
+"fixacolorquadricula"
+],
+"setheading": [
+"fixarumb"
+],
+"setindexsequence": [
+"fixaíndexseqüència",
+"fixaindexsequencia"
+],
+"setinstrument": [
+"fixainstr",
+"fixainstrument"
+],
+"setitem": [
+"reemplaça"
+],
+"setorientation": [
+"fixaorientació",
+"fixaorientacio"
+],
+"setpencolor": [
+"fixacl",
+"fixacolorllapis"
+],
+"setpenshape": [
+"fixaformallapis"
+],
+"setpenwidth": [
+"fixagruixllapis",
+"fixamidallapis"
+],
+"setpitch": [
+"fixacapcineig"
+],
+"setposition": [
+"fpos",
+"fixaposició",
+"fixaposicio"
+],
+"setroll": [
+"fixabalanceig"
+],
+"setscreencolor": [
+"fixacf",
+"fixacp",
+"fixacolorfons",
+"fixacolorpaper"
+],
+"setscreensize": [
+"fixatamanypantalla",
+"fixatamanydibuix"
+],
+"setseparation": [
+"fixaseparació",
+"fixaseparacio"
+],
+"setshape": [
+"fixaforma"
+],
+"setstyle": [
+"fixaestil"
+],
+"settextcolor": [
+"fixact",
+"fixacolortext"
+],
+"settextname": [
+"fixanomfonttext"
+],
+"settextsize": [
+"fixamidafonttext"
+],
+"setturtle": [
+"fixatortuga"
+],
+"setturtlesmax": [
+"fmt",
+"fixamàximtortugues",
+"fixamaximtortugues"
+],
+"setx": [
+"fixax"
+],
+"setxy": [
+"fixaxy"
+],
+"setxyz": [
+"fixaxyz"
+],
+"sety": [
+"fixay"
+],
+"setz": [
+"fixaz"
+],
+"setzoom": [
+"fixazoom"
+],
+"shape": [
+"forma"
+],
+"showturtle": [
+"mt",
+"mostratortuga"
+],
+"sine": [
+"sin",
+"sinus"
+],
+"squareroot": [
+"aq",
+"arrelquadrada"
+],
+"stop": [
+"atura"
+],
+"stopall": [
+"aturatot"
+],
+"stopanimation": [
+"aturaanimació",
+"aturaanimacio"
+],
+"stopaxis": [
+"aturaeixos",
+"esborraeixos"
+],
+"stopgrid": [
+"aturaquadrícula",
+"aturaquadricula",
+"esborraquadrícula",
+"esborraquadricula"
+],
+"stoptrace": [
+"aturatraç",
+"aturatraçar"
+],
+"style": [
+"est",
+"estil"
+],
+"sum": [
+"suma"
+],
+"tangent": [
+"tan",
+"tg",
+"tangent"
+],
+"text": [
+"text"
+],
+"textcolor": [
+"ctext",
+"colortext"
+],
+"textend": [
+"fitext"
+],
+"textname": [
+"nft",
+"nomfonttext"
+],
+"textsize": [
+"mt",
+"midatext"
+],
+"textstart": [
+"defineixtext"
+],
+"thing": [
+"cosa",
+"objecte"
+],
+"time": [
+"hora"
+],
+"towards": [
+"cap",
+"envers",
+"capa"
+],
+"trace": [
+"traç",
+"traça"
+],
+"true": [
+"cert",
+"veritable"
+],
+"turtle": [
+"tortuga"
+],
+"turtles": [
+"tortugues"
+],
+"turtlesmax": [
+"maxtortugues",
+"màximtortugues",
+"maximtortugues"
+],
+"unicode": [
+"unicode"
+],
+"uppitch": [
+"pn",
+"pujanas",
+"capcinejaamunt"
+],
+"variable?": [
+"var?",
+"variable?"
+],
+"variables": [
+"vars",
+"variables"
+],
+"visible?": [
+"visible?"
+],
+"wait": [
+"espera"
+],
+"wash": [
+"neteja"
+],
+"while": [
+"mentre"
+],
+"white": [
+"blanc"
+],
+"window": [
+"modefinestra"
+],
+"word": [
+"paraula"
+],
+"word?": [
+"paraula?"
+],
+"wrap": [
+"enrotlla",
+"embolica"
+],
+"write": [
+"escriu"
+],
+"writelineflow": [
+"escriulíniaflux",
+"escriuliniaflux"
+],
+"x": [
+"x"
+],
+"xaxis": [
+"eixx"
+],
+"xaxis?": [
+"eixx?"
+],
+"y": [
+"y"
+],
+"yaxis": [
+"eixy"
+],
+"yaxis?": [
+"eixy?"
+],
+"yellow": [
+"groc"
+],
+"z": [
+"z"
+],
+"zonesize": [
+"tf",
+"tamanyfinestra"
+],
+"zoom": [
+"zoom"
+]
+}

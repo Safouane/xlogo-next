@@ -1,0 +1,48 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>XLogo-Next</title>
+    <style>
+      /* The splash is inline so it paints before any script loads. */
+      html, body { margin: 0; height: 100%; background: #f6f7f9; }
+      #splash {
+        position: fixed; inset: 0; z-index: 10; display: flex; flex-direction: column;
+        align-items: center; justify-content: center; gap: 12px;
+        background: #f6f7f9; color: #1c2430; font: 600 22px "Segoe UI", system-ui, sans-serif;
+      }
+      #splash svg { width: 72px; height: 72px; }
+      #splash small { font-weight: 400; font-size: 13px; color: #5a6677; }
+    </style>
+  </head>
+  <body>
+    <div id="splash" role="status">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 2.5 20 21l-8-4-8 4z" fill="#1f7a5c" />
+      </svg>
+      XLogo-Next
+      <small>Starting…</small>
+    </div>
+    <div id="app" hidden>
+      <header class="toolbar">
+        <button id="run" type="button">Run</button>
+        <button id="stop" type="button" class="danger">STOP</button>
+        <button id="open3d" type="button">3D scene</button>
+        <span id="status" role="status"></span>
+      </header>
+      <main class="panes">
+        <section id="stage" class="stage" aria-label="Drawing area">
+          <canvas id="drawing"></canvas>
+          <div id="turtle" aria-hidden="true"></div>
+        </section>
+        <section class="side">
+          <div id="editor" class="editor" aria-label="Program editor"></div>
+          <div id="history" class="history" aria-label="History" aria-live="polite"></div>
+          <input id="command" type="text" spellcheck="false" autocomplete="off" aria-label="Command line" placeholder="Type a Logo command and press Enter" />
+        </section>
+      </main>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,252 @@
+{
+ "ar": {
+  "end": "نهاية",
+  "false": "غلط",
+  "mainCommandLabel": "امر اساسي",
+  "notes": {
+   "do": "دو",
+   "fa": "فا",
+   "la": "لا",
+   "mi": "مي",
+   "re": "ري",
+   "si": "سي",
+   "sol": "صل"
+  },
+  "styles": {
+   "bold": "داكن",
+   "exposant": "أس",
+   "italic": "منحرف",
+   "none": "بدون",
+   "strike": "حاجز",
+   "subscript": "علامة",
+   "underline": "سطر"
+  },
+  "to": "بداية",
+  "true": "صحيح"
+ },
+ "ca": {
+  "end": "fi",
+  "false": "fals",
+  "mainCommandLabel": "Comanda d'inici:",
+  "notes": {
+   "do": "do",
+   "fa": "fa",
+   "la": "la",
+   "mi": "mi",
+   "re": "re",
+   "si": "si",
+   "sol": "sol"
+  },
+  "styles": {
+   "bold": "negreta",
+   "exposant": "superíndex",
+   "italic": "cursiva",
+   "none": "cap",
+   "strike": "barrat",
+   "subscript": "subíndex",
+   "underline": "subratllat"
+  },
+  "to": "per",
+  "true": "cert"
+ },
+ "de": {
+  "end": "Ende",
+  "false": "falsch",
+  "mainCommandLabel": "Hauptkommando",
+  "notes": {
+   "do": "do",
+   "fa": "fa",
+   "la": "la",
+   "mi": "mich",
+   "re": "re",
+   "si": "si",
+   "sol": "sol"
+  },
+  "styles": {
+   "bold": "fett",
+   "exposant": "hochgestellt",
+   "italic": "kursiv",
+   "none": "kein",
+   "strike": "durchgestrichen",
+   "subscript": "tiefgestellt",
+   "underline": "unterstrichen"
+  },
+  "to": "lerne",
+  "true": "wahr"
+ },
+ "el": {
+  "end": "τέλος",
+  "false": "ψευδές",
+  "mainCommandLabel": "Κύρια Εντολή:",
+  "notes": {
+   "do": "ντό",
+   "fa": "φά",
+   "la": "λά",
+   "mi": "μί",
+   "re": "ρέ",
+   "si": "σί",
+   "sol": "σόλ"
+  },
+  "styles": {
+   "bold": "έντονα",
+   "exposant": "εκθέτης",
+   "italic": "πλάγια",
+   "none": "τίποτα",
+   "strike": "strike",
+   "subscript": "δείκτης",
+   "underline": "υπογράμμιση"
+  },
+  "to": "για",
+  "true": "αληθές"
+ },
+ "en": {
+  "end": "end",
+  "false": "false",
+  "mainCommandLabel": "Main Command:",
+  "notes": {
+   "do": "doh",
+   "fa": "fah",
+   "la": "lah",
+   "mi": "me",
+   "re": "ray",
+   "si": "te",
+   "sol": "soh"
+  },
+  "styles": {
+   "bold": "bold",
+   "exposant": "superscript",
+   "italic": "italic",
+   "none": "none",
+   "strike": "strike",
+   "subscript": "subscript",
+   "underline": "underline"
+  },
+  "to": "to",
+  "true": "true"
+ },
+ "es": {
+  "end": "fin",
+  "false": "falso",
+  "mainCommandLabel": "Comando de Inicio:",
+  "notes": {
+   "do": "do",
+   "fa": "fa",
+   "la": "la",
+   "mi": "mi",
+   "re": "re",
+   "si": "si",
+   "sol": "sol"
+  },
+  "styles": {
+   "bold": "negrita",
+   "exposant": "superíndice",
+   "italic": "cursiva",
+   "none": "ninguno",
+   "strike": "tachado",
+   "subscript": "subíndice",
+   "underline": "subrayado"
+  },
+  "to": "para",
+  "true": "cierto"
+ },
+ "fr": {
+  "end": "fin",
+  "false": "faux",
+  "mainCommandLabel": "Commande principale:",
+  "notes": {
+   "do": "do",
+   "fa": "fa",
+   "la": "la",
+   "mi": "mi",
+   "re": "re",
+   "si": "si",
+   "sol": "sol"
+  },
+  "styles": {
+   "bold": "gras",
+   "exposant": "exposant",
+   "italic": "italique",
+   "none": "aucun",
+   "strike": "barre",
+   "subscript": "indice",
+   "underline": "souligne"
+  },
+  "to": "pour",
+  "true": "vrai"
+ },
+ "hu": {
+  "end": "vége",
+  "false": "hamis",
+  "mainCommandLabel": "Fő parancs:",
+  "notes": {
+   "do": "dó",
+   "fa": "fá",
+   "la": "lá",
+   "mi": "mi",
+   "re": "ré",
+   "si": "ti",
+   "sol": "szó"
+  },
+  "styles": {
+   "bold": "félkövér",
+   "exposant": "felsőindex",
+   "italic": "dőlt",
+   "none": "alap",
+   "strike": "áthúzott",
+   "subscript": "alsóindex",
+   "underline": "aláhúzás"
+  },
+  "to": "tudd",
+  "true": "igaz"
+ },
+ "it": {
+  "end": "fine",
+  "false": "falso",
+  "mainCommandLabel": "Comando principale:",
+  "notes": {
+   "do": "do",
+   "fa": "fa",
+   "la": "la",
+   "mi": "mi",
+   "re": "re",
+   "si": "si",
+   "sol": "sol"
+  },
+  "styles": {
+   "bold": "grassetto",
+   "exposant": "apice",
+   "italic": "corsivo",
+   "none": "nessuno",
+   "strike": "barrato",
+   "subscript": "pedice",
+   "underline": "sottolineato"
+  },
+  "to": "per",
+  "true": "vero"
+ },
+ "pt": {
+  "end": "fim",
+  "false": "falso",
+  "mainCommandLabel": "Comando principal:",
+  "notes": {
+   "do": "dó",
+   "fa": "fá",
+   "la": "lá",
+   "mi": "mi",
+   "re": "ré",
+   "si": "si",
+   "sol": "sol"
+  },
+  "styles": {
+   "bold": "negrito",
+   "exposant": "sobreescrito",
+   "italic": "itálico",
+   "none": "nenhum",
+   "strike": "riscado",
+   "subscript": "subscrito",
+   "underline": "sublinhado"
+  },
+  "to": "aprenda",
+  "true": "verd"
+ }
+}

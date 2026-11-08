@@ -1,0 +1,905 @@
+{
+"absolute": [
+"absz"
+],
+"additem": [
+"felvesztétel"
+],
+"alea": [
+"véletletlen"
+],
+"and": [
+"és"
+],
+"animation": [
+"rajzfilm"
+],
+"appendlineflow": [
+"hozzáfűzadatfolyam"
+],
+"arc": [
+"körív"
+],
+"arccosine": [
+"acos"
+],
+"arcsine": [
+"asin"
+],
+"arctangent": [
+"atg"
+],
+"axis": [
+"tengelyek"
+],
+"axiscolor": [
+"tengelyszín"
+],
+"back": [
+"h",
+"hátra"
+],
+"before?": [
+"előtt?"
+],
+"black": [
+"fekete"
+],
+"blue": [
+"kék"
+],
+"brown": [
+"barna"
+],
+"butfirst": [
+"en",
+"elsőnélküli"
+],
+"butlast": [
+"un",
+"utolsónélküli"
+],
+"bye": [
+"szia"
+],
+"changedirectory": [
+"mappaváltás"
+],
+"character": [
+"karakter"
+],
+"chattcp": [
+"beszélgetéstcp"
+],
+"circle": [
+"kör"
+],
+"clearscreen": [
+"tr",
+"törölrajzlap"
+],
+"cleartext": [
+"tí",
+"törölírólap"
+],
+"closeflow": [
+"lezáradatfolyam"
+],
+"contents": [
+"tartalomlista"
+],
+"cosine": [
+"cos",
+"coszinusz"
+],
+"count": [
+"esz",
+"elemszám"
+],
+"countdown": [
+"visszaszámlál"
+],
+"cyan": [
+"ciánkék"
+],
+"darkblue": [
+"sötétkék"
+],
+"darkgreen": [
+"sötétzöld"
+],
+"darkred": [
+"sötétpiros"
+],
+"date": [
+"dátum"
+],
+"define": [
+"sajátszó"
+],
+"deletesequence": [
+"törölszekvencia"
+],
+"difference": [
+"különbség"
+],
+"digits": [
+"számjegyek"
+],
+"directory": [
+"tart",
+"tartalomjegyzék"
+],
+"distance": [
+"távolság"
+],
+"divide": [
+"eh",
+"egészhányados"
+],
+"dot": [
+"pont"
+],
+"downpitch": [
+"lebólintás"
+],
+"drawingquality": [
+"rajzminőség"
+],
+"edit": [
+"átír"
+],
+"editall": [
+"átírmind"
+],
+"empty?": [
+"üres?"
+],
+"endcountdown?": [
+"visszaszámlálásletelt?"
+],
+"endflow?": [
+"adatfolyamvég?"
+],
+"equal?": [
+"egyenlő?"
+],
+"eraseall": [
+"mindenttöröl"
+],
+"eraseprocedure": [
+"nevettöröl"
+],
+"erasepropertylist": [
+"szótárlistatörlés"
+],
+"eraseturtle": [
+"törölteknőc"
+],
+"erasevariable": [
+"változóttöröl"
+],
+"executetcp": [
+"adatvégrehajtástcp"
+],
+"exp": [
+"exp",
+"hatvány"
+],
+"externalcommand": [
+"külsőparancs"
+],
+"false": [
+"hamis"
+],
+"fence": [
+"kerítés"
+],
+"files": [
+"fájlok"
+],
+"fill": [
+"tölt"
+],
+"fillpolygon": [
+"töltsokszög"
+],
+"fillzone": [
+"kitölt"
+],
+"findcolor": [
+"egyezőszín"
+],
+"first": [
+"első"
+],
+"fontjustify": [
+"sorkizárás"
+],
+"fontname": [
+"betűkészlet"
+],
+"fontsize": [
+"betűméret"
+],
+"for": [
+"ciklus"
+],
+"foreach": [
+"mindegyikre"
+],
+"forever": [
+"mindörökké"
+],
+"forward": [
+"e",
+"előre"
+],
+"fput": [
+"elsőnek"
+],
+"getproperty": [
+"veszszótárból"
+],
+"globalmake": [
+"név"
+],
+"gray": [
+"szürke"
+],
+"green": [
+"zöld"
+],
+"grid": [
+"négyzetrács"
+],
+"grid?": [
+"négyzetrács?"
+],
+"gridcolor": [
+"négyzetrácsszín"
+],
+"guiaction": [
+"guiművlet"
+],
+"guibutton": [
+"guigomb"
+],
+"guidraw": [
+"guikirak"
+],
+"guimenu": [
+"guimenu"
+],
+"guiposition": [
+"guihely"
+],
+"guiremove": [
+"guileszed"
+],
+"heading": [
+"irány"
+],
+"hideturtle": [
+"láthatatlan"
+],
+"home": [
+"haza"
+],
+"if": [
+"ha"
+],
+"ifelse": [
+"különben"
+],
+"indexsequence": [
+"szekvenciapozíció"
+],
+"instrument": [
+"hangszer"
+],
+"integer": [
+"egészszám"
+],
+"integer?": [
+"egészszám?"
+],
+"item": [
+"elem"
+],
+"key?": [
+"gny?",
+"gombnyomás?"
+],
+"label": [
+"címke"
+],
+"labellength": [
+"címkeméret"
+],
+"last": [
+"utolsó"
+],
+"left": [
+"b",
+"balra"
+],
+"leftroll": [
+"balradőlés"
+],
+"lightgray": [
+"világosszürke"
+],
+"lineend": [
+"végevonal"
+],
+"linestart": [
+"kezdvonal"
+],
+"list": [
+"lista"
+],
+"list?": [
+"lista?"
+],
+"listentcp": [
+"adatfogadástcp"
+],
+"listflow": [
+"listázadatfolyam"
+],
+"load": [
+"betölt"
+],
+"loadimage": [
+"betöltképsor"
+],
+"local": [
+"lokális"
+],
+"localmake": [
+"lokálisnév"
+],
+"log": [
+"log",
+"logaritmus"
+],
+"log10": [
+"log10"
+],
+"lput": [
+"utolsónak"
+],
+"magenta": [
+"sötétrózsaszín"
+],
+"member": [
+"eleme"
+],
+"member?": [
+"eleme?"
+],
+"message": [
+"üzenet"
+],
+"minus": [
+"minusz"
+],
+"modulo": [
+"mod",
+"modulus"
+],
+"mouse?": [
+"egér?"
+],
+"mouseposition": [
+"egérhely"
+],
+"mp3play": [
+"mp3lejátszás"
+],
+"mp3stop": [
+"mp3vége"
+],
+"not": [
+"nem"
+],
+"number?": [
+"szám?"
+],
+"openflow": [
+"nyitadatfolyam"
+],
+"or": [
+"vagy"
+],
+"orange": [
+"narancssárga"
+],
+"orientation": [
+"irány"
+],
+"output": [
+"er",
+"eredmény"
+],
+"pasttime": [
+"elteltidő"
+],
+"pencolor": [
+"tsz",
+"tollszín"
+],
+"pendown": [
+"tl",
+"tollatle"
+],
+"pendown?": [
+"tollatlent?"
+],
+"penerase": [
+"trd",
+"tollradír"
+],
+"penpaint": [
+"tollminta"
+],
+"penreverse": [
+"tvt",
+"tollváltó"
+],
+"penshape": [
+"th",
+"tollhegy"
+],
+"penup": [
+"tf",
+"tollatfel"
+],
+"penwidth": [
+"tv",
+"tollvastagság"
+],
+"perspective": [
+"perspectíva",
+"3d"
+],
+"pi": [
+"pi"
+],
+"pick": [
+"kiválaszt"
+],
+"pink": [
+"rózsaszín"
+],
+"pitch": [
+"bólintás"
+],
+"play": [
+"hangsor"
+],
+"pointend": [
+"végepont"
+],
+"pointstart": [
+"kezdpont"
+],
+"polyend": [
+"végesokszög"
+],
+"polystart": [
+"kezdsokszög"
+],
+"polyview": [
+"3dnézet"
+],
+"position": [
+"poz",
+"pozíció"
+],
+"power": [
+"hatványozás"
+],
+"primitive?": [
+"alapszó?"
+],
+"primitives": [
+"alapszavak"
+],
+"print": [
+"kiír"
+],
+"procedure?": [
+"elj?",
+"eljárás?"
+],
+"procedures": [
+"sajátnevek"
+],
+"product": [
+"szorzat"
+],
+"propertylist": [
+"szótárlista"
+],
+"propertylists": [
+"szótáraklistája"
+],
+"purple": [
+"lila"
+],
+"putproperty": [
+"teszszótárba"
+],
+"quotient": [
+"hányados"
+],
+"random": [
+"véletlen"
+],
+"read": [
+"olvas"
+],
+"readcharacter": [
+"oj",
+"olvasjel"
+],
+"readcharflow": [
+"karakterolvasadatfolyam"
+],
+"readlineflow": [
+"sorolvasadatfolyam"
+],
+"readmouse": [
+"egérgomb"
+],
+"red": [
+"piros"
+],
+"refresh": [
+"frissít"
+],
+"remainder": [
+"maradék"
+],
+"remove": [
+"elmozdít"
+],
+"removeproperty": [
+"dobszótárból"
+],
+"repcount": [
+"hányadik"
+],
+"repeat": [
+"ism",
+"ismétlés"
+],
+"repeatuntil": [
+"ismétlés_amíg"
+],
+"repeatwhile": [
+"ismétlés_addig"
+],
+"resetall": [
+"újrakezd"
+],
+"reverse": [
+"fordít"
+],
+"right": [
+"j",
+"jobbra"
+],
+"rightroll": [
+"jobbradőlés"
+],
+"roll": [
+"dőlés"
+],
+"round": [
+"kerekít"
+],
+"run": [
+"végrehajt"
+],
+"save": [
+"ment"
+],
+"saved": [
+"mentett"
+],
+"saveimage": [
+"mentképsor"
+],
+"screencolor": [
+"rajzlapszín"
+],
+"screensize": [
+"rajzalpméret"
+],
+"sendtcp": [
+"adatküldéstcp"
+],
+"sentence": [
+"m",
+"mondat"
+],
+"separation": [
+"különválaszt"
+],
+"sequence": [
+"szekvencia"
+],
+"setaxiscolor": [
+"tengelyszín!"
+],
+"setdigits": [
+"számjegyek!"
+],
+"setdirectory": [
+"tartáll",
+"tartalomjegyzéketállít"
+],
+"setdrawingquality": [
+"rajzminőség!"
+],
+"setfontjustify": [
+"sorkizárás!"
+],
+"setfontname": [
+"betűkészlet!"
+],
+"setfontsize": [
+"betűméret!"
+],
+"setgridcolor": [
+"négyzetrácsszín!"
+],
+"setheading": [
+"irány!"
+],
+"setindexsequence": [
+"szekvenciapozíció!"
+],
+"setinstrument": [
+"hangszer!"
+],
+"setitem": [
+"csere"
+],
+"setorientation": [
+"irány!"
+],
+"setpencolor": [
+"tsz!",
+"tollszín!"
+],
+"setpenshape": [
+"setps",
+"setpenshape"
+],
+"setpenwidth": [
+"tv!",
+"tollvastagság!"
+],
+"setpitch": [
+"bólintás!"
+],
+"setposition": [
+"hely!"
+],
+"setroll": [
+"dőlés!"
+],
+"setscreencolor": [
+"rajzlapszín!"
+],
+"setscreensize": [
+"rajzlapméret!"
+],
+"setseparation": [
+"különválaszt!"
+],
+"setshape": [
+"teknősalak"
+],
+"setstyle": [
+"betűstílus!"
+],
+"settextcolor": [
+"betűszín!"
+],
+"settextname": [
+"betűtípus!"
+],
+"settextsize": [
+"írólapablak!"
+],
+"setturtle": [
+"teknős!"
+],
+"setturtlesmax": [
+"teknősmax!"
+],
+"setx": [
+"x!",
+"xhely!"
+],
+"setxy": [
+"xy!",
+"xyhely!"
+],
+"setxyz": [
+"helyzet!"
+],
+"sety": [
+"y!",
+"yhely!"
+],
+"setz": [
+"zhelyzet!"
+],
+"setzoom": [
+"nagyítás"
+],
+"shape": [
+"alak"
+],
+"showturtle": [
+"látható"
+],
+"sine": [
+"sin",
+"szinusz"
+],
+"squareroot": [
+"gyök"
+],
+"stop": [
+"visszatér"
+],
+"stopall": [
+"kiugrás"
+],
+"stopanimation": [
+"megszakítrajzfilm"
+],
+"stopaxis": [
+"tengelyleszed"
+],
+"stopgrid": [
+"rejtnégyzetrács"
+],
+"stoptrace": [
+"nyomkövetéskikapcsolás"
+],
+"style": [
+"betűstílus"
+],
+"sum": [
+"összeg"
+],
+"tangent": [
+"tg",
+"tangens"
+],
+"text": [
+"szótartalom"
+],
+"textcolor": [
+"betűszín"
+],
+"textend": [
+"végeszöveg"
+],
+"textname": [
+"betűtípus"
+],
+"textsize": [
+"betűnégyzet"
+],
+"textstart": [
+"kezdszöveg"
+],
+"thing": [
+"tartalom"
+],
+"time": [
+"idő"
+],
+"towards": [
+"irányszög"
+],
+"trace": [
+"nyomkövetés"
+],
+"true": [
+"igaz"
+],
+"turtle": [
+"teknős"
+],
+"turtles": [
+"teknősök"
+],
+"turtlesmax": [
+"teknősmax"
+],
+"unicode": [
+"unicode"
+],
+"uppitch": [
+"felbólintás"
+],
+"variable?": [
+"változó?"
+],
+"variables": [
+"változók"
+],
+"visible?": [
+"látható?"
+],
+"wait": [
+"várj"
+],
+"wash": [
+"takarít"
+],
+"while": [
+"amíg"
+],
+"white": [
+"fehér"
+],
+"window": [
+"ablak"
+],
+"word": [
+"szó"
+],
+"word?": [
+"szó?"
+],
+"wrap": [
+"körkörösen"
+],
+"write": [
+"ír"
+],
+"writelineflow": [
+"íradatfolyam"
+],
+"x": [
+"x"
+],
+"xaxis": [
+"xtengely"
+],
+"xaxis?": [
+"xtengely?"
+],
+"y": [
+"y"
+],
+"yaxis": [
+"ytengely"
+],
+"yaxis?": [
+"ytengely?"
+],
+"yellow": [
+"citromsárga"
+],
+"z": [
+"z"
+],
+"zonesize": [
+"rajzlaphelye"
+],
+"zoom": [
+"nagyítás"
+]
+}
