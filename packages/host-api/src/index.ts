@@ -1,0 +1,99 @@
+// SPDX-License-Identifier: Apache-2.0
+
+/**
+ * The narrow interface between the sandboxed interface and the host. Files,
+ * directories, TCP, processes and dialogs join this as their features arrive.
+ */
+
+export interface MemorySection {
+  readonly label: string;
+  /** Sum across every process of the application, in megabytes. */
+  readonly workingSetMb: number;
+  readonly privateMb: number;
+  readonly peakWorkingSetMb: number;
+  readonly peakPrivateMb: number;
+  readonly processes: readonly { type: string; workingSetMb: number; privateMb: number }[];
+}
+
+export interface ViewerOptions {
+  /** When set, the viewer renders continuously for this long and reports back. */
+  readonly benchmarkSeconds?: number;
+}
+
+export interface ViewerReport {
+  readonly ok: boolean;
+  readonly error?: string;
+  readonly webglRenderer?: string;
+  readonly webglVendor?: string;
+  readonly triangles?: number;
+  readonly loadMs?: number;
+  readonly frames?: number;
+  readonly seconds?: number;
+  readonly fps?: number;
+}
+
+export interface BenchmarkRequest {
+  readonly quick: boolean;
+}
+
+export interface FrameStats {
+  readonly seconds: number;
+  readonly animationFrames: number;
+  readonly presentedFrames: number;
+  readonly refreshHz: number;
+  readonly presentedFps: number;
+  readonly frameMsP50: number;
+  readonly frameMsP95: number;
+  readonly frameMsP99: number;
+  readonly framesOver33Ms: number;
+  readonly blitMsMean: number;
+  readonly blitMsMax: number;
+  readonly workerPublishes: number;
+}
+
+export interface BenchmarkScenarios {
+  readonly environment: {
+    readonly crossOriginIsolated: boolean;
+    readonly devicePixelRatio: number;
+    readonly bufferWidth: number;
+    readonly bufferHeight: number;
+    readonly visibilityState: string;
+    readonly hasFocus: boolean;
+    readonly jsHeapSizeLimitMb: number | null;
+    readonly screenWidth: number;
+    readonly screenHeight: number;
+    readonly firstContentfulPaintMs: number | null;
+    readonly hardwareConcurrency: number;
+  };
+  readonly animation100k: {
+    readonly program: string;
+    readonly runs: readonly { engineMs: number; totalMs: number; statements: number }[];
+    readonly worstTotalMs: number;
+  };
+  readonly stopLatency: {
+    readonly drawing: readonly number[];
+    readonly sleeping: readonly number[];
+    readonly maxMs: number;
+    readonly p50Ms: number;
+  };
+  readonly framesFullRepaint: FrameStats;
+  readonly framesLiveDrawing: FrameStats;
+  readonly memoryIdle: MemorySection;
+  readonly memory2d: MemorySection;
+  readonly memory3d: MemorySection;
+  readonly viewer: ViewerReport;
+}
+
+export interface HostApi {
+  /** Records a startup milestone in the main process. */
+  mark(name: 'usable', detail?: Record<string, unknown>): void;
+  open3d(options?: ViewerOptions): Promise<ViewerReport | undefined>;
+  close3d(): Promise<void>;
+  viewerOptions(): Promise<ViewerOptions>;
+  viewerReport(report: ViewerReport): void;
+  onBenchmarkStart(handler: (request: BenchmarkRequest) => void): void;
+  /** Closes the current measuring section and returns its memory use. */
+  memorySection(label: string): Promise<MemorySection>;
+  benchmarkDone(scenarios: BenchmarkScenarios): void;
+  benchmarkFailed(message: string): void;
+}

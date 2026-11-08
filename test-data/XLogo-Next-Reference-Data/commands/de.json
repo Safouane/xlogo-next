@@ -1,0 +1,936 @@
+{
+"absolute": [
+"ovz",
+"ohnevorzeichen",
+"betrag"
+],
+"additem": [
+"fez",
+"fügeelementzu"
+],
+"and": [
+"und",
+"alle?"
+],
+"animation": [
+"anim",
+"animation"
+],
+"appendlineflow": [
+"hängezeileanfluss"
+],
+"arc": [
+"arc",
+"bogen"
+],
+"arccosine": [
+"acos",
+"arccos"
+],
+"arcsine": [
+"asin",
+"arcsin"
+],
+"arctangent": [
+"atan",
+"arctan"
+],
+"axis": [
+"achsen"
+],
+"axiscolor": [
+"achsenfarbe"
+],
+"back": [
+"rw",
+"rückwärts"
+],
+"before?": [
+"vorher?"
+],
+"black": [
+"schwarz"
+],
+"blue": [
+"blau"
+],
+"brown": [
+"braun"
+],
+"butfirst": [
+"oe",
+"ohneerstes"
+],
+"butlast": [
+"ol",
+"ohneletztes"
+],
+"bye": [
+"ade"
+],
+"changedirectory": [
+"wo",
+"wechsleordner"
+],
+"character": [
+"zeichen"
+],
+"chattcp": [
+"chattcp"
+],
+"circle": [
+"kreis"
+],
+"clearscreen": [
+"lb",
+"löschebild"
+],
+"cleartext": [
+"lt",
+"löschetext"
+],
+"closeflow": [
+"schließefluss"
+],
+"contents": [
+"inhalt"
+],
+"cosine": [
+"cos",
+"cosin"
+],
+"count": [
+"zähle"
+],
+"countdown": [
+"zr",
+"zählerunter"
+],
+"cyan": [
+"cyan"
+],
+"darkblue": [
+"dunkelblau"
+],
+"darkgreen": [
+"dunkelgrün"
+],
+"darkred": [
+"dunkelrot"
+],
+"date": [
+"datum"
+],
+"define": [
+"def",
+"definiere"
+],
+"deletesequence": [
+"lfol",
+"löschefolge"
+],
+"difference": [
+"differenz"
+],
+"digits": [
+"ziffern"
+],
+"directory": [
+"ord",
+"ordner"
+],
+"distance": [
+"abstand"
+],
+"divide": [
+"teile"
+],
+"dot": [
+"punkt"
+],
+"downpitch": [
+"runter"
+],
+"drawingquality": [
+"zq",
+"zeichnungsqualität"
+],
+"edit": [
+"ed",
+"editiere"
+],
+"editall": [
+"edalles",
+"editierealles"
+],
+"empty?": [
+"leer?"
+],
+"endcountdown?": [
+"ezr?",
+"endezählerunter?"
+],
+"endflow?": [
+"endefluss?"
+],
+"equal?": [
+"gleich?"
+],
+"eraseall": [
+"vga",
+"vergessealles"
+],
+"eraseprocedure": [
+"vgp",
+"vgproz"
+],
+"erasepropertylist": [
+"vgegliste",
+"vergesseegliste"
+],
+"eraseturtle": [
+"ligel",
+"löscheigel"
+],
+"erasevariable": [
+"vgv",
+"vergessevar"
+],
+"executetcp": [
+"ausführetcp"
+],
+"exp": [
+"exp"
+],
+"externalcommand": [
+"externerbefehl"
+],
+"false": [
+"falsch"
+],
+"fence": [
+"zaun"
+],
+"files": [
+"dateien"
+],
+"fill": [
+"fülle"
+],
+"fillzone": [
+"fülleform"
+],
+"findcolor": [
+"ff",
+"findefarbe"
+],
+"first": [
+"er",
+"erstes"
+],
+"fontname": [
+"fontname"
+],
+"fontsize": [
+"fontgröße"
+],
+"for": [
+"für"
+],
+"foreach": [
+"fürjedes"
+],
+"forever": [
+"fürimmer"
+],
+"forward": [
+"vw",
+"vorwärts"
+],
+"fput": [
+"me",
+"miterstem"
+],
+"getproperty": [
+"gebeeg"
+],
+"globalmake": [
+"setze"
+],
+"gray": [
+"grau"
+],
+"green": [
+"grün"
+],
+"grid": [
+"gitter"
+],
+"grid?": [
+"gitter?"
+],
+"gridcolor": [
+"gitterfarbe"
+],
+"guiaction": [
+"guiaktion"
+],
+"guibutton": [
+"guitaste"
+],
+"guidraw": [
+"guizeichne"
+],
+"guimenu": [
+"guimenü"
+],
+"guiposition": [
+"guiposition"
+],
+"guiremove": [
+"guientferne"
+],
+"heading": [
+"kurs"
+],
+"hideturtle": [
+"vi",
+"versteckeigel"
+],
+"home": [
+"heim"
+],
+"if": [
+"wenn"
+],
+"ifelse": [
+"wennsonst"
+],
+"indexsequence": [
+"indfol",
+"indexfolge"
+],
+"instrument": [
+"instr",
+"instrument"
+],
+"integer": [
+"ganzezahl"
+],
+"integer?": [
+"ganzezahl?"
+],
+"item": [
+"element"
+],
+"key?": [
+"taste?"
+],
+"label": [
+"igeltext"
+],
+"labellength": [
+"litext",
+"längeigeltext"
+],
+"last": [
+"lz",
+"letztes"
+],
+"left": [
+"li",
+"links"
+],
+"leftroll": [
+"rl",
+"rollelinks"
+],
+"lightgray": [
+"hellgrau"
+],
+"lineend": [
+"linienende"
+],
+"linestart": [
+"linienanfang"
+],
+"list": [
+"liste"
+],
+"list?": [
+"liste?"
+],
+"listentcp": [
+"höretcp"
+],
+"listflow": [
+"listefluss"
+],
+"load": [
+"lade"
+],
+"loadimage": [
+"ladebild"
+],
+"local": [
+"lokal"
+],
+"localmake": [
+"lokalsetze"
+],
+"log": [
+"log"
+],
+"log10": [
+"log10"
+],
+"lput": [
+"ml",
+"mitletztem"
+],
+"magenta": [
+"magenta"
+],
+"member": [
+"elementab"
+],
+"member?": [
+"element?"
+],
+"message": [
+"nricht",
+"nachricht"
+],
+"minus": [
+"minus"
+],
+"mouse?": [
+"maus?"
+],
+"mouseposition": [
+"mauspos",
+"mausposition"
+],
+"mp3play": [
+"mp3spiele"
+],
+"mp3stop": [
+"mp3stoppe"
+],
+"not": [
+"nicht"
+],
+"number?": [
+"zahl?"
+],
+"openflow": [
+"öffnefluss"
+],
+"or": [
+"oder",
+"eines?"
+],
+"orange": [
+"orange"
+],
+"orientation": [
+"orientierung"
+],
+"output": [
+"rg",
+"rückgabe"
+],
+"pasttime": [
+"vz",
+"vergangenezeit"
+],
+"pencolor": [
+"sf",
+"stiftfarbe"
+],
+"pendown": [
+"sa",
+"stiftab"
+],
+"pendown?": [
+"sa?",
+"stiftab?"
+],
+"penerase": [
+"rd",
+"radiere"
+],
+"penpaint": [
+"ns",
+"normalstift"
+],
+"penreverse": [
+"umkehrestift"
+],
+"penshape": [
+"stiftform"
+],
+"penup": [
+"sh",
+"stifthoch"
+],
+"penwidth": [
+"sb",
+"stiftbreite"
+],
+"perspective": [
+"perspektivisch"
+],
+"pi": [
+"pi"
+],
+"pick": [
+"nehme",
+"nehmewas"
+],
+"pink": [
+"rosa"
+],
+"pitch": [
+"neigung"
+],
+"play": [
+"spiele"
+],
+"pointend": [
+"punkteende"
+],
+"pointstart": [
+"punkteanfang"
+],
+"polyend": [
+"vieleckende"
+],
+"polystart": [
+"vieleckanfang"
+],
+"polyview": [
+"vieleckansicht"
+],
+"position": [
+"pos"
+],
+"power": [
+"potenz"
+],
+"primitive?": [
+"grundwort?"
+],
+"primitives": [
+"primitive"
+],
+"print": [
+"dz",
+"druckezeile"
+],
+"procedure?": [
+"proz?",
+"prozedur?"
+],
+"procedures": [
+"zga",
+"zeigealles"
+],
+"product": [
+"produkt"
+],
+"propertylist": [
+"egliste"
+],
+"propertylists": [
+"eglisten"
+],
+"purple": [
+"violett"
+],
+"putproperty": [
+"setzeeg"
+],
+"quotient": [
+"quotient"
+],
+"random": [
+"zz",
+"zufallszahl"
+],
+"read": [
+"lese"
+],
+"readcharacter": [
+"lz",
+"lesezeichen"
+],
+"readcharflow": [
+"lesebuchstabenfluss"
+],
+"readlineflow": [
+"lesezeilenfluss"
+],
+"readmouse": [
+"lesemaus"
+],
+"red": [
+"rot"
+],
+"refresh": [
+"af",
+"auffrischen"
+],
+"remainder": [
+"rest"
+],
+"remove": [
+"entferne"
+],
+"removeproperty": [
+"entferneeg"
+],
+"repcount": [
+"whzahl"
+],
+"repeat": [
+"wh",
+"wiederhole"
+],
+"resetall": [
+"resette"
+],
+"reverse": [
+"umdreheliste"
+],
+"right": [
+"re",
+"rechts"
+],
+"rightroll": [
+"rr",
+"rollerechts"
+],
+"roll": [
+"rollwinkel"
+],
+"round": [
+"runde"
+],
+"run": [
+"starte"
+],
+"save": [
+"speichere"
+],
+"saved": [
+"gespeichert"
+],
+"saveimage": [
+"speichereBild"
+],
+"screencolor": [
+"bf",
+"bildfarbe"
+],
+"screensize": [
+"bildgröße"
+],
+"sendtcp": [
+"sendetcp"
+],
+"sentence": [
+"satz"
+],
+"separation": [
+"trenner"
+],
+"sequence": [
+"fol",
+"folge"
+],
+"setaxiscolor": [
+"saf",
+"setzeachsenfarbe"
+],
+"setdigits": [
+"setzeziffern"
+],
+"setdirectory": [
+"sordner",
+"setzeordner"
+],
+"setdrawingquality": [
+"szq",
+"szeichnungsqualität"
+],
+"setfontname": [
+"sfn",
+"setzefontname"
+],
+"setfontsize": [
+"sfg",
+"setzefontgröße"
+],
+"setgridcolor": [
+"sgf",
+"setzegitterfarbe"
+],
+"setheading": [
+"ak",
+"aufkurs"
+],
+"setindexsequence": [
+"ffol",
+"findefolge"
+],
+"setinstrument": [
+"sinstr",
+"setzeinstrument"
+],
+"setitem": [
+"selem",
+"setzeelement"
+],
+"setorientation": [
+"setzeorientierung"
+],
+"setpencolor": [
+"sstf",
+"setzestiftfarbe"
+],
+"setpenshape": [
+"sstform",
+"setzestiftform"
+],
+"setpenwidth": [
+"sstb",
+"stiftbreite"
+],
+"setpitch": [
+"setzeneigung"
+],
+"setposition": [
+"aufpos"
+],
+"setroll": [
+"setzerollwinkel"
+],
+"setscreencolor": [
+"sbf",
+"sbildfarbe",
+"setzebildfarbe"
+],
+"setscreensize": [
+"sbg",
+"setzebildgröße"
+],
+"setseparation": [
+"stren",
+"setzetrenner"
+],
+"setshape": [
+"sform",
+"setzeform"
+],
+"setstyle": [
+"sstil",
+"setzestil"
+],
+"settextcolor": [
+"stf",
+"setzetextfarbe"
+],
+"settextname": [
+"stn",
+"setzetextname"
+],
+"settextsize": [
+"stg",
+"setzetextgröße"
+],
+"setturtle": [
+"sigel",
+"setzeigel"
+],
+"setturtlesmax": [
+"setzeigelmax"
+],
+"setx": [
+"sx",
+"setzex"
+],
+"setxy": [
+"sxy",
+"setzexy"
+],
+"setxyz": [
+"setzexyz"
+],
+"sety": [
+"sy",
+"setzey"
+],
+"setz": [
+"setzez"
+],
+"setzoom": [
+"setzezoom"
+],
+"shape": [
+"form"
+],
+"showturtle": [
+"zi",
+"zeigeigel"
+],
+"sine": [
+"sin",
+"sinus"
+],
+"squareroot": [
+"qw"
+],
+"stop": [
+"stoppe"
+],
+"stopall": [
+"stoppealles"
+],
+"stopanimation": [
+"stoppeanim",
+"stoppeanimation"
+],
+"stopaxis": [
+"stoppeachsen"
+],
+"stopgrid": [
+"stoppegitter"
+],
+"stoptrace": [
+"stoppeverfolge"
+],
+"style": [
+"stil"
+],
+"sum": [
+"summe"
+],
+"tangent": [
+"tan"
+],
+"text": [
+"text"
+],
+"textcolor": [
+"textfarbe"
+],
+"textend": [
+"textende"
+],
+"textname": [
+"tn",
+"textname"
+],
+"textsize": [
+"tg",
+"textgröße"
+],
+"textstart": [
+"textanfang"
+],
+"thing": [
+"wert"
+],
+"time": [
+"zeit"
+],
+"towards": [
+"ri",
+"richtung"
+],
+"trace": [
+"verfolge"
+],
+"true": [
+"wahr"
+],
+"turtle": [
+"igel"
+],
+"turtles": [
+"igelliste"
+],
+"turtlesmax": [
+"igelmax"
+],
+"unicode": [
+"unicode"
+],
+"uppitch": [
+"rauf"
+],
+"variable?": [
+"var?",
+"variable?"
+],
+"variables": [
+"variablen"
+],
+"visible?": [
+"sichtbar?"
+],
+"wait": [
+"warte"
+],
+"wash": [
+"wasche"
+],
+"while": [
+"solange"
+],
+"white": [
+"weiß"
+],
+"window": [
+"fen",
+"fenster"
+],
+"word": [
+"wort"
+],
+"word?": [
+"wort?"
+],
+"wrap": [
+"rspr",
+"randsprung"
+],
+"write": [
+"schreibe"
+],
+"writelineflow": [
+"schreibezeilenfluss"
+],
+"xaxis": [
+"xachse"
+],
+"xaxis?": [
+"xachse?"
+],
+"yaxis": [
+"yachse"
+],
+"yaxis?": [
+"yachse?"
+],
+"yellow": [
+"gelb"
+],
+"zonesize": [
+"fenstergröße"
+],
+"zoom": [
+"zoom"
+]
+}

@@ -1,0 +1,46 @@
+# SPDX-License-Identifier: Apache-2.0
+appId: io.github.safouane.xlogonext
+productName: XLogo-Next
+copyright: Copyright 2026 XLogo-Next contributors
+directories:
+  output: release
+  buildResources: build
+files:
+  - dist/**
+  - package.json
+  - '!dist/THIRD-PARTY-NOTICES.txt'
+asar: true
+npmRebuild: false
+# Keep only the ten interface languages (specification section 12.3).
+electronLanguages:
+  - ar
+  - ca
+  - de
+  - el
+  - en-US
+  - es
+  - fr
+  - hu
+  - it
+  - pt-BR
+extraFiles:
+  - from: ../../LICENSE
+    to: LICENSE.txt
+  - from: ../../NOTICE
+    to: NOTICE.txt
+  - from: dist/THIRD-PARTY-NOTICES.txt
+    to: THIRD-PARTY-NOTICES.txt
+win:
+  target:
+    - target: nsis
+      arch: [x64]
+  artifactName: XLogo-Next-Setup-${version}-x64.${ext}
+nsis:
+  oneClick: false
+  # All users by default, with a per-user option on the install-mode page.
+  perMachine: false
+  selectPerMachineByDefault: true
+  allowElevation: true
+  allowToChangeInstallationDirectory: true
+  differentialPackage: false
+  include: build/installer.nsh

@@ -1,0 +1,196 @@
+{
+ "captured": "2026-11-08",
+ "languages": {
+  "ar": {
+   "commands": 288,
+   "method": "observed: output of the primitives command",
+   "shared_names": {
+    "اعط": [
+     "globalmake",
+     "output"
+    ],
+    "ام": [
+     "deletesequence",
+     "erasevariable"
+    ],
+    "حددxy": [
+     "setposition",
+     "setxy"
+    ],
+    "حددطولحرف": [
+     "setfontsize",
+     "settextsize"
+    ],
+    "حس": [
+     "setstyle",
+     "setturtle"
+    ],
+    "حطح": [
+     "setfontsize",
+     "settextsize"
+    ],
+    "طولحرف": [
+     "fontsize",
+     "textsize"
+    ],
+    "عشوائي": [
+     "alea",
+     "random"
+    ]
+   },
+   "without_a_name": []
+  },
+  "ca": {
+   "commands": 288,
+   "method": "observed: output of the primitives command",
+   "shared_names": {
+    "escriu": [
+     "print",
+     "write"
+    ],
+    "llprop": [
+     "getproperty",
+     "propertylist"
+    ],
+    "modul": [
+     "modulo",
+     "remainder"
+    ],
+    "mt": [
+     "showturtle",
+     "textsize"
+    ],
+    "mòdul": [
+     "modulo",
+     "remainder"
+    ],
+    "quadricula": [
+     "grid",
+     "grid?"
+    ]
+   },
+   "without_a_name": []
+  },
+  "de": {
+   "commands": 278,
+   "method": "observed: output of the primitives command",
+   "shared_names": {
+    "lz": [
+     "last",
+     "readcharacter"
+    ],
+    "stiftbreite": [
+     "penwidth",
+     "setpenwidth"
+    ]
+   },
+   "without_a_name": [
+    "alea",
+    "fillpolygon",
+    "fontjustify",
+    "modulo",
+    "repeatuntil",
+    "repeatwhile",
+    "setfontjustify",
+    "x",
+    "y",
+    "z"
+   ]
+  },
+  "el": {
+   "commands": 287,
+   "method": "observed: output of the primitives command",
+   "shared_names": {},
+   "without_a_name": [
+    "alea"
+   ]
+  },
+  "en": {
+   "commands": 288,
+   "method": "observed: output of the primitives command",
+   "shared_names": {},
+   "without_a_name": []
+  },
+  "es": {
+   "commands": 292,
+   "method": "observed: output of the primitives command",
+   "shared_names": {},
+   "without_a_name": []
+  },
+  "fr": {
+   "commands": 292,
+   "method": "observed: output of the primitives command",
+   "shared_names": {},
+   "without_a_name": []
+  },
+  "hu": {
+   "commands": 288,
+   "method": "observed: output of the primitives command",
+   "shared_names": {
+    "irány": [
+     "heading",
+     "orientation"
+    ],
+    "irány!": [
+     "setheading",
+     "setorientation"
+    ],
+    "nagyítás": [
+     "setzoom",
+     "zoom"
+    ]
+   },
+   "without_a_name": []
+  },
+  "it": {
+   "commands": 287,
+   "method": "observed: output of the primitives command",
+   "shared_names": {
+    "elencaproprieta": [
+     "propertylist",
+     "propertylists"
+    ],
+    "elencaproprietà": [
+     "propertylist",
+     "propertylists"
+    ],
+    "fp": [
+     "penshape",
+     "pointend",
+     "polyend"
+    ],
+    "ip": [
+     "pointstart",
+     "polystart"
+    ],
+    "nt": [
+     "hideturtle",
+     "textname"
+    ],
+    "st": [
+     "print",
+     "style"
+    ]
+   },
+   "without_a_name": [
+    "saveimage"
+   ]
+  },
+  "pt": {
+   "commands": 288,
+   "method": "read from the jar: old XLogo cannot run programs when started in Portuguese",
+   "shared_names": {
+    "el": [
+     "eraseprocedure",
+     "penwidth"
+    ],
+    "mudedir": [
+     "changedirectory",
+     "setdirectory"
+    ]
+   },
+   "without_a_name": []
+  }
+ },
+ "oracle_sha256": "41f4ed29e173b44f3fc90a36c31b31027216fbe0bd777cc70448bb5894ad48e0"
+}

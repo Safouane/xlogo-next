@@ -1,0 +1,49 @@
+# Reference laptop run
+
+This is the check that decides the first milestone (specification section 14,
+step 5). Run it on the Acer Extensa 215-51. Results from any other computer do
+not count.
+
+## Before you start
+
+1. Share this folder from the PC over Wi-Fi and open it on the laptop. Copy its
+   contents to the laptop's desktop.
+2. Restart the laptop and log in at its own keyboard. Do not use remote desktop:
+   a locked or remote session pauses frame timing, which makes the frame rate
+   invalid.
+3. Plug in the power, close other programs and wait a minute after logging in.
+
+## Install
+
+1. Run `XLogo-Next-Setup-0.1.0-x64.exe`. Windows SmartScreen will warn that the
+   publisher is unknown, because the installer is not signed. Choose
+   **More info**, then **Run anyway**.
+2. Leave **For all users** selected, or choose **Only for me**.
+3. Note whether the installer ran without a network connection, if you can test
+   that.
+
+## Benchmark
+
+To measure a true cold start, do this immediately after a restart, before
+opening XLogo-Next any other way.
+
+1. Double-click `Run-Benchmark.cmd`.
+2. Do not touch the computer until it says **Finished** (a minute or two).
+3. A folder opens at `Documents\XLogo-Next-Benchmark`, holding a `.txt` summary
+   and a `.json` report. Bring both back.
+
+A `3D ran on a software renderer` warning means the laptop's graphics driver is
+blocked or too old, which is important to know.
+
+## Also check
+
+From the milestone: confirm that the shared folder works and that port 1948 can
+be opened on the laptop, for the later network tests.
+
+Open **Help > Diagnostics** in XLogo-Next and keep the saved report.
+
+## Deciding
+
+Compare the summary with the budgets it lists. If memory, startup or animation
+cannot meet them on this laptop, the stack decision is reopened, starting with
+C# and Avalonia.
