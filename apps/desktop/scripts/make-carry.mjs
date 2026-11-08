@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 // Gathers what the reference laptop needs into one folder, carry/, at the repository root.
-import { copyFileSync, mkdirSync, readdirSync, rmSync } from 'node:fs';
+import { copyFileSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -14,6 +14,8 @@ if (!setup) throw new Error('No installer found. Run pnpm dist first.');
 rmSync(carry, { recursive: true, force: true });
 mkdirSync(carry);
 copyFileSync(join(desktop, 'release', setup), join(carry, setup));
-copyFileSync(join(desktop, 'build/laptop/Run-Benchmark.cmd'), join(carry, 'Run-Benchmark.cmd'));
+// cmd.exe needs CRLF line endings, whatever the checkout used.
+const script = readFileSync(join(desktop, 'build/laptop/Run-Benchmark.cmd'), 'utf8');
+writeFileSync(join(carry, 'Run-Benchmark.cmd'), script.replace(/\r?\n/g, '\r\n'));
 copyFileSync(join(repository, 'docs/reference-laptop.md'), join(carry, 'README-reference-laptop.md'));
 console.log(`Ready to carry: ${carry}`);

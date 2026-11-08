@@ -13,8 +13,8 @@ function Invoke-Program($path, $arguments) {
 Write-Host 'A Windows build that is too old is refused.'
 foreach ($build in 7601, 9600, 10239) {
   $code = Invoke-Program $setup @('/S', "/SimulateWindowsBuild=$build")
-  if ($code -ne 3) { throw "Build $build: expected exit code 3, got $code" }
-  if (Test-Path $exe) { throw "Build $build: the application was installed" }
+  if ($code -ne 3) { throw "Build ${build}: expected exit code 3, got $code" }
+  if (Test-Path $exe) { throw "Build ${build}: the application was installed" }
 }
 
 Write-Host 'The minimum build is accepted, and the application installs per user.'
