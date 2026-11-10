@@ -5,10 +5,11 @@ import { fileCommands } from './file';
 import { listCommands } from './list';
 import { logicCommands } from './logic';
 import { mathCommands } from './math';
-import { turtleCommands } from './turtle';
+import { graphicsCommands } from './graphics';
 import { textCommands, workspaceCommands } from './workspace';
 
 export { lgoText, loadLgo } from './file';
+export { colorInput } from './graphics';
 
 /** Every command the engine implements in this phase. */
 export const coreCommands: readonly Command[] = [
@@ -20,5 +21,5 @@ export const coreCommands: readonly Command[] = [
   ...textCommands,
   ...timeCommands,
   ...fileCommands,
-  ...turtleCommands,
+  ...graphicsCommands,
 ];
