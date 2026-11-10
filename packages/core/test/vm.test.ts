@@ -99,7 +99,7 @@ describe('evaluation', () => {
   });
 
   it('reports a command of a later phase as not available yet', () => {
-    expect(session().errorOf('setxy 10 10')).toBe('error.notAvailable');
+    expect(session().errorOf('play')).toBe('error.notAvailable');
   });
 });
 

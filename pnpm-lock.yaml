@@ -248,6 +248,9 @@ importers:
         specifier: 'catalog:'
         version: 10.6.0
     devDependencies:
+      '@xlogo-next/graphics':
+        specifier: workspace:*
+        version: link:../graphics
       '@xlogo-next/locales':
         specifier: workspace:*
         version: link:../locales

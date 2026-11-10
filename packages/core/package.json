@@ -9,6 +9,7 @@
     "typecheck": "tsc -p tsconfig.json"
   },
   "devDependencies": {
+    "@xlogo-next/graphics": "workspace:*",
     "@xlogo-next/locales": "workspace:*",
     "typescript": "catalog:"
   },
