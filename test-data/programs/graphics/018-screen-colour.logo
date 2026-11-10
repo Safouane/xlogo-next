@@ -1,0 +1,2 @@
+# Changing the screen colour keeps the drawing
+setpc red setpw 5 circle 200 setsc darkblue

@@ -1,0 +1,2 @@
+# A smaller drawing area
+setscreensize [400 300] repeat 4 [fd 100 rt 90] setpc red rt 45 fd 400

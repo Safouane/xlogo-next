@@ -1,0 +1,2 @@
+# Fence mode while staying inside
+fence repeat 8 [fd 300 bk 300 rt 45]

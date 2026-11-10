@@ -1,0 +1,2 @@
+# Fill the inside of a square
+repeat 4 [fd 200 rt 90] pu setpos [100 100] pd setpc orange fill

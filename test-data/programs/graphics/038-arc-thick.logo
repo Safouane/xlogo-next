@@ -1,0 +1,2 @@
+# Thick arcs
+setpw 12 setpc darkgreen arc 200 270 90 setpc darkred arc 300 90 270

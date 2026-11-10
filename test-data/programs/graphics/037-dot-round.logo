@@ -1,0 +1,2 @@
+# Round dots of several widths
+setps 1 for [w 1 41 8] [setpw :w dot (list :w * 15 - 300 0)]

@@ -1,0 +1,2 @@
+# Wrap mode continues lines from the opposite edge
+wrap rt 30 fd 2000

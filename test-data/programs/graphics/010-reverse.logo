@@ -1,0 +1,2 @@
+# Reverse mode: where lines cross or meet, they cancel
+setpc red setpw 30 px repeat 4 [fd 200 rt 90] rt 45 fd 280

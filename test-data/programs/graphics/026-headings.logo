@@ -1,0 +1,2 @@
+# One-pixel lines at many headings
+repeat 72 [fd 450 bk 450 rt 5]

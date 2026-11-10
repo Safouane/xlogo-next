@@ -1,0 +1,6 @@
+# A recursive tree
+to tree :size
+if :size < 10 [stop]
+fd :size lt 25 tree :size * 0.7 rt 50 tree :size * 0.7 lt 25 bk :size
+end
+pu setpos [0 -400] pd tree 200
