@@ -1,9 +1,17 @@
 // SPDX-License-Identifier: Apache-2.0
 /// <reference lib="webworker" />
 import { coreCommands, type EngineHost, LogoError, Vm } from '@xlogo-next/core';
-import { SharedSurface, TurtleWorld } from '@xlogo-next/graphics';
+import {
+  Drawing,
+  DrawingError,
+  type DrawingSurface,
+  type PixelRect,
+  type Raster,
+  SharedSurface,
+} from '@xlogo-next/graphics';
 import { languageFor } from '@xlogo-next/locales';
 import type { WorkerRequest, WorkerResponse } from './engine-protocol';
+import { CanvasTextRenderer } from './canvas-text';
 import { INITIAL_BRIDGE_BYTES, WorkerFileHost } from './file-bridge';
 
 const LOGICAL_SIZE = 1000;
@@ -17,7 +25,7 @@ const post = (message: WorkerResponse): void => scope.postMessage(message);
 const startedAt = performance.now();
 
 let surface: SharedSurface | undefined;
-let turtle: TurtleWorld | undefined;
+let drawing: WorkerHost | undefined;
 let vm: Vm | undefined;
 let printBuffer: string[] = [];
 /** Text from `write` that no line break has ended yet. */
@@ -34,53 +42,90 @@ function flushPrinted(endRun = false): void {
   }
 }
 
-function initialise(pixelRatio: number): void {
-  const size = Math.round(LOGICAL_SIZE * pixelRatio);
-  const created = SharedSurface.allocate(size, size);
-  const world = new TurtleWorld(created, LOGICAL_SIZE, LOGICAL_SIZE, size / LOGICAL_SIZE);
-  const fileBridge = new SharedArrayBuffer(INITIAL_BRIDGE_BYTES);
-  const host: EngineHost = {
-    forward: (distance) => world.forward(distance),
-    right: (degrees) => world.right(degrees),
-    home: () => world.home(),
-    clearScreen: () => world.clearScreen(),
-    wash: () => world.wash(),
-    setPenDown: (down) => world.setPenDown(down),
-    setPenColor: (r, g, b) => world.setPenColor(r, g, b),
-    setTurtleVisible: (visible) => world.setTurtleVisible(visible),
-    setAnimation: (on) => world.setAnimation(on),
-    repaint: () => world.repaint(),
-    print: (text) => {
-      printBuffer.push(partialLine + text);
-      partialLine = '';
-    },
-    write: (text) => {
-      const lines = (partialLine + text).split('\n');
-      partialLine = lines.pop()!;
-      printBuffer.push(...lines);
-    },
-    sleep: (milliseconds) => {
-      world.publishIfLive();
-      flushPrinted();
-      created.sleep(milliseconds);
-    },
-    random: () => Math.random(),
-    now: () => Date.now(),
-    uptime: () => performance.now() - startedAt,
-    files: new WorkerFileHost(
+/** The drawing's pixels live in the buffer shared with the interface. */
+class SharedDrawingSurface implements DrawingSurface {
+  constructor(private readonly shared: SharedSurface) {}
+
+  get raster(): Raster {
+    return this.shared;
+  }
+
+  resize(): Raster {
+    // The interface learns to take a new buffer in the app pull request.
+    throw new DrawingError('error.notAvailable', 'setscreensize');
+  }
+
+  present(dirty: PixelRect | undefined, drawing: Drawing): void {
+    this.shared.writeTurtle(drawing.activeTurtleView());
+    if (dirty) this.shared.publish({ x0: dirty.x0, y0: dirty.y0, x1: dirty.x1 + 1, y1: dirty.y1 + 1 });
+  }
+}
+
+/** Everything the engine needs: the drawing, plus history, time, randomness and files. */
+class WorkerHost extends Drawing implements EngineHost {
+  readonly files: WorkerFileHost;
+
+  constructor(
+    private readonly shared: SharedSurface,
+    pixelRatio: number,
+    fileBridge: SharedArrayBuffer,
+  ) {
+    super(new SharedDrawingSurface(shared), {
+      logicalWidth: LOGICAL_SIZE,
+      logicalHeight: LOGICAL_SIZE,
+      ratio: pixelRatio,
+      text: new CanvasTextRenderer(),
+    });
+    this.files = new WorkerFileHost(
       fileBridge,
       (message) => {
         flushPrinted();
         post(message);
       },
-      () => created.stopRequested,
-    ),
-  };
+      () => shared.stopRequested,
+    );
+  }
+
+  print(text: string): void {
+    printBuffer.push(partialLine + text);
+    partialLine = '';
+  }
+
+  write(text: string): void {
+    const lines = (partialLine + text).split('\n');
+    partialLine = lines.pop()!;
+    printBuffer.push(...lines);
+  }
+
+  sleep(milliseconds: number): void {
+    this.publishIfLive();
+    flushPrinted();
+    this.shared.sleep(milliseconds);
+  }
+
+  random(): number {
+    return Math.random();
+  }
+
+  now(): number {
+    return Date.now();
+  }
+
+  uptime(): number {
+    return performance.now() - startedAt;
+  }
+}
+
+function initialise(pixelRatio: number): void {
+  const size = Math.round(LOGICAL_SIZE * pixelRatio);
+  const created = SharedSurface.allocate(size, size);
+  const fileBridge = new SharedArrayBuffer(INITIAL_BRIDGE_BYTES);
+  const host = new WorkerHost(created, size / LOGICAL_SIZE, fileBridge);
   surface = created;
-  turtle = world;
+  drawing = host;
   vm = new Vm(host, coreCommands, languageFor('en'));
-  world.clearScreen();
-  world.publishIfLive();
+  host.clearScreen();
+  host.publishIfLive();
   post({ type: 'ready', buffer: created.buffer, width: size, height: size, fileBridge });
 }
 
@@ -98,10 +143,11 @@ function yieldToEventLoop(): Promise<void> {
 
 async function runProgram(id: number, source: string): Promise<void> {
   const engine = vm!;
-  const world = turtle!;
+  const world = drawing!;
   const shared = surface!;
   const started = performance.now();
   const finish = (outcome: 'done' | 'stopped' | 'error', errorKey?: string, detail?: string): void => {
+    world.endPolygon();
     world.setAnimation(false);
     world.publishIfLive();
     flushPrinted(true);

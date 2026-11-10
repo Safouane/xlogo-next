@@ -1,17 +1,100 @@
 // SPDX-License-Identifier: Apache-2.0
 
-/** What the milestone-1 turtle commands do to the drawing. The 2D phase widens this. */
-export interface TurtleHost {
+export type Rgb = readonly [number, number, number];
+export type PenMode = 'paint' | 'erase' | 'reverse';
+export type AreaMode = 'window' | 'fence' | 'wrap';
+
+export interface RgbaImage {
+  readonly width: number;
+  readonly height: number;
+  readonly data: Uint8Array | Uint8ClampedArray;
+}
+
+/**
+ * The 2D drawing of sections 4 and 6.1 to 6.5 and 6.13, implemented by
+ * `Drawing` in the graphics package. Inputs arrive checked and converted by
+ * the commands. A method may throw an object with a `logoKey` property and a
+ * `detail`, which the engine reports as that Logo error.
+ */
+export interface GraphicsHost {
   forward(distance: number): void;
   right(degrees: number): void;
   home(): void;
+  setPosition(x: number, y: number): void;
+  setHeading(heading: number): void;
+  position(): readonly [number, number];
+  heading(): number;
+  towards(x: number, y: number): number;
+  distance(x: number, y: number): number;
+  circle(radius: number): void;
+  arc(radius: number, from: number, to: number): void;
+  dot(x: number, y: number): void;
+  label(text: string): void;
+  labelLength(text: string): number;
+
+  setPenDown(down: boolean): void;
+  isPenDown(): boolean;
+  setPenMode(mode: PenMode): void;
+  setPenColor(rgb: Rgb): void;
+  penColor(): Rgb;
+  setScreenColor(rgb: Rgb): void;
+  screenColor(): Rgb;
+  findColor(x: number, y: number): Rgb;
+  setPenWidth(width: number): void;
+  penWidth(): number;
+  setPenShape(shape: number): void;
+  penShape(): number;
+  setQuality(quality: number): void;
+  getQuality(): number;
+  setShape(shape: number): void;
+  shape(): number;
+  setTurtleVisible(visible: boolean): void;
+  isTurtleVisible(): boolean;
   clearScreen(): void;
   wash(): void;
-  setPenDown(down: boolean): void;
-  setPenColor(r: number, g: number, b: number): void;
-  setTurtleVisible(visible: boolean): void;
+  resetAll(): void;
+  fill(): void;
+  fillZone(): void;
+  beginPolygon(): void;
+  endPolygon(): void;
+
+  setAreaMode(mode: AreaMode): void;
+  setScreenSize(width: number, height: number): void;
+  screenSize(): readonly [number, number];
+  zoneSize(): readonly [number, number, number, number];
+  setZoom(zoom: number): void;
+  zoom(): number;
+  setGrid(cellWidth: number, cellHeight: number): void;
+  stopGrid(): void;
+  setGridColor(rgb: Rgb): void;
+  gridColor(): Rgb;
+  isGridShown(): boolean;
+  setAxis(step: number, which: 'both' | 'x' | 'y'): void;
+  stopAxis(): void;
+  setAxisColor(rgb: Rgb): void;
+  axisColor(): Rgb;
+  isXAxisShown(): boolean;
+  isYAxisShown(): boolean;
   setAnimation(on: boolean): void;
+  isAnimation(): boolean;
   repaint(): void;
+
+  setFontSize(size: number): void;
+  fontSize(): number;
+  setFontName(index: number): void;
+  fontName(): readonly [number, string];
+  setFontJustify(horizontal: number, vertical: number): void;
+  fontJustify(): readonly [number, number];
+
+  setTurtle(id: number): void;
+  activeTurtle(): number;
+  turtleNumbers(): number[];
+  eraseTurtle(id: number): void;
+  setTurtlesMax(maximum: number): void;
+  turtlesMax(): number;
+
+  drawImage(image: RgbaImage): void;
+  capture(area?: readonly [number, number, number, number]): RgbaImage;
 }
 
 export type PathKind = 'file' | 'directory' | 'missing';
@@ -40,7 +123,7 @@ export interface FileHost {
 }
 
 /** Everything the engine needs from outside. */
-export interface EngineHost extends TurtleHost {
+export interface EngineHost extends GraphicsHost {
   /** Shows a line in the history. */
   print(text: string): void;
   /** Shows text in the history without ending the line. */
