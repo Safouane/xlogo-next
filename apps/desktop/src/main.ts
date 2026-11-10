@@ -17,10 +17,11 @@ import {
   session,
   shell,
 } from 'electron';
-import type { BenchmarkScenarios, ViewerOptions, ViewerReport } from '@xlogo-next/host-api';
+import { type BenchmarkScenarios, type FileReply, isFileRequest, type ViewerOptions, type ViewerReport } from '@xlogo-next/host-api';
 import { APP_ORIGIN, handleAppScheme, registerAppScheme } from './app-protocol';
 import { BenchmarkRun, defaultReportPath } from './benchmark';
 import { parseCommandLine } from './cli';
+import { performFileRequest } from './files';
 import { collectDiagnostics, formatDiagnostics, saveDiagnostics } from './diagnostics';
 import type { StartupTimes } from './report';
 import { NativeSplash } from './splash';
@@ -270,6 +271,10 @@ function registerIpc(): void {
   });
   ipcMain.on('benchmark:failed', (event, message: string) => {
     if (isTrustedSender(event)) void benchmark?.fail(message);
+  });
+  ipcMain.handle('files:request', (event, request: unknown): FileReply => {
+    if (!isTrustedSender(event) || !isFileRequest(request)) return { ok: false, key: 'error.fileAccess', detail: 'refused' };
+    return performFileRequest(request);
   });
 }
 

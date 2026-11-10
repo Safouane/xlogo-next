@@ -14,6 +14,7 @@ const api: HostApi = {
   memorySection: (label) => ipcRenderer.invoke('benchmark:section', label),
   benchmarkDone: (scenarios) => ipcRenderer.send('benchmark:done', scenarios),
   benchmarkFailed: (message) => ipcRenderer.send('benchmark:failed', message),
+  files: (request) => ipcRenderer.invoke('files:request', request),
 };
 
 contextBridge.exposeInMainWorld('xlogoHost', api);
