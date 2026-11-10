@@ -120,6 +120,10 @@ export interface FileHost {
   writeText(path: string, text: string): void;
   appendText(path: string, text: string): void;
   list(directory: string): readonly DirectoryEntry[];
+  /** Decodes a PNG or JPEG file. */
+  readImage(path: string): RgbaImage;
+  /** Encodes and writes an image as PNG or JPEG. */
+  writeImage(path: string, image: RgbaImage, format: 'png' | 'jpeg'): void;
 }
 
 /** Everything the engine needs from outside. */
