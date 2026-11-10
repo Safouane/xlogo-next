@@ -1,0 +1,2 @@
+# Smoothed thick round lines
+setdq 1 setps 1 setpw 7 repeat 9 [fd 250 rt 160]

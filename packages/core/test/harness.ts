@@ -10,12 +10,15 @@ import {
   formatValue,
   LogoError,
   type PathKind,
+  type RgbaImage,
   Vm,
 } from '../src/index';
 
 /** A file system in memory, with POSIX paths, for the file commands. */
 export class MemoryFiles implements FileHost {
   readonly files = new Map<string, string>();
+  /** Images by path, as if decoded; `writeImage` records the format too. */
+  readonly images = new Map<string, { image: RgbaImage; format: 'png' | 'jpeg' }>();
   readonly directories = new Set<string>(['/', '/home', '/home/pupil']);
 
   homeDirectory(): string {
@@ -54,6 +57,16 @@ export class MemoryFiles implements FileHost {
 
   appendText(path: string, text: string): void {
     this.writeText(path, (this.files.get(path) ?? '') + text);
+  }
+
+  readImage(path: string): RgbaImage {
+    const found = this.images.get(path);
+    if (!found) throw new LogoError('error.fileNotFound', path);
+    return found.image;
+  }
+
+  writeImage(path: string, image: RgbaImage, format: 'png' | 'jpeg'): void {
+    this.images.set(path, { image, format });
   }
 
   list(directory: string): readonly DirectoryEntry[] {

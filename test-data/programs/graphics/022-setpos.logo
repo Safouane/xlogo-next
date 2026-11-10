@@ -1,0 +1,2 @@
+# A shape from absolute positions
+setpos [200 0] setpos [0 300] setxy -200 0 setx 0 sety -300 home

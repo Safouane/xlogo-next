@@ -3,7 +3,7 @@ import { type Command, command, reporter } from '../command';
 import { LogoError } from '../errors';
 import type { FileHost } from '../host';
 import { readListContents, splitDefinitions } from '../reader';
-import { formatForPrint, LogoList } from '../values';
+import { formatForPrint, LogoList, toNumber, wrongType } from '../values';
 import type { Vm } from '../vm';
 import type { Procedure } from '../workspace';
 import { integerInput, listInput, namesInput, notAvailable, wordInput } from './args';
@@ -122,6 +122,28 @@ export const fileCommands: readonly Command[] = [
     const { host } = files(vm, n);
     const path = host.stat(target) === 'missing' && host.stat(withExtension(target)) === 'file' ? withExtension(target) : target;
     loadLgo(vm, host.readText(path));
+  }),
+  // Images (6.14), drawn and captured by the graphics host.
+  command('file', 'loadimage', 1, (vm, a, n) => {
+    const value = a[0]!;
+    const path = value instanceof LogoList ? formatForPrint(value) : wordInput(a, 0, n);
+    const target = relativePath(vm, path, n);
+    vm.host.drawImage(files(vm, n).host.readImage(target));
+  }),
+  command('file', 'saveimage', 2, (vm, a, n) => {
+    const area = listInput(a, 1, n);
+    let region: readonly [number, number, number, number] | undefined;
+    if (area.items.length === 4) {
+      const [xmin, ymin, xmax, ymax] = area.items.map((item) => toNumber(item, n));
+      region = [xmin!, ymin!, xmax!, ymax!];
+    } else if (area.items.length !== 0) {
+      throw wrongType(n, area);
+    }
+    const path = wordInput(a, 0, n);
+    const extension = /\.([^\\/.]+)$/.exec(path)?.[1]?.toLowerCase();
+    const format = extension === 'jpg' || extension === 'jpeg' ? 'jpeg' : 'png';
+    const target = relativePath(vm, extension === undefined ? `${path}.png` : path, n);
+    files(vm, n).host.writeImage(target, vm.host.capture(region), format);
   }),
   command('file', 'openflow', 2, (vm, a, n) => {
     const { host, state } = files(vm, n);

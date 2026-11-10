@@ -1,0 +1,2 @@
+# The 17 indexed colours as thick bars
+setpw 40 pu setpos [-450 -400] pd repeat 17 [setpc repcount - 1 fd 50 pu bk 50 rt 90 fd 52 lt 90 pd]

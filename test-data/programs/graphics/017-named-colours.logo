@@ -1,0 +1,2 @@
+# Named colour commands
+setpw 25 foreach "c (list red green blue yellow magenta cyan gray brown) [setpc :c fd 300 bk 300 rt 45]

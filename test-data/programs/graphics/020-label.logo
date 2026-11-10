@@ -1,0 +1,2 @@
+# Labels in the pen colour (box glyphs in the tests)
+pu setpos [-300 0] pd label "hello pu setpos [0 200] pd setpc red label [two words]

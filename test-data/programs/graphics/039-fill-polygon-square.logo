@@ -1,0 +1,2 @@
+# A square filled by fillpolygon
+setpc pink fillpolygon [repeat 4 [fd 250 rt 90]]

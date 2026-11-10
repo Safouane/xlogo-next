@@ -1,0 +1,2 @@
+# Turtle shapes do not draw
+setshape 3 fd 100 setshape 0 fd 100

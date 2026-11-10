@@ -1,0 +1,2 @@
+# Arcs clockwise between absolute headings
+arc 100 0 90 arc 150 90 0 arc 200 45 135 arc 250 300 60

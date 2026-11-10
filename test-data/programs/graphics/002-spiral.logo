@@ -1,0 +1,2 @@
+# A square spiral growing by 4 steps
+repeat 120 [fd repcount * 4 rt 91]
