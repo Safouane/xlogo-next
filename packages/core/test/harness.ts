@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
+import { Drawing, type DrawingOptions, MemorySurface } from '../../graphics/src/index';
 import { languageFor, type LanguageCode } from '../../locales/src/index';
 import {
   coreCommands,
@@ -65,7 +66,11 @@ export class MemoryFiles implements FileHost {
   }
 }
 
-export class TestHost implements EngineHost {
+/**
+ * A host whose drawing is a real `Drawing` in memory, 1000 by 1000 at ratio 1,
+ * which also records each `forward` and `right` for the evaluator tests.
+ */
+export class TestHost extends Drawing implements EngineHost {
   /** Everything shown in the history, with print adding a line break. */
   history = '';
   readonly moves: string[] = [];
@@ -74,25 +79,36 @@ export class TestHost implements EngineHost {
   started = 0;
   randomValue = 0;
   readonly files = new MemoryFiles();
+  /** The pixels, for checking what was drawn. */
+  readonly memory: MemorySurface;
+
+  constructor(options: DrawingOptions = {}) {
+    const memory = new MemorySurface(1000, 1000);
+    super(memory, { fonts: ['Arial', 'Segoe UI', 'Times New Roman'], defaultFont: 'Segoe UI', ...options });
+    this.memory = memory;
+  }
+
+  /** The colour of the pixel at drawing coordinates, read straight from memory. */
+  pixelAt(x: number, y: number): readonly [number, number, number] {
+    const { pixels, width } = this.memory.raster;
+    const value = pixels[Math.round(500 - y) * width + Math.round(x + 500)]!;
+    return [value & 255, (value >>> 8) & 255, (value >>> 16) & 255];
+  }
 
   get lines(): string[] {
     return this.history.split('\n').slice(0, -1);
   }
 
-  forward(distance: number): void {
+  override forward(distance: number): void {
     this.moves.push(`fd ${distance}`);
+    super.forward(distance);
   }
-  right(degrees: number): void {
+
+  override right(degrees: number): void {
     this.moves.push(`rt ${degrees}`);
+    super.right(degrees);
   }
-  home(): void {}
-  clearScreen(): void {}
-  wash(): void {}
-  setPenDown(): void {}
-  setPenColor(): void {}
-  setTurtleVisible(): void {}
-  setAnimation(): void {}
-  repaint(): void {}
+
   print(text: string): void {
     this.history += `${text}\n`;
   }

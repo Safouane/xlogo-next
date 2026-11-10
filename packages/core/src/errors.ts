@@ -15,6 +15,7 @@ export type ErrorKey =
   | 'error.fileNotFound'
   | 'error.fileAccess'
   | 'error.badPath'
+  | 'error.fence'
   | 'error.recursionLimit'
   | 'error.outOfMemory'
   | 'error.stopped'
@@ -23,7 +24,8 @@ export type ErrorKey =
   | 'error.notInProcedure'
   | 'error.isPrimitive'
   | 'error.ambiguousName'
-  | 'error.notAvailable';
+  | 'error.notAvailable'
+  | 'error.screenTooLarge';
 
 /** Keys that the engine added beyond section 3.9, listed for the specifier. */
 export const engineAddedErrorKeys: readonly ErrorKey[] = [
@@ -32,7 +34,18 @@ export const engineAddedErrorKeys: readonly ErrorKey[] = [
   'error.isPrimitive',
   'error.ambiguousName',
   'error.notAvailable',
+  'error.screenTooLarge',
 ];
+
+/** An error thrown by a host, such as the drawing, that the engine reports as a Logo error. */
+export interface HostError {
+  readonly logoKey: ErrorKey;
+  readonly detail: string;
+}
+
+export function isHostError(value: unknown): value is HostError {
+  return typeof value === 'object' && value !== null && typeof (value as { logoKey?: unknown }).logoKey === 'string';
+}
 
 export class LogoError extends Error {
   /** The user procedure that was running when the error happened, if any. */

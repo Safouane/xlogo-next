@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 import { type Command, CommandTable, type NameTable } from './command';
 import { compile, type CompileMode, type Op, type Resolution, type Resolver } from './compiler';
-import { LogoError } from './errors';
+import { isHostError, LogoError } from './errors';
 import type { EngineHost } from './host';
 import { DigitSetting } from './number';
 import { type ProcedureSource, splitDefinitions, tokenize } from './reader';
@@ -202,7 +202,9 @@ export class Vm implements Resolver {
       const logoError =
         error instanceof LogoError
           ? error
-          : error instanceof RangeError
+          : isHostError(error)
+            ? new LogoError(error.logoKey, error.detail)
+            : error instanceof RangeError
             ? new LogoError('error.outOfMemory', error.message)
             : undefined;
       if (!logoError) throw error;
