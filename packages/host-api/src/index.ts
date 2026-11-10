@@ -1,5 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
+import type { FileReply, FileRequest } from './files';
+
 /**
  * The narrow interface between the sandboxed interface and the host. Files,
  * directories, TCP, processes and dialogs join this as their features arrive.
@@ -96,4 +98,8 @@ export interface HostApi {
   memorySection(label: string): Promise<MemorySection>;
   benchmarkDone(scenarios: BenchmarkScenarios): void;
   benchmarkFailed(message: string): void;
+  /** Performs one file operation for the engine's file commands. */
+  files(request: FileRequest): Promise<FileReply>;
 }
+
+export * from './files';
