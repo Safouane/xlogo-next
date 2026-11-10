@@ -23,10 +23,13 @@ import { BenchmarkRun, defaultReportPath } from './benchmark';
 import { parseCommandLine } from './cli';
 import { collectDiagnostics, formatDiagnostics, saveDiagnostics } from './diagnostics';
 import type { StartupTimes } from './report';
+import { NativeSplash } from './splash';
 
 const mainScriptAt = Date.now();
 const commandLine = parseCommandLine(process.argv);
 const benchmarkMode = commandLine.benchmark;
+/** If the interface never reports itself usable, the main window is shown anyway after this. */
+const REVEAL_FALLBACK_MS = 10_000;
 /** Limits the V8 heap in renderer processes. Behaviour at the limit is core-language work. */
 const ENGINE_HEAP_LIMIT_MB = 512;
 
@@ -36,7 +39,9 @@ let viewerOptions: ViewerOptions = {};
 let viewerReportResolver: ((report: ViewerReport | undefined) => void) | undefined;
 let benchmark: BenchmarkRun | undefined;
 let appReadyAt = 0;
+let splash: NativeSplash | undefined;
 let splashVisibleAt = 0;
+let mainWindowShownAt = 0;
 let usableAt = 0;
 let coldStartLikely = true;
 
@@ -106,6 +111,8 @@ function startupTimes(): StartupTimes {
     mainScriptMs: mainScriptAt - createdAt,
     appReadyMs: appReadyAt - createdAt,
     splashVisibleMs: splashVisibleAt - createdAt,
+    nativeSplash: splash !== undefined,
+    mainWindowShownMs: mainWindowShownAt - createdAt,
     usableMs: usableAt - createdAt,
     coldStartLikely,
     systemUptimeSeconds: os.uptime(),
@@ -125,19 +132,30 @@ function createMainWindow(): BrowserWindow {
     webPreferences: secureWebPreferences(),
   });
   lockDownNavigation(window);
+  // With the native splash up, the main window stays hidden until the interface is usable.
   window.once('ready-to-show', () => {
-    splashVisibleAt = Date.now();
-    window.show();
+    if (splash) setTimeout(revealMainWindow, REVEAL_FALLBACK_MS);
+    else revealMainWindow();
   });
   window.webContents.on('render-process-gone', (_event, details) => {
     void benchmark?.fail(`The renderer stopped: ${details.reason}`);
   });
   window.on('closed', () => {
     mainWindow = undefined;
+    splash?.close();
     viewerWindow?.close();
   });
   void window.loadURL(`${APP_ORIGIN}/index.html`);
   return window;
+}
+
+function revealMainWindow(): void {
+  if (!mainWindow || mainWindowShownAt !== 0) return;
+  mainWindowShownAt = Date.now();
+  if (splashVisibleAt === 0) splashVisibleAt = mainWindowShownAt;
+  mainWindow.show();
+  mainWindow.focus();
+  splash?.close();
 }
 
 function open3d(options: ViewerOptions = {}): Promise<ViewerReport | undefined> {
@@ -233,6 +251,7 @@ function registerIpc(): void {
   ipcMain.on('startup:mark', (event, name: string) => {
     if (!isTrustedSender(event) || name !== 'usable' || usableAt !== 0) return;
     usableAt = Date.now();
+    revealMainWindow();
     if (benchmark) event.sender.send('benchmark:start', { quick: commandLine.benchmarkQuick });
   });
   ipcMain.handle('viewer:open', (event, options?: ViewerOptions) => (isTrustedSender(event) ? open3d(options) : undefined));
@@ -263,6 +282,10 @@ async function writeDiagnosticsAndExit(file: string): Promise<void> {
 
 void app.whenReady().then(() => {
   appReadyAt = Date.now();
+  if (!commandLine.diagnosticsOut) {
+    splash = NativeSplash.show();
+    if (splash) splashVisibleAt = splash.shownAt;
+  }
   readAndRecordLastRun();
   denyRemoteContent();
   handleAppScheme(path.join(__dirname, 'renderer'));

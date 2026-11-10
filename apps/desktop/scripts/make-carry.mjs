@@ -8,8 +8,9 @@ const desktop = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const repository = resolve(desktop, '../..');
 const carry = join(repository, 'carry');
 
-const setup = readdirSync(join(desktop, 'release')).find((file) => /^XLogo-Next-Setup-.*\.exe$/.test(file));
-if (!setup) throw new Error('No installer found. Run pnpm dist first.');
+const { version } = JSON.parse(readFileSync(join(desktop, 'package.json'), 'utf8'));
+const setup = `XLogo-Next-Setup-${version}-x64.exe`;
+if (!readdirSync(join(desktop, 'release')).includes(setup)) throw new Error(`${setup} not found. Run pnpm dist first.`);
 
 rmSync(carry, { recursive: true, force: true });
 mkdirSync(carry);
