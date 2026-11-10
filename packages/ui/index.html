@@ -32,13 +32,23 @@
         <span id="status" role="status"></span>
       </header>
       <main class="panes">
-        <section id="stage" class="stage" aria-label="Drawing area">
-          <canvas id="drawing"></canvas>
-          <div id="turtle" aria-hidden="true"></div>
+        <section class="stage" aria-label="Drawing area">
+          <div id="scroller" class="scroller">
+            <div class="sheet"><canvas id="drawing"></canvas></div>
+          </div>
+          <svg id="overlay" class="overlay" aria-hidden="true"></svg>
         </section>
         <section class="side">
           <div id="editor" class="editor" aria-label="Program editor"></div>
-          <div id="history" class="history" aria-label="History" aria-live="polite"></div>
+          <div class="history-area">
+            <div id="history" class="history" aria-label="History" aria-live="polite"></div>
+            <button id="camera" class="camera" type="button" hidden title="Leave animation mode" aria-label="Leave animation mode">
+              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+                <path d="M4 7.5h3l1.5-2h7l1.5 2h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" />
+                <circle cx="12" cy="13" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5" />
+              </svg>
+            </button>
+          </div>
           <input id="command" type="text" spellcheck="false" autocomplete="off" aria-label="Command line" placeholder="Type a Logo command and press Enter" />
         </section>
       </main>

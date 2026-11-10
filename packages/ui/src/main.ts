@@ -23,6 +23,30 @@ repeat 36 [
 
 const MAX_HISTORY_LINES = 2000;
 
+/** The default interface font for labels (section 4.3). */
+function defaultFontFamily(): string {
+  const platform = navigator.userAgent;
+  if (platform.includes('Windows')) return 'Segoe UI';
+  if (platform.includes('Mac')) return 'Helvetica Neue';
+  return 'sans-serif';
+}
+
+/**
+ * The system's font families in alphabetical order, numbered from 0 by
+ * `setfontname` (section 6.4, decision D4). Uses Chromium's Local Font
+ * Access, which the main process allows for this app only.
+ */
+async function systemFontFamilies(): Promise<string[]> {
+  const query = (window as unknown as { queryLocalFonts?: () => Promise<{ family: string }[]> }).queryLocalFonts;
+  if (!query) return [];
+  try {
+    const fonts = await query();
+    return [...new Set(fonts.map((font) => font.family))].sort((a, b) => a.localeCompare(b, 'en', { sensitivity: 'base' }));
+  } catch {
+    return [];
+  }
+}
+
 async function start(): Promise<void> {
   const host = window.xlogoHost;
   const history = $('history');
@@ -39,11 +63,20 @@ async function start(): Promise<void> {
   };
 
   const engine = new EngineClient();
+  engine.fontFamilies = systemFontFamilies;
   engine.onPrint = (lines) => lines.forEach((line) => appendHistory(line));
-  await engine.start(window.devicePixelRatio);
+  await engine.start({ pixelRatio: window.devicePixelRatio, defaultFont: defaultFontFamily() });
 
   $('app').hidden = false;
-  const stage = new Stage($('stage'), $<HTMLCanvasElement>('drawing'), $('turtle'), engine.surface);
+  const stage = new Stage($('scroller'), $<HTMLCanvasElement>('drawing'), document.getElementById('overlay') as unknown as SVGSVGElement, {
+    surface: () => engine.surface,
+    display: () => engine.display,
+  });
+  const camera = $<HTMLButtonElement>('camera');
+  stage.onAnimationChange = (on) => {
+    camera.hidden = !on;
+  };
+  camera.addEventListener('click', () => engine.leaveAnimation());
   const editor = createEditor($('editor'), SAMPLE_PROGRAM);
 
   const showResult = (result: RunResult): void => {

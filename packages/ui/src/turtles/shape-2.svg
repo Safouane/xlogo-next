@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- SPDX-License-Identifier: Apache-2.0 -->
+  <!-- Placeholder turtle shape 2, pointing up. Replaced by the artwork track (specification section 11). -->
+  <g fill="#244a78"><ellipse cx="28" cy="38" rx="9" ry="6" transform="rotate(-35 28 38)"/><ellipse cx="72" cy="38" rx="9" ry="6" transform="rotate(35 72 38)"/><ellipse cx="30" cy="70" rx="9" ry="6" transform="rotate(35 30 70)"/><ellipse cx="70" cy="70" rx="9" ry="6" transform="rotate(-35 70 70)"/><ellipse cx="50" cy="18" rx="9" ry="11"/></g>
+  <ellipse cx="50" cy="56" rx="24" ry="28" fill="#3a6fb0" stroke="#244a78" stroke-width="3"/>
+  <circle cx="50" cy="56" r="9" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="3"/>
+</svg>

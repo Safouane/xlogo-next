@@ -5,3 +5,4 @@ export * from './text';
 export * from './drawing';
 export * from './memory-surface';
 export * from './surface';
+export * from './display';

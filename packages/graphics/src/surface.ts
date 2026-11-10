@@ -3,9 +3,14 @@
 /**
  * Memory shared between the engine worker and the interface: a small block of
  * control words followed by the RGBA pixels. Only the worker writes pixels.
+ *
+ * The STOP word lives in a separate small buffer that every surface of one
+ * engine shares, so that STOP keeps working when `setscreensize` replaces
+ * the pixel buffer.
  */
 const enum Word {
   Lock,
+  /** Unused: STOP moved to its own buffer. Kept so the layout stays stable. */
   Stop,
   HasDirty,
   DirtyX0,
@@ -44,39 +49,44 @@ export class SharedSurface {
   readonly pixels: Uint32Array<SharedArrayBuffer>;
   readonly bytes: Uint8ClampedArray<SharedArrayBuffer>;
   private readonly control: Int32Array<SharedArrayBuffer>;
+  private readonly stopWord: Int32Array<SharedArrayBuffer>;
 
   constructor(
     readonly buffer: SharedArrayBuffer,
     readonly width: number,
     readonly height: number,
+    /** The STOP word's buffer, shared by every surface of one engine. */
+    readonly stopBuffer: SharedArrayBuffer,
   ) {
     this.control = new Int32Array(buffer, 0, Word.Count);
     this.pixels = new Uint32Array(buffer, CONTROL_BYTES, width * height);
     this.bytes = new Uint8ClampedArray(buffer, CONTROL_BYTES, width * height * 4);
+    this.stopWord = new Int32Array(stopBuffer, 0, 1);
   }
 
-  static allocate(width: number, height: number): SharedSurface {
-    return new SharedSurface(new SharedArrayBuffer(CONTROL_BYTES + width * height * 4), width, height);
+  /** A new surface. Pass the previous surface's `stopBuffer` when replacing one. */
+  static allocate(width: number, height: number, stopBuffer = new SharedArrayBuffer(4)): SharedSurface {
+    return new SharedSurface(new SharedArrayBuffer(CONTROL_BYTES + width * height * 4), width, height, stopBuffer);
   }
 
   // STOP
 
   requestStop(): void {
-    Atomics.store(this.control, Word.Stop, 1);
-    Atomics.notify(this.control, Word.Stop);
+    Atomics.store(this.stopWord, 0, 1);
+    Atomics.notify(this.stopWord, 0);
   }
 
   clearStop(): void {
-    Atomics.store(this.control, Word.Stop, 0);
+    Atomics.store(this.stopWord, 0, 0);
   }
 
   get stopRequested(): boolean {
-    return Atomics.load(this.control, Word.Stop) !== 0;
+    return Atomics.load(this.stopWord, 0) !== 0;
   }
 
   /** Worker only. Sleeps until the time passes or STOP wakes it. */
   sleep(milliseconds: number): void {
-    if (milliseconds > 0) Atomics.wait(this.control, Word.Stop, 0, milliseconds);
+    if (milliseconds > 0) Atomics.wait(this.stopWord, 0, 0, milliseconds);
   }
 
   // Frame publication
