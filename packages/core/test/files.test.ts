@@ -109,3 +109,28 @@ describe('without a file host', () => {
     expect(engine.errorOf('print directory')).toBe('error.notAvailable');
   });
 });
+
+describe('images', () => {
+  it('draws a loaded image at the turtle', () => {
+    const engine = session();
+    const data = new Uint8ClampedArray([255, 0, 0, 255, 0, 0, 255, 255]);
+    engine.host.files.images.set('/home/pupil/dots.png', { image: { width: 2, height: 1, data }, format: 'png' });
+    engine.run('pu setpos [100 100] loadimage "dots.png');
+    expect(engine.host.pixelAt(100, 100)).toEqual([255, 0, 0]);
+    expect(engine.host.pixelAt(101, 100)).toEqual([0, 0, 255]);
+    expect(engine.errorOf('loadimage "missing.png')).toBe('error.fileNotFound');
+    expect(engine.errorOf('loadimage "/tmp/x.png')).toBe('error.badPath');
+  });
+
+  it('saves the drawing or a part of it, PNG unless the extension says JPEG', () => {
+    const engine = session();
+    engine.run('setpc red fd 50 saveimage "all [] saveimage "part.jpg [-10 0 10 60]');
+    const all = engine.host.files.images.get('/home/pupil/all.png')!;
+    expect(all.format).toBe('png');
+    expect([all.image.width, all.image.height]).toEqual([1000, 1000]);
+    const part = engine.host.files.images.get('/home/pupil/part.jpg')!;
+    expect(part.format).toBe('jpeg');
+    expect([part.image.width, part.image.height]).toEqual([20, 60]);
+    expect(engine.errorOf('saveimage "x [1 2 3]')).toBe('error.wrongType');
+  });
+});

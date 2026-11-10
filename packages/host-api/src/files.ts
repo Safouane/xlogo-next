@@ -12,7 +12,10 @@ export type FileRequest =
   | { readonly op: 'read'; readonly path: string }
   | { readonly op: 'write'; readonly path: string; readonly text: string }
   | { readonly op: 'append'; readonly path: string; readonly text: string }
-  | { readonly op: 'list'; readonly path: string };
+  | { readonly op: 'list'; readonly path: string }
+  /** For images: the file's bytes, and writing bytes. */
+  | { readonly op: 'readBytes'; readonly path: string }
+  | { readonly op: 'writeBytes'; readonly path: string; readonly bytes: Uint8Array };
 
 export interface HomeReply {
   readonly home: string;
@@ -67,5 +70,6 @@ export function isFileRequest(value: unknown): value is FileRequest {
   if (request.op === 'home') return true;
   if (typeof request.path !== 'string' || request.path === '' || request.path.includes('\0')) return false;
   if (request.op === 'write' || request.op === 'append') return typeof request.text === 'string';
-  return request.op === 'stat' || request.op === 'read' || request.op === 'list';
+  if (request.op === 'writeBytes') return request.bytes instanceof Uint8Array;
+  return request.op === 'stat' || request.op === 'read' || request.op === 'list' || request.op === 'readBytes';
 }
