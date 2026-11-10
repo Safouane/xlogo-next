@@ -15,7 +15,7 @@ not count.
 
 ## Install
 
-1. Run `XLogo-Next-Setup-0.1.0-x64.exe`. Windows SmartScreen will warn that the
+1. Run `XLogo-Next-Setup-0.1.1-x64.exe`. Windows SmartScreen will warn that the
    publisher is unknown, because the installer is not signed. Choose
    **More info**, then **Run anyway**.
 2. Leave **For all users** selected, or choose **Only for me**.
@@ -24,13 +24,18 @@ not count.
 
 ## Benchmark
 
-To measure a true cold start, do this immediately after a restart, before
-opening XLogo-Next any other way.
+Startup varies a lot from one cold start to the next, so the startup budgets
+are judged as the median of at least five runs. Each run must be a true cold
+start: right after a restart, before opening XLogo-Next any other way.
 
-1. Double-click `Run-Benchmark.cmd`.
-2. Do not touch the computer until it says **Finished** (a minute or two).
-3. A folder opens at `Documents\XLogo-Next-Benchmark`, holding a `.txt` summary
-   and a `.json` report. Bring both back.
+1. Restart the laptop, log in and wait two minutes.
+2. Double-click `Run-Benchmark.cmd`.
+3. Do not touch the computer until it says **Finished** (a minute or two).
+4. Repeat steps 1 to 3 until you have five runs.
+5. A folder opens at `Documents\XLogo-Next-Benchmark`, holding a `.txt` summary
+   and a `.json` report for each run. Bring them all back.
+
+A run whose summary says `Warm start` does not count.
 
 A `3D ran on a software renderer` warning means the laptop's graphics driver is
 blocked or too old, which is important to know.

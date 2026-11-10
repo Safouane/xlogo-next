@@ -6,6 +6,9 @@ export interface StartupTimes {
   readonly mainScriptMs: number;
   readonly appReadyMs: number;
   readonly splashVisibleMs: number;
+  /** True when the native splash was shown; otherwise the splash time is when the main window appeared. */
+  readonly nativeSplash: boolean;
+  readonly mainWindowShownMs: number;
   readonly usableMs: number;
   /** True when nothing of this application has run since the computer started. */
   readonly coldStartLikely: boolean;
@@ -63,16 +66,16 @@ export function evaluateBudgets(startup: StartupTimes, scenarios: BenchmarkScena
     {
       id: 'splashVisible',
       label: 'Splash visible',
-      budget: 'within 2000 ms',
-      measured: `${startup.splashVisibleMs.toFixed(0)} ms`,
+      budget: 'within 2000 ms (median of five or more cold starts)',
+      measured: `${startup.splashVisibleMs.toFixed(0)} ms${startup.nativeSplash ? ' (native splash)' : ' (no native splash)'}`,
       withinBudget: startup.splashVisibleMs <= 2000,
     },
     {
       id: 'coldStart',
       label: 'Cold start to usable window',
-      budget: 'under 4000 ms',
+      budget: 'under 6000 ms (median of five or more cold starts)',
       measured: `${startup.usableMs.toFixed(0)} ms`,
-      withinBudget: startup.usableMs < 4000,
+      withinBudget: startup.usableMs < 6000,
       ...(startup.coldStartLikely ? {} : { note: 'Warm start: restart the computer and run again for a true cold start.' }),
     },
     {

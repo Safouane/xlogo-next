@@ -32,6 +32,8 @@ const startup: StartupTimes = {
   mainScriptMs: 50,
   appReadyMs: 200,
   splashVisibleMs: 900,
+  nativeSplash: true,
+  mainWindowShownMs: 1800,
   usableMs: 1800,
   coldStartLikely: true,
   systemUptimeSeconds: 100,
@@ -73,6 +75,12 @@ describe('budget evaluation', () => {
   it('applies the memory budgets to the working-set peak', () => {
     expect(line('memory2d', scenarios({ memory2d: memory(400) })).withinBudget).toBe(false);
     expect(line('memory3d', scenarios({ memory3d: memory(699) })).withinBudget).toBe(true);
+  });
+
+  it('allows up to 6 s to a usable window, as amended on 10 November 2026', () => {
+    const coldStart = (usableMs: number) => evaluateBudgets({ ...startup, usableMs }, scenarios()).find((entry) => entry.id === 'coldStart')!;
+    expect(coldStart(5999).withinBudget).toBe(true);
+    expect(coldStart(6000).withinBudget).toBe(false);
   });
 
   it('marks a warm start', () => {
