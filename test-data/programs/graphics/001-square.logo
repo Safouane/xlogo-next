@@ -1,0 +1,2 @@
+# A square of side 200
+repeat 4 [fd 200 rt 90]

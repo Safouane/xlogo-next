@@ -35,6 +35,11 @@ export function performFileRequest(request: FileRequest): FileReply {
       case 'append':
         appendFileSync(target, request.text, 'utf8');
         return { ok: true, value: null };
+      case 'readBytes':
+        return { ok: true, value: new Uint8Array(readFileSync(target)) };
+      case 'writeBytes':
+        writeFileSync(target, request.bytes);
+        return { ok: true, value: null };
       case 'list':
         return {
           ok: true,

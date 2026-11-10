@@ -1,0 +1,2 @@
+# Fill outward until the pen colour
+setpc blue circle 200 pu setpos [0 0] pd setpc red fd 100 bk 100 pu setpos [50 0] pd setpc blue fillzone

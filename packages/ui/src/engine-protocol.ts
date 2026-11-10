@@ -1,10 +1,29 @@
 // SPDX-License-Identifier: Apache-2.0
 import type { BridgeMessage } from './file-bridge';
 
-export type WorkerRequest = { type: 'init'; pixelRatio: number } | { type: 'run'; id: number; source: string };
+export type WorkerRequest =
+  | {
+      type: 'init';
+      pixelRatio: number;
+      /** The default label font, until the system font list arrives. */
+      defaultFont: string;
+    }
+  | { type: 'run'; id: number; source: string };
 
 export type WorkerResponse =
-  | { type: 'ready'; buffer: SharedArrayBuffer; width: number; height: number; fileBridge: SharedArrayBuffer }
+  | {
+      type: 'ready';
+      buffer: SharedArrayBuffer;
+      width: number;
+      height: number;
+      stopBuffer: SharedArrayBuffer;
+      display: SharedArrayBuffer;
+      fileBridge: SharedArrayBuffer;
+    }
+  /** `setscreensize` replaced the pixel buffer. */
+  | { type: 'surface'; buffer: SharedArrayBuffer; width: number; height: number }
+  /** The turtle table outgrew its buffer. */
+  | { type: 'display'; buffer: SharedArrayBuffer }
   | { type: 'print'; lines: string[] }
   | BridgeMessage
   | {

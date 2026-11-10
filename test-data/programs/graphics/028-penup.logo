@@ -1,0 +1,2 @@
+# Moving with the pen up leaves gaps
+repeat 20 [fd 20 pu fd 20 pd]

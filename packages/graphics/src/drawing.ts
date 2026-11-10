@@ -101,6 +101,8 @@ export interface DrawingOptions {
   /** The largest buffer `setscreensize` may allocate, in device pixels (decision D3). */
   readonly maxDevicePixels?: number;
   readonly viewport?: Viewport;
+  /** Lists the system's font families, sorted, the first time `setfontname` or `fontname` needs them. */
+  readonly loadFonts?: () => { readonly fonts: readonly string[]; readonly defaultFont: string };
 }
 
 const BLACK: Rgb = [0, 0, 0];
@@ -137,11 +139,12 @@ export class Drawing {
   private raster: Raster;
   private readonly coverage: CoverageMap;
   private readonly text: TextRenderer;
-  private readonly fonts: readonly string[];
-  private readonly defaultFont: string;
+  private fonts: readonly string[];
+  private defaultFont: string;
   private readonly maxPenWidth: number;
   private readonly maxDevicePixels: number;
   private readonly viewport: Viewport | undefined;
+  private loadFonts: DrawingOptions['loadFonts'];
   readonly ratio: number;
 
   private logicalWidth: number;
@@ -181,6 +184,7 @@ export class Drawing {
     this.maxPenWidth = options.maxPenWidth ?? 100;
     this.maxDevicePixels = options.maxDevicePixels ?? 16_000_000;
     this.viewport = options.viewport;
+    this.loadFonts = options.loadFonts;
     this.raster = surface.raster;
     this.coverage = new CoverageMap(this.raster);
     this.turtle = new Turtle(0, true);
@@ -728,6 +732,30 @@ export class Drawing {
     return this.turtle;
   }
 
+  turtleCount(): number {
+    return this.turtles.size;
+  }
+
+  logicalWidthNow(): number {
+    return this.logicalWidth;
+  }
+
+  logicalHeightNow(): number {
+    return this.logicalHeight;
+  }
+
+  gridCells(): readonly [number, number] | undefined {
+    return this.grid;
+  }
+
+  xAxisStep(): number | undefined {
+    return this.xAxis;
+  }
+
+  yAxisStep(): number | undefined {
+    return this.yAxis;
+  }
+
   /** Visits every turtle's live state, without copying. */
   forEachTurtle(visit: (turtle: TurtleView) => void): void {
     for (const turtle of this.turtles.values()) visit(turtle);
@@ -796,13 +824,35 @@ export class Drawing {
     return this.fontSizeValue;
   }
 
+  /**
+   * Supplies the system's font families, sorted, which the interface reads
+   * after startup. The current font keeps its name if it is in the list.
+   */
+  setFonts(fonts: readonly string[], defaultFont: string): void {
+    const current = this.fonts[this.fontIndex] ?? this.defaultFont;
+    this.fonts = fonts;
+    this.defaultFont = defaultFont;
+    const index = fonts.indexOf(current);
+    this.fontIndex = index >= 0 ? index : Math.max(0, fonts.indexOf(defaultFont));
+  }
+
+  private ensureFonts(): void {
+    const load = this.loadFonts;
+    if (!load) return;
+    this.loadFonts = undefined;
+    const { fonts, defaultFont } = load();
+    this.setFonts(fonts, defaultFont);
+  }
+
   /** Font number n from the sorted list of system font families. */
   setFontName(index: number): void {
+    this.ensureFonts();
     if (index < 0 || index >= this.fonts.length) throw new DrawingError('error.wrongType', String(index));
     this.fontIndex = index;
   }
 
   fontName(): readonly [number, string] {
+    this.ensureFonts();
     return [this.fontIndex, this.fonts[this.fontIndex] ?? this.defaultFont];
   }
 

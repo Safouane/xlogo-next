@@ -1,0 +1,2 @@
+# Thick lines with the square pen shape
+setpw 9 repeat 6 [fd 200 bk 200 rt 60]

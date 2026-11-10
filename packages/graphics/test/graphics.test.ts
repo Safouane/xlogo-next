@@ -414,6 +414,23 @@ describe('text', () => {
     expect(drawing.fontSize()).toBe(20);
   });
 
+  it('lists fonts only when a program first needs them, and once', () => {
+    let calls = 0;
+    const { drawing } = world({
+      defaultFont: 'Segoe UI',
+      loadFonts: () => {
+        calls++;
+        return { fonts: ['Arial', 'Segoe UI'], defaultFont: 'Segoe UI' };
+      },
+    });
+    drawing.label('x');
+    drawing.labelLength('x');
+    expect(calls).toBe(0);
+    expect(drawing.fontName()).toEqual([1, 'Segoe UI']);
+    drawing.setFontName(0);
+    expect(calls).toBe(1);
+  });
+
   it('numbers fonts from the sorted list', () => {
     const { drawing } = world({ fonts: ['Arial', 'Calibri', 'Segoe UI'], defaultFont: 'Segoe UI' });
     expect(drawing.fontName()).toEqual([2, 'Segoe UI']);

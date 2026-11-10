@@ -1,0 +1,2 @@
+# Erase mode removes part of a thick line
+setpw 20 fd 300 bk 150 pe rt 90 fd 100 bk 200

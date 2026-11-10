@@ -1,0 +1,2 @@
+# Smoothed edges at high drawing quality
+setdq 1 repeat 36 [fd 300 bk 300 rt 10]

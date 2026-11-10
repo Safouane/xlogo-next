@@ -1,0 +1,2 @@
+# Regular polygons from 3 to 10 sides
+for [n 3 10] [repeat :n [fd 80 rt 360 / :n]]
