@@ -11,5 +11,8 @@
   "devDependencies": {
     "@xlogo-next/locales": "workspace:*",
     "typescript": "catalog:"
+  },
+  "dependencies": {
+    "decimal.js": "catalog:"
   }
 }

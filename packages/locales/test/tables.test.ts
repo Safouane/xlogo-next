@@ -2,8 +2,8 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { milestoneCommands } from '../../core/src/index';
-import { allCommandNames, commandTableFor } from '../src/index';
+import { coreCommands } from '../../core/src/index';
+import { allCommandNames, commandTableFor, languageCodes, languageWordsFor } from '../src/index';
 
 const root = join(import.meta.dirname, '../../../test-data/XLogo-Next-Reference-Data');
 const load = (relative: string): unknown => JSON.parse(readFileSync(join(root, relative), 'utf8'));
@@ -27,9 +27,38 @@ describe('captured reference data', () => {
     }
   });
 
-  it('names every milestone command in the English table', () => {
+  it.each(languageCodes)('names every engine command in %s, with English names where none was captured', (language) => {
+    const table = commandTableFor(language);
+    for (const command of coreCommands) expect(table[command.key], command.key).toBeDefined();
+  });
+
+  it('adds the four named comparisons of 6.8 to English only as additions', () => {
     const table = commandTableFor('en');
-    for (const command of milestoneCommands) expect(table[command.key], command.key).toBeDefined();
+    expect(table['greater?']).toEqual(['greater?', 'greaterp']);
+    expect(table['lessorequal?']).toEqual(['lessorequal?', 'lessorequalp']);
+    expect(commandTableFor('fr')['greater?']).toEqual(['sup?']);
+    const captured = load('commands/en.json') as Record<string, string[]>;
+    expect(captured['greater?']).toBeUndefined();
+  });
+
+  it('gives German its missing commands under their English names', () => {
+    expect(commandTableFor('de').modulo).toEqual(['mod', 'modulo']);
+    expect(commandTableFor('de').repeatwhile).toBeDefined();
+  });
+
+  it('keeps the captured table where a language names a command', () => {
+    for (const language of languageCodes) {
+      const captured = load(`commands/${language === 'pt-BR' ? 'pt' : language}.json`) as Record<string, string[]>;
+      const table = commandTableFor(language);
+      for (const [key, names] of Object.entries(captured)) expect(table[key]).toEqual(names);
+    }
+  });
+
+  it('has the words for to, end, true, false and returns in every language', () => {
+    for (const language of languageCodes) {
+      const words = languageWordsFor(language);
+      for (const word of [words.to, words.end, words.true, words.false, words.returns]) expect(word).toBeTruthy();
+    }
   });
 
   it('exposes aliases in lower case for highlighting', () => {
