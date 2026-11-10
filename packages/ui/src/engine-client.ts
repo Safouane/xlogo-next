@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 import { SharedSurface } from '@xlogo-next/graphics';
 import type { RunResult, WorkerRequest, WorkerResponse } from './engine-protocol';
+import { FileBridgeServer } from './file-bridge';
 
 /** The interface's handle on the engine worker. */
 export class EngineClient {
@@ -8,6 +9,7 @@ export class EngineClient {
   private nextId = 1;
   private pending: { id: number; resolve: (result: RunResult) => void } | undefined;
   surface!: SharedSurface;
+  private fileBridge: FileBridgeServer | undefined;
   onPrint: (lines: readonly string[]) => void = () => {};
 
   /** Starts the worker, which allocates the shared pixel buffer. */
@@ -18,7 +20,12 @@ export class EngineClient {
         const message = event.data;
         if (message.type === 'ready') {
           this.surface = new SharedSurface(message.buffer, message.width, message.height);
+          // Outside Electron, as in a plain browser preview, there is no file access.
+          const host = (window as Partial<Window>).xlogoHost;
+          this.fileBridge = new FileBridgeServer(message.fileBridge, host ? (request) => host.files(request) : undefined);
           resolve();
+        } else if (message.type === 'file' || message.type === 'file-buffer') {
+          void this.fileBridge?.handle(message);
         } else if (message.type === 'print') {
           this.onPrint(message.lines);
         } else if (this.pending?.id === message.id) {

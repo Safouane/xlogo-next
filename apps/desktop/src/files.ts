@@ -1,0 +1,54 @@
+// SPDX-License-Identifier: Apache-2.0
+import { appendFileSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import type { FileReply, FileRequest, HomeReply } from '@xlogo-next/host-api';
+
+/**
+ * The main-process side of the Logo file commands. Requests are checked with
+ * `isFileRequest` before they reach here, and every path must be absolute:
+ * the engine resolves relative paths against its current directory. Text is
+ * read and written as UTF-8 (deliberate change 7).
+ */
+export function performFileRequest(request: FileRequest): FileReply {
+  if (request.op === 'home') {
+    const reply: HomeReply = { home: os.homedir(), platform: process.platform === 'win32' ? 'win32' : 'posix' };
+    return { ok: true, value: reply };
+  }
+  const target = request.path;
+  if (!path.isAbsolute(target)) return { ok: false, key: 'error.fileAccess', detail: target };
+  try {
+    switch (request.op) {
+      case 'stat': {
+        try {
+          return { ok: true, value: statSync(target).isDirectory() ? 'directory' : 'file' };
+        } catch (error) {
+          if (isMissing(error)) return { ok: true, value: 'missing' };
+          throw error;
+        }
+      }
+      case 'read':
+        return { ok: true, value: readFileSync(target, 'utf8') };
+      case 'write':
+        writeFileSync(target, request.text, 'utf8');
+        return { ok: true, value: null };
+      case 'append':
+        appendFileSync(target, request.text, 'utf8');
+        return { ok: true, value: null };
+      case 'list':
+        return {
+          ok: true,
+          value: readdirSync(target, { withFileTypes: true })
+            .map((entry) => ({ name: entry.name, directory: entry.isDirectory() }))
+            .sort((a, b) => a.name.localeCompare(b.name)),
+        };
+    }
+  } catch (error) {
+    return { ok: false, key: isMissing(error) ? 'error.fileNotFound' : 'error.fileAccess', detail: target };
+  }
+}
+
+function isMissing(error: unknown): boolean {
+  const code = (error as NodeJS.ErrnoException | undefined)?.code;
+  return code === 'ENOENT' || code === 'ENOTDIR';
+}

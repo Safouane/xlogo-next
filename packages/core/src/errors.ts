@@ -1,6 +1,10 @@
 // SPDX-License-Identifier: Apache-2.0
 
-/** Stable error condition keys from specification section 3.9. */
+/**
+ * Stable error condition keys. The first group comes from specification
+ * section 3.9. The second group was added by the engine where 3.9 has no key;
+ * the full list is still to be confirmed with the specifier (item C5).
+ */
 export type ErrorKey =
   | 'error.unknownName'
   | 'error.unusedValue'
@@ -8,10 +12,32 @@ export type ErrorKey =
   | 'error.wrongType'
   | 'error.divideByZero'
   | 'error.undefinedVariable'
+  | 'error.fileNotFound'
+  | 'error.fileAccess'
+  | 'error.badPath'
+  | 'error.recursionLimit'
+  | 'error.outOfMemory'
+  | 'error.stopped'
+  // Added by the engine, pending C5.
   | 'error.syntax'
-  | 'error.stopped';
+  | 'error.notInProcedure'
+  | 'error.isPrimitive'
+  | 'error.ambiguousName'
+  | 'error.notAvailable';
+
+/** Keys that the engine added beyond section 3.9, listed for the specifier. */
+export const engineAddedErrorKeys: readonly ErrorKey[] = [
+  'error.syntax',
+  'error.notInProcedure',
+  'error.isPrimitive',
+  'error.ambiguousName',
+  'error.notAvailable',
+];
 
 export class LogoError extends Error {
+  /** The user procedure that was running when the error happened, if any. */
+  procedure: string | undefined;
+
   constructor(
     readonly key: ErrorKey,
     readonly detail = '',
