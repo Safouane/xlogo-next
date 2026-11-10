@@ -1,0 +1,2 @@
+# Thick lines with the round pen shape
+setps 1 setpw 15 repeat 5 [fd 250 rt 144]

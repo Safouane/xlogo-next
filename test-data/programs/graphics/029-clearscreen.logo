@@ -1,0 +1,2 @@
+# Clearscreen clears, then a new square
+circle 300 cs repeat 4 [fd 100 rt 90]

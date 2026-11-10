@@ -1,0 +1,2 @@
+# A thick reversed circle over a filled square
+setpw 200 setpc green fd 1 bk 1 setpw 25 setpc red px circle 150

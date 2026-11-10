@@ -1,0 +1,2 @@
+# A square partly beyond the edge in wrap mode
+wrap pu setpos [400 400] pd setpw 5 repeat 4 [fd 200 rt 90]

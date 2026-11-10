@@ -1,0 +1,2 @@
+# Three turtles drawing at once
+setturtle 1 setpc red rt 120 setturtle 2 setpc blue rt 240 repeat 3 [setturtle repcount - 1 fd 300]

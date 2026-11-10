@@ -1,0 +1,6 @@
+# A Koch snowflake
+to koch :size :level
+if :level = 0 [fd :size stop]
+koch :size / 3 :level - 1 lt 60 koch :size / 3 :level - 1 rt 120 koch :size / 3 :level - 1 lt 60 koch :size / 3 :level - 1
+end
+pu setpos [-300 170] pd rt 90 repeat 3 [koch 600 4 rt 120]

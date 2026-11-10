@@ -1,0 +1,2 @@
+# Dots at grid points
+setpw 5 for [x -400 400 100] [for [y -400 400 100] [dot (list :x :y)]]

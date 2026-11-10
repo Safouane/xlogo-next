@@ -1,0 +1,2 @@
+# Wash clears but keeps the turtle where it was
+fd 200 rt 90 wash fd 200
