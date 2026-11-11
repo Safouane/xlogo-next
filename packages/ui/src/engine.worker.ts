@@ -10,7 +10,7 @@ import {
   SharedSurface,
   type Viewport,
 } from '@xlogo-next/graphics';
-import { languageFor } from '@xlogo-next/locales';
+import { DEFAULT_LANGUAGE, loadLanguage } from '@xlogo-next/locales';
 import { CanvasTextRenderer } from './canvas-text';
 import type { WorkerRequest, WorkerResponse } from './engine-protocol';
 import { INITIAL_BRIDGE_BYTES, WorkerFileHost } from './file-bridge';
@@ -147,7 +147,9 @@ class WorkerHost extends Drawing implements EngineHost {
   }
 }
 
-function initialise(pixelRatio: number, defaultFont: string): void {
+async function initialise(pixelRatio: number, defaultFont: string): Promise<void> {
+  // Only the active language's command table is loaded; the app starts in French.
+  const language = await loadLanguage(DEFAULT_LANGUAGE);
   const size = Math.round(LOGICAL_SIZE * pixelRatio);
   const shared = SharedSurface.allocate(size, size);
   const target = new SharedDrawingSurface(shared, 16);
@@ -161,7 +163,7 @@ function initialise(pixelRatio: number, defaultFont: string): void {
     () => target.shared.stopRequested,
   );
   host = new WorkerHost(target, size / LOGICAL_SIZE, files, defaultFont);
-  vm = new Vm(host, coreCommands, languageFor('en'));
+  vm = new Vm(host, coreCommands, language);
   host.clearScreen();
   host.publishIfLive();
   post({
@@ -238,6 +240,6 @@ async function runProgram(id: number, source: string): Promise<void> {
 
 scope.onmessage = (event: MessageEvent<WorkerRequest>): void => {
   const message = event.data;
-  if (message.type === 'init') initialise(message.pixelRatio, message.defaultFont);
+  if (message.type === 'init') void initialise(message.pixelRatio, message.defaultFont);
   else void runProgram(message.id, message.source);
 };

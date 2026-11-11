@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 import './style.css';
+import { commandNamesOf, DEFAULT_LANGUAGE, loadLanguage } from '@xlogo-next/locales';
 import { createEditor } from './editor';
 import { EngineClient } from './engine-client';
 import type { RunResult } from './engine-protocol';
@@ -12,12 +13,12 @@ const $ = <T extends HTMLElement>(id: string): T => {
   return element as T;
 };
 
-const SAMPLE_PROGRAM = `# A first drawing
-clearscreen
-setpencolor [31 122 92]
-repeat 36 [
-  repeat 4 [fd 180 rt 90]
-  rt 10
+const SAMPLE_PROGRAM = `# Un premier dessin
+videecran
+fixecouleurcrayon [31 122 92]
+repete 36 [
+  repete 4 [av 180 td 90]
+  td 10
 ]
 `;
 
@@ -65,7 +66,11 @@ async function start(): Promise<void> {
   const engine = new EngineClient();
   engine.fontFamilies = systemFontFamilies;
   engine.onPrint = (lines) => lines.forEach((line) => appendHistory(line));
-  await engine.start({ pixelRatio: window.devicePixelRatio, defaultFont: defaultFontFamily() });
+  // The app always starts in French (decided 2026-11-11); only that language's table is loaded.
+  const [language] = await Promise.all([
+    loadLanguage(DEFAULT_LANGUAGE),
+    engine.start({ pixelRatio: window.devicePixelRatio, defaultFont: defaultFontFamily() }),
+  ]);
 
   $('app').hidden = false;
   const stage = new Stage($('scroller'), $<HTMLCanvasElement>('drawing'), document.getElementById('overlay') as unknown as SVGSVGElement, {
@@ -77,7 +82,7 @@ async function start(): Promise<void> {
     camera.hidden = !on;
   };
   camera.addEventListener('click', () => engine.leaveAnimation());
-  const editor = createEditor($('editor'), SAMPLE_PROGRAM);
+  const editor = createEditor($('editor'), SAMPLE_PROGRAM, commandNamesOf(language.names));
 
   const showResult = (result: RunResult): void => {
     if (result.outcome === 'error') appendHistory(`${result.errorKey}${result.detail ? `: ${result.detail}` : ''}`, 'error');

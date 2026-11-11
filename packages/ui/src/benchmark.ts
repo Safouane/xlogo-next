@@ -5,14 +5,15 @@ import type { Stage } from './stage';
 
 const delay = (milliseconds: number): Promise<void> => new Promise((resolve) => setTimeout(resolve, milliseconds));
 
-const ANIMATION_PROGRAM = 'animation repeat 100000 [fd 1 rt 1] repaint stopanimation';
+// The programs are in French, the app's language: the same instructions as before, by their French names.
+const ANIMATION_PROGRAM = 'animation repete 100000 [av 1 td 1] rafraichis stopanimation';
 /** Clears and redraws every pixel each cycle: the worst case for repaint. */
-const FULL_REPAINT_PROGRAM = 'animation forever [wash repeat 360 [fd 3 rt 1] rt 7 repaint]';
-const LIVE_DRAWING_PROGRAM = 'clearscreen forever [fd 3 rt 1]';
-const TYPICAL_2D_PROGRAM = `clearscreen setpencolor [31 122 92]
-repeat 120 [repeat 90 [fd 6 rt 4] rt 3]
-penup home pendown setpencolor [179 38 30]
-repeat 2000 [fd repcount/20 rt 91]`;
+const FULL_REPAINT_PROGRAM = 'animation repetetoujours [nettoie repete 360 [av 3 td 1] td 7 rafraichis]';
+const LIVE_DRAWING_PROGRAM = 'videecran repetetoujours [av 3 td 1]';
+const TYPICAL_2D_PROGRAM = `videecran fixecouleurcrayon [31 122 92]
+repete 120 [repete 90 [av 6 td 4] td 3]
+levecrayon origine baissecrayon fixecouleurcrayon [179 38 30]
+repete 2000 [av compteur/20 td 91]`;
 
 function median(values: readonly number[]): number {
   const sorted = values.slice().sort((a, b) => a - b);
@@ -67,7 +68,7 @@ export async function runBenchmark(
   say('100,000 steps');
   const animationRuns: BenchmarkScenarios['animation100k']['runs'][number][] = [];
   for (let n = 0; n < (request.quick ? 1 : 5); n++) {
-    await expectDone('clearscreen hideturtle');
+    await expectDone('videecran cachetortue');
     await stage.nextFrame();
     const started = performance.now();
     const result = await engine.run(ANIMATION_PROGRAM);
@@ -78,18 +79,18 @@ export async function runBenchmark(
 
   say('STOP latency');
   const stopSamples = request.quick ? 3 : 20;
-  const drawing = await measureStop(engine, 'forever [fd 1 rt 1]', stopSamples);
-  const sleeping = await measureStop(engine, 'wait 6000', stopSamples);
+  const drawing = await measureStop(engine, 'repetetoujours [av 1 td 1]', stopSamples);
+  const sleeping = await measureStop(engine, 'attends 6000', stopSamples);
   const stopAll = [...drawing, ...sleeping];
 
   const frameSeconds = request.quick ? 1 : 6;
   // Sampled here because focus matters for the frame rate, and the 3D window takes it later.
   const hasFocus = document.hasFocus();
   say('full repaint frame rate');
-  await expectDone('clearscreen hideturtle');
+  await expectDone('videecran cachetortue');
   const framesFullRepaint = await measureFrames(engine, stage, FULL_REPAINT_PROGRAM, frameSeconds);
   say('live drawing frame rate');
-  await expectDone('showturtle');
+  await expectDone('montretortue');
   const framesLiveDrawing = await measureFrames(engine, stage, LIVE_DRAWING_PROGRAM, frameSeconds);
 
   say('typical 2D memory');
