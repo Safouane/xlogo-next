@@ -6,6 +6,7 @@ import { listCommands } from './list';
 import { logicCommands } from './logic';
 import { mathCommands } from './math';
 import { graphicsCommands } from './graphics';
+import { interfaceCommands } from './interface';
 import { textCommands, workspaceCommands } from './workspace';
 
 export { lgoText, loadLgo } from './file';
@@ -19,6 +20,7 @@ export const coreCommands: readonly Command[] = [
   ...controlCommands,
   ...workspaceCommands,
   ...textCommands,
+  ...interfaceCommands,
   ...timeCommands,
   ...fileCommands,
   ...graphicsCommands,

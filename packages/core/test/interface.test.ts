@@ -1,0 +1,161 @@
+// SPDX-License-Identifier: Apache-2.0
+import { describe, expect, it } from 'vitest';
+import type { InterfaceHost, Rgb, TextStyle } from '../src/index';
+import { session } from './harness';
+
+/** An interface that records what the commands ask of it. */
+class FakeInterface implements InterfaceHost {
+  cleared = 0;
+  size = 12;
+  color: Rgb = [0, 0, 0];
+  font = 0;
+  styles: readonly TextStyle[] = [];
+  messages: string[] = [];
+  readTitles: string[] = [];
+  replies: string[] = [];
+  keys: number[] = [];
+  mouseEvents: number[] = [];
+  position: readonly [number, number] = [0, 0];
+  usedMouse = false;
+  share = 0.6;
+
+  clearText(): void {
+    this.cleared++;
+  }
+  setTextSize(size: number): void {
+    this.size = size;
+  }
+  textSize(): number {
+    return this.size;
+  }
+  setTextColor(rgb: Rgb): void {
+    this.color = rgb;
+  }
+  textColor(): Rgb {
+    return this.color;
+  }
+  setTextFont(index: number): void {
+    this.font = index;
+  }
+  textFont(): readonly [number, string] {
+    return [this.font, 'Cascadia Mono'];
+  }
+  setTextStyles(styles: readonly TextStyle[]): void {
+    this.styles = styles;
+  }
+  textStyles(): readonly TextStyle[] {
+    return this.styles;
+  }
+  message(text: string): void {
+    this.messages.push(text);
+  }
+  read(title: string): string {
+    this.readTitles.push(title);
+    return this.replies.shift() ?? '';
+  }
+  keyPressed(): boolean {
+    return this.keys.length > 0;
+  }
+  readKey(): number {
+    return this.keys.shift() ?? 0;
+  }
+  readMouse(): number {
+    return this.mouseEvents.shift() ?? 0;
+  }
+  mousePosition(): readonly [number, number] {
+    return this.position;
+  }
+  mouseUsed(): boolean {
+    return this.usedMouse;
+  }
+  setSeparation(share: number): void {
+    this.share = share;
+  }
+  separation(): number {
+    return this.share;
+  }
+}
+
+const withInterface = (language: 'en' | 'fr' = 'en') => {
+  const s = session(language);
+  const fake = new FakeInterface();
+  s.host.ui = fake;
+  return { s, fake };
+};
+
+describe('history text commands (6.6)', () => {
+  it('sets and reports size, colour and font', () => {
+    const { s, fake } = withInterface();
+    s.run('settextsize 18 settc [200 10 10] settn 3');
+    expect([fake.size, fake.color, fake.font]).toEqual([18, [200, 10, 10], 3]);
+    expect(s.value('ts')).toBe('18');
+    expect(s.value('textcolor')).toBe('[ 200 10 10 ]');
+    expect(s.value('textname')).toBe('[ 3 [ Cascadia Mono ] ]');
+    expect(s.errorOf('settextsize 0')).toBe('error.wrongType');
+  });
+
+  it('reports one style as a word and several as a list, as old XLogo', () => {
+    const { s, fake } = withInterface();
+    s.run('setstyle "bold');
+    expect(fake.styles).toEqual(['bold']);
+    expect(s.value('style')).toBe('bold');
+    s.run('setstyle [bold underline]');
+    expect(s.value('style')).toBe('[ bold underline ]');
+    s.run('setsty "superscript');
+    expect(fake.styles).toEqual(['superscript']);
+    s.run('setstyle "none');
+    expect(s.value('style')).toBe('none');
+    expect(s.errorOf('setstyle "shiny')).toBe('error.wrongType');
+  });
+
+  it('uses the style names of the active language', () => {
+    const { s, fake } = withInterface('fr');
+    s.run('fixestyle [gras souligne]');
+    expect(fake.styles).toEqual(['bold', 'underline']);
+    expect(s.value('style')).toBe('[ gras souligne ]');
+  });
+
+  it('clears the history and shows messages', () => {
+    const { s, fake } = withInterface();
+    s.run('ct message [Hello there]');
+    expect(fake.cleared).toBe(1);
+    expect(fake.messages).toEqual(['Hello there']);
+  });
+});
+
+describe('keyboard, mouse and dialogs (6.16)', () => {
+  it('reads keys and mouse events', () => {
+    const { s, fake } = withInterface();
+    expect(s.value('key?')).toBe('false');
+    fake.keys.push(65);
+    expect(s.value('key?')).toBe('true');
+    expect(s.value('readchar')).toBe('65');
+    fake.mouseEvents.push(1);
+    fake.position = [12, -40];
+    fake.usedMouse = true;
+    expect(s.value('readmouse')).toBe('1');
+    expect(s.value('mousepos')).toBe('[ 12 -40 ]');
+    expect(s.value('mouse?')).toBe('true');
+  });
+
+  it('stores what read gets as a word, or a list for several words', () => {
+    const { s, fake } = withInterface();
+    fake.replies.push('Ada', 'blue green');
+    s.run('read [Your name?] "name read [Colours?] "colours');
+    expect(fake.readTitles).toEqual(['Your name?', 'Colours?']);
+    expect(s.value(':name')).toBe('Ada');
+    expect(s.value(':colours')).toBe('[ blue green ]');
+  });
+
+  it('sets and reports the separation, refusing values outside 0 to 1', () => {
+    const { s, fake } = withInterface();
+    s.run('setsep 0.3');
+    expect(fake.share).toBe(0.3);
+    expect(s.value('separation')).toBe('0.3');
+    expect(s.errorOf('setseparation 1.5')).toBe('error.wrongType');
+  });
+
+  it('reports the commands as not available without an interface', () => {
+    expect(session().errorOf('readchar')).toBe('error.notAvailable');
+  });
+});
