@@ -123,6 +123,7 @@ function startupTimes(): StartupTimes {
     usableMs: usableAt - createdAt,
     coldStartLikely,
     systemUptimeSeconds: os.uptime(),
+    processPriority: os.getPriority(),
   };
 }
 
