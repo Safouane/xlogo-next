@@ -1,0 +1,18 @@
+{
+  "_about": "Terms the interface text uses, for consistent translation (section 10.4). 'keep' terms are names that stay as they are in every language. The other terms are translated once per language by the pipeline and stored in the translation state, where a correction in ui/overrides/<language>.json under the key \"glossary:<term>\" takes precedence.",
+  "keep": ["XLogo-Next", "XLogo", "Loïc Le Coq", "Logo", "Apache License, Version 2.0", "LICENSE.txt", "Alt+E", "Alt+Q", "Alt+C", "Windows"],
+  "terms": {
+    "turtle": "The on-screen cursor that draws, as in all Logo environments.",
+    "procedure": "A named piece of Logo code the user defines with to … end.",
+    "main command": "The one line of Logo code that the Play button runs.",
+    "history": "The area listing the commands typed and what they printed.",
+    "drawing area": "The area where the turtle draws.",
+    "command line": "The one-line field where Logo commands are typed.",
+    "editor": "The procedure editor, where procedures are written.",
+    "pen": "What the turtle draws with; it has a colour and a width.",
+    "screen colour": "The background colour of the drawing.",
+    "Code Translator": "A tool that converts a Logo program between languages.",
+    "Procedure Eraser": "A tool that deletes procedures.",
+    "animation mode": "A mode where the drawing updates only when the program asks."
+  }
+}

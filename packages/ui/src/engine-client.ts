@@ -1,11 +1,13 @@
 // SPDX-License-Identifier: Apache-2.0
 import { DisplayTable, SharedSurface } from '@xlogo-next/graphics';
+import type { LanguageCode } from '@xlogo-next/locales';
 import type { RunResult, WorkerRequest, WorkerResponse } from './engine-protocol';
 import { FileBridgeServer } from './file-bridge';
 
 export interface EngineStartOptions {
   readonly pixelRatio: number;
   readonly defaultFont: string;
+  readonly language: LanguageCode;
 }
 
 /** The interface's handle on the engine worker. */
@@ -69,7 +71,7 @@ export class EngineClient {
             break;
         }
       };
-      this.send({ type: 'init', pixelRatio: options.pixelRatio, defaultFont: options.defaultFont });
+      this.send({ type: 'init', pixelRatio: options.pixelRatio, defaultFont: options.defaultFont, language: options.language });
     });
   }
 
@@ -89,6 +91,10 @@ export class EngineClient {
 
   stop(): void {
     this.surface.requestStop();
+  }
+
+  setLanguage(language: LanguageCode): void {
+    this.send({ type: 'language', language });
   }
 
   /** The camera icon: leave animation mode (section 4.8). */

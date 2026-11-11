@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
+import type { LanguageCode } from '@xlogo-next/locales';
 import type { BridgeMessage } from './file-bridge';
 
 export type WorkerRequest =
@@ -7,8 +8,11 @@ export type WorkerRequest =
       pixelRatio: number;
       /** The default label font, until the system font list arrives. */
       defaultFont: string;
+      language: LanguageCode;
     }
-  | { type: 'run'; id: number; source: string };
+  | { type: 'run'; id: number; source: string }
+  /** The command language changed (section 10.1); programs use it from their next run. */
+  | { type: 'language'; language: LanguageCode };
 
 export type WorkerResponse =
   | {

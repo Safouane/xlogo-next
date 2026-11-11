@@ -18,4 +18,10 @@ export default defineConfig({
     },
   },
   worker: { format: 'es' },
+  // The browser preview needs cross-origin isolation for SharedArrayBuffer, as the app protocol gives it (section 12.2).
+  server: {
+    port: 5180,
+    strictPort: true,
+    headers: { 'Cross-Origin-Opener-Policy': 'same-origin', 'Cross-Origin-Embedder-Policy': 'require-corp' },
+  },
 });

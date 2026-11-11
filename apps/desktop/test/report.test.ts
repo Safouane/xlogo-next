@@ -106,6 +106,14 @@ describe('command line', () => {
     });
   });
 
+  it('reads -lang for this launch, accepting old Portuguese spellings and ignoring unknown codes', () => {
+    expect(parseCommandLine(['app', '-lang', 'ar']).language).toBe('ar');
+    expect(parseCommandLine(['app', '-lang', 'EN']).language).toBe('en');
+    expect(parseCommandLine(['app', '-lang', 'pt']).language).toBe('pt-BR');
+    expect(parseCommandLine(['app', '-lang', 'eo']).language).toBeUndefined();
+    expect(parseCommandLine(['app', '-lang']).language).toBeUndefined();
+  });
+
   it('treats quick as a benchmark', () => {
     expect(parseCommandLine(['app', '--benchmark-quick']).benchmark).toBe(true);
   });

@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import type { FileReply, FileRequest } from './files';
+import type { MenuDescription, Settings, StartupState } from './settings';
 
 /**
  * The narrow interface between the sandboxed interface and the host. Files,
@@ -103,6 +104,18 @@ export interface HostApi {
   benchmarkFailed(message: string): void;
   /** Performs one file operation for the engine's file commands. */
   files(request: FileRequest): Promise<FileReply>;
+  /** The saved settings and this launch's language. */
+  startup(): Promise<StartupState>;
+  /** Saves some settings; every window then hears of the change. */
+  updateSettings(change: Partial<Settings>): Promise<Settings>;
+  onSettingsChanged(handler: (settings: Settings) => void): void;
+  /** Replaces the native menu, after a language change. */
+  setMenu(menu: MenuDescription): void;
+  /** Cut, copy or paste in the focused field, as the native Edit menu does. */
+  editCommand(command: 'cut' | 'copy' | 'paste'): void;
+  /** A menu entry the interface handles was chosen. */
+  onMenu(handler: (id: string) => void): void;
 }
 
 export * from './files';
+export * from './settings';
