@@ -35,7 +35,7 @@
   "toolbar.play": "Exécuter",
   "toolbar.play.command": "Exécuter la commande principale : {command}",
   "toolbar.play.none": "Pas encore de commande principale. Définis-en une dans l'éditeur.",
-  "button.stop": "ARRÊT",
+  "button.stop": "STOP",
   "button.stop.tooltip": "Arrête le programme en cours",
   "button.editor": "ÉDITEUR",
   "button.editor.tooltip": "Ouvre l'éditeur de procédures (Alt+E)",
