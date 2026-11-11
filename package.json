@@ -18,6 +18,7 @@
     "test": "vitest run",
     "laptop": "node tools/acer-link/cli.mjs",
     "laptop:serve": "node tools/acer-link/server.mjs",
+    "translate": "node tools/translate/run.mjs",
     "check:spdx": "node tools/check-spdx.mjs",
     "check": "pnpm run check:spdx && pnpm run typecheck && pnpm run test"
   },
