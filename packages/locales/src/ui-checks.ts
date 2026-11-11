@@ -1,0 +1,77 @@
+// SPDX-License-Identifier: Apache-2.0
+import context from '../ui/context.json';
+import type { LanguageCode } from './build';
+import { argumentNames, type Message, parseMessage, pluralCases } from './message-format';
+import { englishStrings, type UiKey } from './ui';
+
+/**
+ * The automated checks of section 10.4 for interface translations: every key known,
+ * valid ICU, placeholders kept, every plural category the language needs,
+ * length limits, and no English left in Arabic or Greek. The translation
+ * tool runs them on every result, and the tests run them on the committed
+ * files.
+ */
+
+export interface TranslationProblem {
+  readonly key: string;
+  readonly problem: string;
+}
+
+interface KeyContext {
+  readonly note?: string;
+  readonly max?: number;
+}
+
+export const keyContext = (key: UiKey): KeyContext => ((context as Record<string, KeyContext | string>)[key] as KeyContext | undefined) ?? {};
+
+const COMMAND_PLACEHOLDER = /\{\{prim:[^}]+\}\}/g;
+
+/** Latin letters in running text, ignoring placeholders, product names and keyboard shortcuts. */
+function latinWords(text: string): string[] {
+  const cleaned = text
+    .replace(COMMAND_PLACEHOLDER, '')
+    .replace(/\{[^{}]*\}/g, '')
+    .replace(/Apache License, Version 2\.0|XLogo-Next|XLogo|Loïc Le Coq|LICENSE\.txt|Apache|Windows|Logo|STOP|Alt\+[A-Z]|\bOK\b|\bms\b/g, '');
+  return cleaned.match(/[A-Za-z]{3,}/g) ?? [];
+}
+
+export function checkTranslation(language: LanguageCode, strings: Readonly<Record<string, string>>): TranslationProblem[] {
+  const problems: TranslationProblem[] = [];
+  const needed = new Intl.PluralRules(language).resolvedOptions().pluralCategories;
+  for (const [key, text] of Object.entries(strings)) {
+    const englishText = (englishStrings as Record<string, string>)[key];
+    if (englishText === undefined) {
+      problems.push({ key, problem: 'not an English key' });
+      continue;
+    }
+    let message: Message;
+    try {
+      message = parseMessage(text);
+    } catch (error) {
+      problems.push({ key, problem: `invalid ICU: ${error instanceof Error ? error.message : String(error)}` });
+      continue;
+    }
+    const english = parseMessage(englishText);
+    const expected = [...argumentNames(english)].sort().join(',');
+    const actual = [...argumentNames(message)].sort().join(',');
+    if (expected !== actual) problems.push({ key, problem: `placeholders {${actual}} instead of {${expected}}` });
+    const expectedCommands = (englishText.match(COMMAND_PLACEHOLDER) ?? []).sort().join(' ');
+    const actualCommands = (text.match(COMMAND_PLACEHOLDER) ?? []).sort().join(' ');
+    if (expectedCommands !== actualCommands) problems.push({ key, problem: `command placeholders ${actualCommands} instead of ${expectedCommands}` });
+    for (const [name, cases] of pluralCases(message)) {
+      const missing = needed.filter((category) => !cases.has(category));
+      if (missing.length > 0) problems.push({ key, problem: `plural {${name}} lacks ${missing.join(', ')}` });
+    }
+    const max = keyContext(key as UiKey).max;
+    if (max !== undefined && [...text].length > max) problems.push({ key, problem: `${[...text].length} characters, limit ${max}` });
+    if ((language === 'ar' || language === 'el') && latinWords(text).length > 0) {
+      problems.push({ key, problem: `English left: ${latinWords(text).join(' ')}` });
+    }
+  }
+  return problems;
+}
+
+/** The English keys a language does not translate yet. */
+export function missingKeys(strings: Readonly<Record<string, string>>): UiKey[] {
+  return (Object.keys(englishStrings) as UiKey[]).filter((key) => !(key in strings));
+}

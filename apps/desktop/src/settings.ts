@@ -1,0 +1,44 @@
+// SPDX-License-Identifier: Apache-2.0
+import { readFileSync, renameSync, writeFileSync } from 'node:fs';
+import path from 'node:path';
+import { DEFAULT_SETTINGS, sanitizeSettings, type Settings } from '@xlogo-next/host-api';
+
+/**
+ * The settings file, `settings.json` in the per-user `XLogo-Next` folder
+ * (section 8.2). A missing or damaged file gives the defaults; unknown or
+ * invalid fields are dropped.
+ */
+export class SettingsStore {
+  private current: Settings;
+
+  constructor(private readonly file: string) {
+    let saved: unknown;
+    try {
+      saved = JSON.parse(readFileSync(file, 'utf8'));
+    } catch {
+      saved = undefined;
+    }
+    this.current = { ...DEFAULT_SETTINGS, ...sanitizeSettings(saved) };
+  }
+
+  static inFolder(folder: string): SettingsStore {
+    return new SettingsStore(path.join(folder, 'settings.json'));
+  }
+
+  get settings(): Settings {
+    return this.current;
+  }
+
+  /** Applies the valid part of a change and saves. Returns the settings now in force. */
+  update(change: unknown): Settings {
+    this.current = { ...this.current, ...sanitizeSettings(change) };
+    const temporary = `${this.file}.tmp`;
+    try {
+      writeFileSync(temporary, JSON.stringify(this.current, null, 2), 'utf8');
+      renameSync(temporary, this.file);
+    } catch {
+      // The settings stay in force for this session.
+    }
+    return this.current;
+  }
+}

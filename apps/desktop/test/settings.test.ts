@@ -1,0 +1,46 @@
+// SPDX-License-Identifier: Apache-2.0
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { afterEach, describe, expect, it } from 'vitest';
+import { DEFAULT_SETTINGS, SETTINGS_LANGUAGES } from '@xlogo-next/host-api';
+import { languageCodes } from '../../../packages/locales/src/build';
+import { SettingsStore } from '../src/settings';
+
+let folder = '';
+afterEach(() => {
+  if (folder) rmSync(folder, { recursive: true, force: true });
+});
+const newFolder = (): string => (folder = mkdtempSync(join(tmpdir(), 'xlogo-settings-')));
+
+describe('settings', () => {
+  it('starts in French with the defaults when there is no file', () => {
+    const store = SettingsStore.inFolder(newFolder());
+    expect(store.settings).toEqual(DEFAULT_SETTINGS);
+    expect(store.settings.language).toBe('fr');
+  });
+
+  it('keeps valid saved values and drops the rest', () => {
+    const dir = newFolder();
+    writeFileSync(join(dir, 'settings.json'), JSON.stringify({ language: 'ar', theme: 'purple', separation: 2, extra: 1 }));
+    expect(SettingsStore.inFolder(dir).settings).toEqual({ ...DEFAULT_SETTINGS, language: 'ar' });
+  });
+
+  it('survives a damaged file', () => {
+    const dir = newFolder();
+    writeFileSync(join(dir, 'settings.json'), '{ not json');
+    expect(SettingsStore.inFolder(dir).settings).toEqual(DEFAULT_SETTINGS);
+  });
+
+  it('saves valid changes and ignores invalid ones', () => {
+    const dir = newFolder();
+    const store = SettingsStore.inFolder(dir);
+    expect(store.update({ theme: 'dark', separation: 0.4, language: 'xx' })).toEqual({ ...DEFAULT_SETTINGS, theme: 'dark', separation: 0.4 });
+    expect(JSON.parse(readFileSync(join(dir, 'settings.json'), 'utf8'))).toEqual({ ...DEFAULT_SETTINGS, theme: 'dark', separation: 0.4 });
+    expect(SettingsStore.inFolder(dir).settings.theme).toBe('dark');
+  });
+
+  it('knows the same ten languages as the command tables', () => {
+    expect([...SETTINGS_LANGUAGES].sort()).toEqual([...languageCodes].sort());
+  });
+});
