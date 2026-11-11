@@ -32,6 +32,8 @@ export type WorkerResponse =
       outcome: 'done' | 'stopped' | 'error';
       engineMs: number;
       statements: number;
+      /** When the engine noticed STOP, in milliseconds since 1970, to split STOP latency. */
+      stoppedAt?: number;
       errorKey?: string;
       detail?: string;
     };

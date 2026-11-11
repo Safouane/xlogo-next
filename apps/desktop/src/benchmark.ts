@@ -20,6 +20,8 @@ interface Sample {
 function sampleMemory(): Sample {
   const processes = app.getAppMetrics().map((metric) => ({
     type: metric.type,
+    // Which service a utility process runs, such as the network service.
+    ...(metric.serviceName ? { name: metric.serviceName } : {}),
     workingSetMb: metric.memory.workingSetSize / 1024,
     // privateBytes is only reported on Windows.
     privateMb: (metric.memory.privateBytes ?? 0) / 1024,
