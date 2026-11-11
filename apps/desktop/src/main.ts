@@ -47,6 +47,9 @@ let usableAt = 0;
 let coldStartLikely = true;
 
 app.commandLine.appendSwitch('js-flags', `--max-old-space-size=${ENGINE_HEAP_LIMIT_MB}`);
+// The network service runs inside the main process. The app loads nothing from the network,
+// and a separate network process cost about 55 MB of the 2D memory budget (measured 2026-11-11).
+app.commandLine.appendSwitch('enable-features', 'NetworkServiceInProcess2');
 if (benchmarkMode) {
   // Windows reports a covered window as occluded, which would pause its frames.
   app.commandLine.appendSwitch('disable-features', 'CalculateNativeWinOcclusion');
