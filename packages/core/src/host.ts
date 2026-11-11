@@ -126,6 +126,49 @@ export interface FileHost {
   writeImage(path: string, image: RgbaImage, format: 'png' | 'jpeg'): void;
 }
 
+/** The text styles of section 6.6, by their English names. */
+export const TEXT_STYLES = ['none', 'bold', 'italic', 'strike', 'underline', 'superscript', 'subscript'] as const;
+export type TextStyle = (typeof TEXT_STYLES)[number];
+
+/**
+ * The interface around the drawing: the history's text appearance (6.6),
+ * dialogs, the keyboard and the mouse (6.16), and the window's split (6.3).
+ * Dialogs and waits block until the user answers, or throw `error.stopped`.
+ */
+export interface InterfaceHost {
+  clearText(): void;
+  setTextSize(size: number): void;
+  textSize(): number;
+  setTextColor(rgb: Rgb): void;
+  textColor(): Rgb;
+  /** Font number n of the same sorted system list as `setfontname`. */
+  setTextFont(index: number): void;
+  textFont(): readonly [number, string];
+  /** An empty list means no style. */
+  setTextStyles(styles: readonly TextStyle[]): void;
+  textStyles(): readonly TextStyle[];
+
+  /** Shows the text in a dialog and waits for OK. */
+  message(text: string): void;
+  /** Shows a dialog with a title and a text field, and returns what the user typed. */
+  read(title: string): string;
+
+  /** Whether a key has been pressed since the program began and not yet read. */
+  keyPressed(): boolean;
+  /** The pending key's code, or waits for the next key (6.16). */
+  readKey(): number;
+  /** Waits for the next mouse event: 0 moved, 1 left button, 2 next button, and so on. */
+  readMouse(): number;
+  /** The pointer's position in drawing coordinates. */
+  mousePosition(): readonly [number, number];
+  /** Whether the mouse has been used since the program began. */
+  mouseUsed(): boolean;
+
+  /** The drawing's share of the window, 0 to 1. */
+  setSeparation(share: number): void;
+  separation(): number;
+}
+
 /** Everything the engine needs from outside. */
 export interface EngineHost extends GraphicsHost {
   /** Shows a line in the history. */
@@ -141,4 +184,6 @@ export interface EngineHost extends GraphicsHost {
   /** Milliseconds since the application started, for `pasttime`. */
   uptime(): number;
   readonly files?: FileHost;
+  /** Absent where there is no interface, as in tests; the commands then report `error.notAvailable`. */
+  readonly ui?: InterfaceHost;
 }

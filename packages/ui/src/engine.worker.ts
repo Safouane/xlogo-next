@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 /// <reference lib="webworker" />
-import { coreCommands, type EngineHost, LogoError, Vm } from '@xlogo-next/core';
+import { coreCommands, type EngineHost, type InterfaceHost, LogoError, type Rgb, type TextStyle, Vm } from '@xlogo-next/core';
 import {
   DisplayTable,
   Drawing,
@@ -14,6 +14,8 @@ import { type LanguageCode, loadLanguage } from '@xlogo-next/locales';
 import { CanvasTextRenderer } from './canvas-text';
 import type { WorkerRequest, WorkerResponse } from './engine-protocol';
 import { INITIAL_BRIDGE_BYTES, WorkerFileHost } from './file-bridge';
+import { DEFAULT_TEXT_SIZE, type HistoryLine, type HistoryStyle, type Segment } from './history-text';
+import { InputState } from './input-state';
 
 const LOGICAL_SIZE = 1000;
 /** Operations between STOP checks. Roughly 20 microseconds of work. */
@@ -27,19 +29,159 @@ const startedAt = performance.now();
 
 let host: WorkerHost | undefined;
 let vm: Vm | undefined;
-let printBuffer: string[] = [];
+let printBuffer: HistoryLine[] = [];
 /** Text from `write` that no line break has ended yet. */
-let partialLine = '';
+let partialLine: Segment[] = [];
 
 function flushPrinted(endRun = false): void {
-  if (endRun && partialLine !== '') {
-    printBuffer.push(partialLine);
-    partialLine = '';
+  if (endRun && partialLine.length > 0) {
+    printBuffer.push({ segments: partialLine });
+    partialLine = [];
   }
   if (printBuffer.length > 0) {
     post({ type: 'print', lines: printBuffer });
     printBuffer = [];
   }
+}
+
+/** History fonts the interface uses when a program has not chosen one. */
+const HISTORY_FONTS = ['Cascadia Mono', 'Consolas', 'Courier New'];
+
+/**
+ * The interface around the drawing, from the engine's side: the appearance
+ * of printed text (6.6), dialogs and input (6.16), and the window's split.
+ */
+class WorkerInterface implements InterfaceHost {
+  private size = DEFAULT_TEXT_SIZE;
+  private color: Rgb | undefined;
+  private fontIndex: number | undefined;
+  private fonts: readonly string[] | undefined;
+  private styles: readonly TextStyle[] = [];
+  /** The style of new text; one object per appearance, so equal segments merge. */
+  private current: HistoryStyle | undefined;
+  share: number;
+
+  constructor(
+    private readonly files: WorkerFileHost,
+    readonly input: InputState,
+    private readonly stopRequested: () => boolean,
+    separation: number,
+  ) {
+    this.share = separation;
+  }
+
+  get style(): HistoryStyle | undefined {
+    return this.current;
+  }
+
+  private restyle(): void {
+    const font = this.fontIndex === undefined ? undefined : this.fontList()[this.fontIndex];
+    const style: { -readonly [K in keyof HistoryStyle]: HistoryStyle[K] } = {};
+    if (this.size !== DEFAULT_TEXT_SIZE) style.size = this.size;
+    if (this.color) style.color = this.color;
+    if (font) style.font = font;
+    if (this.styles.length > 0) style.styles = this.styles;
+    this.current = Object.keys(style).length > 0 ? style : undefined;
+  }
+
+  private fontList(): readonly string[] {
+    return (this.fonts ??= this.files.fontFamilies());
+  }
+
+  clearText(): void {
+    flushPrinted(true);
+    post({ type: 'cleartext' });
+  }
+
+  setTextSize(size: number): void {
+    this.size = size;
+    this.restyle();
+  }
+
+  textSize(): number {
+    return this.size;
+  }
+
+  setTextColor(rgb: Rgb): void {
+    this.color = rgb;
+    this.restyle();
+  }
+
+  /** Black until a program sets a colour, as printed on white in old XLogo; the theme shows it readably. */
+  textColor(): Rgb {
+    return this.color ?? [0, 0, 0];
+  }
+
+  setTextFont(index: number): void {
+    if (!Number.isInteger(index) || index < 0 || index >= this.fontList().length) throw new LogoError('error.wrongType', String(index));
+    this.fontIndex = index;
+    this.restyle();
+  }
+
+  textFont(): readonly [number, string] {
+    const fonts = this.fontList();
+    if (this.fontIndex !== undefined) return [this.fontIndex, fonts[this.fontIndex]!];
+    const index = Math.max(0, fonts.findIndex((font) => HISTORY_FONTS.includes(font)));
+    return [index, fonts[index] ?? HISTORY_FONTS[0]!];
+  }
+
+  setTextStyles(styles: readonly TextStyle[]): void {
+    this.styles = styles;
+    this.restyle();
+  }
+
+  textStyles(): readonly TextStyle[] {
+    return this.styles;
+  }
+
+  message(text: string): void {
+    flushPrinted();
+    this.files.message(text);
+  }
+
+  read(title: string): string {
+    flushPrinted();
+    return this.files.read(title);
+  }
+
+  keyPressed(): boolean {
+    return this.input.keyPressed();
+  }
+
+  readKey(): number {
+    flushPrinted();
+    return this.input.readKey(this.stopRequested);
+  }
+
+  readMouse(): number {
+    flushPrinted();
+    return this.input.readMouse(this.stopRequested);
+  }
+
+  mousePosition(): readonly [number, number] {
+    return this.input.mousePosition();
+  }
+
+  mouseUsed(): boolean {
+    return this.input.mouseUsed();
+  }
+
+  setSeparation(share: number): void {
+    this.share = share;
+    post({ type: 'separation', share });
+  }
+
+  separation(): number {
+    return this.share;
+  }
+}
+
+/** Adds text in the current style to the unfinished line, merging it with text of the same style. */
+function appendSegment(text: string, style: HistoryStyle | undefined): void {
+  if (text === '') return;
+  const last = partialLine[partialLine.length - 1];
+  if (last && last.style === style) partialLine[partialLine.length - 1] = { text: last.text + text, ...(style ? { style } : {}) };
+  else partialLine.push({ text, ...(style ? { style } : {}) });
 }
 
 /**
@@ -101,6 +243,7 @@ class WorkerHost extends Drawing implements EngineHost {
     pixelRatio: number,
     readonly files: WorkerFileHost,
     defaultFont: string,
+    readonly ui: WorkerInterface,
   ) {
     super(target, {
       logicalWidth: LOGICAL_SIZE,
@@ -118,14 +261,19 @@ class WorkerHost extends Drawing implements EngineHost {
   }
 
   print(text: string): void {
-    printBuffer.push(partialLine + text);
-    partialLine = '';
+    this.write(`${text}\n`);
   }
 
   write(text: string): void {
-    const lines = (partialLine + text).split('\n');
-    partialLine = lines.pop()!;
-    printBuffer.push(...lines);
+    const parts = text.split('\n');
+    const style = this.ui.style;
+    parts.forEach((part, index) => {
+      appendSegment(part, style);
+      if (index < parts.length - 1) {
+        printBuffer.push({ segments: partialLine });
+        partialLine = [];
+      }
+    });
   }
 
   sleep(milliseconds: number): void {
@@ -147,7 +295,7 @@ class WorkerHost extends Drawing implements EngineHost {
   }
 }
 
-async function initialise(pixelRatio: number, defaultFont: string, code: LanguageCode): Promise<void> {
+async function initialise(pixelRatio: number, defaultFont: string, code: LanguageCode, input: InputState, separation: number): Promise<void> {
   // Only the active language's command table is loaded.
   const language = await loadLanguage(code);
   const size = Math.round(LOGICAL_SIZE * pixelRatio);
@@ -162,7 +310,8 @@ async function initialise(pixelRatio: number, defaultFont: string, code: Languag
     },
     () => target.shared.stopRequested,
   );
-  host = new WorkerHost(target, size / LOGICAL_SIZE, files, defaultFont);
+  const ui = new WorkerInterface(files, input, () => target.shared.stopRequested, separation);
+  host = new WorkerHost(target, size / LOGICAL_SIZE, files, defaultFont, ui);
   vm = new Vm(host, coreCommands, language);
   host.clearScreen();
   host.publishIfLive();
@@ -193,7 +342,7 @@ async function runProgram(id: number, source: string): Promise<void> {
   const engine = vm!;
   const world = host!;
   const started = performance.now();
-  const finish = (outcome: 'done' | 'stopped' | 'error', errorKey?: string, detail?: string): void => {
+  const finish = (outcome: 'done' | 'stopped' | 'error', errorKey?: string, detail?: string, procedure?: string): void => {
     const stoppedAt = outcome === 'stopped' ? performance.timeOrigin + performance.now() : undefined;
     world.endPolygon();
     world.setAnimation(false);
@@ -208,9 +357,12 @@ async function runProgram(id: number, source: string): Promise<void> {
       ...(stoppedAt === undefined ? {} : { stoppedAt }),
       ...(errorKey === undefined ? {} : { errorKey }),
       ...(detail === undefined ? {} : { detail }),
+      ...(procedure === undefined ? {} : { procedure }),
+      procedures: [...engine.workspace.procedures.values()].map((entry) => entry.name),
     });
   };
 
+  world.ui.input.resetForRun();
   try {
     engine.load(source);
     let lastYield = performance.now();
@@ -234,7 +386,7 @@ async function runProgram(id: number, source: string): Promise<void> {
   } catch (error) {
     if (error instanceof LogoError) {
       if (error.key === 'error.stopped') return finish('stopped', error.key);
-      return finish('error', error.key, error.detail);
+      return finish('error', error.key, error.detail, error.procedure);
     }
     finish('error', 'error.internal', error instanceof Error ? error.message : String(error));
   }
@@ -242,7 +394,10 @@ async function runProgram(id: number, source: string): Promise<void> {
 
 scope.onmessage = (event: MessageEvent<WorkerRequest>): void => {
   const message = event.data;
-  if (message.type === 'init') void initialise(message.pixelRatio, message.defaultFont, message.language);
+  if (message.type === 'init') void initialise(message.pixelRatio, message.defaultFont, message.language, new InputState(message.input), message.separation);
+  else if (message.type === 'separation') {
+    if (host) host.ui.share = message.share;
+  }
   else if (message.type === 'language') void loadLanguage(message.language).then((language) => vm?.setLanguage(language));
   else void runProgram(message.id, message.source);
 };

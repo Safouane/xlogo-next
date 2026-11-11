@@ -27,6 +27,9 @@ export type BridgeRequest =
   | { readonly op: 'readImage'; readonly path: string }
   /** The system's font families, sorted, for `setfontname`. */
   | { readonly op: 'fonts' }
+  /** `message` and `read` (6.6, 6.16): dialogs the interface shows; `read` replies with the text typed. */
+  | { readonly op: 'showMessage'; readonly text: string }
+  | { readonly op: 'askText'; readonly title: string }
   | {
       readonly op: 'writeImage';
       readonly path: string;
@@ -104,6 +107,15 @@ export class WorkerFileHost implements FileHost {
     return this.request({ op: 'fonts' }) as string[];
   }
 
+  /** Shows a dialog and waits until the user closes it, or STOP. */
+  message(text: string): void {
+    this.request({ op: 'showMessage', text });
+  }
+
+  read(title: string): string {
+    return String(this.request({ op: 'askText', title }));
+  }
+
   readImage(path: string): RgbaImage {
     return this.request({ op: 'readImage', path }) as RgbaImage;
   }
@@ -169,6 +181,8 @@ export class FileBridgeServer {
     private buffer: SharedArrayBuffer,
     private readonly perform: ((request: FileRequest) => Promise<FileReply>) | undefined,
     private readonly fonts: () => Promise<readonly string[]> = () => Promise.resolve([]),
+    /** Shows the dialogs of `message` and `read`. */
+    private readonly dialogs?: (request: Extract<BridgeRequest, { op: 'showMessage' | 'askText' }>) => Promise<string | undefined>,
   ) {}
 
   async handle(message: BridgeMessage): Promise<void> {
@@ -188,6 +202,10 @@ export class FileBridgeServer {
 
   private async answer(request: BridgeRequest): Promise<Uint8Array> {
     if (request.op === 'fonts') return encodeReply({ ok: true, value: await this.fonts() });
+    if (request.op === 'showMessage' || request.op === 'askText') {
+      const value = this.dialogs ? await this.dialogs(request) : undefined;
+      return encodeReply({ ok: true, value: value ?? '' });
+    }
     const perform = this.perform;
     if (!perform) return encodeReply(failure('No file access in this window'));
     if (request.op === 'readImage') {
