@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { mkdir, writeFile } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
@@ -13,21 +13,40 @@ import {
   type MenuItemConstructorOptions,
   type IpcMainEvent,
   type IpcMainInvokeEvent,
+  nativeTheme,
   screen,
   session,
   shell,
 } from 'electron';
-import { type BenchmarkScenarios, type FileReply, isFileRequest, type ViewerOptions, type ViewerReport } from '@xlogo-next/host-api';
+import {
+  type BenchmarkScenarios,
+  type FileReply,
+  isFileRequest,
+  type MAIN_MENU_IDS,
+  type MenuDescription,
+  type MenuEntry,
+  type Settings,
+  type StartupState,
+  type ViewerOptions,
+  type ViewerReport,
+} from '@xlogo-next/host-api';
 import { APP_ORIGIN, handleAppScheme, registerAppScheme } from './app-protocol';
 import { BenchmarkRun, defaultReportPath } from './benchmark';
 import { parseCommandLine } from './cli';
 import { performFileRequest } from './files';
 import { collectDiagnostics, formatDiagnostics, saveDiagnostics } from './diagnostics';
 import type { StartupTimes } from './report';
+import { SettingsStore } from './settings';
 import { NativeSplash } from './splash';
 
 const mainScriptAt = Date.now();
+// Settings live in %APPDATA%\XLogo-Next (section 8.2), also when running from the repository.
+app.setName('XLogo-Next');
+mkdirSync(app.getPath('userData'), { recursive: true });
+const settingsStore = SettingsStore.inFolder(app.getPath('userData'));
 const commandLine = parseCommandLine(process.argv);
+/** `-lang` sets the language of this launch only (section 9.2). */
+const launchLanguage = commandLine.language ?? settingsStore.settings.language;
 const benchmarkMode = commandLine.benchmark;
 /** If the interface never reports itself usable, the main window is shown anyway after this. */
 const REVEAL_FALLBACK_MS = 10_000;
@@ -45,6 +64,8 @@ let splashVisibleAt = 0;
 let mainWindowShownAt = 0;
 let usableAt = 0;
 let coldStartLikely = true;
+/** The texts of the dialogs the main process shows, in the interface's language. */
+let mainTexts: MenuDescription['texts'] | undefined;
 
 app.commandLine.appendSwitch('js-flags', `--max-old-space-size=${ENGINE_HEAP_LIMIT_MB}`);
 // The network service runs inside the main process. The app loads nothing from the network,
@@ -136,7 +157,7 @@ function createMainWindow(): BrowserWindow {
     minHeight: 500,
     show: false,
     title: 'XLogo-Next',
-    backgroundColor: '#f6f7f9',
+    backgroundColor: windowBackground(),
     webPreferences: secureWebPreferences(),
   });
   lockDownNavigation(window);
@@ -194,16 +215,30 @@ function open3d(options: ViewerOptions = {}): Promise<ViewerReport | undefined> 
   });
 }
 
+/** Native parts of the window follow the theme; high contrast is dark (section 11). */
+function applyTheme(settings: Settings): void {
+  nativeTheme.themeSource = settings.theme === 'system' ? 'system' : settings.theme === 'light' ? 'light' : 'dark';
+  mainWindow?.setBackgroundColor(windowBackground());
+}
+
+function windowBackground(): string {
+  const { theme } = settingsStore.settings;
+  if (theme === 'highContrast') return '#000000';
+  const dark = theme === 'dark' || (theme === 'system' && nativeTheme.shouldUseDarkColors);
+  return dark ? '#15191f' : '#f6f7f9';
+}
+
 async function showDiagnostics(): Promise<void> {
+  const texts = mainTexts;
   const report = await collectDiagnostics();
   const text = formatDiagnostics(report);
   const file = await saveDiagnostics(report);
   const options: Electron.MessageBoxOptions = {
     type: 'info',
-    title: 'Diagnostics',
-    message: 'XLogo-Next diagnostics',
-    detail: `${text}\r\nSaved to:\r\n${file}`,
-    buttons: ['Copy', 'Open folder', 'Close'],
+    title: texts?.diagnosticsTitle ?? 'Diagnostics',
+    message: texts?.diagnosticsHeading ?? 'XLogo-Next diagnostics',
+    detail: `${text}\r\n${texts?.diagnosticsSavedTo ?? 'Saved to:'}\r\n${file}`,
+    buttons: [texts?.diagnosticsCopy ?? 'Copy', texts?.diagnosticsOpenFolder ?? 'Open folder', texts?.close ?? 'Close'],
     defaultId: 2,
     cancelId: 2,
   };
@@ -213,46 +248,54 @@ async function showDiagnostics(): Promise<void> {
 }
 
 function showMessage(title: string, message: string, detail: string): void {
-  const options: Electron.MessageBoxOptions = { type: 'info', title, message, detail, buttons: ['OK'] };
+  const options: Electron.MessageBoxOptions = { type: 'info', title, message, detail, buttons: [mainTexts?.ok ?? 'OK'] };
   if (mainWindow) void dialog.showMessageBox(mainWindow, options);
   else void dialog.showMessageBox(options);
 }
 
-function buildMenu(): void {
-  const template: MenuItemConstructorOptions[] = [
-    { label: 'File', submenu: [{ role: 'quit', label: 'Quit' }] },
-    {
-      label: 'Edit',
-      submenu: [{ role: 'cut' }, { role: 'copy' }, { role: 'paste' }, { type: 'separator' }, { role: 'selectAll' }],
-    },
-    { label: 'Tools', submenu: [{ label: '3D test scene', click: () => void open3d() }] },
-    {
-      label: 'Help',
-      submenu: [
-        { label: 'Diagnostics', click: () => void showDiagnostics() },
-        {
-          label: 'Licence',
-          click: () =>
-            showMessage(
-              'Licence',
-              'Apache License, Version 2.0',
-              'XLogo-Next is licensed under the Apache License, Version 2.0. The full text is in LICENSE.txt in the installation folder.',
-            ),
-        },
-        { type: 'separator' },
-        {
-          label: 'About',
-          click: () =>
-            showMessage(
-              'About XLogo-Next',
-              `XLogo-Next ${app.getVersion()}`,
-              'XLogo-Next takes inspiration from XLogo by Loïc Le Coq, and uses XLogo as its compatibility target. XLogo-Next is an independent reimplementation and contains none of the code of XLogo.',
-            ),
-        },
-      ],
-    },
-  ];
-  Menu.setApplicationMenu(Menu.buildFromTemplate(template));
+/** Menu entries the main process handles itself; every other id goes to the interface. */
+function runMenuEntry(id: string): void {
+  const texts = mainTexts;
+  switch (id as (typeof MAIN_MENU_IDS)[number]) {
+    case 'quit':
+      app.quit();
+      return;
+    case 'scene3d':
+      void open3d();
+      return;
+    case 'diagnostics':
+      void showDiagnostics();
+      return;
+    case 'licence':
+      if (texts) showMessage(texts.licenceTitle, texts.licenceHeading, texts.licenceBody);
+      return;
+    case 'about':
+      if (texts) showMessage(texts.aboutTitle, 'XLogo-Next', `${texts.aboutVersion}\r\n\r\n${texts.aboutAttribution}`);
+      return;
+    default:
+      mainWindow?.webContents.send('menu:action', id);
+  }
+}
+
+const SAFE_ACCELERATOR = /^(?:(?:CmdOrCtrl|Ctrl|Alt|Shift)\+)*(?:[A-Z0-9]|F\d{1,2}|Plus|-|=|Delete|Insert)$/;
+
+/** Builds a native menu entry from the interface's description, keeping only known shapes. */
+function toMenuItem(entry: MenuEntry): MenuItemConstructorOptions {
+  if (entry.separator) return { type: 'separator' };
+  const item: MenuItemConstructorOptions = { label: String(entry.label ?? '').slice(0, 80), enabled: entry.enabled !== false };
+  if (entry.role && ['cut', 'copy', 'paste', 'selectAll'].includes(entry.role)) item.role = entry.role;
+  if (entry.accelerator && SAFE_ACCELERATOR.test(entry.accelerator)) item.accelerator = entry.accelerator;
+  if (Array.isArray(entry.submenu)) item.submenu = entry.submenu.slice(0, 40).map(toMenuItem);
+  else if (!item.role && typeof entry.id === 'string') {
+    const id = entry.id.slice(0, 60);
+    item.click = () => runMenuEntry(id);
+  }
+  return item;
+}
+
+function setMenu(description: MenuDescription): void {
+  mainTexts = description.texts;
+  Menu.setApplicationMenu(Menu.buildFromTemplate(description.entries.slice(0, 10).map(toMenuItem)));
 }
 
 function registerIpc(): void {
@@ -279,6 +322,25 @@ function registerIpc(): void {
   ipcMain.on('benchmark:failed', (event, message: string) => {
     if (isTrustedSender(event)) void benchmark?.fail(message);
   });
+  ipcMain.handle('settings:startup', (event): StartupState | undefined =>
+    isTrustedSender(event) ? { settings: settingsStore.settings, language: launchLanguage, version: app.getVersion() } : undefined,
+  );
+  ipcMain.handle('settings:update', (event, change: unknown) => {
+    if (!isTrustedSender(event)) return settingsStore.settings;
+    const settings = settingsStore.update(change);
+    applyTheme(settings);
+    for (const window of BrowserWindow.getAllWindows()) window.webContents.send('settings:changed', settings);
+    return settings;
+  });
+  ipcMain.on('menu:set', (event, description: MenuDescription) => {
+    if (isTrustedSender(event) && event.sender === mainWindow?.webContents && Array.isArray(description?.entries)) setMenu(description);
+  });
+  ipcMain.on('edit:command', (event, command: unknown) => {
+    if (!isTrustedSender(event)) return;
+    if (command === 'cut') event.sender.cut();
+    else if (command === 'copy') event.sender.copy();
+    else if (command === 'paste') event.sender.paste();
+  });
   ipcMain.handle('files:request', (event, request: unknown): FileReply => {
     if (!isTrustedSender(event) || !isFileRequest(request)) return { ok: false, key: 'error.fileAccess', detail: 'refused' };
     return performFileRequest(request);
@@ -301,7 +363,9 @@ void app.whenReady().then(() => {
   readAndRecordLastRun();
   denyRemoteContent();
   handleAppScheme(path.join(__dirname, 'renderer'));
-  buildMenu();
+  applyTheme(settingsStore.settings);
+  // The interface sends the menu in its language once it has loaded.
+  Menu.setApplicationMenu(null);
   registerIpc();
   if (commandLine.diagnosticsOut) {
     void writeDiagnosticsAndExit(commandLine.diagnosticsOut);

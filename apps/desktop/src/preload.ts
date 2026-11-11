@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 import { contextBridge, ipcRenderer } from 'electron';
-import type { BenchmarkRequest, HostApi, ViewerOptions, ViewerReport } from '@xlogo-next/host-api';
+import type { BenchmarkRequest, HostApi, MenuDescription, Settings, ViewerOptions, ViewerReport } from '@xlogo-next/host-api';
 
 const api: HostApi = {
   mark: (name, detail) => ipcRenderer.send('startup:mark', name, detail),
@@ -15,6 +15,16 @@ const api: HostApi = {
   benchmarkDone: (scenarios) => ipcRenderer.send('benchmark:done', scenarios),
   benchmarkFailed: (message) => ipcRenderer.send('benchmark:failed', message),
   files: (request) => ipcRenderer.invoke('files:request', request),
+  startup: () => ipcRenderer.invoke('settings:startup'),
+  updateSettings: (change: Partial<Settings>) => ipcRenderer.invoke('settings:update', change),
+  onSettingsChanged: (handler: (settings: Settings) => void) => {
+    ipcRenderer.on('settings:changed', (_event, settings: Settings) => handler(settings));
+  },
+  setMenu: (menu: MenuDescription) => ipcRenderer.send('menu:set', menu),
+  editCommand: (command) => ipcRenderer.send('edit:command', command),
+  onMenu: (handler: (id: string) => void) => {
+    ipcRenderer.on('menu:action', (_event, id: string) => handler(id));
+  },
 };
 
 contextBridge.exposeInMainWorld('xlogoHost', api);

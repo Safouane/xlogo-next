@@ -22,6 +22,9 @@ const SVG = 'http://www.w3.org/2000/svg';
 const css = (rgb: Rgb): string => `rgb(${rgb[0]} ${rgb[1]} ${rgb[2]})`;
 /** Space kept around the drawing inside the stage, in CSS pixels. */
 const MARGIN = 4;
+/** Limits of the interface's own zoom, in CSS pixels per step. */
+const MIN_ZOOM = 0.05;
+const MAX_ZOOM = 16;
 
 export interface StageSources {
   readonly surface: () => SharedSurface;
@@ -107,6 +110,27 @@ export class Stage {
     this.context = context;
     this.image = context.createImageData(surface.width, surface.height);
     this.layout();
+  }
+
+  /**
+   * Zooms by a factor from the toolbar or Ctrl+wheel (section 7.1), keeping
+   * the drawing point under the pointer, or the centre, where it is. The
+   * zoom then stays fixed, as after `setzoom`.
+   */
+  zoomBy(factor: number, clientX?: number, clientY?: number): void {
+    const before = this.scale;
+    const next = Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, before * factor));
+    if (next === before) return;
+    const stage = this.scroller.getBoundingClientRect();
+    const x = (clientX ?? stage.left + stage.width / 2) - stage.left;
+    const y = (clientY ?? stage.top + stage.height / 2) - stage.top;
+    const logicalX = (x - this.originX) / before;
+    const logicalY = (y - this.originY) / before;
+    this.fixedZoom = next;
+    this.layout();
+    this.scroller.scrollLeft += this.originX - (x - logicalX * next);
+    this.scroller.scrollTop += this.originY - (y - logicalY * next);
+    this.reportView();
   }
 
   /** Resolves after the next display frame has been presented. */

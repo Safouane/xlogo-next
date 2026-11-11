@@ -1,10 +1,16 @@
 // SPDX-License-Identifier: Apache-2.0
 import './style.css';
-import { commandNamesOf, DEFAULT_LANGUAGE, loadLanguage } from '@xlogo-next/locales';
-import { createEditor } from './editor';
+import type { Settings } from '@xlogo-next/host-api';
+import { commandNamesOf, createTranslator, type LanguageCode, loadLanguage, loadUiStrings, type Translator } from '@xlogo-next/locales';
+import { runBenchmark } from './benchmark';
+import type { EditorPanel } from './editor-panel';
 import { EngineClient } from './engine-client';
 import type { RunResult } from './engine-protocol';
-import { runBenchmark } from './benchmark';
+import { applyLanguage, applyTexts } from './i18n';
+import { placeIcons } from './icons';
+import { describeMenu } from './menu';
+import type { PreferencesDialog } from './preferences';
+import { Splitter } from './splitter';
 import { Stage } from './stage';
 
 const $ = <T extends HTMLElement>(id: string): T => {
@@ -13,16 +19,9 @@ const $ = <T extends HTMLElement>(id: string): T => {
   return element as T;
 };
 
-const SAMPLE_PROGRAM = `# Un premier dessin
-videecran
-fixecouleurcrayon [31 122 92]
-repete 36 [
-  repete 4 [av 180 td 90]
-  td 10
-]
-`;
-
 const MAX_HISTORY_LINES = 2000;
+/** Each toolbar zoom step, and each Ctrl+wheel notch. */
+const ZOOM_STEP = 1.25;
 
 /** The default interface font for labels (section 4.3). */
 function defaultFontFamily(): string {
@@ -48,11 +47,27 @@ async function systemFontFamilies(): Promise<string[]> {
   }
 }
 
+function applyTheme(settings: Settings): void {
+  document.documentElement.dataset.theme = settings.theme;
+}
+
+/** Loads a language's interface text and command names together. */
+async function loadTranslator(code: LanguageCode): Promise<{ t: Translator; commandNames: ReadonlySet<string> }> {
+  const [language, strings] = await Promise.all([loadLanguage(code), loadUiStrings(code)]);
+  return { t: createTranslator(code, strings, language.names), commandNames: commandNamesOf(language.names) };
+}
+
 async function start(): Promise<void> {
-  const host = window.xlogoHost;
+  // Outside Electron, as in the browser preview used while developing, a stand-in host is used.
+  const host = (window as Partial<Window>).xlogoHost ?? (await import('./preview-host')).createPreviewHost();
+  const startup = await host.startup();
+  let settings = startup.settings;
+  applyTheme(settings);
+
   const history = $('history');
   const status = $('status');
-  const runButton = $<HTMLButtonElement>('run');
+  const engine = new EngineClient();
+  engine.fontFamilies = systemFontFamilies;
 
   const appendHistory = (text: string, className?: string): void => {
     const line = document.createElement('div');
@@ -62,45 +77,122 @@ async function start(): Promise<void> {
     while (history.childElementCount > MAX_HISTORY_LINES) history.firstElementChild?.remove();
     history.scrollTop = history.scrollHeight;
   };
-
-  const engine = new EngineClient();
-  engine.fontFamilies = systemFontFamilies;
   engine.onPrint = (lines) => lines.forEach((line) => appendHistory(line));
-  // The app always starts in French (decided 2026-11-11); only that language's table is loaded.
-  const [language] = await Promise.all([
-    loadLanguage(DEFAULT_LANGUAGE),
-    engine.start({ pixelRatio: window.devicePixelRatio, defaultFont: defaultFontFamily() }),
+
+  // Only the active language is loaded: its command table and its interface text.
+  let languageCode: LanguageCode = startup.language;
+  let [{ t, commandNames }] = await Promise.all([
+    loadTranslator(languageCode),
+    engine.start({ pixelRatio: window.devicePixelRatio, defaultFont: defaultFontFamily(), language: languageCode }),
   ]);
 
+  const showLanguage = (): void => {
+    applyLanguage(t);
+    applyTexts(document, t);
+    host.setMenu(describeMenu(t, startup.version));
+    $('play').title = t('toolbar.play.none');
+  };
+  placeIcons(document);
+  showLanguage();
+
   $('app').hidden = false;
+  // The splitter first, so the drawing area has its width when the stage first fits the drawing to it.
+  const splitter = new Splitter($('panes'), $('stage'), $('splitter'), settings.separation);
+  splitter.onCommit = (share) => void host.updateSettings({ separation: share });
   const stage = new Stage($('scroller'), $<HTMLCanvasElement>('drawing'), document.getElementById('overlay') as unknown as SVGSVGElement, {
     surface: () => engine.surface,
     display: () => engine.display,
   });
+
   const camera = $<HTMLButtonElement>('camera');
   stage.onAnimationChange = (on) => {
     camera.hidden = !on;
   };
   camera.addEventListener('click', () => engine.leaveAnimation());
-  const editor = createEditor($('editor'), SAMPLE_PROGRAM, commandNamesOf(language.names));
 
   const showResult = (result: RunResult): void => {
     if (result.outcome === 'error') appendHistory(`${result.errorKey}${result.detail ? `: ${result.detail}` : ''}`, 'error');
-    else if (result.outcome === 'stopped') appendHistory('Stopped.', 'error');
-    status.textContent = `${result.statements.toLocaleString('en')} instructions in ${result.engineMs.toFixed(0)} ms`;
+    else if (result.outcome === 'stopped') appendHistory(t('status.stopped'), 'error');
+    status.textContent = t('status.finished', { count: result.statements, ms: Math.round(result.engineMs) });
   };
 
   const run = async (source: string): Promise<void> => {
     if (engine.busy) return;
-    runButton.disabled = true;
-    status.textContent = 'Running…';
+    status.textContent = t('status.running');
     showResult(await engine.run(source));
-    runButton.disabled = false;
   };
 
-  runButton.addEventListener('click', () => void run(editor.state.doc.toString()));
-  $('stop').addEventListener('click', () => engine.stop());
-  $('open3d').addEventListener('click', () => void host.open3d());
+  // The editor and Preferences load on first use.
+  let editor: EditorPanel | undefined;
+  const openEditor = async (): Promise<void> => {
+    if (!editor) {
+      const { EditorPanel } = await import('./editor-panel');
+      editor = new EditorPanel(t, commandNames, (source) => void run(source));
+    }
+    editor.open();
+  };
+  let preferences: PreferencesDialog | undefined;
+  const openPreferences = async (): Promise<void> => {
+    if (!preferences) {
+      const { PreferencesDialog } = await import('./preferences');
+      preferences = new PreferencesDialog(t, (change) => void host.updateSettings(change));
+    }
+    preferences.show(settings);
+  };
+
+  const actions: Readonly<Record<string, () => void>> = {
+    zoomIn: () => stage.zoomBy(ZOOM_STEP),
+    zoomOut: () => stage.zoomBy(1 / ZOOM_STEP),
+    cut: () => host.editCommand('cut'),
+    copy: () => host.editCommand('copy'),
+    paste: () => host.editCommand('paste'),
+    editor: () => void openEditor(),
+    stop: () => engine.stop(),
+    preferences: () => void openPreferences(),
+  };
+  for (const button of document.querySelectorAll<HTMLButtonElement>('.toolbar [data-action]')) {
+    // Clipboard buttons act on the field that had focus, so the button must not take it.
+    button.addEventListener('mousedown', (event) => {
+      if (['cut', 'copy', 'paste'].includes(button.dataset.action!)) event.preventDefault();
+    });
+    button.addEventListener('click', () => actions[button.dataset.action!]?.());
+  }
+  host.onMenu((id) => actions[id]?.());
+
+  window.addEventListener('keydown', (event) => {
+    if (event.altKey && !event.ctrlKey && !event.metaKey && event.key.toLowerCase() === 'e' && !editor?.isOpen) {
+      event.preventDefault();
+      void openEditor();
+    }
+  });
+  $('stage').addEventListener(
+    'wheel',
+    (event) => {
+      if (!event.ctrlKey) return;
+      event.preventDefault();
+      stage.zoomBy(event.deltaY < 0 ? ZOOM_STEP : 1 / ZOOM_STEP, event.clientX, event.clientY);
+    },
+    { passive: false },
+  );
+
+  host.onSettingsChanged((changed) => {
+    settings = changed;
+    applyTheme(settings);
+    if (settings.separation !== splitter.value) splitter.set(settings.separation);
+    preferences?.refresh(settings);
+    if (settings.language !== languageCode) {
+      const code = settings.language;
+      void loadTranslator(code).then((loaded) => {
+        if (settings.language !== code || code === languageCode) return;
+        languageCode = code;
+        ({ t, commandNames } = loaded);
+        engine.setLanguage(code);
+        showLanguage();
+        editor?.setLanguage(t, commandNames);
+        preferences?.setLanguage(t);
+      });
+    }
+  });
 
   const commandLine = $<HTMLInputElement>('command');
   commandLine.addEventListener('keydown', (event) => {
@@ -120,6 +212,7 @@ async function start(): Promise<void> {
   await stage.nextFrame();
   await stage.nextFrame();
   $('splash').remove();
+  commandLine.focus();
   host.mark('usable', { crossOriginIsolated: window.crossOriginIsolated });
 }
 

@@ -1,6 +1,6 @@
 <!doctype html>
 <!-- SPDX-License-Identifier: Apache-2.0 -->
-<html lang="en">
+<html lang="fr">
   <head>
     <meta charset="utf-8" />
     <title>XLogo-Next</title>
@@ -13,7 +13,9 @@
         background: #f6f7f9; color: #1c2430; font: 600 22px "Segoe UI", system-ui, sans-serif;
       }
       #splash svg { width: 72px; height: 72px; }
-      #splash small { font-weight: 400; font-size: 13px; color: #5a6677; }
+      @media (prefers-color-scheme: dark) {
+        html, body, #splash { background: #15191f; color: #e6eaf0; }
+      }
     </style>
   </head>
   <body>
@@ -22,34 +24,41 @@
         <path d="M12 2.5 20 21l-8-4-8 4z" fill="#1f7a5c" />
       </svg>
       XLogo-Next
-      <small>Starting…</small>
     </div>
     <div id="app" hidden>
-      <header class="toolbar">
-        <button id="run" type="button">Run</button>
-        <button id="stop" type="button" class="danger">STOP</button>
-        <button id="open3d" type="button">3D scene</button>
+      <header class="toolbar" role="toolbar">
+        <button class="tool" type="button" data-action="zoomIn" data-title="toolbar.zoomIn"><span data-icon="zoomIn"></span></button>
+        <button class="tool" type="button" data-action="zoomOut" data-title="toolbar.zoomOut"><span data-icon="zoomOut"></span></button>
+        <span class="separator" role="separator"></span>
+        <button class="tool" type="button" data-action="cut" data-title="menu.edit.cut"><span data-icon="cut"></span></button>
+        <button class="tool" type="button" data-action="copy" data-title="menu.edit.copy"><span data-icon="copy"></span></button>
+        <button class="tool" type="button" data-action="paste" data-title="menu.edit.paste"><span data-icon="paste"></span></button>
+        <span class="separator" role="separator"></span>
+        <button id="play" class="tool labelled" type="button" data-action="play" disabled>
+          <span data-icon="play"></span><span data-text="toolbar.play"></span>
+        </button>
         <span id="status" role="status"></span>
+        <button id="editor-button" class="tool labelled" type="button" data-action="editor" data-title="button.editor.tooltip">
+          <span data-icon="editor"></span><span data-text="button.editor"></span>
+        </button>
+        <button id="stop" class="tool labelled stop" type="button" data-action="stop" data-title="button.stop.tooltip">
+          <span data-icon="stop" data-size="16"></span><span data-text="button.stop"></span>
+        </button>
       </header>
-      <main class="panes">
-        <section class="stage" aria-label="Drawing area">
+      <main id="panes" class="panes">
+        <section id="stage" class="stage" data-label="area.drawing" dir="ltr">
           <div id="scroller" class="scroller">
             <div class="sheet"><canvas id="drawing"></canvas></div>
           </div>
           <svg id="overlay" class="overlay" aria-hidden="true"></svg>
         </section>
+        <div id="splitter" class="splitter" role="separator" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100" tabindex="0" data-title="area.splitter" data-label="area.splitter"></div>
         <section class="side">
-          <div id="editor" class="editor" aria-label="Program editor"></div>
           <div class="history-area">
-            <div id="history" class="history" aria-label="History" aria-live="polite"></div>
-            <button id="camera" class="camera" type="button" hidden title="Leave animation mode" aria-label="Leave animation mode">
-              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
-                <path d="M4 7.5h3l1.5-2h7l1.5 2h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" />
-                <circle cx="12" cy="13" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5" />
-              </svg>
-            </button>
+            <div id="history" class="history" data-label="area.history" role="log" aria-live="polite"></div>
+            <button id="camera" class="camera" type="button" hidden data-title="camera.leave" data-label="camera.leave"><span data-icon="camera"></span></button>
           </div>
-          <input id="command" type="text" spellcheck="false" autocomplete="off" aria-label="Command line" placeholder="Type a Logo command and press Enter" />
+          <input id="command" type="text" spellcheck="false" autocomplete="off" data-label="command.label" data-placeholder="command.placeholder" />
         </section>
       </main>
     </div>
