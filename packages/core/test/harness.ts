@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 import { Drawing, type DrawingOptions, MemorySurface } from '../../graphics/src/index';
-import { languageFor, type LanguageCode } from '../../locales/src/index';
+import { languageFor, type LanguageCode } from '../../locales/src/all';
 import {
   coreCommands,
   type DirectoryEntry,

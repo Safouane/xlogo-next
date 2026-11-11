@@ -2,7 +2,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { languageCodes, languageFor, type LanguageCode } from '../../locales/src/index';
+import { languageCodes, languageFor, type LanguageCode } from '../../locales/src/all';
 import { coreCommands, LogoError, Vm } from '../src/index';
 import { session } from './harness';
 
