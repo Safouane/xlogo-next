@@ -1,6 +1,9 @@
 {
   "_about": "Terms the interface text uses, for consistent translation (section 10.4). 'keep' terms are names that stay as they are in every language. The other terms are translated once per language by the pipeline and stored in the translation state, where a correction in ui/overrides/<language>.json under the key \"glossary:<term>\" takes precedence.",
   "keep": ["XLogo-Next", "XLogo", "Loïc Le Coq", "Logo", "Apache License, Version 2.0", "LICENSE.txt", "Alt+E", "Alt+Q", "Alt+C", "Windows"],
+  "style": {
+    "fr": "Address the pupil as \"tu\" (informal singular), consistently, in every sentence that speaks to the user: tooltips, hints, status and messages, for example \"Ouvre l'éditeur de procédures (Alt+E)\", \"Glisse pour…\", \"Tape une commande Logo et appuie sur Entrée\". Never use \"vous\". Menu entries and button labels keep the usual form of French Windows software: an infinitive or a noun, such as \"Enregistrer sous…\", \"Couper\", \"Quitter\" (decided 2026-11-11)."
+  },
   "terms": {
     "turtle": "The on-screen cursor that draws, as in all Logo environments.",
     "procedure": "A named piece of Logo code the user defines with to … end.",

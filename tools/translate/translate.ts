@@ -30,7 +30,8 @@ import { checkTranslation, keyContext, type TranslationProblem } from '../../pac
 import { englishStrings, nativeLanguageNames, type UiKey } from '../../packages/locales/src/ui';
 
 const DEFAULT_MODEL = 'gemini-3.5-flash-lite';
-const PROMPT_VERSION = 1;
+/** 2: per-language style rules (French "tu"). */
+const PROMPT_VERSION = 2;
 const PILOT_SIZE = 50;
 const API = 'https://generativelanguage.googleapis.com/v1beta';
 
@@ -38,7 +39,12 @@ const here = dirname(fileURLToPath(import.meta.url));
 const uiFolder = join(here, '../../packages/locales/ui');
 const stateFolder = join(uiFolder, 'translation-state');
 const overridesFolder = join(uiFolder, 'overrides');
-const glossary = JSON.parse(readFileSync(join(here, 'glossary.json'), 'utf8')) as { keep: string[]; terms: Record<string, string> };
+const glossary = JSON.parse(readFileSync(join(here, 'glossary.json'), 'utf8')) as {
+  keep: string[];
+  /** How each language addresses the user, and similar house-style rules. */
+  style: Partial<Record<string, string>>;
+  terms: Record<string, string>;
+};
 
 interface Entry {
   sourceHash: string;
@@ -129,6 +135,7 @@ const systemFor = (language: LanguageCode): string =>
     '- Use the glossary translations wherever the term appears, inflected and agreed as the grammar of the sentence requires. Correct grammar always comes first.',
     language === 'ar' ? '- Use Arabic script only, apart from the names that must stay as they are.' : '',
     language === 'el' ? '- Use Greek script only, apart from the names that must stay as they are.' : '',
+    glossary.style[language] ? `- House style: ${glossary.style[language]}` : '',
     'Answer with JSON only.',
   ]
     .filter(Boolean)

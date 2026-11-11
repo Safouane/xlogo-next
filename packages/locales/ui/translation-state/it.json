@@ -1,6 +1,6 @@
 {
   "model": "gemini-3.5-flash-lite",
-  "promptVersion": 1,
+  "promptVersion": 2,
   "date": "2026-11-11",
   "glossary": {
     "turtle": "tartaruga",
@@ -217,6 +217,86 @@
     "editor.title": {
       "sourceHash": "0b9a144acd041369",
       "text": "Editor delle procedure"
+    },
+    "editor.save": {
+      "sourceHash": "b2b7873cd7405ea1",
+      "text": "Salva e chiudi"
+    },
+    "editor.discard": {
+      "sourceHash": "549801e5c82c752b",
+      "text": "Scarta e chiudi"
+    },
+    "preferences.title": {
+      "sourceHash": "4b2fb287c6f3790b",
+      "text": "Preferenze"
+    },
+    "preferences.general": {
+      "sourceHash": "1acdee2640ade578",
+      "text": "Generale"
+    },
+    "preferences.language": {
+      "sourceHash": "bf7bc4f5fe6337d6",
+      "text": "Lingua"
+    },
+    "preferences.theme": {
+      "sourceHash": "9e95831d82433369",
+      "text": "Tema"
+    },
+    "theme.light": {
+      "sourceHash": "8952673041e61f0e",
+      "text": "Chiaro"
+    },
+    "theme.dark": {
+      "sourceHash": "6d943a4881ef3ba6",
+      "text": "Scuro"
+    },
+    "theme.highContrast": {
+      "sourceHash": "d679ff9e04f681bb",
+      "text": "Alto contrasto"
+    },
+    "theme.system": {
+      "sourceHash": "0f03b689513c68d9",
+      "text": "Come Windows"
+    },
+    "dialog.ok": {
+      "sourceHash": "fbf84dadbb74503e",
+      "text": "OK"
+    },
+    "dialog.close": {
+      "sourceHash": "fbff47fe1e60c961",
+      "text": "Chiudi"
+    },
+    "about.version": {
+      "sourceHash": "5bdd70baa392f5e4",
+      "text": "Versione {version}"
+    },
+    "about.attribution": {
+      "sourceHash": "f767c142a2a6e485",
+      "text": "XLogo-Next trae ispirazione da XLogo di Loïc Le Coq e lo usa come riferimento per la compatibilità. XLogo-Next è una nuova implementazione indipendente e non contiene alcun codice di XLogo."
+    },
+    "licence.heading": {
+      "sourceHash": "da1df07551259363",
+      "text": "Apache License, Version 2.0"
+    },
+    "licence.body": {
+      "sourceHash": "3c36103d1418d810",
+      "text": "XLogo-Next è concesso in licenza secondo i termini della Apache License, Version 2.0. Il testo completo si trova in LICENSE.txt nella cartella di installazione."
+    },
+    "diagnostics.heading": {
+      "sourceHash": "2e9a49762972477f",
+      "text": "Diagnostica di XLogo-Next"
+    },
+    "diagnostics.savedTo": {
+      "sourceHash": "288993bea973f973",
+      "text": "Salvato in:"
+    },
+    "diagnostics.copy": {
+      "sourceHash": "ea0670650f8a043d",
+      "text": "Copia"
+    },
+    "diagnostics.openFolder": {
+      "sourceHash": "6144a760023359ac",
+      "text": "Apri cartella"
     }
   }
 }

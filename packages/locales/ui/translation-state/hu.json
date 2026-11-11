@@ -1,6 +1,6 @@
 {
   "model": "gemini-3.5-flash-lite",
-  "promptVersion": 1,
+  "promptVersion": 2,
   "date": "2026-11-11",
   "glossary": {
     "turtle": "teknőc",
@@ -216,6 +216,86 @@
     "editor.title": {
       "sourceHash": "0b9a144acd041369",
       "text": "Eljárásszerkesztő"
+    },
+    "editor.save": {
+      "sourceHash": "b2b7873cd7405ea1",
+      "text": "Mentés és bezárás"
+    },
+    "editor.discard": {
+      "sourceHash": "549801e5c82c752b",
+      "text": "Elvetés és bezárás"
+    },
+    "preferences.title": {
+      "sourceHash": "4b2fb287c6f3790b",
+      "text": "Beállítások"
+    },
+    "preferences.general": {
+      "sourceHash": "1acdee2640ade578",
+      "text": "Általános"
+    },
+    "preferences.language": {
+      "sourceHash": "bf7bc4f5fe6337d6",
+      "text": "Nyelv"
+    },
+    "preferences.theme": {
+      "sourceHash": "9e95831d82433369",
+      "text": "Téma"
+    },
+    "theme.light": {
+      "sourceHash": "8952673041e61f0e",
+      "text": "Világos"
+    },
+    "theme.dark": {
+      "sourceHash": "6d943a4881ef3ba6",
+      "text": "Sötét"
+    },
+    "theme.highContrast": {
+      "sourceHash": "d679ff9e04f681bb",
+      "text": "Nagy kontrasztú"
+    },
+    "theme.system": {
+      "sourceHash": "0f03b689513c68d9",
+      "text": "Ugyanaz, mint a Windows"
+    },
+    "dialog.ok": {
+      "sourceHash": "fbf84dadbb74503e",
+      "text": "OK"
+    },
+    "dialog.close": {
+      "sourceHash": "fbff47fe1e60c961",
+      "text": "Bezárás"
+    },
+    "about.version": {
+      "sourceHash": "5bdd70baa392f5e4",
+      "text": "Verzió: {version}"
+    },
+    "about.attribution": {
+      "sourceHash": "f767c142a2a6e485",
+      "text": "Az XLogo-Next az XLogo ihletésére született Loïc Le Coq munkája nyomán, és kompatibilitási célként használja azt. Az XLogo-Next egy független újravalósítás, és nem tartalmaz az XLogo kódjából semmit."
+    },
+    "licence.heading": {
+      "sourceHash": "da1df07551259363",
+      "text": "Apache License, Version 2.0"
+    },
+    "licence.body": {
+      "sourceHash": "3c36103d1418d810",
+      "text": "Az XLogo-Next az Apache License, Version 2.0 alatt érhető el. A teljes szöveg a telepítési mappában található LICENSE.txt fájlban olvasható."
+    },
+    "diagnostics.heading": {
+      "sourceHash": "2e9a49762972477f",
+      "text": "XLogo-Next diagnosztika"
+    },
+    "diagnostics.savedTo": {
+      "sourceHash": "288993bea973f973",
+      "text": "Mentve ide:"
+    },
+    "diagnostics.copy": {
+      "sourceHash": "ea0670650f8a043d",
+      "text": "Másolás"
+    },
+    "diagnostics.openFolder": {
+      "sourceHash": "6144a760023359ac",
+      "text": "Mappa megnyitása"
     }
   }
 }
