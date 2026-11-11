@@ -37,6 +37,10 @@
 
 .PARAMETER App
   The path to XLogo-Next.exe. By default the installed copy is found.
+
+.PARAMETER Unattended
+  At the end, does not open the reports folder or wait for Enter. The laptop's
+  benchmark agent uses this.
 #>
 [CmdletBinding(DefaultParameterSetName = 'Start')]
 param(
@@ -46,6 +50,7 @@ param(
   [Parameter(ParameterSetName = 'Start')][switch] $Quick,
   [Parameter(ParameterSetName = 'Start')][switch] $NoRestart,
   [Parameter(ParameterSetName = 'Start')][string] $App,
+  [Parameter(ParameterSetName = 'Start')][switch] $Unattended,
   [Parameter(ParameterSetName = 'Continue', Mandatory = $true)][switch] $Continue,
   [Parameter(ParameterSetName = 'Stop', Mandatory = $true)][switch] $Stop,
   [Parameter(ParameterSetName = 'Status', Mandatory = $true)][switch] $Status
@@ -194,6 +199,7 @@ switch ($PSCmdlet.ParameterSetName) {
     $state = [pscustomobject]@{
       runs = $Runs; done = 0; waitSeconds = $WaitSeconds; restartSeconds = $RestartSeconds
       quick = [bool] $Quick; app = $appPath; startedAt = (Get-Date).ToString('s'); reports = @()
+      unattended = [bool] $Unattended
     }
 
     if ($NoRestart) {
@@ -235,8 +241,10 @@ switch ($PSCmdlet.ParameterSetName) {
       Unregister-SeriesTask
       Remove-Item -LiteralPath $StateFolder -Recurse -Force
       Show-Summary $state.reports
-      Start-Process -FilePath $ReportFolder
-      Read-Host 'Finished. Press Enter to close'
+      if (-not $state.unattended) {
+        Start-Process -FilePath $ReportFolder
+        Read-Host 'Finished. Press Enter to close'
+      }
     }
     break
   }
