@@ -1,0 +1,219 @@
+{
+  "date": "2026-11-11",
+  "glossary": {
+    "turtle": "teknőc",
+    "procedure": "eljárás",
+    "main command": "főparancs",
+    "history": "előzmények",
+    "drawing area": "rajzterület",
+    "command line": "parancssor",
+    "editor": "szerkesztő",
+    "pen": "toll",
+    "screen colour": "képernyőszín",
+    "Code Translator": "Kódfordító",
+    "Procedure Eraser": "Eljárástörlő",
+    "animation mode": "animációs mód"
+  },
+  "entries": {
+    "menu.file": {
+      "sourceHash": "9182549057183bb0",
+      "text": "Fájl"
+    },
+    "menu.file.new": {
+      "sourceHash": "818f79004063b9e9",
+      "text": "Új"
+    },
+    "menu.file.open": {
+      "sourceHash": "cfb1393a6e14f8d4",
+      "text": "Megnyitás…"
+    },
+    "menu.file.save": {
+      "sourceHash": "0800b243daebf784",
+      "text": "Mentés"
+    },
+    "menu.file.saveAs": {
+      "sourceHash": "e14d0468f1b38741",
+      "text": "Mentés másként…"
+    },
+    "menu.file.capture": {
+      "sourceHash": "95db3f8429bcfc3a",
+      "text": "Kép rögzítése"
+    },
+    "menu.file.capture.save": {
+      "sourceHash": "c832d59a9b2c6f3f",
+      "text": "Mentés…"
+    },
+    "menu.file.capture.print": {
+      "sourceHash": "c375ed7e846db53f",
+      "text": "Nyomtatás…"
+    },
+    "menu.file.capture.copy": {
+      "sourceHash": "08abc198ed43eba8",
+      "text": "Másolás"
+    },
+    "menu.file.text": {
+      "sourceHash": "03e83927047725f1",
+      "text": "Szöveg"
+    },
+    "menu.file.text.saveAs": {
+      "sourceHash": "ac43066a17d59ec8",
+      "text": "Mentés másként…"
+    },
+    "menu.file.quit": {
+      "sourceHash": "4706cf78e109dd58",
+      "text": "Kilépés"
+    },
+    "menu.edit": {
+      "sourceHash": "ec99973329072a5b",
+      "text": "Szerkesztés"
+    },
+    "menu.edit.cut": {
+      "sourceHash": "2a49d987949579dd",
+      "text": "Kivágás"
+    },
+    "menu.edit.copy": {
+      "sourceHash": "ffadbb2c046fef50",
+      "text": "Másolás"
+    },
+    "menu.edit.paste": {
+      "sourceHash": "a2424519d766aadc",
+      "text": "Beillesztés"
+    },
+    "menu.edit.selectAll": {
+      "sourceHash": "9baf79eccf303be7",
+      "text": "Összes kijelölése"
+    },
+    "menu.tools": {
+      "sourceHash": "deea70cf9f05492c",
+      "text": "Eszközök"
+    },
+    "menu.tools.penColor": {
+      "sourceHash": "2f4a62909fd4aca9",
+      "text": "Toll színe…"
+    },
+    "menu.tools.screenColor": {
+      "sourceHash": "c86267c6ba31ec88",
+      "text": "Képernyőszín…"
+    },
+    "menu.tools.startupFiles": {
+      "sourceHash": "52d84ac3e4ad91d9",
+      "text": "Induló fájlok…"
+    },
+    "menu.tools.codeTranslator": {
+      "sourceHash": "2842a5cc78d47c91",
+      "text": "Kódfordító…"
+    },
+    "menu.tools.procedureEraser": {
+      "sourceHash": "c079e09fb4cd34e5",
+      "text": "Eljárástörlő…"
+    },
+    "menu.tools.scene3d": {
+      "sourceHash": "8fc6cbd9bc0d7d46",
+      "text": "3D tesztjelenet"
+    },
+    "menu.tools.preferences": {
+      "sourceHash": "e983a1d7703f682c",
+      "text": "Beállítások…"
+    },
+    "menu.help": {
+      "sourceHash": "506e54cccb4cf4c3",
+      "text": "Súgó"
+    },
+    "menu.help.manual": {
+      "sourceHash": "0fae27cdd931d745",
+      "text": "Kézikönyv"
+    },
+    "menu.help.licence": {
+      "sourceHash": "6a3106cf0366871f",
+      "text": "Licenc"
+    },
+    "menu.help.translate": {
+      "sourceHash": "30439c5e9d7f2e43",
+      "text": "Fordítás"
+    },
+    "menu.help.diagnostics": {
+      "sourceHash": "4fd75b75c32d5c29",
+      "text": "Diagnosztika"
+    },
+    "menu.help.about": {
+      "sourceHash": "6efbac7333b2564f",
+      "text": "A XLogo-Next névjegye"
+    },
+    "toolbar.zoomIn": {
+      "sourceHash": "5814eff48ce0e434",
+      "text": "Nagyítás"
+    },
+    "toolbar.zoomOut": {
+      "sourceHash": "669727773284bc9c",
+      "text": "Kicsinyítés"
+    },
+    "toolbar.play": {
+      "sourceHash": "1c93a670ace420f9",
+      "text": "Futtatás"
+    },
+    "toolbar.play.command": {
+      "sourceHash": "6082a6a0eecddd74",
+      "text": "A főparancs futtatása: {command}"
+    },
+    "toolbar.play.none": {
+      "sourceHash": "0d6c04fcd34f199b",
+      "text": "Még nincs főparancs. Állíts be egyet a szerkesztőben."
+    },
+    "button.stop": {
+      "sourceHash": "54c6535ed78c68bc",
+      "text": "LEÁLLÍTÁS"
+    },
+    "button.stop.tooltip": {
+      "sourceHash": "ccf45a437409d60f",
+      "text": "A futó program leállítása"
+    },
+    "button.editor": {
+      "sourceHash": "7ac97673b8d994eb",
+      "text": "SZERKESZTŐ"
+    },
+    "button.editor.tooltip": {
+      "sourceHash": "324ae828f23d147c",
+      "text": "Eljárásszerkesztő megnyitása (Alt+E)"
+    },
+    "area.drawing": {
+      "sourceHash": "4ebaa7fd292dc283",
+      "text": "Rajzterület"
+    },
+    "area.history": {
+      "sourceHash": "e3b09b99f28b05c6",
+      "text": "Előzmények"
+    },
+    "area.splitter": {
+      "sourceHash": "a556fbafefa5117e",
+      "text": "Húzd át az ablak megosztásához a rajz és az előzmények között"
+    },
+    "command.label": {
+      "sourceHash": "b33cacbe3de014fd",
+      "text": "Parancssor"
+    },
+    "command.placeholder": {
+      "sourceHash": "47b0278ae7c47d70",
+      "text": "Írj be egy Logo parancsot, majd nyomj Entert"
+    },
+    "camera.leave": {
+      "sourceHash": "52192da1ae0bd11e",
+      "text": "Kilépés az animációs módból"
+    },
+    "status.running": {
+      "sourceHash": "4e9fb071775a3d62",
+      "text": "Futás..."
+    },
+    "status.finished": {
+      "sourceHash": "f3d8259aa5e7d92c",
+      "text": "{count, plural, one {# utasítás} other {# utasítás}} {ms} ms alatt"
+    },
+    "status.stopped": {
+      "sourceHash": "84d81764d5c156f9",
+      "text": "Leállítva."
+    },
+    "editor.title": {
+      "sourceHash": "0b9a144acd041369",
+      "text": "Eljárásszerkesztő"
+    }
+  }
+}
