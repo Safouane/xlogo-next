@@ -296,6 +296,98 @@
     "diagnostics.openFolder": {
       "sourceHash": "6144a760023359ac",
       "text": "فتح المجلد"
+    },
+    "command.completions": {
+      "sourceHash": "acaff6d7b3e34030",
+      "text": "الاقتراحات"
+    },
+    "dialog.cancel": {
+      "sourceHash": "7cce8686e0717794",
+      "text": "إلغاء"
+    },
+    "error.unknownName": {
+      "sourceHash": "52998e27fa7426ba",
+      "text": "لا أعرف كيف أفعل {detail}."
+    },
+    "error.unusedValue": {
+      "sourceHash": "719cf8ebf277cc31",
+      "text": "لم توضح ما يجب فعله بـ {detail}."
+    },
+    "error.missingInput": {
+      "sourceHash": "4d187805e8f756e2",
+      "text": "{hasDetail, select, yes {مدخلات غير كافية لـ {detail}.} other {مدخلات غير كافية.}}"
+    },
+    "error.wrongType": {
+      "sourceHash": "e61679757afd17bf",
+      "text": "الأمر {command} لا يقبل {value} كمدخل."
+    },
+    "error.divideByZero": {
+      "sourceHash": "c73358ca40dfddf5",
+      "text": "القسمة على الصفر في {detail}."
+    },
+    "error.undefinedVariable": {
+      "sourceHash": "8d1a485efe3e701c",
+      "text": ":{detail} ليس له قيمة."
+    },
+    "error.fileNotFound": {
+      "sourceHash": "e24509bee9935c26",
+      "text": "الملف غير موجود: {detail}"
+    },
+    "error.fileAccess": {
+      "sourceHash": "dba34928b75c1929",
+      "text": "تعذر استخدام الملف {detail}."
+    },
+    "error.badPath": {
+      "sourceHash": "cfdab0cef34957fe",
+      "text": "لا يمكن استخدام هذا المسار هنا: {detail}"
+    },
+    "error.fence": {
+      "sourceHash": "3693d4f5dd7ee272",
+      "text": "ستغادر السلحفاة منطقة الرسم. يمكنها التقدم {detail} خطوة أخرى."
+    },
+    "error.recursionLimit": {
+      "sourceHash": "cf9126ebf7052604",
+      "text": "عدد كبير جداً من الإجراءات المتداخلة داخل بعضها، في {detail}."
+    },
+    "error.outOfMemory": {
+      "sourceHash": "5f1bc3589d664469",
+      "text": "ذاكرة غير كافية للمتابعة، في {detail}."
+    },
+    "error.stopped": {
+      "sourceHash": "8f4ab569ebd14ff9",
+      "text": "توقف."
+    },
+    "error.syntax": {
+      "sourceHash": "56358179a6a199be",
+      "text": "هناك خطأ ما في الأقواس أو الكلمات القريبة من {detail}."
+    },
+    "error.notInProcedure": {
+      "sourceHash": "a5c73fc7b86b5fba",
+      "text": "هذا الأمر يعمل فقط داخل إجراء."
+    },
+    "error.isPrimitive": {
+      "sourceHash": "84599ced419cff67",
+      "text": "{detail} هو أمر رئيسي؛ لا يمكن لإجراء أن يحمل اسمه."
+    },
+    "error.ambiguousName": {
+      "sourceHash": "aac43264a8b7ae49",
+      "text": "هذا الاسم يعبر عن أكثر من أمر: {detail}"
+    },
+    "error.notAvailable": {
+      "sourceHash": "835b44db2c9348fd",
+      "text": "{detail} غير متوفر حتى الآن."
+    },
+    "error.screenTooLarge": {
+      "sourceHash": "b88ccad659587f31",
+      "text": "حجم الرسم هذا كبير جداً: {detail}"
+    },
+    "error.internal": {
+      "sourceHash": "175ddf981da04db9",
+      "text": "حدثت مشكلة في XLogo-Next: {detail}"
+    },
+    "error.inProcedure": {
+      "sourceHash": "b9eff8768ea082e6",
+      "text": "(في {procedure})"
     }
   }
 }

@@ -297,6 +297,98 @@
     "diagnostics.openFolder": {
       "sourceHash": "6144a760023359ac",
       "text": "Obrir carpeta"
+    },
+    "command.completions": {
+      "sourceHash": "acaff6d7b3e34030",
+      "text": "Suggeriments"
+    },
+    "dialog.cancel": {
+      "sourceHash": "7cce8686e0717794",
+      "text": "Cancel·la"
+    },
+    "error.unknownName": {
+      "sourceHash": "52998e27fa7426ba",
+      "text": "No sé com fer {detail}."
+    },
+    "error.unusedValue": {
+      "sourceHash": "719cf8ebf277cc31",
+      "text": "No dius què fer amb {detail}."
+    },
+    "error.missingInput": {
+      "sourceHash": "4d187805e8f756e2",
+      "text": "{hasDetail, select, yes {Falten dades per a {detail}.} other {Falten dades.}}"
+    },
+    "error.wrongType": {
+      "sourceHash": "e61679757afd17bf",
+      "text": "{command} no accepta {value} com a dada."
+    },
+    "error.divideByZero": {
+      "sourceHash": "c73358ca40dfddf5",
+      "text": "Divisió per zero a {detail}."
+    },
+    "error.undefinedVariable": {
+      "sourceHash": "8d1a485efe3e701c",
+      "text": ":{detail} no té valor."
+    },
+    "error.fileNotFound": {
+      "sourceHash": "e24509bee9935c26",
+      "text": "No s'ha trobat el fitxer: {detail}"
+    },
+    "error.fileAccess": {
+      "sourceHash": "dba34928b75c1929",
+      "text": "No s'ha pogut utilitzar el fitxer {detail}."
+    },
+    "error.badPath": {
+      "sourceHash": "cfdab0cef34957fe",
+      "text": "Aquesta ruta no es pot utilitzar aquí: {detail}"
+    },
+    "error.fence": {
+      "sourceHash": "3693d4f5dd7ee272",
+      "text": "La tortuga sortiria de l'àrea de dibuix. Pot fer {detail} passos més."
+    },
+    "error.recursionLimit": {
+      "sourceHash": "cf9126ebf7052604",
+      "text": "Massa procediments l'un dintre de l'altre, a {detail}."
+    },
+    "error.outOfMemory": {
+      "sourceHash": "5f1bc3589d664469",
+      "text": "No hi ha prou memòria per continuar, a {detail}."
+    },
+    "error.stopped": {
+      "sourceHash": "8f4ab569ebd14ff9",
+      "text": "Aturat."
+    },
+    "error.syntax": {
+      "sourceHash": "56358179a6a199be",
+      "text": "Hi ha un error amb els claudàtors o les paraules properes a {detail}."
+    },
+    "error.notInProcedure": {
+      "sourceHash": "a5c73fc7b86b5fba",
+      "text": "Aquesta ordre només funciona dintre d'un procediment."
+    },
+    "error.isPrimitive": {
+      "sourceHash": "84599ced419cff67",
+      "text": "{detail} és una ordre de Logo; un procediment no pot tenir aquest nom."
+    },
+    "error.ambiguousName": {
+      "sourceHash": "aac43264a8b7ae49",
+      "text": "Aquest nom correspon a més d'una ordre: {detail}"
+    },
+    "error.notAvailable": {
+      "sourceHash": "835b44db2c9348fd",
+      "text": "{detail} encara no està disponible."
+    },
+    "error.screenTooLarge": {
+      "sourceHash": "b88ccad659587f31",
+      "text": "Aquesta mida de dibuix és massa gran: {detail}"
+    },
+    "error.internal": {
+      "sourceHash": "175ddf981da04db9",
+      "text": "XLogo-Next ha tingut un problema: {detail}"
+    },
+    "error.inProcedure": {
+      "sourceHash": "b9eff8768ea082e6",
+      "text": "(a {procedure})"
     }
   }
 }
