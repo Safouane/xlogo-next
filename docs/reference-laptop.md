@@ -38,6 +38,39 @@ start: right after a restart, before opening XLogo-Next any other way.
 
 A run whose summary says `Warm start` does not count.
 
+### Automatic series
+
+`Run-Benchmark-Series.cmd` does the restarts for you. Double-click it, or run it
+from a command prompt in this folder with options:
+
+```
+Run-Benchmark-Series.cmd -Runs 5 -WaitSeconds 120 -RestartSeconds 30
+```
+
+| Option | Meaning | Default |
+|---|---|---|
+| `-Runs` | Number of cold starts | 5 |
+| `-WaitSeconds` | Wait after logging in, before the benchmark starts | 120 |
+| `-RestartSeconds` | Countdown before each restart | 30 |
+| `-Quick` | Short runs, to check that the series works; not valid for decisions | off |
+| `-NoRestart` | Runs one after another without restarting; warm starts, for checking only | off |
+| `-App` | Path to `XLogo-Next.exe`, if it is not installed in the usual place | installed copy |
+
+It restarts the computer straight away. If the Windows account has no password,
+Windows signs in by itself after each restart and the whole series runs
+unattended; otherwise, log in after each restart. Leave the computer alone. A
+window shows the run number and counts down, runs the benchmark, then restarts
+again. When the last run is done, it shows a table of all runs and opens the
+reports folder.
+
+To cancel at any time, run `Run-Benchmark-Series.cmd -Stop`. It cancels a
+pending restart and removes the login task. `Run-Benchmark-Series.cmd -Status`
+shows how many runs are done.
+
+The series uses a scheduled task named "XLogo-Next benchmark series" that runs
+when you log in. It is removed when the series ends or is cancelled. The script
+never changes passwords or sign-in settings.
+
 A `3D ran on a software renderer` warning means the laptop's graphics driver is
 blocked or too old, which is important to know.
 
