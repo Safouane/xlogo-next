@@ -15,8 +15,10 @@ if (!readdirSync(join(desktop, 'release')).includes(setup)) throw new Error(`${s
 rmSync(carry, { recursive: true, force: true });
 mkdirSync(carry);
 copyFileSync(join(desktop, 'release', setup), join(carry, setup));
-// cmd.exe needs CRLF line endings, whatever the checkout used.
-const script = readFileSync(join(desktop, 'build/laptop/Run-Benchmark.cmd'), 'utf8');
-writeFileSync(join(carry, 'Run-Benchmark.cmd'), script.replace(/\r?\n/g, '\r\n'));
+// cmd.exe and Windows PowerShell need CRLF line endings, whatever the checkout used.
+for (const name of ['Run-Benchmark.cmd', 'Run-Benchmark-Series.cmd', 'Run-Benchmark-Series.ps1']) {
+  const script = readFileSync(join(desktop, 'build/laptop', name), 'utf8');
+  writeFileSync(join(carry, name), script.replace(/\r?\n/g, '\r\n'));
+}
 copyFileSync(join(repository, 'docs/reference-laptop.md'), join(carry, 'README-reference-laptop.md'));
 console.log(`Ready to carry: ${carry}`);
