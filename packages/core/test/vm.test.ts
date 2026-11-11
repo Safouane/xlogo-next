@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 import { describe, expect, it } from 'vitest';
-import { languageFor } from '../../locales/src/index';
+import { languageFor } from '../../locales/src/all';
 import { coreCommands, LogoError, Vm } from '../src/index';
 import { printed, session, TestHost } from './harness';
 

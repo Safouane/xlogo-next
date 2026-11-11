@@ -3,7 +3,8 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { coreCommands } from '../../core/src/index';
-import { allCommandNames, commandTableFor, languageCodes, languageWordsFor } from '../src/index';
+import { allCommandNames, commandTableFor, languageCodes, languageWordsFor } from '../src/all';
+import { DEFAULT_LANGUAGE, loadLanguage } from '../src/index';
 
 const root = join(import.meta.dirname, '../../../test-data/XLogo-Next-Reference-Data');
 const load = (relative: string): unknown => JSON.parse(readFileSync(join(root, relative), 'utf8'));
@@ -65,5 +66,17 @@ describe('captured reference data', () => {
     const names = allCommandNames('en');
     expect(names.has('fd')).toBe(true);
     expect(names.has('forward')).toBe(true);
+  });
+});
+
+describe('loading one language at a time', () => {
+  it.each(languageCodes)('gives %s the same table as loading every language', async (language) => {
+    const loaded = await loadLanguage(language);
+    expect(loaded.names).toEqual(commandTableFor(language));
+    expect(loaded.words).toEqual(languageWordsFor(language));
+  });
+
+  it('starts in French', () => {
+    expect(DEFAULT_LANGUAGE).toBe('fr');
   });
 });

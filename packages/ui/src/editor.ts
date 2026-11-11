@@ -3,11 +3,8 @@ import { defaultKeymap, history, historyKeymap } from '@codemirror/commands';
 import { defaultHighlightStyle, StreamLanguage, syntaxHighlighting } from '@codemirror/language';
 import { EditorState } from '@codemirror/state';
 import { drawSelection, EditorView, highlightActiveLine, keymap, lineNumbers } from '@codemirror/view';
-import { allCommandNames } from '@xlogo-next/locales';
-
-const commandNames = allCommandNames('en');
-
-const logoLanguage = StreamLanguage.define<null>({
+/** Logo highlighting with the given command names, in lower case. */
+const logoLanguage = (commandNames: ReadonlySet<string>) => StreamLanguage.define<null>({
   token(stream) {
     if (stream.eatSpace()) return null;
     if (stream.match('#')) {
@@ -25,7 +22,7 @@ const logoLanguage = StreamLanguage.define<null>({
   },
 });
 
-export function createEditor(parent: HTMLElement, initialText: string): EditorView {
+export function createEditor(parent: HTMLElement, initialText: string, commandNames: ReadonlySet<string>): EditorView {
   return new EditorView({
     parent,
     state: EditorState.create({
@@ -35,7 +32,7 @@ export function createEditor(parent: HTMLElement, initialText: string): EditorVi
         history(),
         drawSelection(),
         highlightActiveLine(),
-        logoLanguage,
+        logoLanguage(commandNames),
         syntaxHighlighting(defaultHighlightStyle),
         keymap.of([...defaultKeymap, ...historyKeymap]),
       ],
