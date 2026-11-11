@@ -16,6 +16,8 @@
     "carry": "pnpm --filter @xlogo-next/desktop run carry",
     "typecheck": "pnpm -r run typecheck",
     "test": "vitest run",
+    "laptop": "node tools/acer-link/cli.mjs",
+    "laptop:serve": "node tools/acer-link/server.mjs",
     "check:spdx": "node tools/check-spdx.mjs",
     "check": "pnpm run check:spdx && pnpm run typecheck && pnpm run test"
   },
