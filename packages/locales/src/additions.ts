@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-import type { LanguageCode } from './index';
+import type { LanguageCode } from './build';
 
 /**
  * Project-written additions to the captured command tables. The captured
