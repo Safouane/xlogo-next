@@ -29,7 +29,7 @@ import { languageCodes, type LanguageCode } from '../../packages/locales/src/bui
 import { checkTranslation, keyContext, type TranslationProblem } from '../../packages/locales/src/ui-checks';
 import { englishStrings, nativeLanguageNames, type UiKey } from '../../packages/locales/src/ui';
 
-const DEFAULT_MODEL = 'gemini-4-argon';
+const DEFAULT_MODEL = 'gemini-3.5-flash-lite';
 const PROMPT_VERSION = 1;
 const PILOT_SIZE = 50;
 const API = 'https://generativelanguage.googleapis.com/v1beta';
