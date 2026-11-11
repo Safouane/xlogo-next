@@ -15,7 +15,8 @@ If it says XLogo-Next is installed for all users, uninstall that copy once: Sett
 
 ## What it does
 
-- **Install a build:** only files named `XLogo-Next-Setup-<version>-x64.exe` whose checksum matches the job. They install for the current user, silently.
+- **Install a build:** only files named `XLogo-Next-Setup-<version>-x64.exe` whose checksum matches the job. They install for the current user, silently. A new build is then launched a few times before anything is measured, because Windows makes a fresh install start slowly at first.
+- **Update itself:** the PC can send newer copies of `XLogo-Next-Agent.ps1` and `Run-Benchmark-Series.ps1`, checked the same way. The agent replaces them and restarts. You never need to copy the folder again.
 - **Quick benchmark:** one short run, with no restart.
 - **Benchmark series:** runs `Run-Benchmark-Series.ps1`, which restarts the laptop between runs. Leave it alone until it is done.
 - **Port test:** listens on TCP port 1948 for a while and reports whether the PC reached it. Windows may ask whether to allow PowerShell through the firewall; that answer is yours.

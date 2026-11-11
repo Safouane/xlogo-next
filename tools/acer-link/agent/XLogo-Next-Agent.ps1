@@ -7,13 +7,17 @@
 
 .DESCRIPTION
   Jobs it understands, and nothing else:
-    quick      Optionally install a build, run one quick benchmark, send the report.
-    series     Optionally install a build, run a benchmark series with restarts
-               (Run-Benchmark-Series.ps1), then send all its reports.
-    port-test  Listen on a TCP port (1948) for a while and report whether the PC connected.
+    quick         Optionally install a build, run one quick benchmark, send the report.
+    series        Optionally install a build, run a benchmark series with restarts
+                  (Run-Benchmark-Series.ps1), then send all its reports.
+    port-test     Listen on a TCP port (1948) for a while and report whether the PC connected.
+    update-agent  Replace this script or the series script with newer copies, then restart.
 
   Installers are accepted only as XLogo-Next-Setup-<version>-x64.exe with the
-  SHA-256 the job gives, and are installed for the current user only.
+  SHA-256 the job gives, and are installed for the current user only. A freshly
+  installed build starts slowly for its first several launches while Windows
+  scans and caches it, so quick and series jobs can first launch it a few times
+  (warmups); those warm-up reports are logged and deleted, never sent as results.
 
 .PARAMETER Once
   Polls once and exits, for testing.
@@ -22,7 +26,7 @@ param([switch] $Once)
 
 $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'
-$AgentVersion = '1'
+$AgentVersion = '2'
 $AgentHome = Split-Path -Parent $PSCommandPath
 $Config = Get-Content -LiteralPath (Join-Path $AgentHome 'agent-config.json') -Raw | ConvertFrom-Json
 $Headers = @{ 'X-Link-Key' = [string] $Config.key }
@@ -111,6 +115,52 @@ function Install-Build($Installer) {
   Remove-Item -LiteralPath $target -Force
 }
 
+# Downloads a file the job names into the downloads folder and checks its SHA-256.
+function Get-JobFile($File) {
+  New-Item -ItemType Directory -Force -Path $Downloads | Out-Null
+  $target = Join-Path $Downloads $File.name
+  Invoke-WebRequest -Uri "$Server/api/files/$($File.name)" -Headers $Headers -OutFile $target -UseBasicParsing -TimeoutSec 600
+  $hash = (Get-FileHash -LiteralPath $target -Algorithm SHA256).Hash.ToLowerInvariant()
+  if ($hash -ne ([string] $File.sha256).ToLowerInvariant()) { throw "Checksum mismatch for $($File.name)" }
+  return $target
+}
+
+# Launches the build a few times with a quick benchmark so that the measured runs
+# do not pay for Windows' first scans and the app's empty caches. The warm-up
+# reports are deleted; their timings go to the log and the job's outcome.
+function Invoke-WarmUp([int] $Count, [string] $JobId) {
+  if ($Count -le 0) { return '' }
+  $start = Get-Date
+  for ($i = 1; $i -le $Count; $i++) {
+    Send-Status "Warm-up launch $i of $Count" $JobId
+    Start-Process -FilePath $AppPath -ArgumentList '--benchmark-quick' -Wait | Out-Null
+  }
+  $files = @(Get-ChildItem -LiteralPath $ReportFolder -Filter 'benchmark-*' -ErrorAction SilentlyContinue | Where-Object { $_.LastWriteTime -ge $start })
+  $splash = @()
+  foreach ($file in ($files | Where-Object { $_.Extension -eq '.json' } | Sort-Object Name)) {
+    try { $splash += [math]::Round((Get-Content -LiteralPath $file.FullName -Raw | ConvertFrom-Json).startup.splashVisibleMs) } catch { $splash += '?' }
+  }
+  $files | Remove-Item -Force
+  $summary = "warm-up splash ms: $($splash -join ', ')"
+  Write-AgentLog "After $Count warm-up launch(es), $summary"
+  return $summary
+}
+
+# Replaces the agent's own script or the series script, then starts the new agent.
+function Update-Agent($Job) {
+  if (Test-Path -LiteralPath $SeriesState) { throw 'A benchmark series is running; update the agent after it.' }
+  $allowed = @('XLogo-Next-Agent.ps1', 'Run-Benchmark-Series.ps1')
+  $ready = @()
+  foreach ($file in $Job.files) {
+    if ($allowed -notcontains [string] $file.name) { throw "Refused agent file $($file.name)" }
+    $ready += @{ name = [string] $file.name; path = (Get-JobFile $file) }
+  }
+  foreach ($file in $ready) { Move-Item -LiteralPath $file.path -Destination (Join-Path $AgentHome $file.name) -Force }
+  Complete-Job $Job $true "Agent files updated ($(($ready | ForEach-Object { $_.name }) -join ', ')); restarting"
+  Start-Process -FilePath 'powershell.exe' -WindowStyle Minimized -ArgumentList '-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', (Join-Path $AgentHome 'XLogo-Next-Agent.ps1')
+  exit 0
+}
+
 function Invoke-PortTest($Job) {
   $port = [int] $Job.port
   $listener = [System.Net.Sockets.TcpListener]::new([System.Net.IPAddress]::Any, $port)
@@ -136,19 +186,24 @@ function Invoke-LinkJob($Job) {
   Send-Status "Starting $($Job.type)" $Job.id
   switch ($Job.type) {
     'port-test' { Invoke-PortTest $Job; return }
+    'update-agent' { Update-Agent $Job; return }
     'quick' {
       Install-Build $Job.installer
+      $warm = Invoke-WarmUp ([int] $Job.warmups) $Job.id
       $since = Get-Date
       $flag = '--benchmark-quick'
       Start-Process -FilePath $AppPath -ArgumentList $flag -Wait | Out-Null
       $count = Send-Reports $Job $since
-      Complete-Job $Job ($count -gt 0) "Quick benchmark of $(Get-InstalledVersion): $count report(s)"
+      $detail = "Quick benchmark of $(Get-InstalledVersion): $count report(s)"
+      if ($warm) { $detail += "; $warm" }
+      Complete-Job $Job ($count -gt 0) $detail
       return
     }
     'series' {
-      Install-Build $Job.installer
       if (Test-Path -LiteralPath $SeriesState) { throw 'A benchmark series is already running on the laptop.' }
-      @{ job = $Job; startedAt = (Get-Date).ToString('o') } | ConvertTo-Json -Depth 6 | Set-Content -LiteralPath $ActiveJobFile -Encoding UTF8
+      Install-Build $Job.installer
+      $warm = Invoke-WarmUp ([int] $Job.warmups) $Job.id
+      @{ job = $Job; startedAt = (Get-Date).ToString('o'); warmUp = $warm } | ConvertTo-Json -Depth 6 | Set-Content -LiteralPath $ActiveJobFile -Encoding UTF8
       $arguments = @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', $SeriesScript, '-Runs', [string] $Job.runs, '-WaitSeconds', [string] $Job.waitSeconds, '-App', $AppPath, '-Unattended')
       if ($Job.quick) { $arguments += '-Quick' }
       if ($Job.noRestart) { $arguments += '-NoRestart' }
@@ -174,7 +229,9 @@ function Resume-ActiveJob {
   }
   $count = Send-Reports $active.job ([datetime]::Parse($active.startedAt))
   Remove-Item -LiteralPath $ActiveJobFile -Force
-  Complete-Job $active.job ($count -ge [int] $active.job.runs) "Series of $($active.job.runs) on $(Get-InstalledVersion): $count report(s)"
+  $detail = "Series of $($active.job.runs) on $(Get-InstalledVersion): $count report(s)"
+  if ($active.warmUp) { $detail += "; $($active.warmUp)" }
+  Complete-Job $active.job ($count -ge [int] $active.job.runs) $detail
   return $true
 }
 

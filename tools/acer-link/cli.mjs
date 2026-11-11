@@ -1,9 +1,14 @@
 // SPDX-License-Identifier: Apache-2.0
 // Queues jobs for the reference laptop's agent and reads what it sends back.
 //
-//   node tools/acer-link/cli.mjs submit series [--installer <setup.exe>] [--runs 5] [--wait 120] [--quick] [--no-restart]
-//   node tools/acer-link/cli.mjs submit quick [--installer <setup.exe>]
+//   node tools/acer-link/cli.mjs submit series [--installer <setup.exe>] [--warmup 5] [--runs 5] [--wait 120] [--quick] [--no-restart]
+//   node tools/acer-link/cli.mjs submit quick [--installer <setup.exe>] [--warmup 5]
 //   node tools/acer-link/cli.mjs submit port-test [--seconds 120]
+//   node tools/acer-link/cli.mjs submit update-agent
+//
+// --warmup is how many unmeasured launches follow an install, before the measured
+// runs: a fresh install starts slowly at first while Windows scans and caches it.
+// It defaults to 5 with --installer and 0 without.
 //   node tools/acer-link/cli.mjs status
 //   node tools/acer-link/cli.mjs results <job id>
 //   node tools/acer-link/cli.mjs package [--server http://192.168.x.y:8765]
@@ -47,6 +52,23 @@ function offerInstaller(path) {
   return { name, sha256: sha256(source), version: name.replace(/^XLogo-Next-Setup-|-x64\.exe$/g, '') };
 }
 
+const crlf = (text) => text.replace(/\r?\n/g, '\r\n');
+
+/** The scripts that run on the laptop, with Windows line endings: [name, text]. */
+function agentFiles() {
+  return [
+    ['XLogo-Next-Agent.ps1', crlf(readFileSync(join(here, 'agent', 'XLogo-Next-Agent.ps1'), 'utf8'))],
+    ['Run-Benchmark-Series.ps1', crlf(readFileSync(resolve(here, '../../apps/desktop/build/laptop/Run-Benchmark-Series.ps1'), 'utf8'))],
+  ];
+}
+
+/** Puts a text file among the served files and describes it for the agent. */
+function offerText(name, text) {
+  mkdirSync(join(dataDir, 'files'), { recursive: true });
+  writeFileSync(join(dataDir, 'files', name), text);
+  return { name, sha256: createHash('sha256').update(text).digest('hex') };
+}
+
 function summary(file) {
   const report = JSON.parse(readFileSync(file, 'utf8'));
   if (!report.budgets) return { report: basename(file), result: 'FAILED' };
@@ -70,15 +92,18 @@ const command = args[0];
 if (command === 'submit') {
   const type = args[1];
   const installer = offerInstaller(option('installer'));
+  const warmups = Number(option('warmup', installer ? 5 : 0));
   let job;
   if (type === 'series') {
-    job = newJob('series', { installer, runs: Number(option('runs', 5)), waitSeconds: Number(option('wait', 120)), quick: flag('quick'), noRestart: flag('no-restart') });
+    job = newJob('series', { installer, warmups, runs: Number(option('runs', 5)), waitSeconds: Number(option('wait', 120)), quick: flag('quick'), noRestart: flag('no-restart') });
   } else if (type === 'quick') {
-    job = newJob('quick', { installer });
+    job = newJob('quick', { installer, warmups });
   } else if (type === 'port-test') {
     job = newJob('port-test', { seconds: Number(option('seconds', 120)), port: 1948 });
+  } else if (type === 'update-agent') {
+    job = newJob('update-agent', { files: agentFiles().map(([name, text]) => offerText(name, text)) });
   } else {
-    throw new Error('submit series | quick | port-test');
+    throw new Error('submit series | quick | port-test | update-agent');
   }
   console.log(`Queued ${job.id}`);
 } else if (command === 'status') {
@@ -115,16 +140,12 @@ if (command === 'submit') {
   const target = resolve(here, '../../carry-agent');
   rmSync(target, { recursive: true, force: true });
   mkdirSync(target);
-  const crlf = (text) => text.replace(/\r?\n/g, '\r\n');
-  for (const name of ['XLogo-Next-Agent.ps1', 'Install-Agent.ps1', 'Install-Agent.cmd', 'Uninstall-Agent.ps1', 'Uninstall-Agent.cmd', 'README-agent.md']) {
+  for (const name of ['Install-Agent.ps1', 'Install-Agent.cmd', 'Uninstall-Agent.ps1', 'Uninstall-Agent.cmd', 'README-agent.md']) {
     writeFileSync(join(target, name), crlf(readFileSync(join(here, 'agent', name), 'utf8')));
   }
-  writeFileSync(
-    join(target, 'Run-Benchmark-Series.ps1'),
-    crlf(readFileSync(resolve(here, '../../apps/desktop/build/laptop/Run-Benchmark-Series.ps1'), 'utf8')),
-  );
+  for (const [name, text] of agentFiles()) writeFileSync(join(target, name), text);
   writeFileSync(join(target, 'agent-config.json'), JSON.stringify({ server, key: config.key }, null, 2));
   console.log(`Agent package for the laptop: ${target}\nServer address in it: ${server}`);
 } else {
-  console.log('Commands: submit series|quick|port-test, status, results <job id>, package');
+  console.log('Commands: submit series|quick|port-test|update-agent, status, results <job id>, package');
 }
