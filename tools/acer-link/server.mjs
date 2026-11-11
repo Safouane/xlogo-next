@@ -140,7 +140,16 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const config = readConfig();
   // XLOGO_LINK_HOST=127.0.0.1 keeps the service on this PC only, for tests.
   const host = process.env.XLOGO_LINK_HOST ?? '0.0.0.0';
-  createLinkServer(config).listen(config.port, host, () => {
+  const server = createLinkServer(config);
+  server.on('error', (error) => {
+    if (error.code === 'EADDRINUSE') {
+      console.error(`Port ${config.port} is already in use: the laptop link is probably running already, in another window or session. Only one copy can run.`);
+      process.exit(1);
+    }
+    throw error;
+  });
+  server.listen(config.port, host, () => {
     console.log(`XLogo-Next laptop link listening on ${host}:${config.port}. Data: ${dataDir}`);
+    console.log('Leave this window open while the laptop runs jobs. Ctrl+C stops the service.');
   });
 }
