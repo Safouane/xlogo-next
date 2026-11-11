@@ -56,10 +56,12 @@ Run-Benchmark-Series.cmd -Runs 5 -WaitSeconds 120 -RestartSeconds 30
 | `-NoRestart` | Runs one after another without restarting; warm starts, for checking only | off |
 | `-App` | Path to `XLogo-Next.exe`, if it is not installed in the usual place | installed copy |
 
-It restarts the computer straight away. After each restart, log in yourself and
-leave the computer alone. A window shows the run number and counts down, runs
-the benchmark, then restarts again. When the last run is done, it shows a table
-of all runs and opens the reports folder.
+It restarts the computer straight away. If the Windows account has no password,
+Windows signs in by itself after each restart and the whole series runs
+unattended; otherwise, log in after each restart. Leave the computer alone. A
+window shows the run number and counts down, runs the benchmark, then restarts
+again. When the last run is done, it shows a table of all runs and opens the
+reports folder.
 
 To cancel at any time, run `Run-Benchmark-Series.cmd -Stop`. It cancels a
 pending restart and removes the login task. `Run-Benchmark-Series.cmd -Status`
