@@ -13,6 +13,11 @@ export interface StartupTimes {
   /** True when nothing of this application has run since the computer started. */
   readonly coldStartLikely: boolean;
   readonly systemUptimeSeconds: number;
+  /**
+   * The process priority as Node reports it: 0 is normal, positive is lower. A run
+   * started at lowered priority, as by a default scheduled task, is not valid.
+   */
+  readonly processPriority?: number;
 }
 
 export interface BudgetLine {

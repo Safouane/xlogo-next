@@ -121,6 +121,9 @@ export class BenchmarkRun {
     if (!reference) list.push('Not the reference laptop.');
     if (this.quick) list.push('Quick run: too short to use for the decision.');
     if (!startup.coldStartLikely) list.push('Warm start. Restart the computer before running for a true cold-start figure.');
+    if ((startup.processPriority ?? 0) > 0) {
+      list.push('XLogo-Next ran at lowered priority, so startup, STOP and memory figures are not valid. Start it normally, or from a task set to normal priority.');
+    }
     if (environment.visibilityState !== 'visible') {
       list.push(`The window was ${environment.visibilityState}, so frame rates are not valid. Run in the logged-in desktop session.`);
     }
