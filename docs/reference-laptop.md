@@ -15,7 +15,8 @@ not count.
 
 ## Install
 
-1. Run `XLogo-Next-Setup-0.1.1-x64.exe`. Windows SmartScreen will warn that the
+1. Run the `XLogo-Next-Setup-...-x64.exe` file in this folder. It replaces any
+   earlier XLogo-Next. Windows SmartScreen will warn that the
    publisher is unknown, because the installer is not signed. Choose
    **More info**, then **Run anyway**.
 2. Leave **For all users** selected, or choose **Only for me**.
