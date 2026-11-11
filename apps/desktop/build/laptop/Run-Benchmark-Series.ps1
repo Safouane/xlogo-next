@@ -12,8 +12,9 @@
   The script saves its settings, registers a scheduled task that starts it again
   each time you log in, and restarts the computer. After each login it waits,
   runs the benchmark, and restarts again, until all runs are done. Then it
-  removes the task and shows a summary. You log in after each restart yourself;
-  the script never touches passwords or sign-in settings.
+  removes the task and shows a summary. If the account has no password, Windows
+  signs in by itself and the whole series runs unattended; otherwise, log in after
+  each restart. The script never touches passwords or sign-in settings.
 
   To cancel a series at any time:   Run-Benchmark-Series.cmd -Stop
   To see how far a series has got:  Run-Benchmark-Series.cmd -Status
@@ -208,7 +209,8 @@ switch ($PSCmdlet.ParameterSetName) {
     Copy-Item -LiteralPath $PSCommandPath -Destination $ScriptCopy -Force
     Register-SeriesTask
     Write-Host "Benchmark series of $Runs cold starts, waiting $WaitSeconds s after each login."
-    Write-Host 'After each restart, log in and leave the computer alone. The series continues by itself.'
+    Write-Host 'Leave the computer alone. After each restart the series continues once Windows has signed in'
+    Write-Host '(by itself if the account has no password; otherwise log in).'
     Request-Restart $RestartSeconds 'first cold start'
     break
   }
