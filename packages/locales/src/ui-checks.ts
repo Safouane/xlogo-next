@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 import context from '../ui/context.json';
 import type { LanguageCode } from './build';
-import { argumentNames, type Message, parseMessage, pluralCases } from './message-format';
+import { argumentNames, type Message, type MessagePart, parseMessage, pluralCases } from './message-format';
 import { englishStrings, type UiKey } from './ui';
 
 /**
@@ -26,12 +26,24 @@ export const keyContext = (key: UiKey): KeyContext => ((context as Record<string
 
 const COMMAND_PLACEHOLDER = /\{\{prim:[^}]+\}\}/g;
 
-/** Latin letters in running text, ignoring placeholders, product names and keyboard shortcuts. */
-function latinWords(text: string): string[] {
-  const cleaned = text
+/** The words a reader sees in a message: its text, without ICU syntax or placeholders. */
+function visibleText(message: Message): string {
+  let text = '';
+  const visit = (parts: readonly MessagePart[]): void => {
+    for (const part of parts) {
+      if (typeof part === 'string') text += ` ${part}`;
+      else if (part.kind === 'plural' || part.kind === 'select') for (const inner of Object.values(part.cases)) visit(inner);
+    }
+  };
+  visit(message);
+  return text;
+}
+
+/** Latin letters in what a reader sees, ignoring product names, key names and units. */
+function latinWords(message: Message): string[] {
+  const cleaned = visibleText(message)
     .replace(COMMAND_PLACEHOLDER, '')
-    .replace(/\{[^{}]*\}/g, '')
-    .replace(/Apache License, Version 2\.0|XLogo-Next|XLogo|Loïc Le Coq|LICENSE\.txt|Apache|Windows|Logo|STOP|Alt\+[A-Z]|\bOK\b|\bms\b/g, '');
+    .replace(/Apache License, Version 2\.0|XLogo-Next|XLogo|Loïc Le Coq|LICENSE\.txt|Apache|Windows|Logo|STOP|Alt\+[A-Z]|\bOK\b|\bms\b|\b(?:Enter|Shift|Ctrl|Alt|Esc|Tab)\b/g, '');
   return cleaned.match(/[A-Za-z]{3,}/g) ?? [];
 }
 
@@ -62,10 +74,12 @@ export function checkTranslation(language: LanguageCode, strings: Readonly<Recor
       const missing = needed.filter((category) => !cases.has(category));
       if (missing.length > 0) problems.push({ key, problem: `plural {${name}} lacks ${missing.join(', ')}` });
     }
+    // A menu entry ending in "…" opens a dialog; the translation must say so too.
+    if (englishText.endsWith('…') && !/(…|\.\.\.)$/.test(text.trim())) problems.push({ key, problem: 'lost the closing "…"' });
     const max = keyContext(key as UiKey).max;
     if (max !== undefined && [...text].length > max) problems.push({ key, problem: `${[...text].length} characters, limit ${max}` });
-    if ((language === 'ar' || language === 'el') && latinWords(text).length > 0) {
-      problems.push({ key, problem: `English left: ${latinWords(text).join(' ')}` });
+    if ((language === 'ar' || language === 'el') && latinWords(message).length > 0) {
+      problems.push({ key, problem: `English left: ${latinWords(message).join(' ')}` });
     }
   }
   return problems;

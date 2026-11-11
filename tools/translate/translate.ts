@@ -4,7 +4,7 @@
  * the application, and sends only project-written English text, its notes
  * and the glossary to the Gemini API.
  *
- *   pnpm translate [--languages fr,de] [--pilot] [--dry-run]
+ *   pnpm translate [--languages fr,de] [--pilot] [--redo key1,key2] [--dry-run]
  *
  * For each language it:
  *   1. translates the glossary once and keeps it in the state file;
@@ -62,6 +62,8 @@ const option = (name: string): string | undefined => {
 };
 const dryRun = args.includes('--dry-run');
 const pilot = args.includes('--pilot');
+/** `--redo key1,key2`: translate these keys again, even if their English has not changed. */
+const redo = new Set(option('redo')?.split(',') ?? []);
 const model = process.env.GEMINI_MODEL ?? DEFAULT_MODEL;
 const targets = (option('languages')?.split(',') ?? languageCodes.filter((code) => code !== 'en')) as LanguageCode[];
 
@@ -124,7 +126,7 @@ const systemFor = (language: LanguageCode): string =>
     '- Keep text in {{prim:...}} exactly as written.',
     `- Never translate these names: ${glossary.keep.join(', ')}.`,
     '- Respect each maximum length, in characters.',
-    '- Use the glossary translations wherever the term appears.',
+    '- Use the glossary translations wherever the term appears, inflected and agreed as the grammar of the sentence requires. Correct grammar always comes first.',
     language === 'ar' ? '- Use Arabic script only, apart from the names that must stay as they are.' : '',
     language === 'el' ? '- Use Greek script only, apart from the names that must stay as they are.' : '',
     'Answer with JSON only.',
@@ -161,20 +163,35 @@ function glossaryProblems(key: UiKey, text: string, terms: Record<string, string
   for (const kept of glossary.keep) if (englishStrings[key].includes(kept) && !text.includes(kept)) problems.push(`must keep "${kept}" as it is`);
   for (const [term, translated] of Object.entries(terms)) {
     if (new RegExp(`\\b${term.toLowerCase()}\\b`).test(english) && translated && !text.toLowerCase().includes(translated.toLowerCase().split(' ')[0]!)) {
-      problems.push(`should use the glossary term "${translated}" for "${term}"`);
+      problems.push(`could use the glossary term "${translated}" for "${term}", inflected as the grammar requires`);
     }
   }
   return problems;
 }
 
-function problemsOf(language: LanguageCode, results: Record<string, string>, terms: Record<string, string>): Map<string, string[]> {
-  const problems = new Map<string, string[]>();
-  const add = (entry: TranslationProblem): void => {
-    problems.set(entry.key, [...(problems.get(entry.key) ?? []), entry.problem]);
+/**
+ * Problems with a batch of results. The checks of section 10.4 are hard: a
+ * translation that fails them is not used. Glossary matches are advice only,
+ * because languages that inflect nouns (Arabic, Greek, Hungarian, Italian…)
+ * rarely use a term in exactly its glossary form; they go into the retry
+ * request and the report.
+ */
+function problemsOf(
+  language: LanguageCode,
+  results: Record<string, string>,
+  terms: Record<string, string>,
+): { hard: Map<string, string[]>; all: Map<string, string[]> } {
+  const hard = new Map<string, string[]>();
+  const all = new Map<string, string[]>();
+  const add = (map: Map<string, string[]>, entry: TranslationProblem): void => {
+    map.set(entry.key, [...(map.get(entry.key) ?? []), entry.problem]);
   };
-  checkTranslation(language, results).forEach(add);
-  for (const [key, text] of Object.entries(results)) glossaryProblems(key as UiKey, text, terms).forEach((problem) => add({ key, problem }));
-  return problems;
+  for (const entry of checkTranslation(language, results)) {
+    add(hard, entry);
+    add(all, entry);
+  }
+  for (const [key, text] of Object.entries(results)) for (const problem of glossaryProblems(key as UiKey, text, terms)) add(all, { key, problem });
+  return { hard, all };
 }
 
 async function backTranslate(language: LanguageCode, results: Record<string, string>): Promise<Record<string, string>> {
@@ -182,6 +199,7 @@ async function backTranslate(language: LanguageCode, results: Record<string, str
   const prompt = [
     `Each item has an English interface text and its ${LANGUAGE_NAMES[language]} translation. Translate the translation back into English, literally,`,
     'and decide whether the meaning is the same as the English. Small changes of wording are fine; a change of meaning, a missing part or an added part is not.',
+    'Plural cases that the target language\'s grammar needs (an ICU plural with more cases than English) are correct, not a change. Report grammar mistakes in the translation too.',
     'Answer with a JSON object mapping each key whose meaning changed to a short explanation in English. Answer {} if every meaning is kept.',
     JSON.stringify(items, null, 2),
   ].join('\n');
@@ -194,6 +212,7 @@ async function translateLanguage(language: LanguageCode): Promise<string> {
   const overrides = readJson<Record<string, string>>(join(overridesFolder, `${language}.json`), {});
   let keys = (Object.keys(englishStrings) as UiKey[]).filter((key) => state.entries[key]?.sourceHash !== hashOf(key));
   if (pilot) keys = keys.filter((key) => (Object.keys(englishStrings) as UiKey[]).indexOf(key) < PILOT_SIZE);
+  for (const key of redo) if (key in englishStrings && !keys.includes(key as UiKey)) keys.push(key as UiKey);
   if (dryRun) return `${language}: ${keys.length} string(s) to translate${keys.length ? `: ${keys.join(', ')}` : ''}`;
 
   if (Object.keys(state.glossary).length === 0) state.glossary = await translateGlossary(language);
@@ -205,18 +224,36 @@ async function translateLanguage(language: LanguageCode): Promise<string> {
     results = (await generate(systemFor(language), requestFor(keys, terms))) as Record<string, string>;
     results = Object.fromEntries(Object.entries(results).filter(([key]) => keys.includes(key as UiKey)));
     let problems = problemsOf(language, results, terms);
-    const retry = keys.filter((key) => problems.has(key) || !(key in results));
+    // Only failed checks are retried: retrying for glossary advice pushed terms in uninflected and made grammar worse (pilot, 2026-11-11).
+    const retry = keys.filter((key) => problems.hard.has(key) || !(key in results));
     if (retry.length > 0) {
-      const again = (await generate(systemFor(language), requestFor(retry, terms, problems))) as Record<string, string>;
+      const again = (await generate(systemFor(language), requestFor(retry, terms, problems.hard))) as Record<string, string>;
       for (const key of retry) if (typeof again[key] === 'string') results[key] = again[key]!;
       problems = problemsOf(language, results, terms);
     }
-    for (const key of problems.keys()) delete results[key];
-    const meaning = Object.keys(results).length > 0 ? await backTranslate(language, results) : {};
+    for (const key of problems.hard.keys()) delete results[key];
+    const advice = [...problems.all.entries()].filter(([key]) => !problems.hard.has(key));
+    if (advice.length > 0) console.warn(`${language}: glossary advice (translations kept):\n${advice.map(([key, list]) => `  ${key}: ${list.join('; ')}`).join('\n')}`);
+    let meaning = Object.keys(results).length > 0 ? await backTranslate(language, results) : {};
+    // One correction round for what the back-translation flagged; a correction is kept only if it passes the checks and its own back-translation.
+    const flagged = Object.keys(meaning).filter((key) => key in results);
+    if (flagged.length > 0) {
+      const review = new Map(flagged.map((key) => [key, [`Previous translation: ${results[key]}`, `Reviewer: ${meaning[key]}`]]));
+      const corrected = (await generate(systemFor(language), requestFor(flagged as UiKey[], terms, review))) as Record<string, string>;
+      const passing = Object.fromEntries(
+        flagged.filter((key) => typeof corrected[key] === 'string' && checkTranslation(language, { [key]: corrected[key]! }).length === 0).map((key) => [key, corrected[key]!]),
+      );
+      const recheck = Object.keys(passing).length > 0 ? await backTranslate(language, passing) : {};
+      for (const [key, text] of Object.entries(passing)) {
+        results[key] = text;
+        if (recheck[key]) meaning[key] = recheck[key]!;
+        else meaning = Object.fromEntries(Object.entries(meaning).filter(([flaggedKey]) => flaggedKey !== key));
+      }
+    }
     for (const [key, text] of Object.entries(results)) {
       state.entries[key] = { sourceHash: hashOf(key as UiKey), text, ...(meaning[key] ? { meaningCheck: meaning[key] } : {}) };
     }
-    const failed = [...problems.entries()].map(([key, list]) => `  ${key}: ${list.join('; ')}`);
+    const failed = [...problems.hard.entries()].map(([key, list]) => `  ${key}: ${list.join('; ')}`);
     if (failed.length > 0) console.warn(`${language}: left in English after two attempts:\n${failed.join('\n')}`);
   }
   // Entries for keys that no longer exist in English are dropped.

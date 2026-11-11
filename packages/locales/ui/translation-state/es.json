@@ -1,0 +1,222 @@
+{
+  "model": "gemini-3.5-flash-lite",
+  "promptVersion": 1,
+  "date": "2026-11-11",
+  "glossary": {
+    "turtle": "tortuga",
+    "procedure": "procedimiento",
+    "main command": "instrucción principal",
+    "history": "historial",
+    "drawing area": "área de dibujo",
+    "command line": "línea de comandos",
+    "editor": "editor",
+    "pen": "lápiz",
+    "screen colour": "color de pantalla",
+    "Code Translator": "Traductor de código",
+    "Procedure Eraser": "Borrador de procedimientos",
+    "animation mode": "modo animación"
+  },
+  "entries": {
+    "menu.file": {
+      "sourceHash": "9182549057183bb0",
+      "text": "Archivo"
+    },
+    "menu.file.new": {
+      "sourceHash": "818f79004063b9e9",
+      "text": "Nuevo"
+    },
+    "menu.file.open": {
+      "sourceHash": "cfb1393a6e14f8d4",
+      "text": "Abrir..."
+    },
+    "menu.file.save": {
+      "sourceHash": "0800b243daebf784",
+      "text": "Guardar"
+    },
+    "menu.file.saveAs": {
+      "sourceHash": "e14d0468f1b38741",
+      "text": "Guardar como..."
+    },
+    "menu.file.capture": {
+      "sourceHash": "95db3f8429bcfc3a",
+      "text": "Capturar imagen"
+    },
+    "menu.file.capture.save": {
+      "sourceHash": "c832d59a9b2c6f3f",
+      "text": "Guardar..."
+    },
+    "menu.file.capture.print": {
+      "sourceHash": "c375ed7e846db53f",
+      "text": "Imprimir..."
+    },
+    "menu.file.capture.copy": {
+      "sourceHash": "08abc198ed43eba8",
+      "text": "Copiar"
+    },
+    "menu.file.text": {
+      "sourceHash": "03e83927047725f1",
+      "text": "Texto"
+    },
+    "menu.file.text.saveAs": {
+      "sourceHash": "ac43066a17d59ec8",
+      "text": "Guardar como..."
+    },
+    "menu.file.quit": {
+      "sourceHash": "4706cf78e109dd58",
+      "text": "Salir"
+    },
+    "menu.edit": {
+      "sourceHash": "ec99973329072a5b",
+      "text": "Edición"
+    },
+    "menu.edit.cut": {
+      "sourceHash": "2a49d987949579dd",
+      "text": "Cortar"
+    },
+    "menu.edit.copy": {
+      "sourceHash": "ffadbb2c046fef50",
+      "text": "Copiar"
+    },
+    "menu.edit.paste": {
+      "sourceHash": "a2424519d766aadc",
+      "text": "Pegar"
+    },
+    "menu.edit.selectAll": {
+      "sourceHash": "9baf79eccf303be7",
+      "text": "Seleccionar todo"
+    },
+    "menu.tools": {
+      "sourceHash": "deea70cf9f05492c",
+      "text": "Herramientas"
+    },
+    "menu.tools.penColor": {
+      "sourceHash": "2f4a62909fd4aca9",
+      "text": "Color del lápiz..."
+    },
+    "menu.tools.screenColor": {
+      "sourceHash": "c86267c6ba31ec88",
+      "text": "Color de pantalla..."
+    },
+    "menu.tools.startupFiles": {
+      "sourceHash": "52d84ac3e4ad91d9",
+      "text": "Archivos de inicio..."
+    },
+    "menu.tools.codeTranslator": {
+      "sourceHash": "2842a5cc78d47c91",
+      "text": "Traductor de código..."
+    },
+    "menu.tools.procedureEraser": {
+      "sourceHash": "c079e09fb4cd34e5",
+      "text": "Borrador de procedimientos..."
+    },
+    "menu.tools.scene3d": {
+      "sourceHash": "8fc6cbd9bc0d7d46",
+      "text": "Escena de prueba 3D"
+    },
+    "menu.tools.preferences": {
+      "sourceHash": "e983a1d7703f682c",
+      "text": "Preferencias..."
+    },
+    "menu.help": {
+      "sourceHash": "506e54cccb4cf4c3",
+      "text": "Ayuda"
+    },
+    "menu.help.manual": {
+      "sourceHash": "0fae27cdd931d745",
+      "text": "Manual"
+    },
+    "menu.help.licence": {
+      "sourceHash": "6a3106cf0366871f",
+      "text": "Licencia"
+    },
+    "menu.help.translate": {
+      "sourceHash": "30439c5e9d7f2e43",
+      "text": "Traducir"
+    },
+    "menu.help.diagnostics": {
+      "sourceHash": "4fd75b75c32d5c29",
+      "text": "Diagnóstico"
+    },
+    "menu.help.about": {
+      "sourceHash": "6efbac7333b2564f",
+      "text": "Acerca de XLogo-Next"
+    },
+    "toolbar.zoomIn": {
+      "sourceHash": "5814eff48ce0e434",
+      "text": "Acercar"
+    },
+    "toolbar.zoomOut": {
+      "sourceHash": "669727773284bc9c",
+      "text": "Alejar"
+    },
+    "toolbar.play": {
+      "sourceHash": "1c93a670ace420f9",
+      "text": "Ejecutar"
+    },
+    "toolbar.play.command": {
+      "sourceHash": "6082a6a0eecddd74",
+      "text": "Ejecutar la instrucción principal: {command}"
+    },
+    "toolbar.play.none": {
+      "sourceHash": "0d6c04fcd34f199b",
+      "text": "Aún no hay instrucción principal. Define una en el editor."
+    },
+    "button.stop": {
+      "sourceHash": "54c6535ed78c68bc",
+      "text": "PARAR"
+    },
+    "button.stop.tooltip": {
+      "sourceHash": "ccf45a437409d60f",
+      "text": "Detener el programa en ejecución"
+    },
+    "button.editor": {
+      "sourceHash": "7ac97673b8d994eb",
+      "text": "EDITOR"
+    },
+    "button.editor.tooltip": {
+      "sourceHash": "324ae828f23d147c",
+      "text": "Abrir el editor de procedimiento (Alt+E)",
+      "meaningCheck": "The original English uses the plural \"procedure editor\" (implying procedures), but the Spanish translation uses the singular \"procedimiento\", changing the meaning."
+    },
+    "area.drawing": {
+      "sourceHash": "4ebaa7fd292dc283",
+      "text": "Área de dibujo"
+    },
+    "area.history": {
+      "sourceHash": "e3b09b99f28b05c6",
+      "text": "Historial"
+    },
+    "area.splitter": {
+      "sourceHash": "a556fbafefa5117e",
+      "text": "Arrastra para compartir la ventana entre el dibujo y el historial"
+    },
+    "command.label": {
+      "sourceHash": "b33cacbe3de014fd",
+      "text": "Línea de comandos"
+    },
+    "command.placeholder": {
+      "sourceHash": "47b0278ae7c47d70",
+      "text": "Escribe una instrucción de Logo y pulsa Intro"
+    },
+    "camera.leave": {
+      "sourceHash": "52192da1ae0bd11e",
+      "text": "Salir del modo animación"
+    },
+    "status.running": {
+      "sourceHash": "4e9fb071775a3d62",
+      "text": "Ejecutando..."
+    },
+    "status.finished": {
+      "sourceHash": "f3d8259aa5e7d92c",
+      "text": "{count, plural, one {# instrucción} many {# instrucciones} other {# instrucciones}} en {ms} ms"
+    },
+    "status.stopped": {
+      "sourceHash": "84d81764d5c156f9",
+      "text": "Detenido."
+    },
+    "editor.title": {
+      "sourceHash": "0b9a144acd041369",
+      "text": "Editor de procedimientos"
+    }
+  }
+}
