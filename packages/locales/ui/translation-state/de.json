@@ -294,6 +294,98 @@
     "diagnostics.openFolder": {
       "sourceHash": "6144a760023359ac",
       "text": "Ordner öffnen"
+    },
+    "command.completions": {
+      "sourceHash": "acaff6d7b3e34030",
+      "text": "Vorschläge"
+    },
+    "dialog.cancel": {
+      "sourceHash": "7cce8686e0717794",
+      "text": "Abbrechen"
+    },
+    "error.unknownName": {
+      "sourceHash": "52998e27fa7426ba",
+      "text": "Ich weiß nicht, wie man {detail} macht."
+    },
+    "error.unusedValue": {
+      "sourceHash": "719cf8ebf277cc31",
+      "text": "Du hast nicht gesagt, was mit {detail} passieren soll."
+    },
+    "error.missingInput": {
+      "sourceHash": "4d187805e8f756e2",
+      "text": "{hasDetail, select, yes {Zu wenige Eingaben für {detail}.} other {Zu wenige Eingaben.}}"
+    },
+    "error.wrongType": {
+      "sourceHash": "e61679757afd17bf",
+      "text": "{command} akzeptiert {value} nicht als Eingabe."
+    },
+    "error.divideByZero": {
+      "sourceHash": "c73358ca40dfddf5",
+      "text": "Division durch Null in {detail}."
+    },
+    "error.undefinedVariable": {
+      "sourceHash": "8d1a485efe3e701c",
+      "text": ":{detail} hat keinen Wert."
+    },
+    "error.fileNotFound": {
+      "sourceHash": "e24509bee9935c26",
+      "text": "Datei nicht gefunden: {detail}"
+    },
+    "error.fileAccess": {
+      "sourceHash": "dba34928b75c1929",
+      "text": "Die Datei {detail} konnte nicht verwendet werden."
+    },
+    "error.badPath": {
+      "sourceHash": "cfdab0cef34957fe",
+      "text": "Dieser Pfad kann hier nicht verwendet werden: {detail}"
+    },
+    "error.fence": {
+      "sourceHash": "3693d4f5dd7ee272",
+      "text": "Die Schildkröte würde die Zeichenfläche verlassen. Sie kann noch {detail} Schritte gehen."
+    },
+    "error.recursionLimit": {
+      "sourceHash": "cf9126ebf7052604",
+      "text": "Zu viele verschachtelte Prozeduren in {detail}."
+    },
+    "error.outOfMemory": {
+      "sourceHash": "5f1bc3589d664469",
+      "text": "Nicht genug Speicher, um fortzufahren, in {detail}."
+    },
+    "error.stopped": {
+      "sourceHash": "8f4ab569ebd14ff9",
+      "text": "Angehalten."
+    },
+    "error.syntax": {
+      "sourceHash": "56358179a6a199be",
+      "text": "Etwas stimmt mit den Klammern oder den Wörtern bei {detail} nicht."
+    },
+    "error.notInProcedure": {
+      "sourceHash": "a5c73fc7b86b5fba",
+      "text": "Dieser Befehl funktioniert nur innerhalb einer Prozedur."
+    },
+    "error.isPrimitive": {
+      "sourceHash": "84599ced419cff67",
+      "text": "{detail} ist ein Befehl; eine Prozedur kann nicht so heißen."
+    },
+    "error.ambiguousName": {
+      "sourceHash": "aac43264a8b7ae49",
+      "text": "Dieser Name bedeutet mehr als einen Befehl: {detail}"
+    },
+    "error.notAvailable": {
+      "sourceHash": "835b44db2c9348fd",
+      "text": "{detail} ist noch nicht verfügbar."
+    },
+    "error.screenTooLarge": {
+      "sourceHash": "b88ccad659587f31",
+      "text": "Diese Zeichenfläche ist zu groß: {detail}"
+    },
+    "error.internal": {
+      "sourceHash": "175ddf981da04db9",
+      "text": "XLogo-Next hatte ein Problem: {detail}"
+    },
+    "error.inProcedure": {
+      "sourceHash": "b9eff8768ea082e6",
+      "text": "(in {procedure})"
     }
   }
 }
