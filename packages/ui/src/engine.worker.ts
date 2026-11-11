@@ -194,6 +194,7 @@ async function runProgram(id: number, source: string): Promise<void> {
   const world = host!;
   const started = performance.now();
   const finish = (outcome: 'done' | 'stopped' | 'error', errorKey?: string, detail?: string): void => {
+    const stoppedAt = outcome === 'stopped' ? performance.timeOrigin + performance.now() : undefined;
     world.endPolygon();
     world.setAnimation(false);
     world.publishIfLive();
@@ -204,6 +205,7 @@ async function runProgram(id: number, source: string): Promise<void> {
       outcome,
       engineMs: performance.now() - started,
       statements: engine.statements,
+      ...(stoppedAt === undefined ? {} : { stoppedAt }),
       ...(errorKey === undefined ? {} : { errorKey }),
       ...(detail === undefined ? {} : { detail }),
     });

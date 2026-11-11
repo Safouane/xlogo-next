@@ -32,18 +32,28 @@ async function measureFrames(engine: EngineClient, stage: Stage, program: string
   return stats;
 }
 
-async function measureStop(engine: EngineClient, program: string, samples: number): Promise<number[]> {
+interface StopSamples {
+  /** From the press to the window hearing that the program stopped. */
+  readonly latencies: number[];
+  /** The part of each latency before the engine noticed STOP; the rest is delivery to the window. */
+  readonly noticeMs: number[];
+}
+
+async function measureStop(engine: EngineClient, program: string, samples: number): Promise<StopSamples> {
   const latencies: number[] = [];
+  const noticeMs: number[] = [];
   for (let n = 0; n < samples; n++) {
     const finished = engine.run(program);
     await delay(120 + Math.random() * 120);
     const pressed = performance.now();
+    const pressedAt = performance.timeOrigin + pressed;
     engine.stop();
     const result = await finished;
     if (result.outcome !== 'stopped') throw new Error(`Program ended with ${result.outcome}, expected a stop.`);
     latencies.push(performance.now() - pressed);
+    noticeMs.push(result.stoppedAt === undefined ? Number.NaN : result.stoppedAt - pressedAt);
   }
-  return latencies;
+  return { latencies, noticeMs };
 }
 
 export async function runBenchmark(
@@ -81,7 +91,7 @@ export async function runBenchmark(
   const stopSamples = request.quick ? 3 : 20;
   const drawing = await measureStop(engine, 'repetetoujours [av 1 td 1]', stopSamples);
   const sleeping = await measureStop(engine, 'attends 6000', stopSamples);
-  const stopAll = [...drawing, ...sleeping];
+  const stopAll = [...drawing.latencies, ...sleeping.latencies];
 
   const frameSeconds = request.quick ? 1 : 6;
   // Sampled here because focus matters for the frame rate, and the 3D window takes it later.
@@ -123,7 +133,14 @@ export async function runBenchmark(
       runs: animationRuns,
       worstTotalMs: Math.max(...animationRuns.map((run) => run.totalMs)),
     },
-    stopLatency: { drawing, sleeping, maxMs: Math.max(...stopAll), p50Ms: median(stopAll) },
+    stopLatency: {
+      drawing: drawing.latencies,
+      sleeping: sleeping.latencies,
+      drawingNoticeMs: drawing.noticeMs,
+      sleepingNoticeMs: sleeping.noticeMs,
+      maxMs: Math.max(...stopAll),
+      p50Ms: median(stopAll),
+    },
     framesFullRepaint,
     framesLiveDrawing,
     memoryIdle,

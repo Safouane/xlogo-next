@@ -14,7 +14,7 @@ export interface MemorySection {
   readonly privateMb: number;
   readonly peakWorkingSetMb: number;
   readonly peakPrivateMb: number;
-  readonly processes: readonly { type: string; workingSetMb: number; privateMb: number }[];
+  readonly processes: readonly { type: string; name?: string; workingSetMb: number; privateMb: number }[];
 }
 
 export interface ViewerOptions {
@@ -75,6 +75,9 @@ export interface BenchmarkScenarios {
   readonly stopLatency: {
     readonly drawing: readonly number[];
     readonly sleeping: readonly number[];
+    /** For each sample, the time until the engine noticed STOP; the rest of the latency is delivery to the window. */
+    readonly drawingNoticeMs?: readonly number[];
+    readonly sleepingNoticeMs?: readonly number[];
     readonly maxMs: number;
     readonly p50Ms: number;
   };
