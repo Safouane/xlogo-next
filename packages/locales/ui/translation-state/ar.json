@@ -214,6 +214,86 @@
     "editor.title": {
       "sourceHash": "0b9a144acd041369",
       "text": "محرر الإجراءات"
+    },
+    "editor.save": {
+      "sourceHash": "b2b7873cd7405ea1",
+      "text": "حفظ وإغلاق"
+    },
+    "editor.discard": {
+      "sourceHash": "549801e5c82c752b",
+      "text": "تجاهل وإغلاق"
+    },
+    "preferences.title": {
+      "sourceHash": "4b2fb287c6f3790b",
+      "text": "التفضيلات"
+    },
+    "preferences.general": {
+      "sourceHash": "1acdee2640ade578",
+      "text": "عام"
+    },
+    "preferences.language": {
+      "sourceHash": "bf7bc4f5fe6337d6",
+      "text": "اللغة"
+    },
+    "preferences.theme": {
+      "sourceHash": "9e95831d82433369",
+      "text": "السمة"
+    },
+    "theme.light": {
+      "sourceHash": "8952673041e61f0e",
+      "text": "فاتح"
+    },
+    "theme.dark": {
+      "sourceHash": "6d943a4881ef3ba6",
+      "text": "داكن"
+    },
+    "theme.highContrast": {
+      "sourceHash": "d679ff9e04f681bb",
+      "text": "تباين عالي"
+    },
+    "theme.system": {
+      "sourceHash": "0f03b689513c68d9",
+      "text": "مثل Windows"
+    },
+    "dialog.ok": {
+      "sourceHash": "fbf84dadbb74503e",
+      "text": "موافق"
+    },
+    "dialog.close": {
+      "sourceHash": "fbff47fe1e60c961",
+      "text": "إغلاق"
+    },
+    "about.version": {
+      "sourceHash": "5bdd70baa392f5e4",
+      "text": "الإصدار {version}"
+    },
+    "about.attribution": {
+      "sourceHash": "f767c142a2a6e485",
+      "text": "يستوحى XLogo-Next إلهامه من برنامج XLogo الذي أنشأه Loïc Le Coq ويستخدمه كمعيار لتوافقه. يعتبر XLogo-Next إعادة تنفيذ مستقلة ولا يحتوي على أي جزء من كود XLogo."
+    },
+    "licence.heading": {
+      "sourceHash": "da1df07551259363",
+      "text": "Apache License, Version 2.0"
+    },
+    "licence.body": {
+      "sourceHash": "3c36103d1418d810",
+      "text": "برنامج XLogo-Next مرخص بموجب Apache License, Version 2.0. النص الكامل موجود في ملف LICENSE.txt داخل مجلد التثبيت."
+    },
+    "diagnostics.heading": {
+      "sourceHash": "2e9a49762972477f",
+      "text": "تشخيصات XLogo-Next"
+    },
+    "diagnostics.savedTo": {
+      "sourceHash": "288993bea973f973",
+      "text": "تم الحفظ في:"
+    },
+    "diagnostics.copy": {
+      "sourceHash": "ea0670650f8a043d",
+      "text": "نسخ"
+    },
+    "diagnostics.openFolder": {
+      "sourceHash": "6144a760023359ac",
+      "text": "فتح المجلد"
     }
   }
 }

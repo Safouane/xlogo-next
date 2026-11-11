@@ -93,7 +93,7 @@
     },
     "menu.tools.screenColor": {
       "sourceHash": "c86267c6ba31ec88",
-      "text": "Couleur d'écran…"
+      "text": "Couleur de fond…"
     },
     "menu.tools.startupFiles": {
       "sourceHash": "52d84ac3e4ad91d9",
@@ -157,7 +157,7 @@
     },
     "toolbar.play.none": {
       "sourceHash": "0d6c04fcd34f199b",
-      "text": "Aucune commande principale. Définis-en une dans l'éditeur."
+      "text": "Pas encore de commande principale. Définis-en une dans l'éditeur."
     },
     "button.stop": {
       "sourceHash": "54c6535ed78c68bc",
@@ -165,7 +165,7 @@
     },
     "button.stop.tooltip": {
       "sourceHash": "ccf45a437409d60f",
-      "text": "Arrêter le programme en cours"
+      "text": "Arrête le programme en cours"
     },
     "button.editor": {
       "sourceHash": "7ac97673b8d994eb",
@@ -173,7 +173,7 @@
     },
     "button.editor.tooltip": {
       "sourceHash": "324ae828f23d147c",
-      "text": "Ouvrir l'éditeur de procédure (Alt+E)"
+      "text": "Ouvre l'éditeur de procédures (Alt+E)"
     },
     "area.drawing": {
       "sourceHash": "4ebaa7fd292dc283",
@@ -185,7 +185,7 @@
     },
     "area.splitter": {
       "sourceHash": "a556fbafefa5117e",
-      "text": "Glisser pour partager la fenêtre entre le dessin et l'historique"
+      "text": "Glisse pour partager la fenêtre entre le dessin et l'historique"
     },
     "command.label": {
       "sourceHash": "b33cacbe3de014fd",
@@ -214,6 +214,86 @@
     "editor.title": {
       "sourceHash": "0b9a144acd041369",
       "text": "Éditeur de procédures"
+    },
+    "editor.save": {
+      "sourceHash": "b2b7873cd7405ea1",
+      "text": "Enregistrer et fermer"
+    },
+    "editor.discard": {
+      "sourceHash": "549801e5c82c752b",
+      "text": "Abandonner et fermer"
+    },
+    "preferences.title": {
+      "sourceHash": "4b2fb287c6f3790b",
+      "text": "Préférences"
+    },
+    "preferences.general": {
+      "sourceHash": "1acdee2640ade578",
+      "text": "Général"
+    },
+    "preferences.language": {
+      "sourceHash": "bf7bc4f5fe6337d6",
+      "text": "Langue"
+    },
+    "preferences.theme": {
+      "sourceHash": "9e95831d82433369",
+      "text": "Thème"
+    },
+    "theme.light": {
+      "sourceHash": "8952673041e61f0e",
+      "text": "Clair"
+    },
+    "theme.dark": {
+      "sourceHash": "6d943a4881ef3ba6",
+      "text": "Sombre"
+    },
+    "theme.highContrast": {
+      "sourceHash": "d679ff9e04f681bb",
+      "text": "Contraste élevé"
+    },
+    "theme.system": {
+      "sourceHash": "0f03b689513c68d9",
+      "text": "Identique à Windows"
+    },
+    "dialog.ok": {
+      "sourceHash": "fbf84dadbb74503e",
+      "text": "OK"
+    },
+    "dialog.close": {
+      "sourceHash": "fbff47fe1e60c961",
+      "text": "Fermer"
+    },
+    "about.version": {
+      "sourceHash": "5bdd70baa392f5e4",
+      "text": "Version {version}"
+    },
+    "about.attribution": {
+      "sourceHash": "f767c142a2a6e485",
+      "text": "XLogo-Next s'inspire de XLogo créé par Loïc Le Coq et l'utilise comme cible de compatibilité. XLogo-Next est une réimplémentation indépendante qui ne contient aucun code de XLogo."
+    },
+    "licence.heading": {
+      "sourceHash": "da1df07551259363",
+      "text": "Apache License, Version 2.0"
+    },
+    "licence.body": {
+      "sourceHash": "3c36103d1418d810",
+      "text": "XLogo-Next est sous licence Apache License, Version 2.0. Le texte complet se trouve dans LICENSE.txt dans le dossier d'installation."
+    },
+    "diagnostics.heading": {
+      "sourceHash": "2e9a49762972477f",
+      "text": "Diagnostics de XLogo-Next"
+    },
+    "diagnostics.savedTo": {
+      "sourceHash": "288993bea973f973",
+      "text": "Enregistré dans :"
+    },
+    "diagnostics.copy": {
+      "sourceHash": "ea0670650f8a043d",
+      "text": "Copier"
+    },
+    "diagnostics.openFolder": {
+      "sourceHash": "6144a760023359ac",
+      "text": "Ouvrir le dossier"
     }
   }
 }

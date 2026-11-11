@@ -215,6 +215,86 @@
     "editor.title": {
       "sourceHash": "0b9a144acd041369",
       "text": "Editor de procediments"
+    },
+    "editor.save": {
+      "sourceHash": "b2b7873cd7405ea1",
+      "text": "Desa i tanca"
+    },
+    "editor.discard": {
+      "sourceHash": "549801e5c82c752b",
+      "text": "Ignora i tanca"
+    },
+    "preferences.title": {
+      "sourceHash": "4b2fb287c6f3790b",
+      "text": "Preferències"
+    },
+    "preferences.general": {
+      "sourceHash": "1acdee2640ade578",
+      "text": "General"
+    },
+    "preferences.language": {
+      "sourceHash": "bf7bc4f5fe6337d6",
+      "text": "Llengua"
+    },
+    "preferences.theme": {
+      "sourceHash": "9e95831d82433369",
+      "text": "Tema"
+    },
+    "theme.light": {
+      "sourceHash": "8952673041e61f0e",
+      "text": "Clar"
+    },
+    "theme.dark": {
+      "sourceHash": "6d943a4881ef3ba6",
+      "text": "Fosc"
+    },
+    "theme.highContrast": {
+      "sourceHash": "d679ff9e04f681bb",
+      "text": "Alt contrast"
+    },
+    "theme.system": {
+      "sourceHash": "0f03b689513c68d9",
+      "text": "Igual que Windows"
+    },
+    "dialog.ok": {
+      "sourceHash": "fbf84dadbb74503e",
+      "text": "D'acord"
+    },
+    "dialog.close": {
+      "sourceHash": "fbff47fe1e60c961",
+      "text": "Tanca"
+    },
+    "about.version": {
+      "sourceHash": "5bdd70baa392f5e4",
+      "text": "Versió {version}"
+    },
+    "about.attribution": {
+      "sourceHash": "f767c142a2a6e485",
+      "text": "XLogo-Next s'inspira en XLogo de Loïc Le Coq i l'utilitza com a referència de compatibilitat. XLogo-Next és una reimplementació independent i no conté gens de codi de XLogo."
+    },
+    "licence.heading": {
+      "sourceHash": "da1df07551259363",
+      "text": "Apache License, Version 2.0"
+    },
+    "licence.body": {
+      "sourceHash": "3c36103d1418d810",
+      "text": "XLogo-Next té la llicència Apache License, Version 2.0. El text complet es troba a LICENSE.txt a la carpeta d'instal·lació."
+    },
+    "diagnostics.heading": {
+      "sourceHash": "2e9a49762972477f",
+      "text": "Diagnòstic de XLogo-Next"
+    },
+    "diagnostics.savedTo": {
+      "sourceHash": "288993bea973f973",
+      "text": "Desat a:"
+    },
+    "diagnostics.copy": {
+      "sourceHash": "ea0670650f8a043d",
+      "text": "Copia"
+    },
+    "diagnostics.openFolder": {
+      "sourceHash": "6144a760023359ac",
+      "text": "Obrir carpeta"
     }
   }
 }
