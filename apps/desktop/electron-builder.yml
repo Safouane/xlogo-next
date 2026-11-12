@@ -30,6 +30,12 @@ extraFiles:
     to: NOTICE.txt
   - from: dist/THIRD-PARTY-NOTICES.txt
     to: THIRD-PARTY-NOTICES.txt
+# .lgo files open in XLogo-Next (section 9.2).
+fileAssociations:
+  - ext: lgo
+    name: Logo program
+    description: Logo program
+    role: Editor
 win:
   target:
     - target: nsis

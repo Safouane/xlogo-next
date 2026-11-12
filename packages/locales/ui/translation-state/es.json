@@ -475,6 +475,166 @@
     "search.replaceAll": {
       "sourceHash": "1a382e5d2dc63aab",
       "text": "reemplazar todo"
+    },
+    "quit.title": {
+      "sourceHash": "0d9f0464d68ec7e2",
+      "text": "Salir de XLogo-Next"
+    },
+    "quit.message": {
+      "sourceHash": "6cd1256a7a5c0152",
+      "text": "¿Quieres salir de XLogo-Next? Todo lo que no hayas guardado se perderá."
+    },
+    "quit.button": {
+      "sourceHash": "7937689102f907be",
+      "text": "Salir"
+    },
+    "file.filter.lgo": {
+      "sourceHash": "047af1d0324235e2",
+      "text": "Programas Logo"
+    },
+    "file.filter.png": {
+      "sourceHash": "144b84752fc0f2a6",
+      "text": "Imagen PNG"
+    },
+    "file.filter.jpeg": {
+      "sourceHash": "2bb6c422dd7335bb",
+      "text": "Imagen JPEG"
+    },
+    "file.filter.rtf": {
+      "sourceHash": "bab4277a00f9e045",
+      "text": "Texto con formato (RTF)"
+    },
+    "file.filter.html": {
+      "sourceHash": "469a80e8b8472d4c",
+      "text": "Página web (HTML)"
+    },
+    "file.filter.text": {
+      "sourceHash": "1d73975758f70998",
+      "text": "Texto sin formato"
+    },
+    "file.open.title": {
+      "sourceHash": "4a682486c3e6cfed",
+      "text": "Abrir un programa Logo"
+    },
+    "file.save.title": {
+      "sourceHash": "efbba15ff9a7b9e4",
+      "text": "Guardar el programa Logo"
+    },
+    "file.untitled": {
+      "sourceHash": "1d28d9f0e2cc5e67",
+      "text": "programa"
+    },
+    "file.new.confirm": {
+      "sourceHash": "bd17161803a9c01c",
+      "text": "¿Eliminar todos los procedimientos y variables para empezar un nuevo programa?"
+    },
+    "file.new.button": {
+      "sourceHash": "36ecec2235b9400e",
+      "text": "Eliminar todo"
+    },
+    "file.loaded": {
+      "sourceHash": "b32ece52287f9599",
+      "text": "Cargado {name}."
+    },
+    "file.saved": {
+      "sourceHash": "a2ce35eabb53216a",
+      "text": "Guardado {name}."
+    },
+    "file.openError": {
+      "sourceHash": "4ae7dd9965aaf002",
+      "text": "No se pudo abrir {location}: {detail}"
+    },
+    "file.saveError": {
+      "sourceHash": "5abfbf68b49ad8aa",
+      "text": "No se pudo guardar {name}."
+    },
+    "capture.save.title": {
+      "sourceHash": "0fb791b71d7f84ab",
+      "text": "Guardar una imagen del dibujo"
+    },
+    "capture.copied": {
+      "sourceHash": "c2c7e6a5020eef0c",
+      "text": "La imagen está en el portapapeles."
+    },
+    "capture.selection": {
+      "sourceHash": "d07993b15a46c359",
+      "text": "Arrastra sobre el dibujo para elegir la parte que quieres capturar; haz clic para seleccionarlo todo de nuevo."
+    },
+    "history.save.title": {
+      "sourceHash": "43477005ac4ecaba",
+      "text": "Guardar el historial"
+    },
+    "startup.intro": {
+      "sourceHash": "dd596d70c9e0eaac",
+      "text": "Estos programas se cargan cada vez que se inicia XLogo-Next. Sus procedimientos funcionan como instrucciones integradas y no se pueden cambiar ni borrar."
+    },
+    "startup.add": {
+      "sourceHash": "8f48256eef36d31d",
+      "text": "Añadir…"
+    },
+    "startup.remove": {
+      "sourceHash": "31252ec344594666",
+      "text": "Quitar"
+    },
+    "startup.empty": {
+      "sourceHash": "ec4ec3609bee5ddc",
+      "text": "No hay archivos de inicio."
+    },
+    "startup.choose.title": {
+      "sourceHash": "6660758da10d6b15",
+      "text": "Elegir archivos de inicio"
+    },
+    "eraser.intro": {
+      "sourceHash": "c07ad31e1544f1c7",
+      "text": "Marca los procedimientos que quieras borrar, o muévelos para cambiar el orden en el que aparecen en el editor."
+    },
+    "eraser.delete": {
+      "sourceHash": "c047becb6b8255f2",
+      "text": "Borrar marcados"
+    },
+    "eraser.up": {
+      "sourceHash": "5acad95b6e9a7ef7",
+      "text": "Subir"
+    },
+    "eraser.down": {
+      "sourceHash": "10a3421afc1906be",
+      "text": "Bajar"
+    },
+    "eraser.empty": {
+      "sourceHash": "421c415640b833d4",
+      "text": "No hay procedimientos."
+    },
+    "translator.from": {
+      "sourceHash": "9b34b2c1b0bf897c",
+      "text": "De"
+    },
+    "translator.to": {
+      "sourceHash": "e3dd4624ceb7d385",
+      "text": "A"
+    },
+    "translator.source": {
+      "sourceHash": "3da74970ec6e611f",
+      "text": "Programa a traducir"
+    },
+    "translator.result": {
+      "sourceHash": "829826e5c11e4557",
+      "text": "Traducción"
+    },
+    "translator.translate": {
+      "sourceHash": "397aaead6c0d35a4",
+      "text": "Traducir"
+    },
+    "translator.copy": {
+      "sourceHash": "9fee61166388ad7b",
+      "text": "Copiar la traducción"
+    },
+    "translator.note": {
+      "sourceHash": "39085a445162ef29",
+      "text": "Los nombres de las instrucciones se traducen. Los nombres de los procedimientos, las variables, las palabras y los comentarios se quedan como están."
+    },
+    "eraser.confirm": {
+      "sourceHash": "2142b931de152b13",
+      "text": "¿Borrar {count, plural, one {# procedimiento} many {# procedimientos} other {# procedimientos}}? Esta acción no se puede deshacer."
     }
   }
 }

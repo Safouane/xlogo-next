@@ -1,7 +1,24 @@
 // SPDX-License-Identifier: Apache-2.0
+import type { Rgb } from '@xlogo-next/core';
 import type { LanguageCode } from '@xlogo-next/locales';
 import type { BridgeMessage } from './file-bridge';
 import type { HistoryLine } from './history-text';
+
+/** Work the interface asks of the engine between or during runs (sections 8.1 and 9.1). */
+export type EngineRequest =
+  /** The workspace as a `.lgo` text, with the main command. */
+  | { op: 'lgoText' }
+  /** Defines a `.lgo` file's procedures and takes its main command. */
+  | { op: 'loadLgo'; text: string }
+  /** File, New: deletes all procedures and variables, and the main command. */
+  | { op: 'newWorkspace' }
+  | { op: 'colors' }
+  | { op: 'setColor'; which: 'pen' | 'screen'; rgb: Rgb }
+  /** Startup files: their procedures become read-only built-in commands. */
+  | { op: 'loadLibrary'; texts: string[] }
+  | { op: 'procedureList' }
+  | { op: 'eraseProcedures'; names: string[] }
+  | { op: 'reorderProcedures'; names: string[] };
 
 export type WorkerRequest =
   | {
@@ -25,7 +42,8 @@ export type WorkerRequest =
   /** Save and close: defines the procedures of the text, all or none, and sets the main command. */
   | { type: 'define'; id: number; text: string; mainCommand: string }
   /** The editor closed; the options of 7.2 may clear the screen and the variables. */
-  | { type: 'editorClosed'; clearScreen: boolean; clearVariables: boolean };
+  | { type: 'editorClosed'; clearScreen: boolean; clearVariables: boolean }
+  | { type: 'request'; id: number; request: EngineRequest };
 
 export type WorkerResponse =
   | {
@@ -50,6 +68,9 @@ export type WorkerResponse =
   | { type: 'edit'; names?: readonly string[] }
   | { type: 'editorText'; id: number; text: string; mainCommand: string }
   | { type: 'defined'; id: number; ok: boolean; errorKey?: string; detail?: string; procedures: string[] }
+  | { type: 'reply'; id: number; ok: boolean; value?: unknown; errorKey?: string; detail?: string; procedures: string[]; mainCommand: string }
+  /** `bye`. */
+  | { type: 'quit' }
   | BridgeMessage
   | {
       type: 'finished';

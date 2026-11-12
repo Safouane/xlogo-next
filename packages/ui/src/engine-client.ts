@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 import { DisplayTable, SharedSurface } from '@xlogo-next/graphics';
 import type { LanguageCode } from '@xlogo-next/locales';
-import type { RunResult, WorkerRequest, WorkerResponse } from './engine-protocol';
+import type { EngineRequest, RunResult, WorkerRequest, WorkerResponse } from './engine-protocol';
 import { type BridgeRequest, FileBridgeServer } from './file-bridge';
 import type { HistoryLine } from './history-text';
 import { InputState } from './input-state';
@@ -31,6 +31,8 @@ export class EngineClient {
   onSeparation: (share: number) => void = () => {};
   /** `edit` or `editall` from a program: open the editor on these procedures, or all. */
   onEdit: (names: readonly string[] | undefined) => void = () => {};
+  /** `bye`. */
+  onQuit: () => void = () => {};
   private readonly replies = new Map<number, (reply: WorkerResponse) => void>();
   /** Shows the dialog of `message` or `read`; `read` resolves with the text typed. */
   dialogs: (request: DialogRequest) => Promise<string | undefined> = () => Promise.resolve(undefined);
@@ -87,8 +89,12 @@ export class EngineClient {
           case 'edit':
             this.onEdit(message.names);
             break;
+          case 'quit':
+            this.onQuit();
+            break;
           case 'editorText':
           case 'defined':
+          case 'reply':
             this.replies.get(message.id)?.(message);
             this.replies.delete(message.id);
             break;
@@ -153,6 +159,17 @@ export class EngineClient {
         if (reply.type === 'defined') resolve(reply);
       });
       this.send({ type: 'define', id, text, mainCommand });
+    });
+  }
+
+  /** Asks the engine for work between runs. A Logo error gives `ok: false` with its key. */
+  request(request: EngineRequest): Promise<Extract<WorkerResponse, { type: 'reply' }>> {
+    const id = this.nextId++;
+    return new Promise((resolve) => {
+      this.replies.set(id, (reply) => {
+        if (reply.type === 'reply') resolve(reply);
+      });
+      this.send({ type: 'request', id, request });
     });
   }
 

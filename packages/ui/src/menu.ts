@@ -15,16 +15,16 @@ export function describeMenu(t: Translator, version: string): MenuDescription {
       {
         label: t('menu.file'),
         submenu: [
-          item('new', 'menu.file.new', { accelerator: 'CmdOrCtrl+N', ...later }),
-          item('open', 'menu.file.open', { accelerator: 'CmdOrCtrl+O', ...later }),
-          item('save', 'menu.file.save', { accelerator: 'CmdOrCtrl+S', ...later }),
-          item('saveAs', 'menu.file.saveAs', later),
+          item('new', 'menu.file.new', { accelerator: 'CmdOrCtrl+N' }),
+          item('open', 'menu.file.open', { accelerator: 'CmdOrCtrl+O' }),
+          item('save', 'menu.file.save', { accelerator: 'CmdOrCtrl+S' }),
+          item('saveAs', 'menu.file.saveAs', { accelerator: 'CmdOrCtrl+Shift+S' }),
           separator,
           {
             label: t('menu.file.capture'),
-            submenu: [item('captureSave', 'menu.file.capture.save', later), item('capturePrint', 'menu.file.capture.print', later), item('captureCopy', 'menu.file.capture.copy', later)],
+            submenu: [item('captureSave', 'menu.file.capture.save'), item('capturePrint', 'menu.file.capture.print'), item('captureCopy', 'menu.file.capture.copy')],
           },
-          { label: t('menu.file.text'), submenu: [item('textSaveAs', 'menu.file.text.saveAs', later)] },
+          { label: t('menu.file.text'), submenu: [item('textSaveAs', 'menu.file.text.saveAs')] },
           separator,
           item('quit', 'menu.file.quit'),
         ],
@@ -42,12 +42,12 @@ export function describeMenu(t: Translator, version: string): MenuDescription {
       {
         label: t('menu.tools'),
         submenu: [
-          item('penColor', 'menu.tools.penColor', later),
-          item('screenColor', 'menu.tools.screenColor', later),
+          item('penColor', 'menu.tools.penColor'),
+          item('screenColor', 'menu.tools.screenColor'),
           separator,
-          item('startupFiles', 'menu.tools.startupFiles', later),
-          item('codeTranslator', 'menu.tools.codeTranslator', later),
-          item('procedureEraser', 'menu.tools.procedureEraser', later),
+          item('startupFiles', 'menu.tools.startupFiles'),
+          item('codeTranslator', 'menu.tools.codeTranslator'),
+          item('procedureEraser', 'menu.tools.procedureEraser'),
           item('scene3d', 'menu.tools.scene3d'),
           separator,
           item('preferences', 'menu.tools.preferences'),
@@ -79,6 +79,10 @@ export function describeMenu(t: Translator, version: string): MenuDescription {
       diagnosticsSavedTo: t('diagnostics.savedTo'),
       diagnosticsCopy: t('diagnostics.copy'),
       diagnosticsOpenFolder: t('diagnostics.openFolder'),
+      quitTitle: t('quit.title'),
+      quitMessage: t('quit.message'),
+      quitButton: t('quit.button'),
+      cancel: t('dialog.cancel'),
     },
   };
 }

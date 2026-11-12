@@ -19,6 +19,7 @@ class FakeInterface implements InterfaceHost {
   usedMouse = false;
   share = 0.6;
   edits: (readonly string[] | undefined)[] = [];
+  quits = 0;
 
   clearText(): void {
     this.cleared++;
@@ -68,6 +69,9 @@ class FakeInterface implements InterfaceHost {
   }
   mouseUsed(): boolean {
     return this.usedMouse;
+  }
+  quit(): void {
+    this.quits++;
   }
   edit(names: readonly string[] | undefined): void {
     this.edits.push(names);
@@ -178,5 +182,32 @@ describe('the procedure editor (7.2)', () => {
     expect(s.vm.workspace.procedures.has('three')).toBe(false);
     s.run('two');
     expect(s.host.lines).toEqual(['2']);
+  });
+});
+
+describe('startup files, the Procedure Eraser and bye (8.1)', () => {
+  it('makes startup-file procedures read-only built-in commands', () => {
+    const { s } = withInterface();
+    expect(s.vm.defineLibrary(['﻿to star :n', 'print :n', 'end'].join('\n'))).toEqual(['star']);
+    s.run('star 5');
+    expect(s.host.lines).toEqual(['5']);
+    expect(s.errorOf(['to star', 'end'].join('\n'))).toBe('error.isPrimitive');
+    expect(() => s.vm.defineFromSource(['to star', 'end'].join('\n'))).toThrow();
+    s.run('erp "star eraseall star 6');
+    expect(s.host.lines).toEqual(['5', '6']);
+    expect(s.value('procedures')).toBe('[ ]');
+  });
+
+  it('reorders procedures for the editor', () => {
+    const { s } = withInterface();
+    s.vm.defineFromSource(['to a', 'end', 'to b', 'end', 'to c', 'end'].join('\n'));
+    s.vm.workspace.reorderProcedures(['c', 'A']);
+    expect(s.value('procedures')).toBe('[ c a b ]');
+  });
+
+  it('quits with bye', () => {
+    const { s, fake } = withInterface();
+    s.run('bye');
+    expect(fake.quits).toBe(1);
   });
 });

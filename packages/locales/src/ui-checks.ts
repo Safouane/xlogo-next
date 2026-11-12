@@ -39,11 +39,31 @@ function visibleText(message: Message): string {
   return text;
 }
 
-/** Latin letters in what a reader sees, ignoring product names, key names and units. */
+/**
+ * The most characters a reader can see: plain text, each placeholder as
+ * written, and the longest case of each plural or select. ICU syntax does
+ * not count against a length limit.
+ */
+function visibleLength(parts: readonly MessagePart[]): number {
+  let length = 0;
+  for (const part of parts) {
+    if (typeof part === 'string') length += [...part].length;
+    else if (part.kind === 'argument') length += part.name.length + 2;
+    else if (part.kind === 'pound') length += 3;
+    else length += Math.max(...Object.values(part.cases).map(visibleLength));
+  }
+  return length;
+}
+
+/**
+ * Latin letters in what a reader sees, ignoring product names, key names,
+ * units, and file-format names in capitals such as PNG or HTML.
+ */
 function latinWords(message: Message): string[] {
   const cleaned = visibleText(message)
     .replace(COMMAND_PLACEHOLDER, '')
-    .replace(/Apache License, Version 2\.0|XLogo-Next|XLogo|Loïc Le Coq|LICENSE\.txt|Apache|Windows|Logo|STOP|Alt\+[A-Z]|\bOK\b|\bms\b|\b(?:Enter|Shift|Ctrl|Alt|Esc|Tab)\b/g, '');
+    .replace(/Apache License, Version 2\.0|XLogo-Next|XLogo|Loïc Le Coq|LICENSE\.txt|Apache|Windows|Logo|STOP|Alt\+[A-Z]|\bOK\b|\bms\b|\b(?:Enter|Shift|Ctrl|Alt|Esc|Tab)\b/g, '')
+    .replace(/\b[A-Z]{2,5}\b/g, '');
   return cleaned.match(/[A-Za-z]{3,}/g) ?? [];
 }
 
@@ -77,7 +97,8 @@ export function checkTranslation(language: LanguageCode, strings: Readonly<Recor
     // A menu entry ending in "…" opens a dialog; the translation must say so too.
     if (englishText.endsWith('…') && !/(…|\.\.\.)$/.test(text.trim())) problems.push({ key, problem: 'lost the closing "…"' });
     const max = keyContext(key as UiKey).max;
-    if (max !== undefined && [...text].length > max) problems.push({ key, problem: `${[...text].length} characters, limit ${max}` });
+    const length = visibleLength(message);
+    if (max !== undefined && length > max) problems.push({ key, problem: `${length} characters, limit ${max}` });
     if ((language === 'ar' || language === 'el') && latinWords(message).length > 0) {
       problems.push({ key, problem: `English left: ${latinWords(message).join(' ')}` });
     }

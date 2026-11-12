@@ -2,6 +2,7 @@
 import { redo, undo } from '@codemirror/commands';
 import { openSearchPanel } from '@codemirror/search';
 import type { Translator, UiKey } from '@xlogo-next/locales';
+import { confirmDialog } from './dialogs';
 import { LogoEditor } from './editor';
 import { applyTexts } from './i18n';
 import { placeIcons } from './icons';
@@ -186,23 +187,7 @@ export class EditorPanel {
 
   private confirmDiscard(): Promise<boolean> {
     const t = this.state.t;
-    const dialog = document.createElement('dialog');
-    dialog.className = 'sheet-dialog';
-    dialog.innerHTML = `<form method="dialog"><div class="dialog-body"><p class="dialog-text"></p></div>
-      <div class="dialog-actions"><button class="button" value="keep"></button><button class="button primary" value="discard"></button></div></form>`;
-    dialog.querySelector('.dialog-text')!.textContent = t('editor.confirmDiscard');
-    const [keep, discard] = dialog.querySelectorAll('button');
-    keep!.textContent = t('editor.keepEditing');
-    discard!.textContent = t('editor.discardChanges');
-    document.body.append(dialog);
-    dialog.showModal();
-    keep!.focus();
-    return new Promise((resolve) => {
-      dialog.addEventListener('close', () => {
-        dialog.remove();
-        resolve(dialog.returnValue === 'discard');
-      });
-    });
+    return confirmDialog(t, t('editor.confirmDiscard'), t('editor.discardChanges'), t('editor.keepEditing'));
   }
 
   /** Prints the procedures and the main command through the system's print dialog. */
