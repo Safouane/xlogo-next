@@ -471,6 +471,162 @@
     "search.replaceAll": {
       "sourceHash": "1a382e5d2dc63aab",
       "text": "sostituisci tutti"
+    },
+    "quit.title": {
+      "sourceHash": "0d9f0464d68ec7e2",
+      "text": "Esci da XLogo-Next"
+    },
+    "quit.message": {
+      "sourceHash": "6cd1256a7a5c0152",
+      "text": "Vuoi uscire da XLogo-Next? Tutto ciò che non hai salvato andrà perso."
+    },
+    "quit.button": {
+      "sourceHash": "7937689102f907be",
+      "text": "Esci"
+    },
+    "file.filter.lgo": {
+      "sourceHash": "047af1d0324235e2",
+      "text": "Programmi Logo"
+    },
+    "file.filter.png": {
+      "sourceHash": "144b84752fc0f2a6",
+      "text": "Immagine PNG"
+    },
+    "file.filter.jpeg": {
+      "sourceHash": "2bb6c422dd7335bb",
+      "text": "Immagine JPEG"
+    },
+    "file.filter.rtf": {
+      "sourceHash": "bab4277a00f9e045",
+      "text": "Testo formattato (RTF)"
+    },
+    "file.filter.html": {
+      "sourceHash": "469a80e8b8472d4c",
+      "text": "Pagina web (HTML)"
+    },
+    "file.filter.text": {
+      "sourceHash": "1d73975758f70998",
+      "text": "Testo semplice"
+    },
+    "file.open.title": {
+      "sourceHash": "4a682486c3e6cfed",
+      "text": "Apri un programma Logo"
+    },
+    "file.save.title": {
+      "sourceHash": "efbba15ff9a7b9e4",
+      "text": "Salva il programma Logo"
+    },
+    "file.untitled": {
+      "sourceHash": "1d28d9f0e2cc5e67",
+      "text": "programma"
+    },
+    "file.new.confirm": {
+      "sourceHash": "bd17161803a9c01c",
+      "text": "Eliminare tutte le procedure e le variabili per iniziare un nuovo programma?"
+    },
+    "file.new.button": {
+      "sourceHash": "36ecec2235b9400e",
+      "text": "Elimina tutto"
+    },
+    "file.loaded": {
+      "sourceHash": "b32ece52287f9599",
+      "text": "Caricato {name}."
+    },
+    "file.saved": {
+      "sourceHash": "a2ce35eabb53216a",
+      "text": "Salvato {name}."
+    },
+    "file.openError": {
+      "sourceHash": "4ae7dd9965aaf002",
+      "text": "Impossibile aprire {location}: {detail}"
+    },
+    "file.saveError": {
+      "sourceHash": "5abfbf68b49ad8aa",
+      "text": "Impossibile salvare {name}."
+    },
+    "capture.save.title": {
+      "sourceHash": "0fb791b71d7f84ab",
+      "text": "Salva un'immagine del disegno"
+    },
+    "capture.copied": {
+      "sourceHash": "c2c7e6a5020eef0c",
+      "text": "L'immagine è negli appunti."
+    },
+    "capture.selection": {
+      "sourceHash": "d07993b15a46c359",
+      "text": "Trascina sull'area di disegno per scegliere la parte da catturare; fai clic per sceglierla tutta."
+    },
+    "history.save.title": {
+      "sourceHash": "43477005ac4ecaba",
+      "text": "Salva la cronologia"
+    },
+    "startup.intro": {
+      "sourceHash": "dd596d70c9e0eaac",
+      "text": "Questi programmi vengono caricati all'avvio di XLogo-Next. Le loro procedure funzionano come comandi integrati e non possono essere modificate o eliminate."
+    },
+    "startup.add": {
+      "sourceHash": "8f48256eef36d31d",
+      "text": "Aggiungi…"
+    },
+    "startup.remove": {
+      "sourceHash": "31252ec344594666",
+      "text": "Rimuovi"
+    },
+    "startup.empty": {
+      "sourceHash": "ec4ec3609bee5ddc",
+      "text": "Nessun file di avvio."
+    },
+    "startup.choose.title": {
+      "sourceHash": "6660758da10d6b15",
+      "text": "Scegli i file di avvio"
+    },
+    "eraser.intro": {
+      "sourceHash": "c07ad31e1544f1c7",
+      "text": "Spunta le procedure da eliminare o spostale per cambiare l'ordine in cui l'editor le mostra."
+    },
+    "eraser.delete": {
+      "sourceHash": "c047becb6b8255f2",
+      "text": "Elimina spuntate"
+    },
+    "eraser.up": {
+      "sourceHash": "5acad95b6e9a7ef7",
+      "text": "Sposta su"
+    },
+    "eraser.down": {
+      "sourceHash": "10a3421afc1906be",
+      "text": "Sposta giù"
+    },
+    "eraser.empty": {
+      "sourceHash": "421c415640b833d4",
+      "text": "Non ci sono procedure."
+    },
+    "translator.from": {
+      "sourceHash": "9b34b2c1b0bf897c",
+      "text": "Da"
+    },
+    "translator.to": {
+      "sourceHash": "e3dd4624ceb7d385",
+      "text": "A"
+    },
+    "translator.source": {
+      "sourceHash": "3da74970ec6e611f",
+      "text": "Programma da tradurre"
+    },
+    "translator.result": {
+      "sourceHash": "829826e5c11e4557",
+      "text": "Traduzione"
+    },
+    "translator.translate": {
+      "sourceHash": "397aaead6c0d35a4",
+      "text": "Traduci"
+    },
+    "translator.copy": {
+      "sourceHash": "9fee61166388ad7b",
+      "text": "Copia la traduzione"
+    },
+    "translator.note": {
+      "sourceHash": "39085a445162ef29",
+      "text": "I nomi dei comandi vengono tradotti. Nomi di procedure, variabili, parole e commenti rimangono invariati."
     }
   }
 }

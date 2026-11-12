@@ -472,6 +472,162 @@
     "search.replaceAll": {
       "sourceHash": "1a382e5d2dc63aab",
       "text": "reemplaça-ho tot"
+    },
+    "quit.title": {
+      "sourceHash": "0d9f0464d68ec7e2",
+      "text": "Sortir de XLogo-Next"
+    },
+    "quit.message": {
+      "sourceHash": "6cd1256a7a5c0152",
+      "text": "Vols sortir de XLogo-Next? Tot el que no hagis desat es perdrà."
+    },
+    "quit.button": {
+      "sourceHash": "7937689102f907be",
+      "text": "Sortir"
+    },
+    "file.filter.lgo": {
+      "sourceHash": "047af1d0324235e2",
+      "text": "Programes Logo"
+    },
+    "file.filter.png": {
+      "sourceHash": "144b84752fc0f2a6",
+      "text": "Imatge PNG"
+    },
+    "file.filter.jpeg": {
+      "sourceHash": "2bb6c422dd7335bb",
+      "text": "Imatge JPEG"
+    },
+    "file.filter.rtf": {
+      "sourceHash": "bab4277a00f9e045",
+      "text": "Text amb format (RTF)"
+    },
+    "file.filter.html": {
+      "sourceHash": "469a80e8b8472d4c",
+      "text": "Pàgina web (HTML)"
+    },
+    "file.filter.text": {
+      "sourceHash": "1d73975758f70998",
+      "text": "Text pla"
+    },
+    "file.open.title": {
+      "sourceHash": "4a682486c3e6cfed",
+      "text": "Obre un programa Logo"
+    },
+    "file.save.title": {
+      "sourceHash": "efbba15ff9a7b9e4",
+      "text": "Desa el programa Logo"
+    },
+    "file.untitled": {
+      "sourceHash": "1d28d9f0e2cc5e67",
+      "text": "programa"
+    },
+    "file.new.confirm": {
+      "sourceHash": "bd17161803a9c01c",
+      "text": "Vols suprimir tots els procediments i variables per començar un programa nou?"
+    },
+    "file.new.button": {
+      "sourceHash": "36ecec2235b9400e",
+      "text": "Suprimeix-ho tot"
+    },
+    "file.loaded": {
+      "sourceHash": "b32ece52287f9599",
+      "text": "S'ha carregat {name}."
+    },
+    "file.saved": {
+      "sourceHash": "a2ce35eabb53216a",
+      "text": "S'ha desat {name}."
+    },
+    "file.openError": {
+      "sourceHash": "4ae7dd9965aaf002",
+      "text": "No s'ha pogut obrir {location}: {detail}"
+    },
+    "file.saveError": {
+      "sourceHash": "5abfbf68b49ad8aa",
+      "text": "No s'ha pogut desar {name}."
+    },
+    "capture.save.title": {
+      "sourceHash": "0fb791b71d7f84ab",
+      "text": "Desa una foto del dibuix"
+    },
+    "capture.copied": {
+      "sourceHash": "c2c7e6a5020eef0c",
+      "text": "La imatge és al porta-retalls."
+    },
+    "capture.selection": {
+      "sourceHash": "d07993b15a46c359",
+      "text": "Arrossega pel damunt del dibuix per triar quina part vols capturar; fes clic per tornar-ho a triar tot."
+    },
+    "history.save.title": {
+      "sourceHash": "43477005ac4ecaba",
+      "text": "Desa el text de l'historial"
+    },
+    "startup.intro": {
+      "sourceHash": "dd596d70c9e0eaac",
+      "text": "Aquests programes es carreguen cada vegada que s'inicia XLogo-Next. Els seus procediments funcionen com les ordres integrades i no es poden modificar ni esborrar."
+    },
+    "startup.add": {
+      "sourceHash": "8f48256eef36d31d",
+      "text": "Afegeix…"
+    },
+    "startup.remove": {
+      "sourceHash": "31252ec344594666",
+      "text": "Elimina"
+    },
+    "startup.empty": {
+      "sourceHash": "ec4ec3609bee5ddc",
+      "text": "No hi ha fitxers d'inici."
+    },
+    "startup.choose.title": {
+      "sourceHash": "6660758da10d6b15",
+      "text": "Tria els fitxers d'inici"
+    },
+    "eraser.intro": {
+      "sourceHash": "c07ad31e1544f1c7",
+      "text": "Marca els procediments que vulguis suprimir, o mou-los per canviar l'ordre en què l'editor els mostra."
+    },
+    "eraser.delete": {
+      "sourceHash": "c047becb6b8255f2",
+      "text": "Suprimeix els marcats"
+    },
+    "eraser.up": {
+      "sourceHash": "5acad95b6e9a7ef7",
+      "text": "Mou amunt"
+    },
+    "eraser.down": {
+      "sourceHash": "10a3421afc1906be",
+      "text": "Mou avall"
+    },
+    "eraser.empty": {
+      "sourceHash": "421c415640b833d4",
+      "text": "No hi ha cap procediment."
+    },
+    "translator.from": {
+      "sourceHash": "9b34b2c1b0bf897c",
+      "text": "De"
+    },
+    "translator.to": {
+      "sourceHash": "e3dd4624ceb7d385",
+      "text": "A"
+    },
+    "translator.source": {
+      "sourceHash": "3da74970ec6e611f",
+      "text": "Programa a traduir"
+    },
+    "translator.result": {
+      "sourceHash": "829826e5c11e4557",
+      "text": "Traducció"
+    },
+    "translator.translate": {
+      "sourceHash": "397aaead6c0d35a4",
+      "text": "Tradueix"
+    },
+    "translator.copy": {
+      "sourceHash": "9fee61166388ad7b",
+      "text": "Copia la traducció"
+    },
+    "translator.note": {
+      "sourceHash": "39085a445162ef29",
+      "text": "Es tradueixen els noms de les ordres. Els noms dels procediments, les variables, les paraules i els comentaris es queden com estan."
     }
   }
 }
