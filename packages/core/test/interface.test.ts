@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 import { describe, expect, it } from 'vitest';
 import type { InterfaceHost, Rgb, TextStyle } from '../src/index';
+import { STANDARD_DEFAULTS } from '../../graphics/src/index';
 import { session } from './harness';
 
 /** An interface that records what the commands ask of it. */
@@ -209,5 +210,27 @@ describe('startup files, the Procedure Eraser and bye (8.1)', () => {
     const { s, fake } = withInterface();
     s.run('bye');
     expect(fake.quits).toBe(1);
+  });
+});
+
+describe('preference defaults for resetall (4.3, 8.2)', () => {
+  it('restores the defaults the preferences set, and leaves the drawing alone until then', () => {
+    const { s } = withInterface();
+    s.host.setDefaults({ ...STANDARD_DEFAULTS, penColor: [255, 0, 0], screenColor: [0, 0, 64], turtlesMax: 4, grid: 25, axes: 50, quality: 1, penShape: 1 });
+    expect(s.value('pencolor')).toBe('[ 0 0 0 ]');
+    s.run('resetall');
+    expect(s.value('pencolor')).toBe('[ 255 0 0 ]');
+    expect(s.value('screencolor')).toBe('[ 0 0 64 ]');
+    expect(s.value('turtlesmax')).toBe('4');
+    expect(s.value('grid?')).toBe('true');
+    expect(s.value('drawingquality')).toBe('1');
+    expect(s.value('penshape')).toBe('1');
+  });
+
+  it('lifts the pen width limit with -1', () => {
+    const { s } = withInterface();
+    s.host.setDefaults({ ...STANDARD_DEFAULTS, maxPenWidth: -1 });
+    s.run('setpenwidth 500');
+    expect(s.value('penwidth')).toBe('500');
   });
 });

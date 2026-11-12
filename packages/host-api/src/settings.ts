@@ -13,6 +13,24 @@ export type SettingsLanguage = (typeof SETTINGS_LANGUAGES)[number];
 export const THEMES = ['light', 'dark', 'highContrast', 'system'] as const;
 export type Theme = (typeof THEMES)[number];
 
+export const BORDER_KINDS = ['color', 'pattern', 'image'] as const;
+export type BorderKind = (typeof BORDER_KINDS)[number];
+
+/** The four kinds of highlighted text of section 7.2. */
+export const HIGHLIGHT_KINDS = ['command', 'comment', 'bracket', 'operand'] as const;
+export type HighlightKind = (typeof HIGHLIGHT_KINDS)[number];
+
+/** A highlight colour, or '' for the theme's own, and its styles. */
+export interface HighlightStyleSetting {
+  readonly color: string;
+  readonly bold: boolean;
+  readonly italic: boolean;
+  readonly underline: boolean;
+}
+
+/** Number of border patterns (section 11). */
+export const BORDER_PATTERNS = 8;
+
 export interface Settings {
   /** Interface and command language. XLogo-Next starts in French until the user chooses (decided 2026-11-11). */
   readonly language: SettingsLanguage;
@@ -26,7 +44,50 @@ export interface Settings {
   readonly clearVariablesOnEditorClose: boolean;
   /** `.lgo` files loaded at start, whose procedures act as built-in commands (8.1). */
   readonly startupFiles: readonly string[];
+
+  // General
+  /** 0, slowest, to 10, full speed: the delay between turtle steps (4.8). */
+  readonly drawingSpeed: number;
+
+  // Turtle
+  /** Shape 0 to 6 of the turtle at start and after `resetall`. */
+  readonly turtleShape: number;
+
+  // Options: the defaults of section 4.3, as `#rrggbb` colours.
+  readonly screenColor: string;
+  readonly penColor: string;
+  readonly gridShown: boolean;
+  readonly gridSize: number;
+  readonly gridColor: string;
+  readonly axesShown: boolean;
+  readonly axisStep: number;
+  readonly axisColor: string;
+  /** What surrounds the drawing: a colour ('' for the theme's), one of the patterns, or an image file. */
+  readonly borderKind: BorderKind;
+  readonly borderColor: string;
+  readonly borderPattern: number;
+  readonly borderImage: string;
+  /** -1 for no limit. */
+  readonly maxPenWidth: number;
+  /** 0 square, 1 round. */
+  readonly penShape: number;
+  /** 0 normal, 1 high, 2 low. */
+  readonly drawingQuality: number;
+  readonly maxTurtles: number;
+  readonly drawingWidth: number;
+  readonly drawingHeight: number;
+  /** For the network commands (6.19); `-tcp_port` overrides it for one launch. */
+  readonly tcpPort: number;
+
+  // Font: the font of the history, command line and editor ('' for the default).
+  readonly codeFont: string;
+  readonly codeFontSize: number;
+
+  // Highlighter
+  readonly highlight: Readonly<Record<HighlightKind, HighlightStyleSetting>>;
 }
+
+const PLAIN: HighlightStyleSetting = { color: '', bold: false, italic: false, underline: false };
 
 export const DEFAULT_SETTINGS: Settings = {
   language: 'fr',
@@ -36,7 +97,52 @@ export const DEFAULT_SETTINGS: Settings = {
   clearScreenOnEditorClose: false,
   clearVariablesOnEditorClose: false,
   startupFiles: [],
+  drawingSpeed: 10,
+  turtleShape: 0,
+  screenColor: '#ffffff',
+  penColor: '#000000',
+  gridShown: false,
+  gridSize: 20,
+  gridColor: '#c0c0c0',
+  axesShown: false,
+  axisStep: 50,
+  axisColor: '#808080',
+  borderKind: 'color',
+  borderColor: '',
+  borderPattern: 0,
+  borderImage: '',
+  maxPenWidth: 100,
+  penShape: 0,
+  drawingQuality: 0,
+  maxTurtles: 16,
+  drawingWidth: 1000,
+  drawingHeight: 1000,
+  tcpPort: 1948,
+  codeFont: '',
+  codeFontSize: 13,
+  highlight: { command: { ...PLAIN, bold: true }, comment: { ...PLAIN, italic: true }, bracket: PLAIN, operand: PLAIN },
 };
+
+const isColor = (value: unknown): value is string => typeof value === 'string' && /^#[0-9a-f]{6}$/i.test(value);
+const isIntegerIn = (value: unknown, low: number, high: number): value is number =>
+  typeof value === 'number' && Number.isInteger(value) && value >= low && value <= high;
+
+function sanitizeHighlight(value: unknown): Settings['highlight'] | undefined {
+  if (typeof value !== 'object' || value === null) return undefined;
+  const source = value as Record<string, unknown>;
+  const result = { ...DEFAULT_SETTINGS.highlight } as Record<HighlightKind, HighlightStyleSetting>;
+  for (const kind of HIGHLIGHT_KINDS) {
+    const entry = source[kind] as Partial<Record<keyof HighlightStyleSetting, unknown>> | undefined;
+    if (!entry || typeof entry !== 'object') continue;
+    result[kind] = {
+      color: entry.color === '' || isColor(entry.color) ? (entry.color as string) : result[kind].color,
+      bold: typeof entry.bold === 'boolean' ? entry.bold : result[kind].bold,
+      italic: typeof entry.italic === 'boolean' ? entry.italic : result[kind].italic,
+      underline: typeof entry.underline === 'boolean' ? entry.underline : result[kind].underline,
+    };
+  }
+  return result;
+}
 
 const isOneOf = <T extends string>(values: readonly T[], value: unknown): value is T => typeof value === 'string' && (values as readonly string[]).includes(value);
 
@@ -54,6 +160,30 @@ export function sanitizeSettings(input: unknown): Partial<Settings> {
   if (Array.isArray(source.startupFiles) && source.startupFiles.every((file) => typeof file === 'string')) {
     result.startupFiles = (source.startupFiles as string[]).slice(0, 50);
   }
+  const integers: [keyof Settings, number, number][] = [
+    ['drawingSpeed', 0, 10],
+    ['turtleShape', 0, 6],
+    ['gridSize', 2, 1000],
+    ['axisStep', 2, 1000],
+    ['borderPattern', 0, BORDER_PATTERNS - 1],
+    ['penShape', 0, 1],
+    ['drawingQuality', 0, 2],
+    ['maxTurtles', 1, 10_000],
+    ['drawingWidth', 10, 4000],
+    ['drawingHeight', 10, 4000],
+    ['tcpPort', 1, 65_535],
+    ['codeFontSize', 8, 40],
+  ];
+  for (const [key, low, high] of integers) if (isIntegerIn(source[key], low, high)) (result as Record<string, unknown>)[key] = source[key];
+  if (source.maxPenWidth === -1 || isIntegerIn(source.maxPenWidth, 1, 1000)) result.maxPenWidth = source.maxPenWidth as number;
+  for (const key of ['screenColor', 'penColor', 'gridColor', 'axisColor'] as const) if (isColor(source[key])) result[key] = source[key];
+  if (source.borderColor === '' || isColor(source.borderColor)) result.borderColor = source.borderColor as string;
+  for (const key of ['gridShown', 'axesShown'] as const) if (typeof source[key] === 'boolean') result[key] = source[key];
+  if (isOneOf(BORDER_KINDS, source.borderKind)) result.borderKind = source.borderKind;
+  if (typeof source.borderImage === 'string' && source.borderImage.length < 1000) result.borderImage = source.borderImage;
+  if (typeof source.codeFont === 'string' && source.codeFont.length < 200) result.codeFont = source.codeFont;
+  const highlight = sanitizeHighlight(source.highlight);
+  if (highlight) result.highlight = highlight;
   return result;
 }
 
@@ -65,6 +195,16 @@ export interface StartupState {
   /** Program files and URLs from the command line (9.2), and whether `-a` asks to run the main command. */
   readonly files: readonly string[];
   readonly runMain: boolean;
+  /** No settings were saved yet: the first-run language dialog shows (7.1, decision I4). */
+  readonly firstRun: boolean;
+  /** Old XLogo's settings file exists, so the first run may offer to import it (9.4). */
+  readonly oldSettings: boolean;
+}
+
+/** What importing old XLogo's settings changed, by setting name. */
+export interface ImportReport {
+  readonly found: boolean;
+  readonly imported: readonly string[];
 }
 
 /** A program file read by the main process: a path, or a URL fetched as text (12.3). */

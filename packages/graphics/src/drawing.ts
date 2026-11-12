@@ -109,6 +109,48 @@ const BLACK: Rgb = [0, 0, 0];
 const WHITE: Rgb = [255, 255, 255];
 const DEFAULT_SIZE = 1000;
 const DEFAULT_TURTLES_MAX = 16;
+
+/**
+ * What `resetall` restores (section 4.3), which Preferences can change
+ * (8.2): a new start and `resetall` apply them; changing them leaves the
+ * current drawing alone.
+ */
+export interface DrawingDefaults {
+  readonly penColor: Rgb;
+  readonly screenColor: Rgb;
+  /** 0 square, 1 round. */
+  readonly penShape: number;
+  /** 0 normal, 1 high, 2 low. */
+  readonly quality: number;
+  readonly turtlesMax: number;
+  readonly turtleShape: number;
+  readonly width: number;
+  readonly height: number;
+  /** Cell size of the grid shown at start, or undefined for none. */
+  readonly grid: number | undefined;
+  readonly gridColor: Rgb;
+  /** Step of the axes shown at start, or undefined for none. */
+  readonly axes: number | undefined;
+  readonly axisColor: Rgb;
+  /** The largest pen width; -1 for no limit. */
+  readonly maxPenWidth: number;
+}
+
+export const STANDARD_DEFAULTS: DrawingDefaults = {
+  penColor: BLACK,
+  screenColor: WHITE,
+  penShape: 0,
+  quality: 0,
+  turtlesMax: DEFAULT_TURTLES_MAX,
+  turtleShape: 0,
+  width: DEFAULT_SIZE,
+  height: DEFAULT_SIZE,
+  grid: undefined,
+  gridColor: [192, 192, 192],
+  axes: undefined,
+  axisColor: [128, 128, 128],
+  maxPenWidth: 100,
+};
 const DEFAULT_FONT_SIZE = 12;
 const MAX_WRAP_PIECES = 10_000;
 
@@ -141,7 +183,8 @@ export class Drawing {
   private readonly text: TextRenderer;
   private fonts: readonly string[];
   private defaultFont: string;
-  private readonly maxPenWidth: number;
+  private maxPenWidth: number;
+  private defaults: DrawingDefaults = STANDARD_DEFAULTS;
   private readonly maxDevicePixels: number;
   private readonly viewport: Viewport | undefined;
   private loadFonts: DrawingOptions['loadFonts'];
@@ -545,25 +588,37 @@ export class Drawing {
     this.clearPixels();
   }
 
-  /** Restores the defaults of section 4.3 and clears the drawing. */
+  /** The preferences' defaults (8.2), used from the next `resetall` or start. */
+  setDefaults(defaults: DrawingDefaults): void {
+    this.defaults = defaults;
+    this.maxPenWidth = defaults.maxPenWidth < 0 ? Number.POSITIVE_INFINITY : defaults.maxPenWidth;
+  }
+
+  /** Restores the defaults of section 4.3, as the preferences set them, and clears the drawing. */
   resetAll(): void {
+    const defaults = this.defaults;
     this.turtles.clear();
     this.turtle = new Turtle(0, true);
+    this.turtle.color = defaults.penColor;
+    this.turtle.round = defaults.penShape === 1;
+    this.turtle.shape = defaults.turtleShape;
     this.turtles.set(0, this.turtle);
-    this.turtlesMaximum = DEFAULT_TURTLES_MAX;
-    this.screen = WHITE;
-    this.quality = 0;
+    this.turtlesMaximum = defaults.turtlesMax;
+    this.screen = defaults.screenColor;
+    this.quality = defaults.quality;
     this.area = 'window';
     this.animation = false;
     this.fontSizeValue = DEFAULT_FONT_SIZE;
     this.fontIndex = Math.max(0, this.fonts.indexOf(this.defaultFont));
     this.justify = [0, 0];
-    this.grid = undefined;
-    this.xAxis = undefined;
-    this.yAxis = undefined;
+    this.grid = defaults.grid === undefined ? undefined : [defaults.grid, defaults.grid];
+    this.gridColorValue = defaults.gridColor;
+    this.xAxis = defaults.axes;
+    this.yAxis = defaults.axes;
+    this.axisColorValue = defaults.axisColor;
     this.polygon = undefined;
     this.penChanged();
-    if (this.logicalWidth !== DEFAULT_SIZE || this.logicalHeight !== DEFAULT_SIZE) this.setScreenSize(DEFAULT_SIZE, DEFAULT_SIZE);
+    if (this.logicalWidth !== defaults.width || this.logicalHeight !== defaults.height) this.setScreenSize(defaults.width, defaults.height);
     else this.clearPixels();
   }
 

@@ -633,6 +633,255 @@
     "eraser.confirm": {
       "sourceHash": "2142b931de152b13",
       "text": "Möchtest du {count, plural, one {# Prozedur} other {# Prozeduren}} löschen? Das kann nicht rückgängig gemacht werden."
+    },
+    "preferences.speed": {
+      "sourceHash": "1b514c95a2f34820",
+      "text": "Zeichengeschwindigkeit"
+    },
+    "preferences.speed.slow": {
+      "sourceHash": "75bac4da3d6f6b0e",
+      "text": "Langsam"
+    },
+    "preferences.turtle": {
+      "sourceHash": "f8cd29af1c58a4b2",
+      "text": "Schildkröte"
+    },
+    "preferences.turtle.shape": {
+      "sourceHash": "541e387bf9428e05",
+      "text": "Schildkrötenform"
+    },
+    "preferences.options": {
+      "sourceHash": "9cff9082661f54db",
+      "text": "Optionen"
+    },
+    "preferences.font": {
+      "sourceHash": "ee703f6653ef5f98",
+      "text": "Schriftart"
+    },
+    "preferences.highlighter": {
+      "sourceHash": "01a8013a836ce638",
+      "text": "Hervorhebung"
+    },
+    "preferences.defaultsNote": {
+      "sourceHash": "b7480cf84242664c",
+      "text": "Diese Einstellungen gelten beim nächsten Start oder wenn ein Programm {{prim:drawing.resetall}} ausführt."
+    },
+    "options.screenColor": {
+      "sourceHash": "f0bac35b3de7f17d",
+      "text": "Hintergrundfarbe",
+      "meaningCheck": "The translation 'Hintergrundfarbe' means 'Background colour', which changes the meaning from 'Screen colour'."
+    },
+    "options.penColor": {
+      "sourceHash": "31757f4f4d7bdab7",
+      "text": "Stiftfarbe"
+    },
+    "options.grid": {
+      "sourceHash": "dffe593b2c8a4f57",
+      "text": "Gitter anzeigen"
+    },
+    "options.gridSize": {
+      "sourceHash": "d52b176e533bfb5f",
+      "text": "Gittergröße"
+    },
+    "options.gridColor": {
+      "sourceHash": "a7d02e1646b56f81",
+      "text": "Gitterfarbe"
+    },
+    "options.axes": {
+      "sourceHash": "a4a10f598e7196a9",
+      "text": "Achsen anzeigen"
+    },
+    "options.axisStep": {
+      "sourceHash": "439c6df709b22f70",
+      "text": "Achsenabstand"
+    },
+    "options.axisColor": {
+      "sourceHash": "de91be5f26217373",
+      "text": "Achsenfarbe"
+    },
+    "options.border": {
+      "sourceHash": "48960c651a47a82b",
+      "text": "Um die Zeichnung herum"
+    },
+    "options.border.color": {
+      "sourceHash": "11d85e6509278144",
+      "text": "Farbe"
+    },
+    "options.border.themeColor": {
+      "sourceHash": "a1187e92d8ab9151",
+      "text": "Themenfarbe"
+    },
+    "options.border.pattern": {
+      "sourceHash": "7f1e87c78b37347e",
+      "text": "Muster"
+    },
+    "options.border.image": {
+      "sourceHash": "a8a08602f2bb2a2c",
+      "text": "Bild"
+    },
+    "options.border.choose": {
+      "sourceHash": "29dd3d64701e14f3",
+      "text": "Bild auswählen…"
+    },
+    "options.border.chooseTitle": {
+      "sourceHash": "6c36919cbbb258cc",
+      "text": "Bild für den Rahmen der Zeichnung auswählen"
+    },
+    "file.filter.images": {
+      "sourceHash": "65410779143eafc7",
+      "text": "Bilder"
+    },
+    "options.maxPenWidth": {
+      "sourceHash": "ee61a194cf30c33e",
+      "text": "Maximale Stiftbreite"
+    },
+    "options.noLimit": {
+      "sourceHash": "18fe19771a5ad527",
+      "text": "Kein Limit"
+    },
+    "options.penShape": {
+      "sourceHash": "8feecc6ae0c1b9c5",
+      "text": "Stiftform"
+    },
+    "options.penShape.square": {
+      "sourceHash": "884c8ee59fa459bd",
+      "text": "Quadrat"
+    },
+    "options.penShape.round": {
+      "sourceHash": "9b796db6038f2773",
+      "text": "Rund"
+    },
+    "options.quality": {
+      "sourceHash": "de04e3c03d604965",
+      "text": "Zeichenqualität"
+    },
+    "options.quality.normal": {
+      "sourceHash": "317b11fa6d83c2a3",
+      "text": "Normal"
+    },
+    "options.quality.high": {
+      "sourceHash": "f79f9f3583274f7a",
+      "text": "Hoch"
+    },
+    "options.quality.low": {
+      "sourceHash": "e0322460b0e4c95d",
+      "text": "Niedrig"
+    },
+    "options.maxTurtles": {
+      "sourceHash": "45fa9e00ffbab633",
+      "text": "Maximale Anzahl Schildkröten"
+    },
+    "options.drawingSize": {
+      "sourceHash": "45a2db25b9b7accd",
+      "text": "Zeichenflächengröße"
+    },
+    "options.width": {
+      "sourceHash": "6e62852e7e30ba83",
+      "text": "Breite"
+    },
+    "options.height": {
+      "sourceHash": "43211b02667638b7",
+      "text": "Höhe"
+    },
+    "options.clearScreen": {
+      "sourceHash": "1433f0fa8e733db6",
+      "text": "Bildschirm beim Schließen des Editors löschen"
+    },
+    "options.clearVariables": {
+      "sourceHash": "b5a58ec3a944894a",
+      "text": "Variablen beim Schließen des Editors löschen"
+    },
+    "options.tcpPort": {
+      "sourceHash": "c03d2c7b504bcc8f",
+      "text": "TCP-Port"
+    },
+    "font.intro": {
+      "sourceHash": "c3cbd42d825af69b",
+      "text": "Die Schriftart für Verlauf, Befehlszeile und Editor. Die Nummern entsprechen denen, die {{prim:drawing.setfontname}} verwendet."
+    },
+    "font.name": {
+      "sourceHash": "974e6bdd31a8f966",
+      "text": "Schriftart"
+    },
+    "font.default": {
+      "sourceHash": "bbf43b7d69ff8b3e",
+      "text": "Standard"
+    },
+    "font.size": {
+      "sourceHash": "c7832490ab73ea69",
+      "text": "Größe"
+    },
+    "highlight.enabled": {
+      "sourceHash": "55e0c28fdb4d1d41",
+      "text": "Programmtext farbig hervorheben"
+    },
+    "highlight.command": {
+      "sourceHash": "4b7a612ced03442c",
+      "text": "Befehle"
+    },
+    "highlight.comment": {
+      "sourceHash": "372c0cbe4d07486f",
+      "text": "Kommentare"
+    },
+    "highlight.bracket": {
+      "sourceHash": "18be3bba63f760cc",
+      "text": "Klammern und Operatoren"
+    },
+    "highlight.operand": {
+      "sourceHash": "90179c2f91309cba",
+      "text": "Zahlen, Wörter und Variablen"
+    },
+    "highlight.color": {
+      "sourceHash": "58e98608447a54b6",
+      "text": "Farbe"
+    },
+    "highlight.themeColor": {
+      "sourceHash": "488fafe4c3170847",
+      "text": "Design"
+    },
+    "highlight.bold": {
+      "sourceHash": "be9a970ddccd40a9",
+      "text": "Fett"
+    },
+    "highlight.italic": {
+      "sourceHash": "8ebe172ce392198a",
+      "text": "Kursiv"
+    },
+    "highlight.underline": {
+      "sourceHash": "2db2b1141b9a548c",
+      "text": "Unterstrichen"
+    },
+    "highlight.reset": {
+      "sourceHash": "173d66dc2cfd2cac",
+      "text": "Standardfarben wiederherstellen"
+    },
+    "firstRun.title": {
+      "sourceHash": "7bbc68efd0200038",
+      "text": "Willkommen bei XLogo-Next"
+    },
+    "firstRun.chooseLanguage": {
+      "sourceHash": "c3757fb98c7e483a",
+      "text": "Wähle deine Sprache. Du kannst sie später in den Einstellungen ändern."
+    },
+    "firstRun.continue": {
+      "sourceHash": "4d4bd5096f63ee3d",
+      "text": "Weiter"
+    },
+    "firstRun.importQuestion": {
+      "sourceHash": "c66cc6818a9ff427",
+      "text": "Einstellungen des alten XLogo gefunden. Möchtest du sie importieren?"
+    },
+    "firstRun.import": {
+      "sourceHash": "84384d3912097699",
+      "text": "Importieren"
+    },
+    "firstRun.notNow": {
+      "sourceHash": "1463000f71c6f399",
+      "text": "Nicht jetzt"
+    },
+    "preferences.speed.fast": {
+      "sourceHash": "f5904263444a353a",
+      "text": "Volle Geschwindigkeit"
     }
   }
 }

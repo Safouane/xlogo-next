@@ -1,5 +1,6 @@
 {
   "button.stop": "STOP",
   "camera.leave": "Quitte le mode animation",
-  "editor.mainCommand.hint": "Une ligne de Logo, lancée par Exécuter"
+  "editor.mainCommand.hint": "Une ligne de Logo, lancée par Exécuter",
+  "preferences.highlighter": "Coloration"
 }
