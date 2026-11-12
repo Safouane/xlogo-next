@@ -588,5 +588,251 @@
   },
   "translator.note": {
     "note": "Explanation in the Code Translator dialog."
+  },
+  "preferences.speed": {
+    "note": "Setting: how fast the turtle draws.",
+    "max": 30
+  },
+  "preferences.speed.slow": {
+    "note": "Left end of the drawing speed slider.",
+    "max": 20
+  },
+  "preferences.speed.fast": {
+    "note": "Right end of the drawing speed slider.",
+    "max": 24
+  },
+  "preferences.turtle": {
+    "note": "Tab of the settings dialog. Use the glossary term.",
+    "max": 20
+  },
+  "preferences.turtle.shape": {
+    "note": "Setting: what the turtle looks like.",
+    "max": 30
+  },
+  "preferences.options": {
+    "note": "Tab of the settings dialog.",
+    "max": 20
+  },
+  "preferences.font": {
+    "note": "Tab of the settings dialog: the typeface of the text.",
+    "max": 20
+  },
+  "preferences.highlighter": {
+    "note": "Tab of the settings dialog: the colours of program text.",
+    "max": 20
+  },
+  "preferences.defaultsNote": {
+    "note": "Note under the drawing settings. Keep {{prim:drawing.resetall}} exactly: it becomes the command's name."
+  },
+  "options.screenColor": {
+    "note": "Setting: the background colour of the drawing. Use the glossary term.",
+    "max": 30
+  },
+  "options.penColor": {
+    "note": "Setting: the colour the turtle draws with.",
+    "max": 30
+  },
+  "options.grid": {
+    "note": "Checkbox: draw a grid over the drawing at start.",
+    "max": 30
+  },
+  "options.gridSize": {
+    "note": "Setting: the size of the grid's squares, in steps.",
+    "max": 24
+  },
+  "options.gridColor": {
+    "note": "Setting.",
+    "max": 24
+  },
+  "options.axes": {
+    "note": "Checkbox: draw the x and y axes at start.",
+    "max": 30
+  },
+  "options.axisStep": {
+    "note": "Setting: the distance between marks on the axes, in steps.",
+    "max": 24
+  },
+  "options.axisColor": {
+    "note": "Setting.",
+    "max": 24
+  },
+  "options.border": {
+    "note": "Heading of the settings for the area around the drawing.",
+    "max": 40
+  },
+  "options.border.color": {
+    "note": "Choice: a plain colour around the drawing.",
+    "max": 20
+  },
+  "options.border.themeColor": {
+    "note": "Checkbox: use the colour of the interface theme.",
+    "max": 24
+  },
+  "options.border.pattern": {
+    "note": "Choice: a repeating pattern around the drawing.",
+    "max": 20
+  },
+  "options.border.image": {
+    "note": "Choice: a picture around the drawing.",
+    "max": 20
+  },
+  "options.border.choose": {
+    "note": "Button that opens a dialog to choose a picture file.",
+    "max": 30
+  },
+  "options.border.chooseTitle": {
+    "note": "Title of that dialog.",
+    "max": 60
+  },
+  "file.filter.images": {
+    "note": "File type in the dialog: picture files.",
+    "max": 24
+  },
+  "options.maxPenWidth": {
+    "note": "Setting: the widest the pen can be.",
+    "max": 30
+  },
+  "options.noLimit": {
+    "note": "Checkbox: no maximum pen width.",
+    "max": 20
+  },
+  "options.penShape": {
+    "note": "Setting: the shape of the pen's tip.",
+    "max": 24
+  },
+  "options.penShape.square": {
+    "note": "Pen shape choice.",
+    "max": 16
+  },
+  "options.penShape.round": {
+    "note": "Pen shape choice.",
+    "max": 16
+  },
+  "options.quality": {
+    "note": "Setting: how smooth lines are.",
+    "max": 30
+  },
+  "options.quality.normal": {
+    "note": "Drawing quality choice.",
+    "max": 16
+  },
+  "options.quality.high": {
+    "note": "Drawing quality choice: smoother edges.",
+    "max": 16
+  },
+  "options.quality.low": {
+    "note": "Drawing quality choice.",
+    "max": 16
+  },
+  "options.maxTurtles": {
+    "note": "Setting: how many turtles a program may use. Use the glossary term for turtle.",
+    "max": 30
+  },
+  "options.drawingSize": {
+    "note": "Label before the width and height of the drawing.",
+    "max": 24
+  },
+  "options.width": {
+    "note": "Width of the drawing, in steps.",
+    "max": 16
+  },
+  "options.height": {
+    "note": "Height of the drawing, in steps.",
+    "max": 16
+  },
+  "options.clearScreen": {
+    "note": "Checkbox. The editor is the procedure editor.",
+    "max": 60
+  },
+  "options.clearVariables": {
+    "note": "Checkbox. The editor is the procedure editor.",
+    "max": 60
+  },
+  "options.tcpPort": {
+    "note": "Setting: the network port for the network commands. Keep TCP.",
+    "max": 20
+  },
+  "font.intro": {
+    "note": "Explanation in the Font tab. Keep {{prim:drawing.setfontname}} exactly: it becomes the command's name."
+  },
+  "font.name": {
+    "note": "Label of the list of fonts.",
+    "max": 20
+  },
+  "font.default": {
+    "note": "First item of the font list: the font XLogo-Next uses unless another is chosen.",
+    "max": 20
+  },
+  "font.size": {
+    "note": "Font size setting.",
+    "max": 16
+  },
+  "highlight.enabled": {
+    "note": "Checkbox: turn the highlighter on or off.",
+    "max": 40
+  },
+  "highlight.command": {
+    "note": "Row of the highlighter table.",
+    "max": 24
+  },
+  "highlight.comment": {
+    "note": "Row of the highlighter table: text after #.",
+    "max": 24
+  },
+  "highlight.bracket": {
+    "note": "Row of the highlighter table: ( ) [ ] + - * /.",
+    "max": 34
+  },
+  "highlight.operand": {
+    "note": "Row of the highlighter table.",
+    "max": 40
+  },
+  "highlight.color": {
+    "note": "Column heading.",
+    "max": 16
+  },
+  "highlight.themeColor": {
+    "note": "Column heading: use the colour of the interface theme.",
+    "max": 14
+  },
+  "highlight.bold": {
+    "note": "Column heading: text style.",
+    "max": 12
+  },
+  "highlight.italic": {
+    "note": "Column heading: text style.",
+    "max": 12
+  },
+  "highlight.underline": {
+    "note": "Column heading: text style.",
+    "max": 14
+  },
+  "highlight.reset": {
+    "note": "Button.",
+    "max": 40
+  },
+  "firstRun.title": {
+    "note": "Title of the dialog shown the first time the application starts. XLogo-Next is a name.",
+    "max": 40
+  },
+  "firstRun.chooseLanguage": {
+    "note": "Text of that dialog. Preferences is the settings dialog.",
+    "max": 100
+  },
+  "firstRun.continue": {
+    "note": "Button.",
+    "max": 16
+  },
+  "firstRun.importQuestion": {
+    "note": "Question on the first start. XLogo is a name.",
+    "max": 100
+  },
+  "firstRun.import": {
+    "note": "Button.",
+    "max": 16
+  },
+  "firstRun.notNow": {
+    "note": "Button.",
+    "max": 16
   }
 }

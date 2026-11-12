@@ -26,7 +26,8 @@ export function createPreviewHost(): HostApi {
     benchmarkDone: () => {},
     benchmarkFailed: (message) => console.error(message),
     files: () => Promise.resolve({ ok: false, key: 'error.fileAccess', detail: 'browser preview' }),
-    startup: () => Promise.resolve({ settings, language: settings.language, version: 'preview', files: [], runMain: false }),
+    startup: () =>
+      Promise.resolve({ settings, language: settings.language, version: 'preview', files: [], runMain: false, firstRun: query.has('firstRun'), oldSettings: false }),
     updateSettings: (change) => {
       settings = { ...settings, ...sanitizeSettings(change) };
       for (const handler of settingsHandlers) handler(settings);
@@ -44,6 +45,9 @@ export function createPreviewHost(): HostApi {
     copyImage: () => {},
     quit: () => console.info('bye'),
     onOpenFiles: () => {},
+    importOldSettings: () => Promise.resolve({ found: false, imported: [] }),
+    chooseBorderImage: () => Promise.resolve(undefined),
+    borderImage: () => Promise.resolve(undefined),
   };
   // From the console: previewMenu('preferences').
   (window as unknown as { previewMenu: (id: string) => void }).previewMenu = (id) => menuHandlers.forEach((handler) => handler(id));

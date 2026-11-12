@@ -30,18 +30,26 @@ const logoLanguage = (commands: ReadonlySet<string>, procedures: ReadonlySet<str
     },
   });
 
+/** A token's colour and styles from CSS variables, which Preferences, Highlighter, may set. */
+const styled = (token: string, color: string, weight = '400', style = 'normal') => ({
+  color,
+  fontWeight: `var(--syntax-${token}-weight, ${weight})`,
+  fontStyle: `var(--syntax-${token}-style, ${style})`,
+  textDecoration: `var(--syntax-${token}-decoration, none)`,
+});
+
 /**
  * The colours of comments, commands, brackets and operands (7.2), from the
  * theme's tokens, so they follow Light, Dark and High contrast.
  */
 const logoColours = HighlightStyle.define([
-  { tag: tags.keyword, color: 'var(--syntax-command)', fontWeight: '600' },
+  { tag: tags.keyword, ...styled('command', 'var(--syntax-command)', '600') },
   { tag: tags.function(tags.variableName), color: 'var(--syntax-procedure)' },
-  { tag: tags.comment, color: 'var(--muted)', fontStyle: 'italic' },
-  { tag: tags.string, color: 'var(--syntax-word)' },
-  { tag: tags.variableName, color: 'var(--syntax-variable)' },
-  { tag: tags.number, color: 'var(--syntax-number)' },
-  { tag: [tags.bracket, tags.operator], color: 'var(--muted)' },
+  { tag: tags.comment, ...styled('comment', 'var(--syntax-comment, var(--muted))', '400', 'italic') },
+  { tag: tags.string, ...styled('word', 'var(--syntax-word)') },
+  { tag: tags.variableName, ...styled('variable', 'var(--syntax-variable)') },
+  { tag: tags.number, ...styled('number', 'var(--syntax-number)') },
+  { tag: [tags.bracket, tags.operator], ...styled('bracket', 'var(--syntax-bracket, var(--muted))') },
 ]);
 
 export interface EditorOptions {

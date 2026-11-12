@@ -29,6 +29,9 @@ const api: HostApi = {
   writeFile: (path, data) => ipcRenderer.invoke('file:write', path, data),
   copyImage: (png) => ipcRenderer.send('clipboard:image', png),
   quit: () => ipcRenderer.send('app:quit'),
+  importOldSettings: () => ipcRenderer.invoke('settings:importOld'),
+  chooseBorderImage: (title, filters) => ipcRenderer.invoke('border:choose', title, filters),
+  borderImage: () => ipcRenderer.invoke('border:read'),
   onOpenFiles: (handler) => {
     ipcRenderer.on('files:open', (_event, files: string[], runMain: boolean) => handler(files, runMain));
   },
