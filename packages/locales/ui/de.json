@@ -214,5 +214,19 @@
   "firstRun.continue": "Weiter",
   "firstRun.importQuestion": "Einstellungen des alten XLogo gefunden. Möchtest du sie importieren?",
   "firstRun.import": "Importieren",
-  "firstRun.notNow": "Nicht jetzt"
+  "firstRun.notNow": "Nicht jetzt",
+  "manual.title": "Handbuch",
+  "manual.search": "Handbuch durchsuchen",
+  "manual.close": "Handbuch schließen",
+  "manual.contents": "Inhalt",
+  "manual.lessons": "Lektionen",
+  "manual.guide": "XLogo-Next verwenden",
+  "manual.reference": "Befehlsreferenz",
+  "manual.englishNote": "Diese Seite wurde noch nicht übersetzt. Ihre Befehle und Beispiele sind bereits in deiner Sprache.",
+  "manual.results": "{count, plural, =0 {Keine Ergebnisse} one {# Ergebnis} other {# Ergebnisse}}",
+  "manual.noResults": "Nichts im Handbuch passt zu {query}.",
+  "manual.tryIt": "Ausprobieren",
+  "manual.tryIt.tooltip": "Dieses Beispiel in die Befehlszeile übernehmen oder im Editor öffnen, wenn es eine Prozedur ist",
+  "manual.inputs": "Eingaben:",
+  "manual.outputs": "Gibt einen Wert zurück"
 }
