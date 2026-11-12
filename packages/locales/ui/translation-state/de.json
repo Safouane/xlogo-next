@@ -627,6 +627,10 @@
     "translator.note": {
       "sourceHash": "39085a445162ef29",
       "text": "Befehlsnamen werden übersetzt. Prozedurnamen, Variablen, Wörter und Kommentare bleiben unverändert."
+    },
+    "eraser.confirm": {
+      "sourceHash": "2142b931de152b13",
+      "text": "Möchtest du {count, plural, one {# Prozedur} other {# Prozeduren}} löschen? Das kann nicht rückgängig gemacht werden."
     }
   }
 }

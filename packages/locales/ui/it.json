@@ -145,6 +145,7 @@
   "eraser.up": "Sposta su",
   "eraser.down": "Sposta giù",
   "eraser.empty": "Non ci sono procedure.",
+  "eraser.confirm": "Vuoi eliminare {count, plural, one {# procedura} many {# procedure} other {# procedure}}? Questa operazione non può essere annullata.",
   "translator.from": "Da",
   "translator.to": "A",
   "translator.source": "Programma da tradurre",

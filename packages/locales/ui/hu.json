@@ -145,6 +145,7 @@
   "eraser.up": "Mozgatás felfelé",
   "eraser.down": "Mozgatás lefelé",
   "eraser.empty": "Nincsenek eljárások.",
+  "eraser.confirm": "Törlöd a(z) {count, plural, one {# eljárást} other {# eljárást}}? Ezt nem lehet visszavonni.",
   "translator.from": "Ebből",
   "translator.to": "Ebbe",
   "translator.source": "Lefordítandó program",

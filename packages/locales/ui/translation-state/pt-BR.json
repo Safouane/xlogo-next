@@ -628,6 +628,10 @@
     "translator.note": {
       "sourceHash": "39085a445162ef29",
       "text": "Os nomes dos comandos são traduzidos. Nomes de procedimentos, variáveis, palavras e comentários permanecem inalterados."
+    },
+    "eraser.confirm": {
+      "sourceHash": "2142b931de152b13",
+      "text": "Excluir {count, plural, one {# procedimento} many {# procedimentos} other {# procedimentos}}? Esta ação não pode ser desfeita."
     }
   }
 }

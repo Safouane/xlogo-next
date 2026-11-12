@@ -627,6 +627,11 @@
     "translator.note": {
       "sourceHash": "39085a445162ef29",
       "text": "I nomi dei comandi vengono tradotti. Nomi di procedure, variabili, parole e commenti rimangono invariati."
+    },
+    "eraser.confirm": {
+      "sourceHash": "2142b931de152b13",
+      "text": "Vuoi eliminare {count, plural, one {# procedura} many {# procedure} other {# procedure}}? Questa operazione non può essere annullata.",
+      "meaningCheck": "The translation adds an unrequested 'many' plural category which does not exist in the English source."
     }
   }
 }

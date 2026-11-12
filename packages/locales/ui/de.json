@@ -145,6 +145,7 @@
   "eraser.up": "Nach oben",
   "eraser.down": "Nach unten",
   "eraser.empty": "Es sind keine Prozeduren vorhanden.",
+  "eraser.confirm": "Möchtest du {count, plural, one {# Prozedur} other {# Prozeduren}} löschen? Das kann nicht rückgängig gemacht werden.",
   "translator.from": "Von",
   "translator.to": "Nach",
   "translator.source": "Zu übersetzendes Programm",

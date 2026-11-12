@@ -629,6 +629,11 @@
     "translator.note": {
       "sourceHash": "39085a445162ef29",
       "text": "Les noms de commande sont traduits. Les noms de procédure, les variables, les mots et les commentaires restent inchangés."
+    },
+    "eraser.confirm": {
+      "sourceHash": "2142b931de152b13",
+      "text": "Supprimer {count, plural, one {# procédure} many {# procédures} other {# procédures}} ? Impossible d'annuler.",
+      "meaningCheck": "The French translation includes an unnecessary 'many' plural category which is redundant with 'other', but the literal meaning and semantics are preserved."
     }
   }
 }
