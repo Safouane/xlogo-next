@@ -47,6 +47,17 @@ export function tokenize(text: string, commands: ReadonlySet<string>, procedures
   return tokens;
 }
 
+/** The first token of a text, for an editor that colours a line piece by piece. */
+export function firstToken(text: string, commands: ReadonlySet<string>, procedures: ReadonlySet<string>): Token {
+  for (const [kind, rule] of RULES) {
+    const found = rule.exec(text);
+    if (found) return { kind, text: found[0] };
+  }
+  const name = NAME.exec(text)?.[0] ?? text[0] ?? '';
+  const lower = name.toLowerCase();
+  return { kind: commands.has(lower) ? 'command' : procedures.has(lower) ? 'procedure' : 'text', text: name };
+}
+
 /** The name being typed before the caret, for completion. */
 export function wordBefore(text: string, caret: number): { start: number; prefix: string } {
   const before = text.slice(0, caret);

@@ -173,9 +173,16 @@ export class Vm implements Resolver {
     this.frames.push(new Frame(compile(tokenize(split.program), this, 'statements'), FrameKind.Program, 0));
   }
 
-  /** Defines the procedures in a text, as the editor does. Returns their names. */
+  /**
+   * Defines the procedures in a text, as the editor does, all or none: a
+   * malformed block or a built-in name changes nothing. Text outside the
+   * blocks is ignored. Returns the names defined.
+   */
   defineFromSource(source: string): string[] {
     const split = splitDefinitions(source, this.languageInUse.words.to, this.languageInUse.words.end);
+    for (const definition of split.definitions) {
+      if (this.table.isPrimitive(definition.name)) throw new LogoError('error.isPrimitive', definition.name);
+    }
     return split.definitions.map((definition) => this.defineProcedure(definition).name);
   }
 

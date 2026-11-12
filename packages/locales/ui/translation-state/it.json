@@ -1,5 +1,5 @@
 {
-  "date": "2026-11-11",
+  "date": "2026-11-12",
   "glossary": {
     "turtle": "tartaruga",
     "procedure": "procedura",
@@ -387,6 +387,90 @@
     "error.inProcedure": {
       "sourceHash": "b9eff8768ea082e6",
       "text": "(in {procedure})"
+    },
+    "editor.undo": {
+      "sourceHash": "511b04415df556a2",
+      "text": "Annulla"
+    },
+    "editor.redo": {
+      "sourceHash": "b602adee1ff8e7e1",
+      "text": "Ripristina"
+    },
+    "editor.find": {
+      "sourceHash": "049e65b0eb4e495d",
+      "text": "Trova e sostituisci"
+    },
+    "editor.print": {
+      "sourceHash": "aafc535e36a8c9eb",
+      "text": "Stampa"
+    },
+    "editor.close": {
+      "sourceHash": "86999a4f724e4296",
+      "text": "Chiudi l'editor"
+    },
+    "editor.mainCommand": {
+      "sourceHash": "eeda36be6f2540f9",
+      "text": "comando principale"
+    },
+    "editor.mainCommand.hint": {
+      "sourceHash": "848e1bd9ef5f8887",
+      "text": "Una riga di Logo, eseguita con Avvia"
+    },
+    "editor.deletionNote": {
+      "sourceHash": "a756902b21b220a7",
+      "text": "Rimuovere il testo di una procedura qui non elimina la procedura. Per eliminarla, usa lo strumento Elimina procedure o {{prim:workspace.eraseprocedure}}."
+    },
+    "editor.confirmDiscard": {
+      "sourceHash": "eb162128b29d0c76",
+      "text": "Vuoi chiudere l'editor senza salvare le modifiche?"
+    },
+    "editor.keepEditing": {
+      "sourceHash": "1e4388415330ed7b",
+      "text": "Continua a modificare"
+    },
+    "editor.discardChanges": {
+      "sourceHash": "908d262cccd3a124",
+      "text": "Scarta le modifiche"
+    },
+    "search.find": {
+      "sourceHash": "3dda1e57c90ea9df",
+      "text": "Trova"
+    },
+    "search.replace": {
+      "sourceHash": "d2360519b3fc56ea",
+      "text": "Sostituisci"
+    },
+    "search.next": {
+      "sourceHash": "05875406e7d4775a",
+      "text": "successivo"
+    },
+    "search.previous": {
+      "sourceHash": "b620e0346494c8a2",
+      "text": "precedente"
+    },
+    "search.all": {
+      "sourceHash": "e38a2ae879697397",
+      "text": "tutti"
+    },
+    "search.matchCase": {
+      "sourceHash": "709c504c0af6c886",
+      "text": "maiuscole/minuscole"
+    },
+    "search.regexp": {
+      "sourceHash": "2b66f944feadb181",
+      "text": "regex"
+    },
+    "search.byWord": {
+      "sourceHash": "d15b267c230c91e0",
+      "text": "parola intera"
+    },
+    "search.replaceOne": {
+      "sourceHash": "aa0d8bc63aa93cb1",
+      "text": "sostituisci"
+    },
+    "search.replaceAll": {
+      "sourceHash": "1a382e5d2dc63aab",
+      "text": "sostituisci tutti"
     }
   }
 }
