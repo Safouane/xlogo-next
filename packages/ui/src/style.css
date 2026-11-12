@@ -257,9 +257,8 @@ body {
 /* Panels over the whole window: the procedure editor (decision I1). */
 .panel-cover { position: fixed; inset: 0; z-index: 5; display: flex; flex-direction: column; background: var(--panel); }
 .panel-cover[hidden] { display: none; }
-.panel-header { display: flex; align-items: center; gap: var(--space-2); min-height: 44px; padding: var(--space-1) var(--space-2) var(--space-1) var(--space-4); border-bottom: 1px solid var(--border); }
-.panel-header h2 { margin: 0 auto 0 0; font-size: var(--text-3); font-weight: 600; }
-[dir="rtl"] .panel-header h2 { margin: 0 0 0 auto; }
+.panel-header { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); min-height: 44px; padding: var(--space-1) var(--space-2) var(--space-1) var(--space-4); border-bottom: 1px solid var(--border); }
+.panel-header h2 { margin: 0; font-size: var(--text-3); font-weight: 600; }
 .panel-body { flex: 1; min-height: 0; overflow: hidden; }
 .panel-body .cm-editor { height: 100%; color: var(--ink); background: var(--panel); }
 .panel-body .cm-scroller { font-family: var(--font-code); font-size: 13.5px; }
@@ -282,8 +281,33 @@ select, .button {
   min-height: 32px; padding: 0 var(--space-3); font: inherit; color: var(--ink); background: var(--panel-2);
   border: 1px solid var(--border); border-radius: var(--radius-1);
 }
-.button { cursor: pointer; }
+.button { cursor: pointer; white-space: nowrap; }
 .button.primary { color: var(--accent-ink); background: var(--accent); border-color: var(--accent); }
 .tabs { display: flex; gap: var(--space-1); padding: 0 var(--space-4); border-bottom: 1px solid var(--border); }
 .tabs [role="tab"] { padding: var(--space-2) var(--space-3); font: inherit; color: var(--muted); background: none; border: 0; border-bottom: 2px solid transparent; }
 .tabs [role="tab"][aria-selected="true"] { color: var(--ink); border-bottom-color: var(--accent); font-weight: 600; }
+
+/* The procedure editor's tools, main command and notes (section 7.2). */
+.panel-tools { display: flex; align-items: center; gap: var(--space-1); margin-inline-end: auto; }
+.panel-header h2 { margin-inline-end: var(--space-3); }
+.editor-footer { display: grid; gap: var(--space-2); padding: var(--space-2) var(--space-4) var(--space-3); border-top: 1px solid var(--border); }
+.main-command { display: flex; align-items: center; gap: var(--space-2); font-weight: 600; }
+.main-command input {
+  flex: 1; min-height: 32px; padding: 0 var(--space-2); font: 13px var(--font-code); color: var(--ink); background: var(--panel);
+  border: 1px solid var(--border); border-radius: var(--radius-1);
+}
+.main-command input:focus { outline: 2px solid var(--focus); outline-offset: 0; }
+.editor-problem { margin: 0; padding: var(--space-2); color: var(--danger); border: 1px solid var(--danger); border-radius: var(--radius-1); }
+.editor-problem[hidden] { display: none; }
+.editor-note { margin: 0; color: var(--muted); font-size: var(--text-1); }
+.panel-body .cm-panels { color: var(--ink); background: var(--panel-2); border-color: var(--border); }
+.panel-body .cm-panels input, .panel-body .cm-panels button { font: inherit; color: var(--ink); background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius-1); }
+.panel-body .cm-searchMatch { background: color-mix(in srgb, var(--accent) 25%, transparent); }
+.panel-body .cm-selectionMatch { background: var(--hover); }
+
+/* Printing the editor shows only its text. */
+.print-sheet { display: none; }
+@media print {
+  body.printing > :not(.print-sheet) { display: none !important; }
+  body.printing .print-sheet { display: block; margin: 0; font: 11pt var(--font-code); color: #000; white-space: pre-wrap; }
+}

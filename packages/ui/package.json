@@ -12,6 +12,7 @@
   "dependencies": {
     "@codemirror/commands": "catalog:",
     "@codemirror/language": "catalog:",
+    "@codemirror/search": "catalog:",
     "@codemirror/state": "catalog:",
     "@codemirror/view": "catalog:",
     "@lezer/highlight": "catalog:",

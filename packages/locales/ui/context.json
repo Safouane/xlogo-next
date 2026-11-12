@@ -349,5 +349,88 @@
   "error.inProcedure": {
     "note": "Added after an error message. {procedure} is the name of the procedure that was running.",
     "max": 60
+  },
+  "editor.undo": {
+    "note": "Editor toolbar button tooltip.",
+    "max": 24
+  },
+  "editor.redo": {
+    "note": "Editor toolbar button tooltip.",
+    "max": 24
+  },
+  "editor.find": {
+    "note": "Editor toolbar button tooltip: search the text and replace words.",
+    "max": 34
+  },
+  "editor.print": {
+    "note": "Editor toolbar button tooltip: print the procedures.",
+    "max": 24
+  },
+  "editor.close": {
+    "note": "Tooltip of the editor's close button (an X). It asks first if there are unsaved changes.",
+    "max": 34
+  },
+  "editor.mainCommand": {
+    "note": "Label of the field holding the one line of Logo that the Play button runs. Use the glossary term.",
+    "max": 30
+  },
+  "editor.mainCommand.hint": {
+    "note": "Grey hint inside the empty main command field. Play is the toolbar button.",
+    "max": 50
+  },
+  "editor.deletionNote": {
+    "note": "Note always shown under the editor. Procedure Eraser is a tool in the Tools menu (use the glossary term). Keep {{prim:workspace.eraseprocedure}} exactly: it becomes the command's name."
+  },
+  "editor.confirmDiscard": {
+    "note": "Question when the user closes the editor with unsaved changes.",
+    "max": 80
+  },
+  "editor.keepEditing": {
+    "note": "Button in that question: go back to the editor.",
+    "max": 24
+  },
+  "editor.discardChanges": {
+    "note": "Button in that question: close and lose the changes.",
+    "max": 24
+  },
+  "search.find": {
+    "note": "Field label and placeholder in the editor's search bar.",
+    "max": 20
+  },
+  "search.replace": {
+    "note": "Field label and placeholder in the editor's search bar: the new text.",
+    "max": 20
+  },
+  "search.next": {
+    "note": "Search bar button: go to the next match. Lower case, as a small button.",
+    "max": 16
+  },
+  "search.previous": {
+    "note": "Search bar button: go to the previous match. Lower case.",
+    "max": 16
+  },
+  "search.all": {
+    "note": "Search bar button: select every match. Lower case.",
+    "max": 12
+  },
+  "search.matchCase": {
+    "note": "Search bar option: tell capital and small letters apart. Lower case.",
+    "max": 24
+  },
+  "search.regexp": {
+    "note": "Search bar option: the text is a regular expression. A technical abbreviation; keep it short. Lower case.",
+    "max": 16
+  },
+  "search.byWord": {
+    "note": "Search bar option: match whole words only. Lower case.",
+    "max": 16
+  },
+  "search.replaceOne": {
+    "note": "Search bar button: replace this match. Lower case.",
+    "max": 16
+  },
+  "search.replaceAll": {
+    "note": "Search bar button: replace every match. Lower case.",
+    "max": 20
   }
 }

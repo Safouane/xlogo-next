@@ -19,7 +19,13 @@ export type WorkerRequest =
   /** The command language changed (section 10.1); programs use it from their next run. */
   | { type: 'language'; language: LanguageCode }
   /** The user moved the splitter. */
-  | { type: 'separation'; share: number };
+  | { type: 'separation'; share: number }
+  /** The editor's text: these procedures, or all of them, and the main command (7.2). */
+  | { type: 'editorText'; id: number; names?: readonly string[] }
+  /** Save and close: defines the procedures of the text, all or none, and sets the main command. */
+  | { type: 'define'; id: number; text: string; mainCommand: string }
+  /** The editor closed; the options of 7.2 may clear the screen and the variables. */
+  | { type: 'editorClosed'; clearScreen: boolean; clearVariables: boolean };
 
 export type WorkerResponse =
   | {
@@ -40,6 +46,10 @@ export type WorkerResponse =
   | { type: 'cleartext' }
   /** `setseparation`. */
   | { type: 'separation'; share: number }
+  /** `edit` or `editall` from a program. */
+  | { type: 'edit'; names?: readonly string[] }
+  | { type: 'editorText'; id: number; text: string; mainCommand: string }
+  | { type: 'defined'; id: number; ok: boolean; errorKey?: string; detail?: string; procedures: string[] }
   | BridgeMessage
   | {
       type: 'finished';
