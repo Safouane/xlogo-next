@@ -1,0 +1,3002 @@
+{
+  "_about": "The command reference of the manual, drawn from section 6 of the XLogo-Next specification (Apache-2.0). Command names in the manual come from the captured tables of the active language; behaviour and examples are written in English and translated with the interface text. Maintained here from now on.",
+  "groups": [
+    {
+      "section": "6.1",
+      "title": "Motion",
+      "prefix": "turtle",
+      "commands": [
+        {
+          "key": "forward",
+          "names": [
+            "forward",
+            "fd"
+          ],
+          "inputs": "n",
+          "outputs": false,
+          "behaviour": "Move ahead n steps.",
+          "example": "forward 100"
+        },
+        {
+          "key": "back",
+          "names": [
+            "back",
+            "bk"
+          ],
+          "inputs": "n",
+          "outputs": false,
+          "behaviour": "Move backward n steps.",
+          "example": "back 50"
+        },
+        {
+          "key": "right",
+          "names": [
+            "right",
+            "rt"
+          ],
+          "inputs": "n",
+          "outputs": false,
+          "behaviour": "Turn clockwise n degrees.",
+          "example": "right 90"
+        },
+        {
+          "key": "left",
+          "names": [
+            "left",
+            "lt"
+          ],
+          "inputs": "n",
+          "outputs": false,
+          "behaviour": "Turn counter-clockwise n degrees.",
+          "example": "left 45"
+        },
+        {
+          "key": "circle",
+          "names": [
+            "circle"
+          ],
+          "inputs": "r",
+          "outputs": false,
+          "behaviour": "Draw a circle of radius r centred on the turtle, which stays where it is.",
+          "example": "circle 80"
+        },
+        {
+          "key": "arc",
+          "names": [
+            "arc"
+          ],
+          "inputs": "r a b",
+          "outputs": false,
+          "behaviour": "Draw the part of that circle clockwise from compass heading a to compass heading b. The headings are absolute, and the turtle neither moves nor turns.",
+          "example": "arc 80 0 90"
+        },
+        {
+          "key": "home",
+          "names": [
+            "home"
+          ],
+          "inputs": "",
+          "outputs": false,
+          "behaviour": "Go to the origin with heading 0.",
+          "example": "home"
+        },
+        {
+          "key": "setposition",
+          "names": [
+            "setposition",
+            "setpos"
+          ],
+          "inputs": "list",
+          "outputs": false,
+          "behaviour": "Go to `[x y]`, or `[x y z]` in 3D.",
+          "example": "setposition [100 50]"
+        },
+        {
+          "key": "setx",
+          "names": [
+            "setx"
+          ],
+          "inputs": "n",
+          "outputs": false,
+          "behaviour": "Change only x.",
+          "example": "setx -100"
+        },
+        {
+          "key": "sety",
+          "names": [
+            "sety"
+          ],
+          "inputs": "n",
+          "outputs": false,
+          "behaviour": "Change only y.",
+          "example": "sety 150"
+        },
+        {
+          "key": "setxy",
+          "names": [
+            "setxy"
+          ],
+          "inputs": "x y",
+          "outputs": false,
+          "behaviour": "Go to the point given as two separate inputs.",
+          "example": "setxy -60 40"
+        },
+        {
+          "key": "setheading",
+          "names": [
+            "setheading",
+            "seth"
+          ],
+          "inputs": "n",
+          "outputs": false,
+          "behaviour": "Point in compass direction n.",
+          "example": "setheading 180"
+        },
+        {
+          "key": "label",
+          "names": [
+            "label"
+          ],
+          "inputs": "any",
+          "outputs": false,
+          "behaviour": "Draw the text at the turtle along its heading, in the pen colour.",
+          "example": "label [Hello]"
+        },
+        {
+          "key": "dot",
+          "names": [
+            "dot"
+          ],
+          "inputs": "list",
+          "outputs": false,
+          "behaviour": "Mark one point at the given coordinates in the pen colour.",
+          "example": "dot [20 30]"
+        },
+        {
+          "key": "position",
+          "names": [
+            "position",
+            "pos"
+          ],
+          "inputs": "",
+          "outputs": true,
+          "behaviour": "Current coordinates as a list.",
+          "example": "print position"
+        },
+        {
+          "key": "x",
+          "names": [
+            "x"
+          ],
+          "inputs": "",
+          "outputs": true,
+          "behaviour": "Current x."
+        },
+        {
+          "key": "y",
+          "names": [
+            "y"
+          ],
+          "inputs": "",
+          "outputs": true,
+          "behaviour": "Current y."
+        },
+        {
+          "key": "z",
+          "names": [
+            "z"
+          ],
+          "inputs": "",
+          "outputs": true,
+          "behaviour": "Current z, in 3D mode only."
+        },
+        {
+          "key": "heading",
+          "names": [
+            "heading"
+          ],
+          "inputs": "",
+          "outputs": true,
+          "behaviour": "Current heading.",
+          "example": "right 30 print heading"
+        },
+        {
+          "key": "towards",
+          "names": [
+            "towards"
+          ],
+          "inputs": "list",
+          "outputs": true,
+          "behaviour": "Heading that would point at the given point.",
+          "example": "print towards [100 100]"
+        },
+        {
+          "key": "distance",
+          "names": [
+            "distance"
+          ],
+          "inputs": "list",
+          "outputs": true,
+          "behaviour": "Steps between the turtle and the given point.",
+          "example": "print distance [30 40]"
+        }
+      ]
+    },
+    {
+      "section": "6.2",
+      "title": "Pen, screen and turtle appearance",
+      "prefix": "drawing",
+      "commands": [
+        {
+          "key": "showturtle",
+          "names": [
+            "showturtle",
+            "st"
+          ],
+          "inputs": "",
+          "outputs": false,
+          "behaviour": "Show the turtle.",
+          "example": "showturtle"
+        },
+        {
+          "key": "hideturtle",
+          "names": [
+            "hideturtle",
+            "ht"
+          ],
+          "inputs": "",
+          "outputs": false,
+          "behaviour": "Hide the turtle.",
+          "example": "hideturtle"
+        },
+        {
+          "key": "visible?",
+          "names": [
+            "visible?"
+          ],
+          "inputs": "",
+          "outputs": true,
+          "behaviour": "Whether the turtle is shown."
+        },
+        {
+          "key": "clearscreen",
+          "names": [
+            "clearscreen",
+            "cs"
+          ],
+          "inputs": "",
+          "outputs": false,
+          "behaviour": "Clear the drawing and return the turtle to its starting state.",
+          "example": "clearscreen"
+        },
+        {
+          "key": "wash",
+          "names": [
+            "wash"
+          ],
+          "inputs": "",
+          "outputs": false,
+          "behaviour": "Clear the drawing and leave the turtle in place.",
+          "example": "wash"
+        },
+        {
+          "key": "resetall",
+          "names": [
+            "resetall"
+          ],
+          "inputs": "",
+          "outputs": false,
+          "behaviour": "Restore the defaults in 4.3 and clear the drawing.",
+          "example": "resetall"
+        },
+        {
+          "key": "pendown",
+          "names": [
+            "pendown",
+            "pd"
+          ],
+          "inputs": "",
+          "outputs": false,
+          "behaviour": "Lower the pen.",
+          "example": "pendown"
+        },
+        {
+          "key": "penup",
+          "names": [
+            "penup",
+            "pu"
+          ],
+          "inputs": "",
+          "outputs": false,
+          "behaviour": "Raise the pen.",
+          "example": "penup forward 50 pendown forward 50"
+        },
+        {
+          "key": "pendown?",
+          "names": [
+            "pendown?",
+            "pd?"
+          ],
+          "inputs": "",
+          "outputs": true,
+          "behaviour": "Whether the pen is down."
+        },
+        {
+          "key": "penerase",
+          "names": [
+            "penerase",
+            "pe"
+          ],
+          "inputs": "",
+          "outputs": false,
+          "behaviour": "Use erase mode.",
+          "example": "penerase back 50 penpaint"
+        },
+        {
+          "key": "penreverse",
+          "names": [
+            "penreverse",
+            "px"
+          ],
+          "inputs": "",
+          "outputs": false,
+          "behaviour": "Lower the pen in reverse mode."
+        },
+        {
+          "key": "penpaint",
+          "names": [
+            "penpaint",
+            "ppt"
+          ],
+          "inputs": "",
+          "outputs": false,
+          "behaviour": "Lower the pen in paint mode."
+        },
+        {
+          "key": "setpencolor",
+          "names": [
+            "setpencolor",
+            "setpc"
+          ],
+          "inputs": "color",
+          "outputs": false,
+          "behaviour": "Set the pen colour.",
+          "example": "setpencolor red forward 100"
+        },
+        {
+          "key": "pencolor",
+          "names": [
+            "pencolor",
+            "pc"
+          ],
+          "inputs": "",
+          "outputs": true,
+          "behaviour": "Pen colour as `[r g b]`.",
+          "example": "print pencolor"
+        },
+        {
+          "key": "setscreencolor",
+          "names": [
+            "setscreencolor",
+            "setsc"
+          ],
+          "inputs": "color",
+          "outputs": false,
+          "behaviour": "Set the background colour.",
+          "example": "setscreencolor [255 240 200]"
+        },
+        {
+          "key": "screencolor",
+          "names": [
+            "screencolor",
+            "sc"
+          ],
+          "inputs": "",
+          "outputs": true,
+          "behaviour": "Background as `[r g b]`."
+        },
+        {
+          "key": "findcolor",
+          "names": [
+            "findcolor",
+            "fc"
+          ],
+          "inputs": "list",
+          "outputs": true,
+          "behaviour": "Colour of the pixel at the given point as `[r g b]`."
+        },
+        {
+          "key": "setpenwidth",
+          "names": [
+            "setpenwidth",
+            "setpw"
+          ],
+          "inputs": "n",
+          "outputs": false,
+          "behaviour": "Set line thickness in steps; default 1. Capped by the maximum pen width preference.",
+          "example": "setpenwidth 5 forward 100"
+        },
+        {
+          "key": "penwidth",
+          "names": [
+            "penwidth",
+            "pw"
+          ],
+          "inputs": "",
+          "outputs": true,
+          "behaviour": "Current thickness."
+        },
+        {
+          "key": "setpenshape",
+          "names": [
+            "setpenshape",
+            "setps"
+          ],
+          "inputs": "0 or 1",
+          "outputs": false,
+          "behaviour": "0 is square, 1 is round.",
+          "example": "setpenshape 1"
+        },
+        {
+          "key": "penshape",
+          "names": [
+            "penshape",
+            "ps"
+          ],
+          "inputs": "",
+          "outputs": true,
+          "behaviour": "Current pen shape number."
+        },
+        {
+          "key": "setdrawingquality",
+          "names": [
+            "setdrawingquality",
+            "setdq"
+          ],
+          "inputs": "0, 1 or 2",
+          "outputs": false,
+          "behaviour": "0 normal, 1 high, 2 low. High smooths edges.",
+          "example": "setdrawingquality 1"
+        },
+        {
+          "key": "drawingquality",
+          "names": [
+            "drawingquality",
+            "dq"
+          ],
+          "inputs": "",
+          "outputs": true,
+          "behaviour": "Current quality number."
+        },
+        {
+          "key": "setshape",
+          "names": [
+            "setshape"
+          ],
+          "inputs": "0 to 6",
+          "outputs": false,
+          "behaviour": "Choose one of the 7 turtle shapes; 0 is the triangle.",
+          "example": "setshape 3"
+        },
+        {
+          "key": "shape",
+          "names": [
+            "shape"
+          ],
+          "inputs": "",
+          "outputs": true,
+          "behaviour": "Current shape number."
+        },
+        {
+          "key": "fill",
+          "names": [
+            "fill"
+          ],
+          "inputs": "",
+          "outputs": false,
+          "behaviour": "See 4.6.",
+          "example": "repeat 4 [forward 100 right 90] penup right 45 forward 20 pendown fill"
+        },
+        {
+          "key": "fillzone",
+          "names": [
+            "fillzone"
+          ],
+          "inputs": "",
+          "outputs": false,
+          "behaviour": "See 4.6."
+        },
+        {
+          "key": "fillpolygon",
+          "names": [
+            "fillpolygon"
+          ],
+          "inputs": "list",
+          "outputs": false,
+          "behaviour": "See 4.6.",
+          "example": "fillpolygon [repeat 3 [forward 100 right 120]]"
+        }
+      ]
+    },
+    {
+      "section": "6.3",
+      "title": "Drawing area",
+      "prefix": "drawing",
+      "commands": [
+        {
+          "key": "window",
+          "names": [
+            "window"
+          ],
+          "inputs": "",
+          "outputs": false,
+          "behaviour": "Window mode.",
+          "example": "window"
+        },
+        {
+          "key": "wrap",
+          "names": [
+            "wrap"
+          ],
+          "inputs": "",
+          "outputs": false,
+          "behaviour": "Wrap mode.",
+          "example": "wrap forward 800"
+        },
+        {
+          "key": "fence",
+          "names": [
+            "fence"
+          ],
+          "inputs": "",
+          "outputs": false,
+          "behaviour": "Fence mode.",
+          "example": "fence"
+        },
+        {
+          "key": "perspective",
+          "names": [
+            "perspective",
+            "3d"
+          ],
+          "inputs": "",
+          "outputs": false,
+          "behaviour": "Perspective mode."
+        },
+        {
+          "key": "setscreensize",
+          "names": [
+            "setscreensize"
+          ],
+          "inputs": "list",
+          "outputs": false,
+          "behaviour": "Set the logical drawing size `[w h]`. Clears the drawing.",
+          "example": "setscreensize [600 400]"
+        },
+        {
+          "key": "screensize",
+          "names": [
+            "screensize"
+          ],
+          "inputs": "",
+          "outputs": true,
+          "behaviour": "Logical drawing size.",
+          "example": "print screensize"
+        },
+        {
+          "key": "zonesize",
+          "names": [
+            "zonesize"
+          ],
+          "inputs": "",
+          "outputs": true,
+          "behaviour": "Four numbers: upper-left and lower-right corners of the visible part of the drawing, in drawing coordinates."
+        },
+        {
+          "key": "setzoom",
+          "names": [
+            "setzoom"
+          ],
+          "inputs": "n",
+          "outputs": false,
+          "behaviour": "Set the display scale relative to the logical size.",
+          "example": "setzoom 2"
+        },
+        {
+          "key": "zoom",
+          "names": [
+            "zoom"
+          ],
+          "inputs": "",
+          "outputs": true,
+          "behaviour": "Current scale."
+        },
+        {
+          "key": "setseparation",
+          "names": [
+            "setseparation",
+            "setsep"
+          ],
+          "inputs": "0 to 1",
+          "outputs": false,
+          "behaviour": "Share of the window given to the drawing; 1 is all drawing, 0 is all history.",
+          "example": "setseparation 0.5"
+        },
+        {
+          "key": "separation",
+          "names": [
+            "separation",
+            "sep"
+          ],
+          "inputs": "",
+          "outputs": true,
+          "behaviour": "Current share."
+        },
+        {
+          "key": "grid",
+          "names": [
+            "grid"
+          ],
+          "inputs": "a b",
+          "outputs": false,
+          "behaviour": "Show a background grid with cells a by b.",
+          "example": "grid 20 20"
+        },
+        {
+          "key": "stopgrid",
+          "names": [
+            "stopgrid"
+          ],
+          "inputs": "",
+          "outputs": false,
+          "behaviour": "Remove the grid.",
+          "example": "stopgrid"
+        },
+        {
+          "key": "setgridcolor",
+          "names": [
+            "setgridcolor",
+            "sgc"
+          ],
+          "inputs": "color",
+          "outputs": false,
+          "behaviour": "Set the grid colour.",
+          "example": "setgridcolor lightgray"
+        },
+        {
+          "key": "gridcolor",
+          "names": [
+            "gridcolor"
+          ],
+          "inputs": "",
+          "outputs": true,
+          "behaviour": "Grid colour."
+        },
+        {
+          "key": "grid?",
+          "names": [
+            "grid?"
+          ],
+          "inputs": "",
+          "outputs": true,
+          "behaviour": "Whether the grid is shown."
+        },
+        {
+          "key": "axis",
+          "names": [
+            "axis"
+          ],
+          "inputs": "n",
+          "outputs": false,
+          "behaviour": "Show both axes with a division every n steps.",
+          "example": "axis 50"
+        },
+        {
+          "key": "xaxis",
+          "names": [
+            "xaxis"
+          ],
+          "inputs": "n",
+          "outputs": false,
+          "behaviour": "Show the horizontal axis only."
+        },
+        {
+          "key": "yaxis",
+          "names": [
+            "yaxis"
+          ],
+          "inputs": "n",
+          "outputs": false,
+          "behaviour": "Show the vertical axis only."
+        },
+        {
+          "key": "stopaxis",
+          "names": [
+            "stopaxis"
+          ],
+          "inputs": "",
+          "outputs": false,
+          "behaviour": "Remove both axes.",
+          "example": "stopaxis"
+        },
+        {
+          "key": "setaxiscolor",
+          "names": [
+            "setaxiscolor",
+            "sac"
+          ],
+          "inputs": "color",
+          "outputs": false,
+          "behaviour": "Set the axis colour."
+        },
+        {
+          "key": "axiscolor",
+          "names": [
+            "axiscolor"
+          ],
+          "inputs": "",
+          "outputs": true,
+          "behaviour": "Axis colour."
+        },
+        {
+          "key": "xaxis?",
+          "names": [
+            "xaxis?"
+          ],
+          "inputs": "",
+          "outputs": true,
+          "behaviour": "Whether the horizontal axis is shown."
+        },
+        {
+          "key": "yaxis?",
+          "names": [
+            "yaxis?"
+          ],
+          "inputs": "",
+          "outputs": true,
+          "behaviour": "Whether the vertical axis is shown."
+        },
+        {
+          "key": "animation",
+          "names": [
+            "animation",
+            "anim"
+          ],
+          "inputs": "",
+          "outputs": false,
+          "behaviour": "Enter animation mode (4.8).",
+          "example": "animation repeat 36 [repeat 4 [forward 100 right 90] right 10] refresh stopanimation"
+        },
+        {
+          "key": "stopanimation",
+          "names": [
+            "stopanimation",
+            "stopanim"
+          ],
+          "inputs": "",
+          "outputs": false,
+          "behaviour": "Leave animation mode."
+        },
+        {
+          "key": "refresh",
+          "names": [
+            "repaint",
+            "refresh"
+          ],
+          "inputs": "",
+          "outputs": false,
+          "behaviour": "Show the buffered drawing."
+        }
+      ]
+    },
+    {
+      "section": "6.4",
+      "title": "Text on the drawing",
+      "prefix": "drawing",
+      "commands": [
+        {
+          "key": "setfontsize",
+          "names": [
+            "setfontsize",
+            "setfs"
+          ],
+          "inputs": "n",
+          "outputs": false,
+          "behaviour": "Size of `label` text; default 12.",
+          "example": "setfontsize 24 label [Big]"
+        },
+        {
+          "key": "fontsize",
+          "names": [
+            "fontsize"
+          ],
+          "inputs": "",
+          "outputs": true,
+          "behaviour": "Current size."
+        },
+        {
+          "key": "setfontname",
+          "names": [
+            "setfontname",
+            "setfn"
+          ],
+          "inputs": "n",
+          "outputs": false,
+          "behaviour": "Use font number n from the Font preferences list, numbered from 0 in alphabetical order of the system's fonts. Numbers are not portable between computers."
+        },
+        {
+          "key": "fontname",
+          "names": [
+            "fontname"
+          ],
+          "inputs": "",
+          "outputs": true,
+          "behaviour": "`[n [name]]`."
+        },
+        {
+          "key": "setfontjustify",
+          "names": [
+            "setfontjustify"
+          ],
+          "inputs": "list",
+          "outputs": false,
+          "behaviour": "`[h v]`. h: 0 left, 1 centre, 2 right. v: 0 bottom, 1 centre, 2 top."
+        },
+        {
+          "key": "fontjustify",
+          "names": [
+            "fontjustify"
+          ],
+          "inputs": "",
+          "outputs": true,
+          "behaviour": "Current `[h v]`."
+        },
+        {
+          "key": "labellength",
+          "names": [
+            "labellength"
+          ],
+          "inputs": "any",
+          "outputs": true,
+          "behaviour": "Width the text would occupy with the current font.",
+          "example": "print labellength [Hello]"
+        }
+      ]
+    },
+    {
+      "section": "6.5",
+      "title": "Colour names",
+      "prefix": "color",
+      "commands": [
+        {
+          "key": "black",
+          "names": [
+            "black"
+          ],
+          "inputs": "",
+          "outputs": true,
+          "behaviour": "The colour `[0 0 0]`, number 0, for any colour input, as in `setpc black`."
+        },
+        {
+          "key": "red",
+          "names": [
+            "red"
+          ],
+          "inputs": "",
+          "outputs": true,
+          "behaviour": "The colour `[255 0 0]`, number 1, for any colour input, as in `setpc red`.",
+          "example": "setpencolor red"
+        },
+        {
+          "key": "green",
+          "names": [
+            "green"
+          ],
+          "inputs": "",
+          "outputs": true,
+          "behaviour": "The colour `[0 255 0]`, number 2, for any colour input, as in `setpc green`."
+        },
+        {
+          "key": "yellow",
+          "names": [
+            "yellow"
+          ],
+          "inputs": "",
+          "outputs": true,
+          "behaviour": "The colour `[255 255 0]`, number 3, for any colour input, as in `setpc yellow`."
+        },
+        {
+          "key": "blue",
+          "names": [
+            "blue"
+          ],
+          "inputs": "",
+          "outputs": true,
+          "behaviour": "The colour `[0 0 255]`, number 4, for any colour input, as in `setpc blue`.",
+          "example": "setscreencolor blue"
+        },
+        {
+          "key": "magenta",
+          "names": [
+            "magenta"
+          ],
+          "inputs": "",
+          "outputs": true,
+          "behaviour": "The colour `[255 0 255]`, number 5, for any colour input, as in `setpc magenta`."
+        },
+        {
+          "key": "cyan",
+          "names": [
+            "cyan"
+          ],
+          "inputs": "",
+          "outputs": true,
+          "behaviour": "The colour `[0 255 255]`, number 6, for any colour input, as in `setpc cyan`."
+        },
+        {
+          "key": "white",
+          "names": [
+            "white"
+          ],
+          "inputs": "",
+          "outputs": true,
+          "behaviour": "The colour `[255 255 255]`, number 7, for any colour input, as in `setpc white`."
+        },
+        {
+          "key": "gray",
+          "names": [
+            "gray"
+          ],
+          "inputs": "",
+          "outputs": true,
+          "behaviour": "The colour `[128 128 128]`, number 8, for any colour input, as in `setpc gray`."
+        },
+        {
+          "key": "lightgray",
+          "names": [
+            "lightgray"
+          ],
+          "inputs": "",
+          "outputs": true,
+          "behaviour": "The colour `[192 192 192]`, number 9, for any colour input, as in `setpc lightgray`."
+        },
+        {
+          "key": "darkred",
+          "names": [
+            "darkred"
+          ],
+          "inputs": "",
+          "outputs": true,
+          "behaviour": "The colour `[128 0 0]`, number 10, for any colour input, as in `setpc darkred`."
+        },
+        {
+          "key": "darkgreen",
+          "names": [
+            "darkgreen"
+          ],
+          "inputs": "",
+          "outputs": true,
+          "behaviour": "The colour `[0 128 0]`, number 11, for any colour input, as in `setpc darkgreen`."
+        },
+        {
+          "key": "darkblue",
+          "names": [
+            "darkblue"
+          ],
+          "inputs": "",
+          "outputs": true,
+          "behaviour": "The colour `[0 0 128]`, number 12, for any colour input, as in `setpc darkblue`."
+        },
+        {
+          "key": "orange",
+          "names": [
+            "orange"
+          ],
+          "inputs": "",
+          "outputs": true,
+          "behaviour": "The colour `[255 200 0]`, number 13, for any colour input, as in `setpc orange`.",
+          "example": "setpencolor orange"
+        },
+        {
+          "key": "pink",
+          "names": [
+            "pink"
+          ],
+          "inputs": "",
+          "outputs": true,
+          "behaviour": "The colour `[255 175 175]`, number 14, for any colour input, as in `setpc pink`."
+        },
+        {
+          "key": "purple",
+          "names": [
+            "purple"
+          ],
+          "inputs": "",
+          "outputs": true,
+          "behaviour": "The colour `[128 0 255]`, number 15, for any colour input, as in `setpc purple`."
+        },
+        {
+          "key": "brown",
+          "names": [
+            "brown"
+          ],
+          "inputs": "",
+          "outputs": true,
+          "behaviour": "The colour `[153 102 0]`, number 16, for any colour input, as in `setpc brown`."
+        }
+      ]
+    },
+    {
+      "section": "6.6",
+      "title": "History text",
+      "prefix": "ui",
+      "commands": [
+        {
+          "key": "print",
+          "names": [
+            "print",
+            "pr"
+          ],
+          "inputs": "any",
+          "outputs": false,
+          "behaviour": "Show the value in the history and end the line. A list prints without its outer brackets. General form allowed.",
+          "example": "print [Hello world]"
+        },
+        {
+          "key": "write",
+          "names": [
+            "write"
+          ],
+          "inputs": "any",
+          "outputs": false,
+          "behaviour": "Same, without ending the line.",
+          "example": "write [no new line] print \"!"
+        },
+        {
+          "key": "cleartext",
+          "names": [
+            "cleartext",
+            "ct"
+          ],
+          "inputs": "",
+          "outputs": false,
+          "behaviour": "Empty the history.",
+          "example": "cleartext"
+        },
+        {
+          "key": "settextsize",
+          "names": [
+            "settextsize",
+            "setts"
+          ],
+          "inputs": "n",
+          "outputs": false,
+          "behaviour": "Size of printed text.",
+          "example": "settextsize 20 print [big text] settextsize 12"
+        },
+        {
+          "key": "textsize",
+          "names": [
+            "textsize",
+            "ts"
+          ],
+          "inputs": "",
+          "outputs": true,
+          "behaviour": "Current size."
+        },
+        {
+          "key": "settextcolor",
+          "names": [
+            "settextcolor",
+            "settc"
+          ],
+          "inputs": "color",
+          "outputs": false,
+          "behaviour": "Colour of printed text.",
+          "example": "settextcolor [200 0 0] print [red text] settextcolor black"
+        },
+        {
+          "key": "textcolor",
+          "names": [
+            "textcolor",
+            "tc"
+          ],
+          "inputs": "",
+          "outputs": true,
+          "behaviour": "Current colour."
+        },
+        {
+          "key": "settextname",
+          "names": [
+            "settextname",
+            "settn"
+          ],
+          "inputs": "n",
+          "outputs": false,
+          "behaviour": "Font number for printed text."
+        },
+        {
+          "key": "textname",
+          "names": [
+            "textname",
+            "tn"
+          ],
+          "inputs": "",
+          "outputs": true,
+          "behaviour": "`[n [name]]`."
+        },
+        {
+          "key": "setstyle",
+          "names": [
+            "setstyle",
+            "setsty"
+          ],
+          "inputs": "word or list",
+          "outputs": false,
+          "behaviour": "A style name from `language-words.json`; in English none, bold, italic, strike, underline, superscript, subscript. A list combines several. Names in other languages are unverified `[C1]`.",
+          "example": "setstyle \"bold print [bold text] setstyle \"none"
+        },
+        {
+          "key": "style",
+          "names": [
+            "style",
+            "sty"
+          ],
+          "inputs": "",
+          "outputs": true,
+          "behaviour": "Current styles as a list."
+        },
+        {
+          "key": "message",
+          "names": [
+            "message",
+            "msg"
+          ],
+          "inputs": "list",
+          "outputs": false,
+          "behaviour": "Show the text in a dialog and wait for OK.",
+          "example": "message [Well done!]"
+        }
+      ]
+    },
+    {
+      "section": "6.7",
+      "title": "3D",
+      "prefix": "3d",
+      "commands": [
+        {
+          "key": "rightroll",
+          "names": [
+            "rightroll",
+            "rr"
+          ],
+          "inputs": "n",
+          "outputs": false,
+          "behaviour": "Roll right around the turtle's long axis."
+        },
+        {
+          "key": "leftroll",
+          "names": [
+            "leftroll",
+            "lr"
+          ],
+          "inputs": "n",
+          "outputs": false,
+          "behaviour": "Roll left."
+        },
+        {
+          "key": "uppitch",
+          "names": [
+            "uppitch",
+            "up"
+          ],
+          "inputs": "n",
+          "outputs": false,
+          "behaviour": "Pitch up around the side axis."
+        },
+        {
+          "key": "downpitch",
+          "names": [
+            "downpitch",
+            "down"
+          ],
+          "inputs": "n",
+          "outputs": false,
+          "behaviour": "Pitch down."
+        },
+        {
+          "key": "setxyz",
+          "names": [
+            "setxyz"
+          ],
+          "inputs": "x y z",
+          "outputs": false,
+          "behaviour": "Go to the point."
+        },
+        {
+          "key": "setz",
+          "names": [
+            "setz"
+          ],
+          "inputs": "n",
+          "outputs": false,
+          "behaviour": "Change only z."
+        },
+        {
+          "key": "setorientation",
+          "names": [
+            "setorientation"
+          ],
+          "inputs": "list",
+          "outputs": false,
+          "behaviour": "Set `[roll pitch heading]`."
+        },
+        {
+          "key": "orientation",
+          "names": [
+            "orientation"
+          ],
+          "inputs": "",
+          "outputs": true,
+          "behaviour": "Current `[roll pitch heading]`."
+        },
+        {
+          "key": "setroll",
+          "names": [
+            "setroll"
+          ],
+          "inputs": "n",
+          "outputs": false,
+          "behaviour": "Set the roll angle."
+        },
+        {
+          "key": "roll",
+          "names": [
+            "roll"
+          ],
+          "inputs": "",
+          "outputs": true,
+          "behaviour": "Current roll."
+        },
+        {
+          "key": "setpitch",
+          "names": [
+            "setpitch"
+          ],
+          "inputs": "n",
+          "outputs": false,
+          "behaviour": "Set the pitch angle."
+        },
+        {
+          "key": "pitch",
+          "names": [
+            "pitch"
+          ],
+          "inputs": "",
+          "outputs": true,
+          "behaviour": "Current pitch."
+        },
+        {
+          "key": "polystart",
+          "names": [
+            "polystart"
+          ],
+          "inputs": "",
+          "outputs": false,
+          "behaviour": "Start recording a polygon from the turtle's vertices."
+        },
+        {
+          "key": "polyend",
+          "names": [
+            "polyend"
+          ],
+          "inputs": "",
+          "outputs": false,
+          "behaviour": "Finish and store the polygon."
+        },
+        {
+          "key": "linestart",
+          "names": [
+            "linestart"
+          ],
+          "inputs": "",
+          "outputs": false,
+          "behaviour": "Start recording a line strip."
+        },
+        {
+          "key": "lineend",
+          "names": [
+            "lineend"
+          ],
+          "inputs": "",
+          "outputs": false,
+          "behaviour": "Finish and store it."
+        },
+        {
+          "key": "pointstart",
+          "names": [
+            "pointstart"
+          ],
+          "inputs": "",
+          "outputs": false,
+          "behaviour": "Start recording a point set."
+        },
+        {
+          "key": "pointend",
+          "names": [
+            "pointend"
+          ],
+          "inputs": "",
+          "outputs": false,
+          "behaviour": "Finish and store it."
+        },
+        {
+          "key": "textstart",
+          "names": [
+            "textstart"
+          ],
+          "inputs": "",
+          "outputs": false,
+          "behaviour": "Record every following `label` for the viewer."
+        },
+        {
+          "key": "textend",
+          "names": [
+            "textend"
+          ],
+          "inputs": "",
+          "outputs": false,
+          "behaviour": "Stop recording labels."
+        },
+        {
+          "key": "polyview",
+          "names": [
+            "polyview",
+            "view3d"
+          ],
+          "inputs": "",
+          "outputs": false,
+          "behaviour": "Open the 3D viewer (5.4)."
+        }
+      ]
+    },
+    {
+      "section": "6.8",
+      "title": "Arithmetic",
+      "prefix": "math",
+      "commands": [
+        {
+          "key": "sum",
+          "names": [
+            "sum"
+          ],
+          "inputs": "a b",
+          "outputs": true,
+          "behaviour": "Addition. General form allowed.",
+          "example": "print sum 3 4"
+        },
+        {
+          "key": "difference",
+          "names": [
+            "difference",
+            "diff"
+          ],
+          "inputs": "a b",
+          "outputs": true,
+          "behaviour": "a minus b.",
+          "example": "print difference 10 4"
+        },
+        {
+          "key": "minus",
+          "names": [
+            "minus"
+          ],
+          "inputs": "a",
+          "outputs": true,
+          "behaviour": "Negation."
+        },
+        {
+          "key": "product",
+          "names": [
+            "product"
+          ],
+          "inputs": "a b",
+          "outputs": true,
+          "behaviour": "Multiplication. General form allowed.",
+          "example": "print product 6 7"
+        },
+        {
+          "key": "divide",
+          "names": [
+            "divide",
+            "div"
+          ],
+          "inputs": "a b",
+          "outputs": true,
+          "behaviour": "Exact division: `div 3 6` is 0.5.",
+          "example": "print divide 22 7"
+        },
+        {
+          "key": "quotient",
+          "names": [
+            "quotient"
+          ],
+          "inputs": "a b",
+          "outputs": true,
+          "behaviour": "Whole-number division: `quotient 15 6` is 2.",
+          "example": "print quotient 17 5"
+        },
+        {
+          "key": "remainder",
+          "names": [
+            "remainder",
+            "rem"
+          ],
+          "inputs": "a b",
+          "outputs": true,
+          "behaviour": "Remainder taking the sign of a.",
+          "example": "print remainder 17 5"
+        },
+        {
+          "key": "modulo",
+          "names": [
+            "modulo",
+            "mod"
+          ],
+          "inputs": "a b",
+          "outputs": true,
+          "behaviour": "Result taking the sign of b. See the table below."
+        },
+        {
+          "key": "round",
+          "names": [
+            "round",
+            "rnd"
+          ],
+          "inputs": "a",
+          "outputs": true,
+          "behaviour": "Nearest whole number.",
+          "example": "print round 2.6"
+        },
+        {
+          "key": "integer",
+          "names": [
+            "integer",
+            "int"
+          ],
+          "inputs": "a",
+          "outputs": true,
+          "behaviour": "Drop the fractional part.",
+          "example": "print integer 2.6"
+        },
+        {
+          "key": "power",
+          "names": [
+            "power"
+          ],
+          "inputs": "a b",
+          "outputs": true,
+          "behaviour": "a to the power b.",
+          "example": "print power 2 10"
+        },
+        {
+          "key": "squareroot",
+          "names": [
+            "squareroot",
+            "sqrt"
+          ],
+          "inputs": "a",
+          "outputs": true,
+          "behaviour": "Square root.",
+          "example": "print squareroot 2"
+        },
+        {
+          "key": "log",
+          "names": [
+            "log"
+          ],
+          "inputs": "a",
+          "outputs": true,
+          "behaviour": "Natural logarithm."
+        },
+        {
+          "key": "log10",
+          "names": [
+            "log10"
+          ],
+          "inputs": "a",
+          "outputs": true,
+          "behaviour": "Base-10 logarithm."
+        },
+        {
+          "key": "exp",
+          "names": [
+            "exp"
+          ],
+          "inputs": "a",
+          "outputs": true,
+          "behaviour": "e to the power a."
+        },
+        {
+          "key": "sine",
+          "names": [
+            "sine",
+            "sin"
+          ],
+          "inputs": "a",
+          "outputs": true,
+          "behaviour": "Degrees.",
+          "example": "print sine 30"
+        },
+        {
+          "key": "cosine",
+          "names": [
+            "cosine",
+            "cos"
+          ],
+          "inputs": "a",
+          "outputs": true,
+          "behaviour": "Degrees.",
+          "example": "print cosine 60"
+        },
+        {
+          "key": "tangent",
+          "names": [
+            "tangent",
+            "tan"
+          ],
+          "inputs": "a",
+          "outputs": true,
+          "behaviour": "Degrees."
+        },
+        {
+          "key": "arccosine",
+          "names": [
+            "arccosine",
+            "acos"
+          ],
+          "inputs": "a",
+          "outputs": true,
+          "behaviour": "Angle from 0 to 180."
+        },
+        {
+          "key": "arcsine",
+          "names": [
+            "arcsine",
+            "asin"
+          ],
+          "inputs": "a",
+          "outputs": true,
+          "behaviour": "Angle in degrees."
+        },
+        {
+          "key": "arctangent",
+          "names": [
+            "arctangent",
+            "atan"
+          ],
+          "inputs": "a",
+          "outputs": true,
+          "behaviour": "Angle in degrees."
+        },
+        {
+          "key": "pi",
+          "names": [
+            "pi"
+          ],
+          "inputs": "",
+          "outputs": true,
+          "behaviour": "3.141592653589793",
+          "example": "print pi"
+        },
+        {
+          "key": "random",
+          "names": [
+            "random",
+            "ran"
+          ],
+          "inputs": "n",
+          "outputs": true,
+          "behaviour": "Whole number from 0 to n-1.",
+          "example": "print random 6"
+        },
+        {
+          "key": "alea",
+          "names": [
+            "alea"
+          ],
+          "inputs": "",
+          "outputs": true,
+          "behaviour": "Random number from 0 to 1."
+        },
+        {
+          "key": "absolute",
+          "names": [
+            "absolute",
+            "abs"
+          ],
+          "inputs": "a",
+          "outputs": true,
+          "behaviour": "Absolute value.",
+          "example": "print absolute -5"
+        },
+        {
+          "key": "setdigits",
+          "names": [
+            "setdigits"
+          ],
+          "inputs": "n",
+          "outputs": false,
+          "behaviour": "See 3.8.",
+          "example": "setdigits 3 print pi setdigits -1"
+        },
+        {
+          "key": "digits",
+          "names": [
+            "digits"
+          ],
+          "inputs": "",
+          "outputs": true,
+          "behaviour": "Current digit setting."
+        },
+        {
+          "key": "greater?",
+          "names": [
+            "greater?",
+            "greaterp"
+          ],
+          "inputs": "a b",
+          "outputs": true,
+          "behaviour": "Named form of `>`."
+        },
+        {
+          "key": "greaterorequal?",
+          "names": [
+            "greaterorequal?",
+            "greaterorequalp"
+          ],
+          "inputs": "a b",
+          "outputs": true,
+          "behaviour": "Named form of `>=`."
+        },
+        {
+          "key": "less?",
+          "names": [
+            "less?",
+            "lessp"
+          ],
+          "inputs": "a b",
+          "outputs": true,
+          "behaviour": "Named form of `<`."
+        },
+        {
+          "key": "lessorequal?",
+          "names": [
+            "lessorequal?",
+            "lessorequalp"
+          ],
+          "inputs": "a b",
+          "outputs": true,
+          "behaviour": "Named form of `<=`."
+        }
+      ]
+    },
+    {
+      "section": "6.9",
+      "title": "Logic and tests",
+      "prefix": "control",
+      "commands": [
+        {
+          "key": "true",
+          "names": [
+            "true"
+          ],
+          "inputs": "",
+          "outputs": true,
+          "behaviour": "The true word."
+        },
+        {
+          "key": "false",
+          "names": [
+            "false"
+          ],
+          "inputs": "",
+          "outputs": true,
+          "behaviour": "The false word."
+        },
+        {
+          "key": "and",
+          "names": [
+            "and"
+          ],
+          "inputs": "a b",
+          "outputs": true,
+          "behaviour": "True when all inputs are true. General form allowed.",
+          "example": "print and 1 < 2 2 < 3"
+        },
+        {
+          "key": "or",
+          "names": [
+            "or"
+          ],
+          "inputs": "a b",
+          "outputs": true,
+          "behaviour": "True when any input is true. General form allowed.",
+          "example": "print or 1 > 2 2 < 3"
+        },
+        {
+          "key": "not",
+          "names": [
+            "not"
+          ],
+          "inputs": "a",
+          "outputs": true,
+          "behaviour": "Inverts a condition.",
+          "example": "print not 1 > 2"
+        },
+        {
+          "key": "word?",
+          "names": [
+            "word?",
+            "wordp"
+          ],
+          "inputs": "any",
+          "outputs": true,
+          "behaviour": "Is it a word?"
+        },
+        {
+          "key": "number?",
+          "names": [
+            "number?",
+            "numberp"
+          ],
+          "inputs": "any",
+          "outputs": true,
+          "behaviour": "Is it a number?",
+          "example": "print number? 42"
+        },
+        {
+          "key": "integer?",
+          "names": [
+            "integer?"
+          ],
+          "inputs": "any",
+          "outputs": true,
+          "behaviour": "Is it a whole number?"
+        },
+        {
+          "key": "list?",
+          "names": [
+            "list?",
+            "listp"
+          ],
+          "inputs": "any",
+          "outputs": true,
+          "behaviour": "Is it a list?"
+        },
+        {
+          "key": "empty?",
+          "names": [
+            "empty?",
+            "emptyp"
+          ],
+          "inputs": "any",
+          "outputs": true,
+          "behaviour": "Is it an empty word or list?",
+          "example": "print empty? []"
+        },
+        {
+          "key": "equal?",
+          "names": [
+            "equal?",
+            "equalp"
+          ],
+          "inputs": "a b",
+          "outputs": true,
+          "behaviour": "Are the values equal?",
+          "example": "print equal? 2 + 2 4"
+        },
+        {
+          "key": "before?",
+          "names": [
+            "before?",
+            "beforep"
+          ],
+          "inputs": "a b",
+          "outputs": true,
+          "behaviour": "Does word a sort before word b?"
+        },
+        {
+          "key": "member?",
+          "names": [
+            "member?",
+            "memberp"
+          ],
+          "inputs": "a b",
+          "outputs": true,
+          "behaviour": "Is a an element of list b, or a letter of word b?",
+          "example": "print member? \"b [a b c]"
+        },
+        {
+          "key": "primitive?",
+          "names": [
+            "primitive?",
+            "prim?"
+          ],
+          "inputs": "word",
+          "outputs": true,
+          "behaviour": "Is it a built-in command?"
+        },
+        {
+          "key": "procedure?",
+          "names": [
+            "procedure?",
+            "proc?"
+          ],
+          "inputs": "word",
+          "outputs": true,
+          "behaviour": "Is it a user procedure?"
+        },
+        {
+          "key": "variable?",
+          "names": [
+            "variable?",
+            "var?"
+          ],
+          "inputs": "word",
+          "outputs": true,
+          "behaviour": "Is it a defined variable?"
+        }
+      ]
+    },
+    {
+      "section": "6.10",
+      "title": "Words and lists",
+      "prefix": "list",
+      "commands": [
+        {
+          "key": "word",
+          "names": [
+            "word"
+          ],
+          "inputs": "a b",
+          "outputs": true,
+          "behaviour": "Join into one word. General form allowed.",
+          "example": "print word \"turtle \"s"
+        },
+        {
+          "key": "list",
+          "names": [
+            "list"
+          ],
+          "inputs": "a b",
+          "outputs": true,
+          "behaviour": "New list holding the inputs. General form allowed.",
+          "example": "print list 1 2"
+        },
+        {
+          "key": "sentence",
+          "names": [
+            "sentence",
+            "se"
+          ],
+          "inputs": "a b",
+          "outputs": true,
+          "behaviour": "New list. List inputs are flattened one level. General form allowed.",
+          "example": "print sentence [Hello] [world]"
+        },
+        {
+          "key": "fput",
+          "names": [
+            "fput"
+          ],
+          "inputs": "a list",
+          "outputs": true,
+          "behaviour": "Add a at the front.",
+          "example": "print fput 0 [1 2 3]"
+        },
+        {
+          "key": "lput",
+          "names": [
+            "lput"
+          ],
+          "inputs": "a list",
+          "outputs": true,
+          "behaviour": "Add a at the end.",
+          "example": "print lput 4 [1 2 3]"
+        },
+        {
+          "key": "reverse",
+          "names": [
+            "reverse"
+          ],
+          "inputs": "list",
+          "outputs": true,
+          "behaviour": "Elements in reverse order.",
+          "example": "print reverse [1 2 3]"
+        },
+        {
+          "key": "pick",
+          "names": [
+            "pick"
+          ],
+          "inputs": "word or list",
+          "outputs": true,
+          "behaviour": "One random letter or element.",
+          "example": "print pick [red green blue]"
+        },
+        {
+          "key": "remove",
+          "names": [
+            "remove"
+          ],
+          "inputs": "a list",
+          "outputs": true,
+          "behaviour": "Copy without any element equal to a."
+        },
+        {
+          "key": "item",
+          "names": [
+            "item"
+          ],
+          "inputs": "n word or list",
+          "outputs": true,
+          "behaviour": "The nth letter or element.",
+          "example": "print item 2 [red green blue]"
+        },
+        {
+          "key": "first",
+          "names": [
+            "first"
+          ],
+          "inputs": "word or list",
+          "outputs": true,
+          "behaviour": "First letter or element.",
+          "example": "print first [red green blue]"
+        },
+        {
+          "key": "last",
+          "names": [
+            "last"
+          ],
+          "inputs": "word or list",
+          "outputs": true,
+          "behaviour": "Last letter or element.",
+          "example": "print last [red green blue]"
+        },
+        {
+          "key": "butfirst",
+          "names": [
+            "butfirst",
+            "bf"
+          ],
+          "inputs": "word or list",
+          "outputs": true,
+          "behaviour": "Everything but the first.",
+          "example": "print butfirst [red green blue]"
+        },
+        {
+          "key": "butlast",
+          "names": [
+            "butlast",
+            "bl"
+          ],
+          "inputs": "word or list",
+          "outputs": true,
+          "behaviour": "Everything but the last.",
+          "example": "print butlast [red green blue]"
+        },
+        {
+          "key": "setitem",
+          "names": [
+            "setitem",
+            "replace"
+          ],
+          "inputs": "list n a",
+          "outputs": true,
+          "behaviour": "Copy with position n replaced by a."
+        },
+        {
+          "key": "additem",
+          "names": [
+            "additem"
+          ],
+          "inputs": "list n a",
+          "outputs": true,
+          "behaviour": "Copy with a inserted at position n."
+        },
+        {
+          "key": "count",
+          "names": [
+            "count"
+          ],
+          "inputs": "word or list",
+          "outputs": true,
+          "behaviour": "Number of letters or elements.",
+          "example": "print count [red green blue]"
+        },
+        {
+          "key": "member",
+          "names": [
+            "member"
+          ],
+          "inputs": "a word or list",
+          "outputs": true,
+          "behaviour": "The tail starting at the first match, or the false word if there is none."
+        },
+        {
+          "key": "unicode",
+          "names": [
+            "unicode"
+          ],
+          "inputs": "word",
+          "outputs": true,
+          "behaviour": "Code of the character."
+        },
+        {
+          "key": "character",
+          "names": [
+            "character",
+            "char"
+          ],
+          "inputs": "n",
+          "outputs": true,
+          "behaviour": "Character with code n."
+        }
+      ]
+    },
+    {
+      "section": "6.11",
+      "title": "Control",
+      "prefix": "control",
+      "commands": [
+        {
+          "key": "if",
+          "names": [
+            "if"
+          ],
+          "inputs": "test list [list]",
+          "outputs": false,
+          "behaviour": "See 3.4.",
+          "example": "if 3 > 2 [print [yes]]"
+        },
+        {
+          "key": "ifelse",
+          "names": [
+            "ifelse"
+          ],
+          "inputs": "test list list",
+          "outputs": false,
+          "behaviour": "Always takes both lists.",
+          "example": "ifelse 3 > 2 [print [yes]] [print [no]]"
+        },
+        {
+          "key": "repeat",
+          "names": [
+            "repeat"
+          ],
+          "inputs": "n list",
+          "outputs": false,
+          "behaviour": "Run the list n times.",
+          "example": "repeat 4 [forward 100 right 90]"
+        },
+        {
+          "key": "repcount",
+          "names": [
+            "repcount"
+          ],
+          "inputs": "",
+          "outputs": true,
+          "behaviour": "Current iteration of the innermost `repeat`, counting from 1.",
+          "example": "repeat 3 [print repcount]"
+        },
+        {
+          "key": "for",
+          "names": [
+            "for"
+          ],
+          "inputs": "list list",
+          "outputs": false,
+          "behaviour": "First list is `[name start end]` or `[name start end step]`; default step is 1, and it may be negative or fractional. The loop runs while the value has not passed the end.",
+          "example": "for [i 1 5] [print :i]"
+        },
+        {
+          "key": "while",
+          "names": [
+            "while"
+          ],
+          "inputs": "list list",
+          "outputs": false,
+          "behaviour": "Evaluate the first list; while true, run the second. The first may never allow a run.",
+          "example": "make \"n 1 while [:n < 5] [print :n make \"n :n + 1]"
+        },
+        {
+          "key": "foreach",
+          "names": [
+            "foreach"
+          ],
+          "inputs": "name value list",
+          "outputs": false,
+          "behaviour": "Set the variable to each element of a list or letter of a word in turn, and run the list.",
+          "example": "foreach \"c [red green blue] [print :c]"
+        },
+        {
+          "key": "forever",
+          "names": [
+            "forever"
+          ],
+          "inputs": "list",
+          "outputs": false,
+          "behaviour": "Run the list until it is stopped."
+        },
+        {
+          "key": "repeatwhile",
+          "names": [
+            "repeatwhile",
+            "dowhile"
+          ],
+          "inputs": "list list",
+          "outputs": false,
+          "behaviour": "Run the first list, then repeat while the second is true. Runs at least once."
+        },
+        {
+          "key": "repeatuntil",
+          "names": [
+            "repeatuntil",
+            "dountil"
+          ],
+          "inputs": "list list",
+          "outputs": false,
+          "behaviour": "Run the first list, then repeat until the second is true. Runs at least once."
+        },
+        {
+          "key": "stop",
+          "names": [
+            "stop"
+          ],
+          "inputs": "",
+          "outputs": false,
+          "behaviour": "Inside a loop, leave that loop. Otherwise leave the current procedure. This differs from other Logo dialects and must be preserved."
+        },
+        {
+          "key": "stopall",
+          "names": [
+            "stopall"
+          ],
+          "inputs": "",
+          "outputs": false,
+          "behaviour": "End the whole program."
+        },
+        {
+          "key": "output",
+          "names": [
+            "output",
+            "op"
+          ],
+          "inputs": "any",
+          "outputs": false,
+          "behaviour": "Leave the procedure, returning the value."
+        },
+        {
+          "key": "run",
+          "names": [
+            "run"
+          ],
+          "inputs": "list",
+          "outputs": false,
+          "behaviour": "Run the list as instructions.",
+          "example": "run [forward 50 right 90]"
+        },
+        {
+          "key": "trace",
+          "names": [
+            "trace"
+          ],
+          "inputs": "",
+          "outputs": false,
+          "behaviour": "Turn on call tracing."
+        },
+        {
+          "key": "stoptrace",
+          "names": [
+            "stoptrace"
+          ],
+          "inputs": "",
+          "outputs": false,
+          "behaviour": "Turn it off."
+        }
+      ]
+    },
+    {
+      "section": "6.12",
+      "title": "Workspace",
+      "prefix": "workspace",
+      "commands": [
+        {
+          "key": "globalmake",
+          "names": [
+            "make",
+            "globalmake"
+          ],
+          "inputs": "word any",
+          "outputs": false,
+          "behaviour": "Assign as in 3.7.",
+          "example": "make \"size 80 print :size"
+        },
+        {
+          "key": "local",
+          "names": [
+            "local"
+          ],
+          "inputs": "word or list",
+          "outputs": false,
+          "behaviour": "Create uninitialised local variables."
+        },
+        {
+          "key": "localmake",
+          "names": [
+            "localmake"
+          ],
+          "inputs": "word any",
+          "outputs": false,
+          "behaviour": "Create and assign a local."
+        },
+        {
+          "key": "thing",
+          "names": [
+            "thing"
+          ],
+          "inputs": "word",
+          "outputs": true,
+          "behaviour": "Value of the named variable.",
+          "example": "make \"size 80 print thing \"size"
+        },
+        {
+          "key": "define",
+          "names": [
+            "define",
+            "def"
+          ],
+          "inputs": "word list",
+          "outputs": false,
+          "behaviour": "Create a procedure. The list's first element lists the input names, optional ones included; each later element is one line of the body.",
+          "example": "define \"square [[side] [repeat 4 [forward :side right 90]]]"
+        },
+        {
+          "key": "text",
+          "names": [
+            "text"
+          ],
+          "inputs": "word",
+          "outputs": true,
+          "behaviour": "The same structure, for an existing procedure."
+        },
+        {
+          "key": "eraseprocedure",
+          "names": [
+            "eraseprocedure",
+            "erp"
+          ],
+          "inputs": "word or list",
+          "outputs": false,
+          "behaviour": "Delete procedures."
+        },
+        {
+          "key": "erasevariable",
+          "names": [
+            "erasevariable",
+            "erv"
+          ],
+          "inputs": "word or list",
+          "outputs": false,
+          "behaviour": "Delete variables."
+        },
+        {
+          "key": "erasepropertylist",
+          "names": [
+            "erasepropertylist",
+            "erpl"
+          ],
+          "inputs": "word or list",
+          "outputs": false,
+          "behaviour": "Delete property lists."
+        },
+        {
+          "key": "eraseall",
+          "names": [
+            "eraseall",
+            "erall"
+          ],
+          "inputs": "",
+          "outputs": false,
+          "behaviour": "Delete all procedures, variables and property lists.",
+          "example": "eraseall"
+        },
+        {
+          "key": "procedures",
+          "names": [
+            "procedures",
+            "procs"
+          ],
+          "inputs": "",
+          "outputs": true,
+          "behaviour": "Names of all procedures.",
+          "example": "print procedures"
+        },
+        {
+          "key": "variables",
+          "names": [
+            "variables",
+            "vars"
+          ],
+          "inputs": "",
+          "outputs": true,
+          "behaviour": "Names of all variables."
+        },
+        {
+          "key": "propertylists",
+          "names": [
+            "propertylists",
+            "pls"
+          ],
+          "inputs": "",
+          "outputs": true,
+          "behaviour": "Names of all property lists."
+        },
+        {
+          "key": "contents",
+          "names": [
+            "contents"
+          ],
+          "inputs": "",
+          "outputs": true,
+          "behaviour": "Three lists: procedure, variable and property list names."
+        },
+        {
+          "key": "primitives",
+          "names": [
+            "primitives"
+          ],
+          "inputs": "",
+          "outputs": true,
+          "behaviour": "A list holding one list of aliases per built-in command of the active language."
+        },
+        {
+          "key": "putproperty",
+          "names": [
+            "putproperty",
+            "pprop"
+          ],
+          "inputs": "name key value",
+          "outputs": false,
+          "behaviour": "Set a key in a property list, creating the list if needed."
+        },
+        {
+          "key": "getproperty",
+          "names": [
+            "getproperty",
+            "gprop"
+          ],
+          "inputs": "name key",
+          "outputs": true,
+          "behaviour": "The value, or an empty list if absent."
+        },
+        {
+          "key": "removeproperty",
+          "names": [
+            "removeproperty",
+            "rprop"
+          ],
+          "inputs": "name key",
+          "outputs": false,
+          "behaviour": "Delete the key."
+        },
+        {
+          "key": "propertylist",
+          "names": [
+            "propertylist",
+            "plist"
+          ],
+          "inputs": "name",
+          "outputs": true,
+          "behaviour": "All keys and values as one flat list, key then value."
+        },
+        {
+          "key": "edit",
+          "names": [
+            "edit",
+            "ed"
+          ],
+          "inputs": "word or list",
+          "outputs": false,
+          "behaviour": "Open the editor with those procedures."
+        },
+        {
+          "key": "editall",
+          "names": [
+            "editall",
+            "edall"
+          ],
+          "inputs": "",
+          "outputs": false,
+          "behaviour": "Open the editor with all procedures."
+        },
+        {
+          "key": "bye",
+          "names": [
+            "bye"
+          ],
+          "inputs": "",
+          "outputs": false,
+          "behaviour": "Quit the application."
+        },
+        {
+          "key": "externalcommand",
+          "names": [
+            "externalcommand"
+          ],
+          "inputs": "list",
+          "outputs": false,
+          "behaviour": "Launch a program. The list holds one list per command-line word, so spaces in paths survive: `[[notepad][C:/a b.txt]]`. Blocked for network-originated commands by default."
+        }
+      ]
+    },
+    {
+      "section": "6.13",
+      "title": "Multiple turtles",
+      "prefix": "drawing",
+      "commands": [
+        {
+          "key": "setturtle",
+          "names": [
+            "setturtle",
+            "sturtle"
+          ],
+          "inputs": "n",
+          "outputs": false,
+          "behaviour": "See 4.7.",
+          "example": "setturtle 1 showturtle forward 50"
+        },
+        {
+          "key": "turtle",
+          "names": [
+            "turtle"
+          ],
+          "inputs": "",
+          "outputs": true,
+          "behaviour": "Active turtle number."
+        },
+        {
+          "key": "turtles",
+          "names": [
+            "turtles"
+          ],
+          "inputs": "",
+          "outputs": true,
+          "behaviour": "Numbers of existing turtles.",
+          "example": "print turtles"
+        },
+        {
+          "key": "eraseturtle",
+          "names": [
+            "eraseturtle",
+            "ert"
+          ],
+          "inputs": "n",
+          "outputs": false,
+          "behaviour": "Delete that turtle."
+        },
+        {
+          "key": "setturtlesmax",
+          "names": [
+            "setturtlesmax",
+            "settm"
+          ],
+          "inputs": "n",
+          "outputs": false,
+          "behaviour": "Set the maximum."
+        },
+        {
+          "key": "turtlesmax",
+          "names": [
+            "turtlesmax",
+            "tm"
+          ],
+          "inputs": "",
+          "outputs": true,
+          "behaviour": "Current maximum."
+        }
+      ]
+    },
+    {
+      "section": "6.14",
+      "title": "Files",
+      "prefix": "file",
+      "commands": [
+        {
+          "key": "setdirectory",
+          "names": [
+            "setdirectory",
+            "setdir"
+          ],
+          "inputs": "word",
+          "outputs": false,
+          "behaviour": "Set the current directory from an absolute path."
+        },
+        {
+          "key": "changedirectory",
+          "names": [
+            "changedirectory",
+            "cd"
+          ],
+          "inputs": "word",
+          "outputs": false,
+          "behaviour": "Change it relative to the current one; `..` means the parent."
+        },
+        {
+          "key": "directory",
+          "names": [
+            "directory",
+            "dir"
+          ],
+          "inputs": "",
+          "outputs": true,
+          "behaviour": "Current directory."
+        },
+        {
+          "key": "files",
+          "names": [
+            "files"
+          ],
+          "inputs": "",
+          "outputs": false,
+          "behaviour": "Print the contents of the current directory in the history."
+        },
+        {
+          "key": "save",
+          "names": [
+            "save"
+          ],
+          "inputs": "word list",
+          "outputs": false,
+          "behaviour": "Write the listed procedures to a `.lgo` file. Relative path only; extension added if missing."
+        },
+        {
+          "key": "saved",
+          "names": [
+            "saved"
+          ],
+          "inputs": "word",
+          "outputs": false,
+          "behaviour": "Write all procedures. Same path rules."
+        },
+        {
+          "key": "load",
+          "names": [
+            "load"
+          ],
+          "inputs": "word",
+          "outputs": false,
+          "behaviour": "Read a `.lgo` file. Relative path only."
+        },
+        {
+          "key": "loadimage",
+          "names": [
+            "loadimage",
+            "li"
+          ],
+          "inputs": "word or list",
+          "outputs": false,
+          "behaviour": "Draw a PNG or JPEG with its upper-left corner at the turtle. Relative path."
+        },
+        {
+          "key": "saveimage",
+          "names": [
+            "saveimage"
+          ],
+          "inputs": "word list",
+          "outputs": false,
+          "behaviour": "Save the drawing as PNG or JPEG; PNG if no extension. The list is `[xmin ymin xmax ymax]` or empty for all."
+        },
+        {
+          "key": "openflow",
+          "names": [
+            "openflow"
+          ],
+          "inputs": "n word",
+          "outputs": false,
+          "behaviour": "Open a file under identifier n."
+        },
+        {
+          "key": "listflow",
+          "names": [
+            "listflow"
+          ],
+          "inputs": "",
+          "outputs": true,
+          "behaviour": "One `[id path]` list per open flow."
+        },
+        {
+          "key": "readlineflow",
+          "names": [
+            "readlineflow"
+          ],
+          "inputs": "n",
+          "outputs": true,
+          "behaviour": "Next line, as a list of its words."
+        },
+        {
+          "key": "readcharflow",
+          "names": [
+            "readcharflow"
+          ],
+          "inputs": "n",
+          "outputs": true,
+          "behaviour": "Code of the next character."
+        },
+        {
+          "key": "writelineflow",
+          "names": [
+            "writelineflow"
+          ],
+          "inputs": "n list",
+          "outputs": false,
+          "behaviour": "Write a line. The lines written between opening and closing replace the file's whole contents, in the order written. Takes effect on close."
+        },
+        {
+          "key": "appendlineflow",
+          "names": [
+            "appendlineflow"
+          ],
+          "inputs": "n list",
+          "outputs": false,
+          "behaviour": "Add a line at the end. Takes effect on close."
+        },
+        {
+          "key": "endflow?",
+          "names": [
+            "endflow?"
+          ],
+          "inputs": "n",
+          "outputs": true,
+          "behaviour": "Has the end been reached?"
+        },
+        {
+          "key": "closeflow",
+          "names": [
+            "closeflow"
+          ],
+          "inputs": "n",
+          "outputs": false,
+          "behaviour": "Close the flow."
+        }
+      ]
+    },
+    {
+      "section": "6.15",
+      "title": "Sound",
+      "prefix": "sound",
+      "commands": [
+        {
+          "key": "sequence",
+          "names": [
+            "sequence",
+            "seq"
+          ],
+          "inputs": "list",
+          "outputs": false,
+          "behaviour": "Add notes to the stored sequence at the cursor."
+        },
+        {
+          "key": "play",
+          "names": [
+            "play"
+          ],
+          "inputs": "",
+          "outputs": false,
+          "behaviour": "Play the stored sequence."
+        },
+        {
+          "key": "instrument",
+          "names": [
+            "instrument",
+            "instr"
+          ],
+          "inputs": "",
+          "outputs": true,
+          "behaviour": "Current instrument number."
+        },
+        {
+          "key": "setinstrument",
+          "names": [
+            "setinstrument",
+            "sinstr"
+          ],
+          "inputs": "n",
+          "outputs": false,
+          "behaviour": "Choose General MIDI instrument n."
+        },
+        {
+          "key": "indexsequence",
+          "names": [
+            "indexsequence",
+            "indseq"
+          ],
+          "inputs": "",
+          "outputs": true,
+          "behaviour": "Cursor position."
+        },
+        {
+          "key": "setindexsequence",
+          "names": [
+            "setindexsequence",
+            "sindseq"
+          ],
+          "inputs": "n",
+          "outputs": false,
+          "behaviour": "Move the cursor, so that later notes play layered over earlier ones."
+        },
+        {
+          "key": "deletesequence",
+          "names": [
+            "deletesequence",
+            "delseq"
+          ],
+          "inputs": "",
+          "outputs": false,
+          "behaviour": "Clear the stored sequence."
+        },
+        {
+          "key": "mp3play",
+          "names": [
+            "mp3play"
+          ],
+          "inputs": "word",
+          "outputs": false,
+          "behaviour": "Play an MP3 from a relative path or URL."
+        },
+        {
+          "key": "mp3stop",
+          "names": [
+            "mp3stop"
+          ],
+          "inputs": "",
+          "outputs": false,
+          "behaviour": "Stop the MP3."
+        }
+      ]
+    },
+    {
+      "section": "6.16",
+      "title": "Keyboard and mouse",
+      "prefix": "ui",
+      "commands": [
+        {
+          "key": "key?",
+          "names": [
+            "key?"
+          ],
+          "inputs": "",
+          "outputs": true,
+          "behaviour": "Has a key been pressed since the program began?"
+        },
+        {
+          "key": "readcharacter",
+          "names": [
+            "readchar",
+            "readcharacter"
+          ],
+          "inputs": "",
+          "outputs": true,
+          "behaviour": "The last key if `key?` is true; otherwise wait for one."
+        },
+        {
+          "key": "read",
+          "names": [
+            "read"
+          ],
+          "inputs": "list word",
+          "outputs": false,
+          "behaviour": "Show a dialog titled by the list, and store the reply in the named variable as a word, or a list if it has several words."
+        },
+        {
+          "key": "readmouse",
+          "names": [
+            "readmouse"
+          ],
+          "inputs": "",
+          "outputs": true,
+          "behaviour": "Wait for a mouse event: 0 moved, 1 left button, 2 next button, and so on."
+        },
+        {
+          "key": "mouseposition",
+          "names": [
+            "mouseposition",
+            "mousepos"
+          ],
+          "inputs": "",
+          "outputs": true,
+          "behaviour": "Pointer position in drawing coordinates."
+        },
+        {
+          "key": "mouse?",
+          "names": [
+            "mouse?"
+          ],
+          "inputs": "",
+          "outputs": true,
+          "behaviour": "Has the mouse been used since the program began?"
+        }
+      ]
+    },
+    {
+      "section": "6.17",
+      "title": "On-screen controls",
+      "prefix": "ui",
+      "commands": [
+        {
+          "key": "guibutton",
+          "names": [
+            "guibutton"
+          ],
+          "inputs": "word word",
+          "outputs": false,
+          "behaviour": "Create a button with an identifier and a caption."
+        },
+        {
+          "key": "guimenu",
+          "names": [
+            "guimenu"
+          ],
+          "inputs": "word list",
+          "outputs": false,
+          "behaviour": "Create a drop-down list with an identifier and items."
+        },
+        {
+          "key": "guiposition",
+          "names": [
+            "guiposition"
+          ],
+          "inputs": "word list",
+          "outputs": false,
+          "behaviour": "Place it at drawing coordinates. Default is the upper-left corner."
+        },
+        {
+          "key": "guiaction",
+          "names": [
+            "guiaction"
+          ],
+          "inputs": "word list",
+          "outputs": false,
+          "behaviour": "For a button, the instructions to run on click. For a menu, one instruction list per item."
+        },
+        {
+          "key": "guidraw",
+          "names": [
+            "guidraw"
+          ],
+          "inputs": "word",
+          "outputs": false,
+          "behaviour": "Show the control on the drawing."
+        },
+        {
+          "key": "guiremove",
+          "names": [
+            "guiremove"
+          ],
+          "inputs": "word",
+          "outputs": false,
+          "behaviour": "Delete the control."
+        }
+      ]
+    },
+    {
+      "section": "6.18",
+      "title": "Time",
+      "prefix": "time",
+      "commands": [
+        {
+          "key": "wait",
+          "names": [
+            "wait"
+          ],
+          "inputs": "n",
+          "outputs": false,
+          "behaviour": "Pause for n/60 of a second.",
+          "example": "repeat 4 [forward 50 wait 30 right 90]"
+        },
+        {
+          "key": "countdown",
+          "names": [
+            "countdown"
+          ],
+          "inputs": "n",
+          "outputs": false,
+          "behaviour": "Start an n-second timer without pausing."
+        },
+        {
+          "key": "endcountdown?",
+          "names": [
+            "endcountdown?"
+          ],
+          "inputs": "",
+          "outputs": true,
+          "behaviour": "True when no timer is running."
+        },
+        {
+          "key": "date",
+          "names": [
+            "date"
+          ],
+          "inputs": "",
+          "outputs": true,
+          "behaviour": "`[day month year]`",
+          "example": "print date"
+        },
+        {
+          "key": "time",
+          "names": [
+            "time"
+          ],
+          "inputs": "",
+          "outputs": true,
+          "behaviour": "`[hour minute second]`",
+          "example": "print time"
+        },
+        {
+          "key": "pasttime",
+          "names": [
+            "pasttime"
+          ],
+          "inputs": "",
+          "outputs": true,
+          "behaviour": "Seconds since the application started.",
+          "example": "print pasttime"
+        }
+      ]
+    },
+    {
+      "section": "6.19",
+      "title": "Network",
+      "prefix": "net",
+      "commands": [
+        {
+          "key": "listentcp",
+          "names": [
+            "listentcp"
+          ],
+          "inputs": "",
+          "outputs": false,
+          "behaviour": "Wait for another computer, and handle what it sends."
+        },
+        {
+          "key": "executetcp",
+          "names": [
+            "executetcp"
+          ],
+          "inputs": "word list",
+          "outputs": false,
+          "behaviour": "Run the instructions on the named computer, which must be listening."
+        },
+        {
+          "key": "chattcp",
+          "names": [
+            "chattcp"
+          ],
+          "inputs": "word list",
+          "outputs": false,
+          "behaviour": "Open chat windows on both computers, showing the message."
+        },
+        {
+          "key": "sendtcp",
+          "names": [
+            "sendtcp"
+          ],
+          "inputs": "word list",
+          "outputs": true,
+          "behaviour": "Send data and return the reply. Another XLogo replies OK; a robot may reply differently."
+        }
+      ]
+    }
+  ]
+}

@@ -23,11 +23,21 @@ interface Mapping {
   readonly to: LanguageWords;
 }
 
+/** Names that two commands share in a language (C18): a translation avoids them when it can. */
+function sharedNames(language: Language): Set<string> {
+  const seen = new Map<string, number>();
+  for (const names of Object.values(language.names)) for (const name of names) seen.set(name.toLowerCase(), (seen.get(name.toLowerCase()) ?? 0) + 1);
+  return new Set([...seen].filter(([, count]) => count > 1).map(([name]) => name));
+}
+
 function buildMapping(from: Language, to: Language): Mapping {
   const names = new Map<string, string>();
+  const shared = sharedNames(to);
   for (const [key, sourceNames] of Object.entries(from.names)) {
-    const targetNames = to.names[key];
-    if (!targetNames || targetNames.length === 0) continue;
+    const allTargets = to.names[key];
+    if (!allTargets || allTargets.length === 0) continue;
+    const unshared = allTargets.filter((name) => !shared.has(name.toLowerCase()));
+    const targetNames = unshared.length > 0 ? unshared : allTargets;
     const longestSource = Math.max(...sourceNames.map((name) => name.length));
     const longestTarget = targetNames.reduce((a, b) => (b.length > a.length ? b : a));
     const shortestTarget = targetNames.reduce((a, b) => (b.length < a.length ? b : a));

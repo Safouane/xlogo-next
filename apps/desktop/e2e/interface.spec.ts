@@ -149,7 +149,11 @@ test('Quit asks first; bye quits at once', async () => {
   expect(xlogo.page.isClosed()).toBe(false);
   const closed = xlogo.app.waitForEvent('close');
   await xlogo.page.locator('#command').fill('bye');
-  await xlogo.page.locator('#command').press('Enter');
+  // bye may close the window before the key press reports back.
+  await xlogo.page
+    .locator('#command')
+    .press('Enter')
+    .catch(() => {});
   await closed;
 });
 
