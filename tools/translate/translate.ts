@@ -146,14 +146,30 @@ async function translateGlossary(language: LanguageCode): Promise<Record<string,
   return (await generate(systemFor(language), prompt)) as Record<string, string>;
 }
 
-function requestFor(keys: readonly UiKey[], terms: Record<string, string>, problems?: Map<string, string[]>): string {
-  const items = keys.map((key) => ({
-    key,
-    english: englishStrings[key],
-    note: keyContext(key).note,
-    ...(keyContext(key).max === undefined ? {} : { maxLength: keyContext(key).max }),
-    ...(problems?.get(key) ? { problemsWithPreviousAttempt: problems.get(key) } : {}),
-  }));
+/** Keys a note mentions, such as toolbar.play, with their current translation, so that wording stays consistent. */
+function relatedTranslations(key: UiKey, current: Readonly<Record<string, string>>): Record<string, string> | undefined {
+  const mentioned = (keyContext(key).note ?? '').match(/\b[a-z][a-zA-Z]*(?:\.[a-zA-Z]+)+\b/g) ?? [];
+  const related = Object.fromEntries(mentioned.filter((name) => name in englishStrings && current[name]).map((name) => [name, current[name]!]));
+  return Object.keys(related).length > 0 ? related : undefined;
+}
+
+function requestFor(
+  keys: readonly UiKey[],
+  terms: Record<string, string>,
+  current: Readonly<Record<string, string>>,
+  problems?: Map<string, string[]>,
+): string {
+  const items = keys.map((key) => {
+    const related = relatedTranslations(key, current);
+    return {
+      key,
+      english: englishStrings[key],
+      note: keyContext(key).note,
+      ...(keyContext(key).max === undefined ? {} : { maxLength: keyContext(key).max }),
+      ...(related ? { existingTranslationsMentioned: related } : {}),
+      ...(problems?.get(key) ? { problemsWithPreviousAttempt: problems.get(key) } : {}),
+    };
+  });
   return [
     'Glossary for this language:',
     JSON.stringify(terms, null, 2),
@@ -228,13 +244,15 @@ async function translateLanguage(language: LanguageCode): Promise<string> {
 
   let results: Record<string, string> = {};
   if (keys.length > 0) {
-    results = (await generate(systemFor(language), requestFor(keys, terms))) as Record<string, string>;
+    // The translations in use now, with corrections on top, for notes that refer to other strings.
+    const current: Record<string, string> = { ...Object.fromEntries(Object.entries(state.entries).map(([key, entry]) => [key, entry.text])), ...overrides };
+    results = (await generate(systemFor(language), requestFor(keys, terms, current))) as Record<string, string>;
     results = Object.fromEntries(Object.entries(results).filter(([key]) => keys.includes(key as UiKey)));
     let problems = problemsOf(language, results, terms);
     // Only failed checks are retried: retrying for glossary advice pushed terms in uninflected and made grammar worse (pilot, 2026-11-11).
     const retry = keys.filter((key) => problems.hard.has(key) || !(key in results));
     if (retry.length > 0) {
-      const again = (await generate(systemFor(language), requestFor(retry, terms, problems.hard))) as Record<string, string>;
+      const again = (await generate(systemFor(language), requestFor(retry, terms, current, problems.hard))) as Record<string, string>;
       for (const key of retry) if (typeof again[key] === 'string') results[key] = again[key]!;
       problems = problemsOf(language, results, terms);
     }
@@ -246,7 +264,7 @@ async function translateLanguage(language: LanguageCode): Promise<string> {
     const flagged = Object.keys(meaning).filter((key) => key in results);
     if (flagged.length > 0) {
       const review = new Map(flagged.map((key) => [key, [`Previous translation: ${results[key]}`, `Reviewer: ${meaning[key]}`]]));
-      const corrected = (await generate(systemFor(language), requestFor(flagged as UiKey[], terms, review))) as Record<string, string>;
+      const corrected = (await generate(systemFor(language), requestFor(flagged as UiKey[], terms, current, review))) as Record<string, string>;
       const passing = Object.fromEntries(
         flagged.filter((key) => typeof corrected[key] === 'string' && checkTranslation(language, { [key]: corrected[key]! }).length === 0).map((key) => [key, corrected[key]!]),
       );

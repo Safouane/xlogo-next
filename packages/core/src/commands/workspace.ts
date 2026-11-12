@@ -85,8 +85,8 @@ export const workspaceCommands: readonly Command[] = [
     return new LogoList(list ? [...list].flat() : []);
   }),
   // These need the interface or the operating system, which arrive in later phases.
-  command('workspace', 'edit', 1, (_vm, _a, n) => notAvailable(n)),
-  command('workspace', 'editall', 0, (_vm, _a, n) => notAvailable(n)),
+  command('workspace', 'edit', 1, (vm, a, n) => (vm.host.ui ?? notAvailable(n)).edit(namesInput(a, 0, n))),
+  command('workspace', 'editall', 0, (vm, _a, n) => (vm.host.ui ?? notAvailable(n)).edit(undefined)),
   command('workspace', 'bye', 0, (_vm, _a, n) => notAvailable(n)),
   command('workspace', 'externalcommand', 1, (_vm, _a, n) => notAvailable(n)),
 ];

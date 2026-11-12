@@ -164,6 +164,9 @@ export interface InterfaceHost {
   /** Whether the mouse has been used since the program began. */
   mouseUsed(): boolean;
 
+  /** Opens the procedure editor on these procedures, or on all of them (7.2). The program goes on. */
+  edit(names: readonly string[] | undefined): void;
+
   /** The drawing's share of the window, 0 to 1. */
   setSeparation(share: number): void;
   separation(): number;

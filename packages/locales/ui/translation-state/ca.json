@@ -1,7 +1,7 @@
 {
   "model": "gemini-3.5-flash-lite",
   "promptVersion": 2,
-  "date": "2026-11-11",
+  "date": "2026-11-12",
   "glossary": {
     "turtle": "tortuga",
     "procedure": "procediment",
@@ -389,6 +389,91 @@
     "error.inProcedure": {
       "sourceHash": "b9eff8768ea082e6",
       "text": "(a {procedure})"
+    },
+    "editor.undo": {
+      "sourceHash": "511b04415df556a2",
+      "text": "Desfés"
+    },
+    "editor.redo": {
+      "sourceHash": "b602adee1ff8e7e1",
+      "text": "Refés"
+    },
+    "editor.find": {
+      "sourceHash": "049e65b0eb4e495d",
+      "text": "Cerca i reemplaça"
+    },
+    "editor.print": {
+      "sourceHash": "aafc535e36a8c9eb",
+      "text": "Imprimeix"
+    },
+    "editor.close": {
+      "sourceHash": "86999a4f724e4296",
+      "text": "Tanca l'editor"
+    },
+    "editor.mainCommand": {
+      "sourceHash": "eeda36be6f2540f9",
+      "text": "Ordre principal"
+    },
+    "editor.mainCommand.hint": {
+      "sourceHash": "848e1bd9ef5f8887",
+      "text": "Una línia de Logo, executada amb Executa",
+      "meaningCheck": "The back-translation is 'One line of Logo, executed with Run', which replaces the generic term 'Play' with the redundant 'Run' (Executa), changing the specific UI action name."
+    },
+    "editor.deletionNote": {
+      "sourceHash": "a756902b21b220a7",
+      "text": "Esborrar el text d'un procediment aquí no l'elimina. Per eliminar-lo, utilitza l'esborrador de procediments o {{prim:workspace.eraseprocedure}}."
+    },
+    "editor.confirmDiscard": {
+      "sourceHash": "eb162128b29d0c76",
+      "text": "Vols tancar l'editor sense desar els canvis?"
+    },
+    "editor.keepEditing": {
+      "sourceHash": "1e4388415330ed7b",
+      "text": "Continua editant"
+    },
+    "editor.discardChanges": {
+      "sourceHash": "908d262cccd3a124",
+      "text": "Descarta els canvis"
+    },
+    "search.find": {
+      "sourceHash": "3dda1e57c90ea9df",
+      "text": "Cerca"
+    },
+    "search.replace": {
+      "sourceHash": "d2360519b3fc56ea",
+      "text": "Reemplaça"
+    },
+    "search.next": {
+      "sourceHash": "05875406e7d4775a",
+      "text": "següent"
+    },
+    "search.previous": {
+      "sourceHash": "b620e0346494c8a2",
+      "text": "anterior"
+    },
+    "search.all": {
+      "sourceHash": "e38a2ae879697397",
+      "text": "tots"
+    },
+    "search.matchCase": {
+      "sourceHash": "709c504c0af6c886",
+      "text": "distingeix majúscules"
+    },
+    "search.regexp": {
+      "sourceHash": "2b66f944feadb181",
+      "text": "reg. exp."
+    },
+    "search.byWord": {
+      "sourceHash": "d15b267c230c91e0",
+      "text": "paraula sencera"
+    },
+    "search.replaceOne": {
+      "sourceHash": "aa0d8bc63aa93cb1",
+      "text": "reemplaça"
+    },
+    "search.replaceAll": {
+      "sourceHash": "1a382e5d2dc63aab",
+      "text": "reemplaça-ho tot"
     }
   }
 }
