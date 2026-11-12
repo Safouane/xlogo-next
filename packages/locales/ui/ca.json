@@ -98,7 +98,7 @@
   "editor.print": "Imprimeix",
   "editor.close": "Tanca l'editor",
   "editor.mainCommand": "Ordre principal",
-  "editor.mainCommand.hint": "Una línia de Logo, executada per Executa",
+  "editor.mainCommand.hint": "Una línia de Logo, executada amb Executa",
   "editor.deletionNote": "Esborrar el text d'un procediment aquí no l'elimina. Per eliminar-lo, utilitza l'esborrador de procediments o {{prim:workspace.eraseprocedure}}.",
   "editor.confirmDiscard": "Vols tancar l'editor sense desar els canvis?",
   "editor.keepEditing": "Continua editant",

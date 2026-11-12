@@ -98,7 +98,7 @@
   "editor.print": "Drucken",
   "editor.close": "Editor schließen",
   "editor.mainCommand": "Hauptbefehl",
-  "editor.mainCommand.hint": "Eine Zeile Logo, ausgeführt durch Start",
+  "editor.mainCommand.hint": "Eine Logo-Zeile, ausgeführt mit Starten",
   "editor.deletionNote": "Das Löschen eines Prozedurtextes hier löscht nicht die Prozedur. Verwende zum Löschen den Prozedurlöscher oder {{prim:workspace.eraseprocedure}}.",
   "editor.confirmDiscard": "Editor ohne Speichern der Änderungen schließen?",
   "editor.keepEditing": "Weiterbearbeiten",

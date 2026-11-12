@@ -98,7 +98,7 @@
   "editor.print": "طباعة",
   "editor.close": "إغلاق المحرر",
   "editor.mainCommand": "الأمر الرئيسي",
-  "editor.mainCommand.hint": "سطر واحد من لغة Logo، يتم تشغيله عبر زر التشغيل",
+  "editor.mainCommand.hint": "سطر واحد من Logo، يتم تنفيذه بواسطة تشغيل",
   "editor.deletionNote": "إزالة نص الإجراء من هنا لا تحذف الإجراء. لحذفه، استخدم ممحي الإجراءات أو {{prim:workspace.eraseprocedure}}.",
   "editor.confirmDiscard": "هل تريد إغلاق المحرر دون حفظ التغييرات؟",
   "editor.keepEditing": "مواصلة التحرير",

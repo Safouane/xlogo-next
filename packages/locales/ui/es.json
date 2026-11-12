@@ -98,7 +98,7 @@
   "editor.print": "Imprimir",
   "editor.close": "Cerrar el editor",
   "editor.mainCommand": "Instrucción principal",
-  "editor.mainCommand.hint": "Una línea de Logo, ejecutada por Ejecutar",
+  "editor.mainCommand.hint": "Una línea de Logo que se inicia con Ejecutar",
   "editor.deletionNote": "Borrar el texto de un procedimiento aquí no lo elimina. Para eliminarlo, usa el Borrador de procedimientos o {{prim:workspace.eraseprocedure}}.",
   "editor.confirmDiscard": "¿Cerrar el editor sin guardar los cambios?",
   "editor.keepEditing": "Seguir editando",

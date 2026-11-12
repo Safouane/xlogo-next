@@ -414,8 +414,9 @@
       "text": "Hauptbefehl"
     },
     "editor.mainCommand.hint": {
-      "sourceHash": "f1a87f44811cbc31",
-      "text": "Eine Zeile Logo, ausgeführt durch Start"
+      "sourceHash": "848e1bd9ef5f8887",
+      "text": "Eine Logo-Zeile, ausgeführt mit Starten",
+      "meaningCheck": "The back-translation is 'One line of Logo, executed with starting'. 'Starten' as a noun or part of a prepositional phrase sounds unnatural here, and 'Play' (a command/button name) was translated as 'starting' instead of keeping it as the action 'Play' or 'Start'."
     },
     "editor.deletionNote": {
       "sourceHash": "a756902b21b220a7",

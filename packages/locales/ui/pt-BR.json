@@ -98,7 +98,7 @@
   "editor.print": "Imprimir",
   "editor.close": "Fechar o editor",
   "editor.mainCommand": "Comando principal",
-  "editor.mainCommand.hint": "Uma linha de Logo, executada por Play",
+  "editor.mainCommand.hint": "Uma linha de Logo, iniciada com Executar",
   "editor.deletionNote": "Remover o texto de um procedimento aqui não apaga o procedimento. Para apagá-lo, use o Apagador de Procedimentos ou {{prim:workspace.eraseprocedure}}.",
   "editor.confirmDiscard": "Fechar o editor sem salvar suas alterações?",
   "editor.keepEditing": "Continuar editando",

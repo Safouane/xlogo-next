@@ -414,8 +414,8 @@
       "text": "الأمر الرئيسي"
     },
     "editor.mainCommand.hint": {
-      "sourceHash": "f1a87f44811cbc31",
-      "text": "سطر واحد من لغة Logo، يتم تشغيله عبر زر التشغيل"
+      "sourceHash": "848e1bd9ef5f8887",
+      "text": "سطر واحد من Logo، يتم تنفيذه بواسطة تشغيل"
     },
     "editor.deletionNote": {
       "sourceHash": "a756902b21b220a7",

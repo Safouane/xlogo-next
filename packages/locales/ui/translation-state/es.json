@@ -416,8 +416,9 @@
       "meaningCheck": "The translation 'Instrucción principal' literally back-translates to 'Main instruction', whereas the original English text is 'Main command'. While similar in some contexts, 'command' in software is typically translated as 'comando', making 'Instrucción' a slight change in meaning."
     },
     "editor.mainCommand.hint": {
-      "sourceHash": "f1a87f44811cbc31",
-      "text": "Una línea de Logo, ejecutada por Ejecutar"
+      "sourceHash": "848e1bd9ef5f8887",
+      "text": "Una línea de Logo que se inicia con Ejecutar",
+      "meaningCheck": "The translation changes 'run by Play' (indicating the action is performed by the Play command/button) to 'that starts with Run' (describing how it begins)."
     },
     "editor.deletionNote": {
       "sourceHash": "a756902b21b220a7",
