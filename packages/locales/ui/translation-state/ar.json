@@ -561,8 +561,8 @@
     },
     "eraser.intro": {
       "sourceHash": "c07ad31e1544f1c7",
-      "text": "حدد الإجراءات المراد حذفها، أو انقرها لتغيير الترتيب الذي يعرضه بها المحرر.",
-      "meaningCheck": "The translation says 'click them' instead of 'move them'."
+      "text": "حدد الإجراءات المراد حذفها، أو انقرها لتغيير الترتيب الذي تظهر به في المحرر.",
+      "meaningCheck": "The Arabic translation uses 'انقرها' (click them) instead of 'move them' (أو نقلها), which changes the meaning of the second action."
     },
     "eraser.delete": {
       "sourceHash": "c047becb6b8255f2",
@@ -933,6 +933,10 @@
     "manual.outputs": {
       "sourceHash": "9d02d7f9c42f272d",
       "text": "يعطي قيمة"
+    },
+    "manual.results": {
+      "sourceHash": "d7c63c4d5a58b250",
+      "text": "{count, plural, =0 {لا توجد نتائج} one {نتيجة واحدة} two {نتيجتان} few {# نتائج} many {# نتيجة} other {# نتيجة}}"
     }
   }
 }
