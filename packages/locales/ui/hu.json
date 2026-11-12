@@ -98,7 +98,7 @@
   "editor.print": "Nyomtatás",
   "editor.close": "A szerkesztő bezárása",
   "editor.mainCommand": "Főparancs",
-  "editor.mainCommand.hint": "Egy sor Logo, a Indítás futtatja",
+  "editor.mainCommand.hint": "Egy Logo sor, a Futtatás futtatja",
   "editor.deletionNote": "Ha itt kitörlöd az eljárás szövegét, azzal nem törlöd magát az eljárást. A törléshez használd az Eljárástörlőt vagy a következőt: {{prim:workspace.eraseprocedure}}.",
   "editor.confirmDiscard": "Bezárod a szerkesztőt a változtatások mentése nélkül?",
   "editor.keepEditing": "Folytatom a szerkesztést",

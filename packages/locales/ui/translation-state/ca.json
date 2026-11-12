@@ -413,8 +413,9 @@
       "text": "Ordre principal"
     },
     "editor.mainCommand.hint": {
-      "sourceHash": "f1a87f44811cbc31",
-      "text": "Una línia de Logo, executada per Executa"
+      "sourceHash": "848e1bd9ef5f8887",
+      "text": "Una línia de Logo, executada amb Executa",
+      "meaningCheck": "The back-translation is 'One line of Logo, executed with Run', which replaces the generic term 'Play' with the redundant 'Run' (Executa), changing the specific UI action name."
     },
     "editor.deletionNote": {
       "sourceHash": "a756902b21b220a7",

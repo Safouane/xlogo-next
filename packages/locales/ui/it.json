@@ -98,7 +98,7 @@
   "editor.print": "Stampa",
   "editor.close": "Chiudi l'editor",
   "editor.mainCommand": "comando principale",
-  "editor.mainCommand.hint": "Una riga di Logo, eseguita da Esegui",
+  "editor.mainCommand.hint": "Una riga di Logo, eseguita con Avvia",
   "editor.deletionNote": "Rimuovere il testo di una procedura qui non elimina la procedura. Per eliminarla, usa lo strumento Elimina procedure o {{prim:workspace.eraseprocedure}}.",
   "editor.confirmDiscard": "Vuoi chiudere l'editor senza salvare le modifiche?",
   "editor.keepEditing": "Continua a modificare",

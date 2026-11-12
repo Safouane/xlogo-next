@@ -98,7 +98,7 @@
   "editor.print": "Εκτύπωση",
   "editor.close": "Κλείσιμο επεξεργαστή",
   "editor.mainCommand": "Κύρια εντολή",
-  "editor.mainCommand.hint": "Μία γραμμή Logo, εκτελείται με την Εκτέλεση",
+  "editor.mainCommand.hint": "Μια γραμμή Logo, εκτελείται με την Εκτέλεση",
   "editor.deletionNote": "Η αφαίρεση του κειμένου μιας διαδικασίας εδώ δεν διαγράφει τη διαδικασία. Για να τη διαγράψετε, χρησιμοποιήστε το εργαλείο Διαγραφή διαδικασίας ή το {{prim:workspace.eraseprocedure}}.",
   "editor.confirmDiscard": "Κλείσιμο του επεξεργαστή χωρίς αποθήκευση των αλλαγών σας;",
   "editor.keepEditing": "Συνέχεια επεξεργασίας",

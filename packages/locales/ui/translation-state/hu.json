@@ -412,8 +412,9 @@
       "text": "Főparancs"
     },
     "editor.mainCommand.hint": {
-      "sourceHash": "f1a87f44811cbc31",
-      "text": "Egy sor Logo, a Indítás futtatja"
+      "sourceHash": "848e1bd9ef5f8887",
+      "text": "Egy Logo sor, a Futtatás futtatja",
+      "meaningCheck": "The back-translation is 'One Logo line, run by Run', which is redundant and clumsy compared to the original English."
     },
     "editor.deletionNote": {
       "sourceHash": "a756902b21b220a7",

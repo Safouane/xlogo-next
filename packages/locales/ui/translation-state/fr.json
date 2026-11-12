@@ -412,8 +412,9 @@
       "text": "Commande principale"
     },
     "editor.mainCommand.hint": {
-      "sourceHash": "f1a87f44811cbc31",
-      "text": "Une ligne de Logo, lancée par Lecture"
+      "sourceHash": "848e1bd9ef5f8887",
+      "text": "Une ligne de Logo, lancée par Exécuter",
+      "meaningCheck": "The back-translation 'A line of Logo, launched by Run' uses 'launched' (lancée) instead of 'run' (exécutée), which changes the technical meaning of running a command."
     },
     "editor.deletionNote": {
       "sourceHash": "a756902b21b220a7",
