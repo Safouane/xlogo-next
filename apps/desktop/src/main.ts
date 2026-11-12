@@ -327,6 +327,8 @@ function toMenuItem(entry: MenuEntry): MenuItemConstructorOptions {
   if (Array.isArray(entry.submenu)) item.submenu = entry.submenu.slice(0, 40).map(toMenuItem);
   else if (!item.role && typeof entry.id === 'string') {
     const id = entry.id.slice(0, 60);
+    // The id also lets the interface tests find the entry.
+    item.id = id;
     item.click = () => runMenuEntry(id);
   }
   return item;
