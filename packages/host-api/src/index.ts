@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import type { FileReply, FileRequest } from './files';
-import type { MenuDescription, Settings, StartupState } from './settings';
+import type { FileFilter, MenuDescription, ProgramFile, Settings, StartupState } from './settings';
 
 /**
  * The narrow interface between the sandboxed interface and the host. Files,
@@ -113,6 +113,22 @@ export interface HostApi {
   setMenu(menu: MenuDescription): void;
   /** Cut, copy or paste in the focused field, as the native Edit menu does. */
   editCommand(command: 'cut' | 'copy' | 'paste'): void;
+  /** File, Open (8.1): lets the user choose a `.lgo` file and reads it. */
+  openProgram(title: string, filters: readonly FileFilter[]): Promise<ProgramFile | undefined>;
+  /** Reads a program file or fetches a URL: command-line and startup files. */
+  readProgram(location: string): Promise<ProgramFile>;
+  /** Lets the user choose `.lgo` files, for the startup files. */
+  choosePrograms(title: string, filters: readonly FileFilter[]): Promise<string[]>;
+  /** A save dialog; the chosen path may then be written with `writeFile`. */
+  chooseSavePath(title: string, filters: readonly FileFilter[], defaultName: string): Promise<string | undefined>;
+  /** Writes text as UTF-8, or bytes, to a path the user chose in this session. */
+  writeFile(path: string, data: string | Uint8Array): Promise<boolean>;
+  /** Capture image, Copy (8.1): puts a PNG on the clipboard. */
+  copyImage(png: Uint8Array): void;
+  /** `bye`: quits without the confirmation. */
+  quit(): void;
+  /** Files given to a second launch, such as a double-clicked `.lgo` file. */
+  onOpenFiles(handler: (files: readonly string[], runMain: boolean) => void): void;
   /** A menu entry the interface handles was chosen. */
   onMenu(handler: (id: string) => void): void;
 }

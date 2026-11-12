@@ -153,7 +153,7 @@ export class Vm implements Resolver {
   resolve(name: string): Resolution | undefined {
     const builtIn = this.table.resolve(name);
     if (builtIn) return builtIn;
-    const procedure = this.workspace.procedures.get(name);
+    const procedure = this.workspace.library.get(name) ?? this.workspace.procedures.get(name);
     return procedure ? { kind: 'procedure', procedure } : undefined;
   }
 
@@ -181,13 +181,30 @@ export class Vm implements Resolver {
   defineFromSource(source: string): string[] {
     const split = splitDefinitions(source, this.languageInUse.words.to, this.languageInUse.words.end);
     for (const definition of split.definitions) {
-      if (this.table.isPrimitive(definition.name)) throw new LogoError('error.isPrimitive', definition.name);
+      if (this.isBuiltIn(definition.name)) throw new LogoError('error.isPrimitive', definition.name);
     }
     return split.definitions.map((definition) => this.defineProcedure(definition).name);
   }
 
+  /** A command name, or a procedure of the startup files, which act as built-in commands. */
+  isBuiltIn(name: string): boolean {
+    return this.table.isPrimitive(name) || this.workspace.library.has(name.toLowerCase());
+  }
+
+  /** Defines the procedures of a startup file's text as read-only built-in commands. Returns their names. */
+  defineLibrary(source: string): string[] {
+    const split = splitDefinitions(source.replace(/^\uFEFF/, ''), this.languageInUse.words.to, this.languageInUse.words.end);
+    return split.definitions.map((definition) => {
+      if (this.table.isPrimitive(definition.name)) throw new LogoError('error.isPrimitive', definition.name);
+      const procedure = new Procedure(definition.name, definition.inputs, definition.lines);
+      this.workspace.procedures.delete(procedure.key);
+      this.workspace.defineLibraryProcedure(procedure);
+      return procedure.name;
+    });
+  }
+
   defineProcedure(source: ProcedureSource): Procedure {
-    if (this.table.isPrimitive(source.name)) throw new LogoError('error.isPrimitive', source.name);
+    if (this.isBuiltIn(source.name)) throw new LogoError('error.isPrimitive', source.name);
     const procedure = new Procedure(source.name, source.inputs, source.lines);
     this.workspace.defineProcedure(procedure);
     return procedure;

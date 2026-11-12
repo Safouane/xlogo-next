@@ -66,9 +66,14 @@ export class HistoryView {
     this.container.replaceChildren();
   }
 
-  /** The whole history as plain text, for saving (section 8.1). */
+  /** The whole history as plain text. */
   text(): string {
-    return [...this.lines, ...this.queued].map(lineText).join('\n');
+    return this.allLines().map(lineText).join('\n');
+  }
+
+  /** Every line with its styles, for saving (section 8.1). */
+  allLines(): readonly HistoryLine[] {
+    return [...this.lines, ...this.queued];
   }
 
   /** Shows queued lines now, as before a test reads the page. */

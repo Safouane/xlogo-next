@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 /// <reference lib="webworker" />
-import { coreCommands, type EngineHost, type InterfaceHost, LogoError, type Rgb, type TextStyle, Vm } from '@xlogo-next/core';
+import { coreCommands, type EngineHost, type InterfaceHost, lgoText, loadLgo, LogoError, type Rgb, type TextStyle, Vm } from '@xlogo-next/core';
 import {
   DisplayTable,
   Drawing,
@@ -12,7 +12,7 @@ import {
 } from '@xlogo-next/graphics';
 import { type LanguageCode, loadLanguage } from '@xlogo-next/locales';
 import { CanvasTextRenderer } from './canvas-text';
-import type { WorkerRequest, WorkerResponse } from './engine-protocol';
+import type { EngineRequest, WorkerRequest, WorkerResponse } from './engine-protocol';
 import { INITIAL_BRIDGE_BYTES, WorkerFileHost } from './file-bridge';
 import { DEFAULT_TEXT_SIZE, type HistoryLine, type HistoryStyle, type Segment } from './history-text';
 import { InputState } from './input-state';
@@ -164,6 +164,11 @@ class WorkerInterface implements InterfaceHost {
 
   mouseUsed(): boolean {
     return this.input.mouseUsed();
+  }
+
+  quit(): void {
+    flushPrinted();
+    post({ type: 'quit' });
   }
 
   edit(names: readonly string[] | undefined): void {
@@ -347,6 +352,49 @@ function editorText(id: number, names: readonly string[] | undefined): WorkerRes
   return { type: 'editorText', id, text: blocks.join('\n\n'), mainCommand: engine.mainCommand };
 }
 
+/** Answers a request from the interface; a Logo error becomes a failed reply. */
+function answer(id: number, request: EngineRequest): WorkerResponse {
+  const engine = vm!;
+  const world = host!;
+  const reply = (value?: unknown): WorkerResponse => ({ type: 'reply', id, ok: true, value, procedures: procedureNames(engine), mainCommand: engine.mainCommand });
+  try {
+    switch (request.op) {
+      case 'lgoText':
+        return reply(lgoText(engine, [...engine.workspace.procedures.values()]));
+      case 'loadLgo':
+        loadLgo(engine, request.text);
+        return reply();
+      case 'newWorkspace':
+        engine.workspace.procedures.clear();
+        engine.workspace.globals.clear();
+        engine.workspace.propertyLists.clear();
+        engine.workspace.generation++;
+        engine.mainCommand = '';
+        return reply();
+      case 'colors':
+        return reply({ pen: world.penColor(), screen: world.screenColor() });
+      case 'setColor':
+        if (request.which === 'pen') world.setPenColor(request.rgb);
+        else world.setScreenColor(request.rgb);
+        world.publishIfLive();
+        return reply();
+      case 'loadLibrary':
+        return reply(request.texts.flatMap((text) => engine.defineLibrary(text)));
+      case 'procedureList':
+        return reply(procedureNames(engine));
+      case 'eraseProcedures':
+        for (const name of request.names) engine.workspace.eraseProcedure(name);
+        return reply();
+      case 'reorderProcedures':
+        engine.workspace.reorderProcedures(request.names);
+        return reply();
+    }
+  } catch (error) {
+    const logoError = error instanceof LogoError ? error : new LogoError('error.internal' as never, error instanceof Error ? error.message : String(error));
+    return { type: 'reply', id, ok: false, errorKey: logoError.key, detail: logoError.detail, procedures: procedureNames(engine), mainCommand: engine.mainCommand };
+  }
+}
+
 function define(id: number, text: string, mainCommand: string): WorkerResponse {
   const engine = vm!;
   try {
@@ -432,6 +480,7 @@ scope.onmessage = (event: MessageEvent<WorkerRequest>): void => {
     if (host) host.ui.share = message.share;
   } else if (message.type === 'editorText') post(editorText(message.id, message.names));
   else if (message.type === 'define') post(define(message.id, message.text, message.mainCommand));
+  else if (message.type === 'request') post(answer(message.id, message.request));
   else if (message.type === 'editorClosed') {
     if (message.clearVariables) vm?.workspace.globals.clear();
     if (message.clearScreen && host) {

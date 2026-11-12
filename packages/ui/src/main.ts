@@ -3,18 +3,21 @@ import './style.css';
 import type { Settings } from '@xlogo-next/host-api';
 import { commandNamesOf, createTranslator, type LanguageCode, loadLanguage, loadUiStrings, type Translator } from '@xlogo-next/locales';
 import { runBenchmark } from './benchmark';
+import { CaptureSelection, captureImage, printImage } from './capture';
 import { CommandLine } from './command-line';
-import { ProgramDialogs } from './dialogs';
+import { confirmDialog, ProgramDialogs } from './dialogs';
 import type { EditorPanel } from './editor-panel';
 import { EngineClient } from './engine-client';
 import type { RunResult } from './engine-protocol';
 import { errorText } from './error-text';
 import { HistoryView } from './history';
+import { historyHtml, historyRtf, historyText } from './history-export';
 import { applyLanguage, applyTexts } from './i18n';
 import { placeIcons } from './icons';
 import { keyCode, mouseEventCode } from './input-state';
 import { describeMenu } from './menu';
 import type { PreferencesDialog } from './preferences';
+import { ProgramFiles, type ProgramState } from './program-files';
 import { Splitter } from './splitter';
 import { Stage } from './stage';
 
@@ -178,18 +181,93 @@ async function start(): Promise<void> {
     preferences.show(settings);
   };
 
+  /** A program was loaded, cleared or changed by a tool: new procedure names and main command. */
+  const programChanged = (state: ProgramState): void => {
+    procedures = [...state.procedures];
+    mainCommand = state.mainCommand;
+    commandLine.setNames(commandNames, procedures);
+    showPlay();
+  };
+  const programs = new ProgramFiles({
+    host,
+    engine,
+    t: () => t,
+    status: (text) => (status.textContent = text),
+    error: (text) => history.appendText(text, 'error'),
+    confirm: (message, ok) => confirmDialog(t, message, ok),
+    changed: programChanged,
+  });
+  const runMainCommand = (): void => {
+    if (mainCommand === '' || engine.busy) return;
+    history.appendText(mainCommand, 'command');
+    void run(mainCommand);
+  };
+
+  // Capture image (8.1): the whole drawing, or the region dragged on it.
+  const drawingCanvas = $<HTMLCanvasElement>('drawing');
+  const selection = new CaptureSelection($('stage'), drawingCanvas, () => engine.busy);
+  const captureSave = async (): Promise<void> => {
+    const chosen = await host.chooseSavePath(
+      t('capture.save.title'),
+      [
+        { name: t('file.filter.png'), extensions: ['png'] },
+        { name: t('file.filter.jpeg'), extensions: ['jpg', 'jpeg'] },
+      ],
+      'drawing.png',
+    );
+    if (!chosen) return;
+    const bytes = await captureImage(drawingCanvas, selection.selected, /\.jpe?g$/i.test(chosen) ? 'image/jpeg' : 'image/png');
+    if (!(await host.writeFile(chosen, bytes))) history.appendText(t('file.saveError', { name: chosen }), 'error');
+  };
+  const captureCopy = async (): Promise<void> => {
+    host.copyImage(await captureImage(drawingCanvas, selection.selected, 'image/png'));
+    status.textContent = t('capture.copied');
+  };
+
+  // File, Text, Save as (8.1): RTF keeps colours and styles; HTML and plain text too.
+  const saveHistory = async (): Promise<void> => {
+    const chosen = await host.chooseSavePath(
+      t('history.save.title'),
+      [
+        { name: t('file.filter.rtf'), extensions: ['rtf'] },
+        { name: t('file.filter.html'), extensions: ['html', 'htm'] },
+        { name: t('file.filter.text'), extensions: ['txt'] },
+      ],
+      `${t('area.history')}.rtf`,
+    );
+    if (!chosen) return;
+    const lines = history.allLines();
+    const text = /\.rtf$/i.test(chosen)
+      ? historyRtf(lines)
+      : /\.html?$/i.test(chosen)
+        ? historyHtml(lines, t('area.history'), t.language, t.direction)
+        : historyText(lines);
+    if (!(await host.writeFile(chosen, text))) history.appendText(t('file.saveError', { name: chosen }), 'error');
+  };
+
+  const tools = () => import('./tools');
   const actions: Readonly<Record<string, () => void>> = {
+    new: () => void programs.newProgram(),
+    open: () => void programs.open(),
+    save: () => void programs.save(),
+    saveAs: () => void programs.saveAs(),
+    captureSave: () => void captureSave(),
+    capturePrint: () => void captureImage(drawingCanvas, selection.selected, 'image/png').then(printImage),
+    captureCopy: () => void captureCopy(),
+    textSaveAs: () => void saveHistory(),
+    penColor: () => void tools().then((module) => module.pickColor(engine, 'pen')),
+    screenColor: () => void tools().then((module) => module.pickColor(engine, 'screen')),
+    startupFiles: () => void tools().then((module) => module.openStartupFiles(t, host, engine, () => settings)),
+    procedureEraser: () =>
+      void tools().then((module) => module.openProcedureEraser(t, engine, (names) => programChanged({ procedures: names, mainCommand }))),
+    codeTranslator: () => void tools().then((module) => module.openCodeTranslator(t, languageCode, () => host.editCommand('copy'))),
     zoomIn: () => stage.zoomBy(ZOOM_STEP),
     zoomOut: () => stage.zoomBy(1 / ZOOM_STEP),
     cut: () => host.editCommand('cut'),
     copy: () => host.editCommand('copy'),
     paste: () => host.editCommand('paste'),
     editor: () => void openEditor(),
-    play: () => {
-      if (mainCommand === '' || engine.busy) return;
-      history.appendText(mainCommand, 'command');
-      void run(mainCommand);
-    },
+    play: runMainCommand,
     stop: () => engine.stop(),
     preferences: () => void openPreferences(),
   };
@@ -268,6 +346,13 @@ async function start(): Promise<void> {
     void run(text);
   };
 
+  engine.onQuit = () => host.quit();
+  host.onOpenFiles((files, runMain) => {
+    void programs.load(files).then((loaded) => {
+      if (loaded && runMain) runMainCommand();
+    });
+  });
+
   host.onBenchmarkStart((request) => {
     runBenchmark(engine, stage, request, status).then(
       (scenarios) => host.benchmarkDone(scenarios),
@@ -280,6 +365,18 @@ async function start(): Promise<void> {
   $('splash').remove();
   commandLine.input.focus();
   host.mark('usable', { crossOriginIsolated: window.crossOriginIsolated });
+
+  // After the window is usable: startup files (8.1), then the command line's programs (9.2).
+  if (settings.startupFiles.length > 0) {
+    const files = await Promise.all(settings.startupFiles.map((file) => host.readProgram(file)));
+    for (const file of files) if (!file.ok) history.appendText(t('file.openError', { location: file.location, detail: file.detail }), 'error');
+    const texts = files.flatMap((file) => (file.ok ? [file.text] : []));
+    if (texts.length > 0) {
+      const reply = await engine.request({ op: 'loadLibrary', texts });
+      if (!reply.ok) history.appendText(errorText(t, reply), 'error');
+    }
+  }
+  if (startup.files.length > 0 && (await programs.load(startup.files)) && startup.runMain) runMainCommand();
 }
 
 start().catch((error: unknown) => {

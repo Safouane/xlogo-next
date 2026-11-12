@@ -103,7 +103,23 @@ describe('command line', () => {
       benchmarkQuick: false,
       benchmarkOut: 'C:\\a b\\r.json',
       diagnosticsOut: undefined,
+      language: undefined,
+      runMain: false,
+      tcpPort: undefined,
+      files: [],
     });
+  });
+
+  it('reads program files, URLs, -a and -tcp_port, and accepts -memory', () => {
+    const line = parseCommandLine(['XLogo-Next.exe', '-a', '-memory', '512', '-tcp_port', '2000', 'C:\\lessons\\star.lgo', 'https://example.org/house.LGO', 'notes.txt']);
+    expect(line.files).toEqual(['C:\\lessons\\star.lgo', 'https://example.org/house.LGO']);
+    expect(line.runMain).toBe(true);
+    expect(line.tcpPort).toBe(2000);
+  });
+
+  it('skips the app folder when Electron runs the repository', () => {
+    expect(parseCommandLine(['electron.exe', '.', 'a.lgo'], 2).files).toEqual(['a.lgo']);
+    expect(parseCommandLine(['electron.exe', '.', '-lang', 'fr'], 2).files).toEqual([]);
   });
 
   it('reads -lang for this launch, accepting old Portuguese spellings and ignoring unknown codes', () => {

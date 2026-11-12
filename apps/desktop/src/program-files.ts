@@ -1,0 +1,65 @@
+// SPDX-License-Identifier: Apache-2.0
+import { readFileSync, writeFileSync } from 'node:fs';
+import path from 'node:path';
+import type { FileFilter, ProgramFile } from '@xlogo-next/host-api';
+import { isProgramLocation } from './cli';
+
+/** The file types the interface may offer in dialogs. */
+const ALLOWED_EXTENSIONS = new Set(['lgo', 'png', 'jpg', 'jpeg', 'rtf', 'html', 'htm', 'txt']);
+const MAX_PROGRAM_BYTES = 5 * 1024 * 1024;
+const FETCH_TIMEOUT_MS = 15_000;
+
+/** Keeps only the known file types, with labels of a sensible length. */
+export function sanitizeFilters(filters: unknown): Electron.FileFilter[] {
+  if (!Array.isArray(filters)) return [];
+  return filters.slice(0, 8).flatMap((filter: Partial<FileFilter>) => {
+    const extensions = Array.isArray(filter?.extensions) ? filter.extensions.filter((extension) => ALLOWED_EXTENSIONS.has(String(extension))) : [];
+    return extensions.length > 0 ? [{ name: String(filter.name ?? '').slice(0, 60), extensions }] : [];
+  });
+}
+
+/**
+ * Reads a program file (9.1): a local `.lgo` path as UTF-8, or a URL fetched
+ * as text by the main process, which loads no remote content into windows
+ * (12.3). A leading byte-order mark is dropped.
+ */
+export async function readProgram(location: string): Promise<ProgramFile> {
+  if (typeof location !== 'string' || !isProgramLocation(location)) return { ok: false, location: String(location), detail: 'not a .lgo file or URL' };
+  try {
+    let text: string;
+    if (/^https?:\/\//i.test(location)) {
+      const response = await fetch(location, { signal: AbortSignal.timeout(FETCH_TIMEOUT_MS), redirect: 'follow' });
+      if (!response.ok) return { ok: false, location, detail: `HTTP ${response.status}` };
+      const bytes = new Uint8Array(await response.arrayBuffer());
+      if (bytes.length > MAX_PROGRAM_BYTES) return { ok: false, location, detail: 'too large' };
+      text = new TextDecoder('utf-8').decode(bytes);
+    } else {
+      const bytes = readFileSync(path.resolve(location));
+      if (bytes.length > MAX_PROGRAM_BYTES) return { ok: false, location, detail: 'too large' };
+      text = bytes.toString('utf8');
+    }
+    return { ok: true, location, text: text.replace(/^﻿/, '') };
+  } catch (error) {
+    return { ok: false, location, detail: error instanceof Error ? error.message : String(error) };
+  }
+}
+
+/**
+ * Paths the user chose in a save dialog during this session. The interface
+ * may write only to these, so a fault in it cannot write elsewhere.
+ */
+export class ChosenPaths {
+  private readonly paths = new Set<string>();
+
+  add(chosen: string): void {
+    this.paths.add(path.resolve(chosen));
+  }
+
+  write(target: unknown, data: unknown): boolean {
+    if (typeof target !== 'string' || !this.paths.has(path.resolve(target))) return false;
+    if (typeof data === 'string') writeFileSync(target, data, 'utf8');
+    else if (data instanceof Uint8Array) writeFileSync(target, data);
+    else return false;
+    return true;
+  }
+}

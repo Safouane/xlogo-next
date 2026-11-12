@@ -22,6 +22,16 @@ const api: HostApi = {
   },
   setMenu: (menu: MenuDescription) => ipcRenderer.send('menu:set', menu),
   editCommand: (command) => ipcRenderer.send('edit:command', command),
+  openProgram: (title, filters) => ipcRenderer.invoke('program:open', title, filters),
+  readProgram: (location) => ipcRenderer.invoke('program:read', location),
+  choosePrograms: (title, filters) => ipcRenderer.invoke('program:choose', title, filters),
+  chooseSavePath: (title, filters, defaultName) => ipcRenderer.invoke('file:chooseSave', title, filters, defaultName),
+  writeFile: (path, data) => ipcRenderer.invoke('file:write', path, data),
+  copyImage: (png) => ipcRenderer.send('clipboard:image', png),
+  quit: () => ipcRenderer.send('app:quit'),
+  onOpenFiles: (handler) => {
+    ipcRenderer.on('files:open', (_event, files: string[], runMain: boolean) => handler(files, runMain));
+  },
   onMenu: (handler: (id: string) => void) => {
     ipcRenderer.on('menu:action', (_event, id: string) => handler(id));
   },

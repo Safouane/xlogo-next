@@ -432,5 +432,161 @@
   "search.replaceAll": {
     "note": "Search bar button: replace every match. Lower case.",
     "max": 20
+  },
+  "quit.title": {
+    "note": "Title of the question asked when the user closes the application. XLogo-Next is a name.",
+    "max": 40
+  },
+  "quit.message": {
+    "note": "Question asked when the user closes the application.",
+    "max": 90
+  },
+  "quit.button": {
+    "note": "Button that closes the application.",
+    "max": 16
+  },
+  "file.filter.lgo": {
+    "note": "File type in Open and Save dialogs, for .lgo files.",
+    "max": 40
+  },
+  "file.filter.png": {
+    "note": "File type in the Save dialog for pictures.",
+    "max": 30
+  },
+  "file.filter.jpeg": {
+    "note": "File type in the Save dialog for pictures.",
+    "max": 30
+  },
+  "file.filter.rtf": {
+    "note": "File type in the Save dialog for the history text, keeping colours. Keep RTF.",
+    "max": 40
+  },
+  "file.filter.html": {
+    "note": "File type in the Save dialog for the history text. Keep HTML.",
+    "max": 40
+  },
+  "file.filter.text": {
+    "note": "File type in the Save dialog for the history text, without colours.",
+    "max": 30
+  },
+  "file.open.title": {
+    "note": "Title of the Open dialog.",
+    "max": 50
+  },
+  "file.save.title": {
+    "note": "Title of the Save dialog.",
+    "max": 50
+  },
+  "file.untitled": {
+    "note": "Default file name for a new Logo program, without extension. One word, no spaces.",
+    "max": 20
+  },
+  "file.new.confirm": {
+    "note": "Question asked by File, New.",
+    "max": 90
+  },
+  "file.new.button": {
+    "note": "Button in that question.",
+    "max": 20
+  },
+  "file.loaded": {
+    "note": "Status text after a program file is opened. {name} is the file name.",
+    "max": 60
+  },
+  "file.saved": {
+    "note": "Status text after a program file is saved. {name} is the file name.",
+    "max": 60
+  },
+  "file.openError": {
+    "note": "Shown in red in the history. {location} is a file path or web address, {detail} a technical reason."
+  },
+  "file.saveError": {
+    "note": "Shown in red in the history. {name} is a file name.",
+    "max": 80
+  },
+  "capture.save.title": {
+    "note": "Title of the Save dialog for the picture of the drawing.",
+    "max": 50
+  },
+  "capture.copied": {
+    "note": "Status text after copying the picture of the drawing.",
+    "max": 60
+  },
+  "capture.selection": {
+    "note": "Tooltip of the drawing area about choosing a region for Capture image.",
+    "max": 120
+  },
+  "history.save.title": {
+    "note": "Title of the Save dialog for the history text.",
+    "max": 50
+  },
+  "startup.intro": {
+    "note": "Explanation at the top of the Startup files dialog. Startup files is a feature name."
+  },
+  "startup.add": {
+    "note": "Button that opens a dialog to choose program files.",
+    "max": 20
+  },
+  "startup.remove": {
+    "note": "Button that removes the selected file from the list.",
+    "max": 20
+  },
+  "startup.empty": {
+    "note": "Shown when the list is empty.",
+    "max": 50
+  },
+  "startup.choose.title": {
+    "note": "Title of the Open dialog for startup files.",
+    "max": 50
+  },
+  "eraser.intro": {
+    "note": "Explanation at the top of the Procedure Eraser dialog."
+  },
+  "eraser.delete": {
+    "note": "Button that deletes the ticked procedures.",
+    "max": 24
+  },
+  "eraser.up": {
+    "note": "Button that moves the selected procedure up the list.",
+    "max": 20
+  },
+  "eraser.down": {
+    "note": "Button that moves the selected procedure down the list.",
+    "max": 20
+  },
+  "eraser.empty": {
+    "note": "Shown when the workspace has no procedures.",
+    "max": 50
+  },
+  "eraser.confirm": {
+    "note": "Question before deleting. {count} is a number.",
+    "max": 90
+  },
+  "translator.from": {
+    "note": "Label of the language the program is written in.",
+    "max": 20
+  },
+  "translator.to": {
+    "note": "Label of the language to translate the program into.",
+    "max": 20
+  },
+  "translator.source": {
+    "note": "Label of the text area where the user pastes the program.",
+    "max": 40
+  },
+  "translator.result": {
+    "note": "Label of the text area with the translated program.",
+    "max": 40
+  },
+  "translator.translate": {
+    "note": "Button that translates the program.",
+    "max": 20
+  },
+  "translator.copy": {
+    "note": "Button that copies the translated program to the clipboard.",
+    "max": 34
+  },
+  "translator.note": {
+    "note": "Explanation in the Code Translator dialog."
   }
 }
