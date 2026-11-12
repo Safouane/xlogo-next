@@ -92,4 +92,12 @@ describe('interface text', () => {
     expect(text).toContain('menu.edit: English left: Edit');
     expect(text).toContain('unknown.key: not an English key');
   });
+
+  it('takes an exact case as a plural category that holds only that number', () => {
+    const exactZero = checkTranslation('ar', { 'manual.results': '{count, plural, =0 {لا نتائج} one {نتيجة} two {نتيجتان} few {# نتائج} many {# نتيجة} other {# نتيجة}}' });
+    expect(exactZero).toEqual([]);
+    // Arabic "one" is only 1, but "few" is 3–10, 103–110 and more: =3 does not cover it.
+    const exactThree = checkTranslation('ar', { 'manual.results': '{count, plural, zero {لا نتائج} =1 {نتيجة} two {نتيجتان} =3 {# نتائج} many {# نتيجة} other {# نتيجة}}' });
+    expect(exactThree.map((entry) => entry.problem)).toEqual(['plural {count} lacks few']);
+  });
 });
