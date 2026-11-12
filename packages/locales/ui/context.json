@@ -595,11 +595,11 @@
   },
   "preferences.speed.slow": {
     "note": "Left end of the drawing speed slider.",
-    "max": 14
+    "max": 20
   },
   "preferences.speed.fast": {
     "note": "Right end of the drawing speed slider.",
-    "max": 16
+    "max": 24
   },
   "preferences.turtle": {
     "note": "Tab of the settings dialog. Use the glossary term.",
