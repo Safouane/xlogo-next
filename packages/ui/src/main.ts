@@ -1,13 +1,14 @@
 // SPDX-License-Identifier: Apache-2.0
 import './style.css';
 import type { Settings } from '@xlogo-next/host-api';
-import { commandNamesOf, createTranslator, type LanguageCode, loadLanguage, loadUiStrings, type Translator } from '@xlogo-next/locales';
+import { commandNamesOf, createTranslator, type LanguageCode, loadLanguage, loadManual, loadUiStrings, type Translator } from '@xlogo-next/locales';
 import { runBenchmark } from './benchmark';
 import { applyAppearance, drawingDefaults } from './appearance';
 import { CaptureSelection, captureImage, printImage } from './capture';
 import { CommandLine } from './command-line';
 import { confirmDialog, ProgramDialogs } from './dialogs';
 import type { EditorPanel } from './editor-panel';
+import type { ManualPanel } from './manual-panel';
 import { EngineClient } from './engine-client';
 import type { RunResult } from './engine-protocol';
 import { errorText } from './error-text';
@@ -60,11 +61,11 @@ function applyTheme(settings: Settings): void {
 }
 
 /** Loads a language's interface text and command names together. */
-async function loadTranslator(code: LanguageCode): Promise<{ t: Translator; commandNames: ReadonlySet<string> }> {
+async function loadTranslator(code: LanguageCode): Promise<{ t: Translator; commandNames: ReadonlySet<string>; toWord: string }> {
   const [language, strings] = await Promise.all([loadLanguage(code), loadUiStrings(code)]);
   // The words that open and close a procedure are coloured as commands too.
   const commandNames = new Set([...commandNamesOf(language.names), language.words.to.toLowerCase(), language.words.end.toLowerCase()]);
-  return { t: createTranslator(code, strings, language.names), commandNames };
+  return { t: createTranslator(code, strings, language.names), commandNames, toWord: language.words.to.toLowerCase() };
 }
 
 async function start(): Promise<void> {
@@ -83,7 +84,7 @@ async function start(): Promise<void> {
 
   // Only the active language is loaded: its command table and its interface text.
   let languageCode: LanguageCode = startup.language;
-  let [{ t, commandNames }] = await Promise.all([
+  let [{ t, commandNames, toWord }] = await Promise.all([
     loadTranslator(languageCode),
     engine.start({
       pixelRatio: window.devicePixelRatio,
@@ -163,7 +164,7 @@ async function start(): Promise<void> {
   // The editor and Preferences load on first use.
   let editor: EditorPanel | undefined;
   const editorState = () => ({ t, commands: commandNames, procedures: new Set(procedures.map((name) => name.toLowerCase())), highlighting: settings.syntaxHighlighting });
-  const openEditor = async (names?: readonly string[]): Promise<void> => {
+  const openEditor = async (names?: readonly string[], extra?: string): Promise<void> => {
     if (!editor) {
       const { EditorPanel } = await import('./editor-panel');
       editor = new EditorPanel(editorState(), {
@@ -183,7 +184,7 @@ async function start(): Promise<void> {
     } else {
       editor.update(editorState());
     }
-    await editor.open(names);
+    await editor.open(names, extra);
   };
   engine.onEdit = (names) => void openEditor(names);
   let preferences: PreferencesDialog | undefined;
@@ -259,6 +260,29 @@ async function start(): Promise<void> {
     if (!(await host.writeFile(chosen, text))) history.appendText(t('file.saveError', { name: chosen }), 'error');
   };
 
+  // The manual (8.1): loads, in the active language only, when first opened.
+  let manual: ManualPanel | undefined;
+  const openManual = async (page?: string): Promise<void> => {
+    if (!manual) {
+      const [{ ManualPanel: Panel }, content] = await Promise.all([import('./manual-panel'), loadManual(languageCode)]);
+      manual = new Panel(t, {
+        // A sample goes on the command line as one line; comment lines are left out.
+        tryOnCommandLine: (code) =>
+          commandLine.set(
+            code
+              .split('\n')
+              .map((line) => line.trim())
+              .filter((line) => line !== '' && !line.startsWith('#'))
+              .join(' '),
+          ),
+        tryInEditor: (code) => void openEditor(undefined, code),
+        isDefinition: (code) => code.trim().toLowerCase().startsWith(`${toWord} `),
+      });
+      manual.setManual(t, content);
+    }
+    manual.open(page);
+  };
+
   const tools = () => import('./tools');
   const actions: Readonly<Record<string, () => void>> = {
     new: () => void programs.newProgram(),
@@ -284,6 +308,7 @@ async function start(): Promise<void> {
     play: runMainCommand,
     stop: () => engine.stop(),
     preferences: () => void openPreferences(),
+    manual: () => void openManual(),
   };
   for (const button of document.querySelectorAll<HTMLButtonElement>('.toolbar [data-action]')) {
     // Clipboard buttons act on the field that had focus, so the button must not take it.
@@ -304,7 +329,7 @@ async function start(): Promise<void> {
   window.addEventListener(
     'keydown',
     (event) => {
-      if (!engine.busy || dialogs.isOpen || editor?.isOpen || event.ctrlKey || event.altKey || event.metaKey) return;
+      if (!engine.busy || dialogs.isOpen || editor?.isOpen || manual?.isOpen || event.ctrlKey || event.altKey || event.metaKey) return;
       const code = keyCode(event);
       if (code === undefined) return;
       engine.input.recordKey(code);
@@ -346,7 +371,8 @@ async function start(): Promise<void> {
       void loadTranslator(code).then((loaded) => {
         if (settings.language !== code || code === languageCode) return;
         languageCode = code;
-        ({ t, commandNames } = loaded);
+        ({ t, commandNames, toWord } = loaded);
+        if (manual) void loadManual(code).then((loadedManual) => manual?.setManual(t, loadedManual));
         engine.setLanguage(code);
         showLanguage();
         editor?.update(editorState());
@@ -393,12 +419,14 @@ async function start(): Promise<void> {
         preferences?.selectTab(tab);
       },
       openEditor: () => openEditor(),
+      openManual: (page?: string) => openManual(page),
       openLanguages: async () => {
         (await import('./first-run')).languageDialog(t, languageCode);
       },
       closeAll: () => {
         preferences?.close();
         editor?.close();
+        manual?.close();
         for (const dialog of document.querySelectorAll('dialog')) if (dialog.open) dialog.close();
       },
     };
