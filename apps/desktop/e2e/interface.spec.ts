@@ -1,0 +1,165 @@
+// SPDX-License-Identifier: Apache-2.0
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import path from 'node:path';
+import { expect, test } from '@playwright/test';
+import { answerMessageBox, answerOpenDialog, answerSaveDialog, launch, type RunningApp } from './app';
+
+/**
+ * Interface tests of section 12.5: menus, the editor, files, preferences and
+ * the Arabic layout, in the built Electron app. Native file dialogs and
+ * message boxes are answered from the main process, as a user would answer
+ * them.
+ */
+
+let xlogo: RunningApp;
+
+test.afterEach(async () => {
+  await xlogo?.close();
+});
+
+test('starts in French, with French menus and its own settings folder', async () => {
+  xlogo = await launch();
+  await expect(xlogo.page.locator('html')).toHaveAttribute('lang', 'fr');
+  const menus = await xlogo.app.evaluate(({ Menu }) => Menu.getApplicationMenu()?.items.map((item) => item.label));
+  expect(menus).toEqual(['Fichier', 'Édition', 'Outils', 'Aide']);
+  const userData = await xlogo.app.evaluate(({ app }) => app.getPath('userData'));
+  expect(userData.toLowerCase()).toBe(xlogo.folder.toLowerCase());
+});
+
+test('runs commands, keeps styled text and words errors in French', async () => {
+  xlogo = await launch();
+  await xlogo.run('ecris 2 + 3');
+  await xlogo.run('fixecouleurtexte [200 0 0] ecris "rouge fixecouleurtexte [0 0 0]');
+  await xlogo.run('avz 10');
+  const lines = await xlogo.history();
+  expect(lines).toContain('5');
+  expect(lines).toContain('Je ne sais pas faire avz.');
+  await expect(xlogo.page.locator('#history .line span', { hasText: 'rouge' })).toHaveCSS('color', 'rgb(200, 0, 0)');
+  // Up recalls the last command.
+  await xlogo.page.locator('#command').press('ArrowUp');
+  await expect(xlogo.page.locator('#command')).toHaveValue('avz 10');
+});
+
+test('the editor saves procedures and a main command that Play runs', async () => {
+  xlogo = await launch();
+  const { page } = xlogo;
+  await page.keyboard.press('Alt+E');
+  const editor = page.locator('.editor-panel');
+  await expect(editor).toBeVisible();
+  await editor.locator('.cm-content').click();
+  await page.keyboard.type('pour carre :c\nrepete 4 [av :c td 90]\nfin\npour salut\necris "bonjour\nfin');
+  await editor.locator('.main-command input').fill('salut');
+  await page.keyboard.press('Alt+Q');
+  await expect(editor).toBeHidden();
+  await expect(page.locator('#play')).toBeEnabled();
+  await page.locator('#play').click();
+  await expect.poll(() => xlogo.history()).toContain('bonjour');
+  // A procedure named like a command is refused, and the editor stays open.
+  await page.keyboard.press('Alt+E');
+  await editor.locator('.cm-content').click();
+  await page.keyboard.press('Control+End');
+  await page.keyboard.type('\npour av\nfin');
+  await editor.locator('[data-action="save"]').click();
+  await expect(editor.locator('.editor-problem')).toContainText('av');
+  await expect(editor).toBeVisible();
+  await page.keyboard.press('Alt+C');
+  await expect(editor).toBeHidden();
+});
+
+test('File, Save as and Open go through the dialogs; New asks first', async () => {
+  xlogo = await launch();
+  const file = path.join(xlogo.folder, 'maison.lgo');
+  await xlogo.run('def "maison [[] [ecris "toit]]');
+  await answerSaveDialog(xlogo.app, file);
+  await xlogo.menu('saveAs');
+  await expect.poll(() => xlogo.page.title()).toBe('maison.lgo – XLogo-Next');
+  expect(readFileSync(file, 'utf8')).toContain('pour maison');
+  await xlogo.menu('new');
+  await xlogo.page.locator('dialog[open] button[value="ok"]').click();
+  await xlogo.run('ecris procedures');
+  // An empty line holds a zero-width space, so that it keeps its height.
+  expect((await xlogo.history()).at(-1)?.replace(/\u200b/g, '')).toBe('');
+  await answerOpenDialog(xlogo.app, [file]);
+  await xlogo.menu('open');
+  await xlogo.run('maison');
+  expect(await xlogo.history()).toContain('toit');
+});
+
+test('saves the history as RTF and the drawing as PNG', async () => {
+  xlogo = await launch();
+  await xlogo.run('fixecouleurtexte [0 128 0] ecris "vert repete 4 [av 100 td 90]');
+  const rtf = path.join(xlogo.folder, 'historique.rtf');
+  await answerSaveDialog(xlogo.app, rtf);
+  await xlogo.menu('textSaveAs');
+  await expect.poll(() => (existsSync(rtf) ? readFileSync(rtf, 'utf8').slice(0, 6) : '')).toBe('{\\rtf1');
+  expect(readFileSync(rtf, 'utf8')).toContain('\\red0\\green128\\blue0;');
+  const png = path.join(xlogo.folder, 'dessin.png');
+  await answerSaveDialog(xlogo.app, png);
+  await xlogo.menu('captureSave');
+  await expect.poll(() => (existsSync(png) ? readFileSync(png).subarray(1, 4).toString() : '')).toBe('PNG');
+});
+
+test('the interface refuses to write where the user did not choose', async () => {
+  xlogo = await launch();
+  const target = path.join(xlogo.folder, 'not-chosen.txt');
+  const written = await xlogo.page.evaluate((file) => window.xlogoHost.writeFile(file, 'x'), target);
+  expect(written).toBe(false);
+});
+
+test('Preferences change the theme; Arabic mirrors the window but not the drawing', async () => {
+  xlogo = await launch();
+  const { page } = xlogo;
+  await xlogo.menu('preferences');
+  const preferences = page.locator('dialog.preferences');
+  await expect(preferences).toBeVisible();
+  await preferences.locator('input[name="theme"][value="dark"]').check();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+  await preferences.locator('select[data-key="language"]').selectOption('ar');
+  await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
+  await expect(page.locator('#stage')).toHaveAttribute('dir', 'ltr');
+  await preferences.locator('[data-close]').click();
+  const stage = await page.locator('#stage').boundingBox();
+  const side = await page.locator('.side').boundingBox();
+  expect(stage!.x).toBeGreaterThan(side!.x);
+  const menus = await xlogo.app.evaluate(({ Menu }) => Menu.getApplicationMenu()?.items.map((item) => item.label));
+  expect(menus?.[0]).not.toBe('Fichier');
+  await test.info().attach('arabic-layout', { body: await page.screenshot(), contentType: 'image/png' });
+  const saved = JSON.parse(readFileSync(path.join(xlogo.folder, 'settings.json'), 'utf8')) as { language: string; theme: string };
+  expect(saved).toMatchObject({ language: 'ar', theme: 'dark' });
+});
+
+test('the first run asks for the language, French chosen', async () => {
+  xlogo = await launch({ settings: undefined });
+  const dialog = xlogo.page.locator('dialog.first-run');
+  await expect(dialog).toBeVisible();
+  await expect(dialog.locator('input[value="fr"]')).toBeChecked();
+  await expect(dialog.locator('.language-choice')).toHaveCount(10);
+  await dialog.locator('.language-choice', { hasText: 'English' }).click();
+  await dialog.locator('button[value="ok"]').click();
+  await expect(xlogo.page.locator('html')).toHaveAttribute('lang', 'en');
+  const menus = await xlogo.app.evaluate(({ Menu }) => Menu.getApplicationMenu()?.items.map((item) => item.label));
+  expect(menus).toEqual(['File', 'Edit', 'Tools', 'Help']);
+});
+
+test('Quit asks first; bye quits at once', async () => {
+  xlogo = await launch();
+  await answerMessageBox(xlogo.app, 1);
+  await xlogo.menu('quit');
+  await xlogo.page.waitForTimeout(500);
+  expect(xlogo.page.isClosed()).toBe(false);
+  const closed = xlogo.app.waitForEvent('close');
+  await xlogo.page.locator('#command').fill('bye');
+  await xlogo.page.locator('#command').press('Enter');
+  await closed;
+});
+
+test('a program given on the command line loads, and -a runs it', async () => {
+  const folder = path.join(test.info().outputDir);
+  const { mkdirSync } = await import('node:fs');
+  mkdirSync(folder, { recursive: true });
+  const program = path.join(folder, 'etoile.lgo');
+  writeFileSync(program, '# Commande principale: etoile\r\npour etoile\r\necris "brille\r\nfin\r\n');
+  xlogo = await launch({ settings: { language: 'fr' }, args: ['-a', program] });
+  await expect.poll(() => xlogo.history()).toContain('brille');
+  await expect(xlogo.page.locator('#play')).toBeEnabled();
+});

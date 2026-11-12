@@ -10,3 +10,5 @@ coverage/
 .env.*
 carry-agent/
 tools/acer-link/data/
+apps/desktop/e2e-results/
+apps/desktop/e2e-report/

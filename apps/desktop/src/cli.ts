@@ -11,6 +11,8 @@ export interface CommandLine {
   readonly benchmarkQuick: boolean;
   readonly benchmarkOut: string | undefined;
   readonly diagnosticsOut: string | undefined;
+  /** `--layout-check=<folder>`: measure each view of the interface, save screenshots there, and quit. */
+  readonly layoutOut: string | undefined;
   /** `-lang xx`: the language of this launch only. */
   readonly language: SettingsLanguage | undefined;
   /** `-a`: run the main command after loading the files. */
@@ -62,6 +64,7 @@ export function parseCommandLine(argv: readonly string[], skip = 1): CommandLine
     benchmarkQuick: quick,
     benchmarkOut: valueOf('--benchmark-out'),
     diagnosticsOut: valueOf('--diagnostics-out'),
+    layoutOut: valueOf('--layout-check'),
     language: languageOption(followingOf('-lang')),
     runMain: rest.includes('-a'),
     tcpPort: Number.isInteger(port) && port > 0 && port < 65536 ? port : undefined,

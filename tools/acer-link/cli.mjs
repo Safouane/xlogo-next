@@ -4,6 +4,7 @@
 //   node tools/acer-link/cli.mjs submit series [--installer <setup.exe>] [--warmup 5] [--runs 5] [--wait 120] [--quick] [--no-restart]
 //   node tools/acer-link/cli.mjs submit quick [--installer <setup.exe>] [--warmup 5]
 //   node tools/acer-link/cli.mjs submit port-test [--seconds 120]
+//   node tools/acer-link/cli.mjs submit layout [--installer <setup.exe>] [--languages fr,de,ar]
 //   node tools/acer-link/cli.mjs submit update-agent
 //
 // --warmup is how many unmeasured launches follow an install, before the measured
@@ -100,10 +101,13 @@ if (command === 'submit') {
     job = newJob('quick', { installer, warmups });
   } else if (type === 'port-test') {
     job = newJob('port-test', { seconds: Number(option('seconds', 120)), port: 1948 });
+  } else if (type === 'layout') {
+    const languages = (option('languages', 'fr,de,ar') ?? '').split(',').filter((code) => /^[a-z]{2}(-[A-Z]{2})?$/.test(code));
+    job = newJob('layout', { installer, warmups, languages });
   } else if (type === 'update-agent') {
     job = newJob('update-agent', { files: agentFiles().map(([name, text]) => offerText(name, text)) });
   } else {
-    throw new Error('submit series | quick | port-test | update-agent');
+    throw new Error('submit series | quick | port-test | layout | update-agent');
   }
   console.log(`Queued ${job.id}`);
 } else if (command === 'status') {

@@ -384,6 +384,29 @@ async function start(): Promise<void> {
   commandLine.input.focus();
   host.mark('usable', { crossOriginIsolated: window.crossOriginIsolated });
 
+  // The layout check (7.1): the main process opens each view through these and measures it.
+  if (startup.layoutCheck) {
+    const { LAYOUT_STEPS, layoutStep } = await import('./layout-check');
+    const views = {
+      openPreferences: async (tab: string) => {
+        await openPreferences();
+        preferences?.selectTab(tab);
+      },
+      openEditor: () => openEditor(),
+      openLanguages: async () => {
+        (await import('./first-run')).languageDialog(t, languageCode);
+      },
+      closeAll: () => {
+        preferences?.close();
+        editor?.close();
+        for (const dialog of document.querySelectorAll('dialog')) if (dialog.open) dialog.close();
+      },
+    };
+    const page = window as unknown as Record<string, unknown>;
+    page.xlogoLayoutSteps = [...LAYOUT_STEPS];
+    page.xlogoLayoutStep = (name: string) => layoutStep(name, views);
+  }
+
   // The first run asks for the language, French chosen (7.1, decision I4).
   if (startup.firstRun) {
     const { firstRun } = await import('./first-run');
