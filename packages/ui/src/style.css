@@ -14,6 +14,8 @@
   --radius-2: 8px;
   --font-ui: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
   --font-code: "Cascadia Mono", Consolas, monospace;
+  /* The font size of the history, command line and editor (Preferences, Font). */
+  --code-size: 13px;
   --text-1: 12.5px;
   --text-2: 14px;
   --text-3: 18px;
@@ -193,7 +195,7 @@ body {
 .turtle { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; will-change: transform; }
 
 .history-area { flex: 1; position: relative; min-height: 0; display: flex; }
-.history { flex: 1; min-height: 0; overflow-y: auto; padding: var(--space-2) var(--space-3); font: var(--text-1) / 1.45 var(--font-code); white-space: pre-wrap; overflow-wrap: anywhere; }
+.history { flex: 1; min-height: 0; overflow-y: auto; padding: var(--space-2) var(--space-3); font: calc(var(--code-size) - 0.5px) / 1.45 var(--font-code); white-space: pre-wrap; overflow-wrap: anywhere; }
 /* Blocks out of view skip layout and painting, so long sessions stay fast. */
 .history-block { content-visibility: auto; contain-intrinsic-size: auto 600px; }
 .history .line { padding-inline: 2px; border-radius: 2px; cursor: pointer; }
@@ -213,14 +215,14 @@ body {
 /* The command line: a transparent input over a layer that shows the coloured text. */
 .command-line { position: relative; border-top: 1px solid var(--border); background: var(--panel); }
 .command-colors, #command {
-  min-height: 38px; padding: var(--space-2) var(--space-3); font: 13px / 22px var(--font-code); letter-spacing: 0; white-space: pre;
+  min-height: 38px; padding: var(--space-2) var(--space-3); font: var(--code-size) / 22px var(--font-code); letter-spacing: 0; white-space: pre;
 }
 .command-colors { position: absolute; inset: 0; overflow: hidden; color: var(--ink); pointer-events: none; }
 #command {
   position: relative; display: block; width: 100%; color: transparent; caret-color: var(--ink); background: transparent;
   border: 0; outline: none;
 }
-#command::placeholder { color: var(--muted); }
+#command::placeholder { color: var(--muted); font-weight: 400; }
 #command::selection { color: transparent; background: color-mix(in srgb, var(--accent) 35%, transparent); }
 .command-line:focus-within { box-shadow: inset 0 0 0 2px var(--accent); }
 @media (forced-colors: active) {
@@ -228,13 +230,14 @@ body {
   .command-colors { display: none; }
   #command { color: CanvasText; }
 }
-.syntax-command { color: var(--syntax-command); font-weight: 600; }
+/* Colours and styles come from the theme, or from Preferences, Highlighter (7.2). */
+.syntax-command { color: var(--syntax-command); font-weight: var(--syntax-command-weight, 600); font-style: var(--syntax-command-style, normal); text-decoration: var(--syntax-command-decoration, none); }
 .syntax-procedure { color: var(--syntax-procedure); }
-.syntax-word { color: var(--syntax-word); }
-.syntax-variable { color: var(--syntax-variable); }
-.syntax-number { color: var(--syntax-number); }
-.syntax-comment { color: var(--muted); font-style: italic; }
-.syntax-bracket, .syntax-operator { color: var(--muted); }
+.syntax-word { color: var(--syntax-word); font-weight: var(--syntax-word-weight, 400); font-style: var(--syntax-word-style, normal); text-decoration: var(--syntax-word-decoration, none); }
+.syntax-variable { color: var(--syntax-variable); font-weight: var(--syntax-variable-weight, 400); font-style: var(--syntax-variable-style, normal); text-decoration: var(--syntax-variable-decoration, none); }
+.syntax-number { color: var(--syntax-number); font-weight: var(--syntax-number-weight, 400); font-style: var(--syntax-number-style, normal); text-decoration: var(--syntax-number-decoration, none); }
+.syntax-comment { color: var(--syntax-comment, var(--muted)); font-weight: var(--syntax-comment-weight, 400); font-style: var(--syntax-comment-style, italic); text-decoration: var(--syntax-comment-decoration, none); }
+.syntax-bracket, .syntax-operator { color: var(--syntax-bracket, var(--muted)); font-weight: var(--syntax-bracket-weight, 400); font-style: var(--syntax-bracket-style, normal); text-decoration: var(--syntax-bracket-decoration, none); }
 
 .completions {
   position: absolute; bottom: 100%; inset-inline-start: var(--space-2); z-index: 3; max-height: 220px; min-width: 200px; overflow-y: auto;
@@ -261,7 +264,7 @@ body {
 .panel-header h2 { margin: 0; font-size: var(--text-3); font-weight: 600; }
 .panel-body { flex: 1; min-height: 0; overflow: hidden; }
 .panel-body .cm-editor { height: 100%; color: var(--ink); background: var(--panel); }
-.panel-body .cm-scroller { font-family: var(--font-code); font-size: 13.5px; }
+.panel-body .cm-scroller { font-family: var(--font-code); font-size: calc(var(--code-size) + 0.5px); }
 .panel-body .cm-gutters { color: var(--muted); background: var(--panel-2); border-inline-end: 1px solid var(--border); }
 .panel-body .cm-activeLine, .panel-body .cm-activeLineGutter { background: var(--hover); }
 .panel-body .cm-cursor { border-left-color: var(--ink); }
@@ -335,3 +338,40 @@ select, .button {
 }
 .code-area:focus { outline: 2px solid var(--focus); outline-offset: 0; }
 .color-picker { position: fixed; top: 50%; left: 50%; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+
+/* Preferences (section 8.2). */
+.preferences { width: min(720px, calc(100vw - 32px)); }
+.preferences .tabs { overflow-x: auto; }
+.tab-panel { max-height: min(62vh, 520px); overflow-y: auto; }
+.tab-panel[hidden] { display: none; }
+.option-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-4); }
+.field.inline { display: inline-flex; align-items: center; gap: var(--space-2); }
+.field.inline > span, .field-label { font-weight: 600; }
+.check { display: inline-flex; align-items: center; gap: var(--space-1); cursor: pointer; }
+input.number { width: 6.5em; min-height: 30px; padding: 0 var(--space-2); font: inherit; color: var(--ink); background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius-1); }
+input[type="color"] { width: 44px; height: 30px; padding: 2px; background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius-1); }
+.range { display: flex; align-items: center; gap: var(--space-2); color: var(--muted); }
+.range input { flex: 1; }
+.shape-grid, .pattern-grid { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.shape-choice, .pattern-choice { position: relative; display: grid; justify-items: center; gap: 2px; padding: var(--space-1); border: 1px solid var(--border); border-radius: var(--radius-2); cursor: pointer; }
+.shape-choice input, .pattern-choice input { position: absolute; opacity: 0; }
+.shape-choice:has(input:checked), .pattern-choice:has(input:checked) { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent); }
+.shape-choice:has(input:focus-visible), .pattern-choice:has(input:focus-visible) { outline: 2px solid var(--focus); outline-offset: 2px; }
+.shape-preview { width: 52px; height: 52px; background: #ffffff; border-radius: var(--radius-1); }
+.pattern-swatch { display: block; width: 44px; height: 30px; background-color: var(--stage); border-radius: var(--radius-1); }
+.font-list { min-height: 180px; padding: var(--space-1); font: 13px var(--font-ui); }
+.font-sample { margin: 0; padding: var(--space-2); font: var(--code-size) var(--font-code); background: var(--panel-2); border-radius: var(--radius-1); }
+.highlight-table { border-collapse: collapse; }
+.highlight-table th, .highlight-table td { padding: var(--space-1) var(--space-2); text-align: center; }
+.highlight-table th[scope="row"] { text-align: start; font-weight: 600; }
+
+/* The first run: languages with their own names and flags (7.1, 11). */
+.first-run { width: min(560px, calc(100vw - 32px)); }
+.language-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: var(--space-2); }
+.language-choice { position: relative; display: flex; align-items: center; gap: var(--space-2); padding: var(--space-2); border: 1px solid var(--border); border-radius: var(--radius-2); cursor: pointer; }
+.language-choice input { position: absolute; opacity: 0; }
+.language-choice:has(input:checked) { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent); }
+.language-choice:has(input:focus-visible) { outline: 2px solid var(--focus); outline-offset: 2px; }
+.flag-box { display: inline-grid; place-items: center; width: 36px; height: 24px; }
+.flag { display: block; }
+.language-name { font-weight: 600; }

@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 import type { Rgb } from '@xlogo-next/core';
+import type { DrawingDefaults } from '@xlogo-next/graphics';
 import type { LanguageCode } from '@xlogo-next/locales';
 import type { BridgeMessage } from './file-bridge';
 import type { HistoryLine } from './history-text';
@@ -31,7 +32,12 @@ export type WorkerRequest =
       input: SharedArrayBuffer;
       /** The drawing's share of the window, for `separation`. */
       separation: number;
+      /** The preferences' drawing defaults (4.3, 8.2) and drawing speed (4.8). */
+      defaults: DrawingDefaults;
+      speed: number;
     }
+  /** Preferences changed: new defaults for the next `resetall`, and the drawing speed. */
+  | { type: 'preferences'; defaults: DrawingDefaults; speed: number }
   | { type: 'run'; id: number; source: string }
   /** The command language changed (section 10.1); programs use it from their next run. */
   | { type: 'language'; language: LanguageCode }

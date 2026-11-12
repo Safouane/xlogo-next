@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-import { DisplayTable, SharedSurface } from '@xlogo-next/graphics';
+import { DisplayTable, type DrawingDefaults, SharedSurface } from '@xlogo-next/graphics';
 import type { LanguageCode } from '@xlogo-next/locales';
 import type { EngineRequest, RunResult, WorkerRequest, WorkerResponse } from './engine-protocol';
 import { type BridgeRequest, FileBridgeServer } from './file-bridge';
@@ -11,6 +11,8 @@ export interface EngineStartOptions {
   readonly defaultFont: string;
   readonly language: LanguageCode;
   readonly separation: number;
+  readonly defaults: DrawingDefaults;
+  readonly speed: number;
 }
 
 export type DialogRequest = Extract<BridgeRequest, { op: 'showMessage' | 'askText' }>;
@@ -114,6 +116,8 @@ export class EngineClient {
         language: options.language,
         input: this.input.buffer,
         separation: options.separation,
+        defaults: options.defaults,
+        speed: options.speed,
       });
     });
   }
@@ -175,6 +179,11 @@ export class EngineClient {
 
   editorClosed(clearScreen: boolean, clearVariables: boolean): void {
     this.send({ type: 'editorClosed', clearScreen, clearVariables });
+  }
+
+  /** New drawing defaults and speed from Preferences (8.2). */
+  setPreferences(defaults: DrawingDefaults, speed: number): void {
+    this.send({ type: 'preferences', defaults, speed });
   }
 
   /** The user moved the splitter; `separation` then reports the new share. */

@@ -10,6 +10,8 @@ import { DEFAULT_SETTINGS, sanitizeSettings, type Settings } from '@xlogo-next/h
  */
 export class SettingsStore {
   private current: Settings;
+  /** Whether a settings file existed at start; if not, this is the first run (7.1). */
+  readonly existed: boolean;
 
   constructor(private readonly file: string) {
     let saved: unknown;
@@ -18,6 +20,7 @@ export class SettingsStore {
     } catch {
       saved = undefined;
     }
+    this.existed = saved !== undefined;
     this.current = { ...DEFAULT_SETTINGS, ...sanitizeSettings(saved) };
   }
 

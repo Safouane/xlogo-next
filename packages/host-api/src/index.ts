@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import type { FileReply, FileRequest } from './files';
-import type { FileFilter, MenuDescription, ProgramFile, Settings, StartupState } from './settings';
+import type { FileFilter, ImportReport, MenuDescription, ProgramFile, Settings, StartupState } from './settings';
 
 /**
  * The narrow interface between the sandboxed interface and the host. Files,
@@ -127,6 +127,12 @@ export interface HostApi {
   copyImage(png: Uint8Array): void;
   /** `bye`: quits without the confirmation. */
   quit(): void;
+  /** Imports old XLogo's settings file into the settings (9.4). */
+  importOldSettings(): Promise<ImportReport>;
+  /** Lets the user choose a picture to surround the drawing; it becomes the border image setting. Resolves with it as a data URL. */
+  chooseBorderImage(title: string, filters: readonly FileFilter[]): Promise<string | undefined>;
+  /** The border image of the settings, as a data URL. */
+  borderImage(): Promise<string | undefined>;
   /** Files given to a second launch, such as a double-clicked `.lgo` file. */
   onOpenFiles(handler: (files: readonly string[], runMain: boolean) => void): void;
   /** A menu entry the interface handles was chosen. */

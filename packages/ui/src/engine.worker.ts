@@ -4,6 +4,7 @@ import { coreCommands, type EngineHost, type InterfaceHost, lgoText, loadLgo, Lo
 import {
   DisplayTable,
   Drawing,
+  type DrawingDefaults,
   type DrawingSurface,
   type PixelRect,
   type Raster,
@@ -254,10 +255,12 @@ class WorkerHost extends Drawing implements EngineHost {
     readonly files: WorkerFileHost,
     defaultFont: string,
     readonly ui: WorkerInterface,
+    width: number,
+    height: number,
   ) {
     super(target, {
-      logicalWidth: LOGICAL_SIZE,
-      logicalHeight: LOGICAL_SIZE,
+      logicalWidth: width,
+      logicalHeight: height,
       ratio: pixelRatio,
       text: new CanvasTextRenderer(),
       defaultFont,
@@ -268,6 +271,51 @@ class WorkerHost extends Drawing implements EngineHost {
         return { fonts: families, defaultFont: families.includes(defaultFont) ? defaultFont : (families[0] ?? defaultFont) };
       },
     });
+  }
+
+  /** The drawing speed (4.8), 0 to 10: below 10, each turtle step waits a little. */
+  speed = 10;
+
+  /** The pause after a turtle step at the current speed, skipped in animation mode. */
+  private step(): void {
+    if (this.speed >= 10 || this.isAnimation()) return;
+    const fraction = (10 - this.speed) / 10;
+    this.sleep(Math.round(fraction * fraction * 250));
+  }
+
+  override forward(distance: number): void {
+    super.forward(distance);
+    this.step();
+  }
+
+  override right(degrees: number): void {
+    super.right(degrees);
+    this.step();
+  }
+
+  override setPosition(x: number, y: number): void {
+    super.setPosition(x, y);
+    this.step();
+  }
+
+  override setHeading(heading: number): void {
+    super.setHeading(heading);
+    this.step();
+  }
+
+  override home(): void {
+    super.home();
+    this.step();
+  }
+
+  override circle(radius: number): void {
+    super.circle(radius);
+    this.step();
+  }
+
+  override arc(radius: number, from: number, to: number): void {
+    super.arc(radius, from, to);
+    this.step();
   }
 
   print(text: string): void {
@@ -305,11 +353,21 @@ class WorkerHost extends Drawing implements EngineHost {
   }
 }
 
-async function initialise(pixelRatio: number, defaultFont: string, code: LanguageCode, input: InputState, separation: number): Promise<void> {
+async function initialise(
+  pixelRatio: number,
+  defaultFont: string,
+  code: LanguageCode,
+  input: InputState,
+  separation: number,
+  defaults: DrawingDefaults,
+  speed: number,
+): Promise<void> {
   // Only the active language's command table is loaded.
   const language = await loadLanguage(code);
-  const size = Math.round(LOGICAL_SIZE * pixelRatio);
-  const shared = SharedSurface.allocate(size, size);
+  // The drawing starts at the preferences' size, so the buffer is allocated once.
+  const width = Math.round(defaults.width * pixelRatio);
+  const height = Math.round(defaults.height * pixelRatio);
+  const shared = SharedSurface.allocate(width, height);
   const target = new SharedDrawingSurface(shared, 16);
   const fileBridge = new SharedArrayBuffer(INITIAL_BRIDGE_BYTES);
   const files = new WorkerFileHost(
@@ -321,15 +379,17 @@ async function initialise(pixelRatio: number, defaultFont: string, code: Languag
     () => target.shared.stopRequested,
   );
   const ui = new WorkerInterface(files, input, () => target.shared.stopRequested, separation);
-  host = new WorkerHost(target, size / LOGICAL_SIZE, files, defaultFont, ui);
+  host = new WorkerHost(target, width / defaults.width, files, defaultFont, ui, defaults.width, defaults.height);
+  host.setDefaults(defaults);
+  host.speed = speed;
   vm = new Vm(host, coreCommands, language);
-  host.clearScreen();
+  host.resetAll();
   host.publishIfLive();
   post({
     type: 'ready',
     buffer: shared.buffer,
-    width: size,
-    height: size,
+    width,
+    height,
     stopBuffer: shared.stopBuffer,
     display: target.display.buffer,
     fileBridge,
@@ -475,7 +535,12 @@ async function runProgram(id: number, source: string): Promise<void> {
 
 scope.onmessage = (event: MessageEvent<WorkerRequest>): void => {
   const message = event.data;
-  if (message.type === 'init') void initialise(message.pixelRatio, message.defaultFont, message.language, new InputState(message.input), message.separation);
+  if (message.type === 'init') {
+    void initialise(message.pixelRatio, message.defaultFont, message.language, new InputState(message.input), message.separation, message.defaults, message.speed);
+  } else if (message.type === 'preferences') {
+    host?.setDefaults(message.defaults);
+    if (host) host.speed = message.speed;
+  }
   else if (message.type === 'separation') {
     if (host) host.ui.share = message.share;
   } else if (message.type === 'editorText') post(editorText(message.id, message.names));
