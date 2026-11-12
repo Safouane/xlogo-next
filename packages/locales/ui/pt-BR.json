@@ -145,6 +145,7 @@
   "eraser.up": "Mover para cima",
   "eraser.down": "Mover para baixo",
   "eraser.empty": "Não há procedimentos.",
+  "eraser.confirm": "Excluir {count, plural, one {# procedimento} many {# procedimentos} other {# procedimentos}}? Esta ação não pode ser desfeita.",
   "translator.from": "De",
   "translator.to": "Para",
   "translator.source": "Programa para traduzir",

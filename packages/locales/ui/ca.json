@@ -145,6 +145,7 @@
   "eraser.up": "Mou amunt",
   "eraser.down": "Mou avall",
   "eraser.empty": "No hi ha cap procediment.",
+  "eraser.confirm": "Vols suprimir {count, plural, one {# procediment} many {# procediments} other {# procediments}}? Això no es pot desfer.",
   "translator.from": "De",
   "translator.to": "A",
   "translator.source": "Programa a traduir",

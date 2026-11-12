@@ -615,6 +615,26 @@
     "translator.note": {
       "sourceHash": "39085a445162ef29",
       "text": "Τα ονόματα εντολών μεταφράζονται. Τα ονόματα διαδικασιών, οι μεταβλητές, οι λέξεις και τα σχόλια παραμένουν ως έχουν."
+    },
+    "file.filter.png": {
+      "sourceHash": "144b84752fc0f2a6",
+      "text": "Εικόνα PNG"
+    },
+    "file.filter.jpeg": {
+      "sourceHash": "2bb6c422dd7335bb",
+      "text": "Εικόνα JPEG"
+    },
+    "file.filter.rtf": {
+      "sourceHash": "bab4277a00f9e045",
+      "text": "Μορφοποιημένο κείμενο (RTF)"
+    },
+    "file.filter.html": {
+      "sourceHash": "469a80e8b8472d4c",
+      "text": "Ιστοσελίδα (HTML)"
+    },
+    "eraser.confirm": {
+      "sourceHash": "2142b931de152b13",
+      "text": "Να διαγραφεί {count, plural, one {# διαδικασία} other {# διαδικασίες}}; Αυτή η ενέργεια δεν μπορεί να αναιρεθεί."
     }
   }
 }

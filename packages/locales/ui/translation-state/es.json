@@ -631,6 +631,10 @@
     "translator.note": {
       "sourceHash": "39085a445162ef29",
       "text": "Los nombres de las instrucciones se traducen. Los nombres de los procedimientos, las variables, las palabras y los comentarios se quedan como están."
+    },
+    "eraser.confirm": {
+      "sourceHash": "2142b931de152b13",
+      "text": "¿Borrar {count, plural, one {# procedimiento} many {# procedimientos} other {# procedimientos}}? Esta acción no se puede deshacer."
     }
   }
 }

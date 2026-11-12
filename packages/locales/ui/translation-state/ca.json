@@ -630,6 +630,11 @@
     "translator.note": {
       "sourceHash": "39085a445162ef29",
       "text": "Es tradueixen els noms de les ordres. Els noms dels procediments, les variables, les paraules i els comentaris es queden com estan."
+    },
+    "eraser.confirm": {
+      "sourceHash": "2142b931de152b13",
+      "text": "Vols suprimir {count, plural, one {# procediment} many {# procediments} other {# procediments}}? Això no es pot desfer.",
+      "meaningCheck": "The Catalan translation uses 'many' in the ICU plural which does not exist in English and maps to a different subset than 'other', but more importantly, the literal back-translation of the plural categories introduces a mismatch with the English source's strict 'one' vs 'other' split."
     }
   }
 }

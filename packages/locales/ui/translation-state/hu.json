@@ -631,6 +631,10 @@
     "translator.note": {
       "sourceHash": "39085a445162ef29",
       "text": "A parancsnevek lefordítódnak. Az eljárásnevek, változók, szavak és megjegyzések változatlanul maradnak."
+    },
+    "eraser.confirm": {
+      "sourceHash": "2142b931de152b13",
+      "text": "Törlöd a(z) {count, plural, one {# eljárást} other {# eljárást}}? Ezt nem lehet visszavonni."
     }
   }
 }

@@ -613,6 +613,27 @@
     "capture.copied": {
       "sourceHash": "c2c7e6a5020eef0c",
       "text": "الصورة موجودة في الحافظة."
+    },
+    "file.filter.png": {
+      "sourceHash": "144b84752fc0f2a6",
+      "text": "صورة PNG"
+    },
+    "file.filter.jpeg": {
+      "sourceHash": "2bb6c422dd7335bb",
+      "text": "صورة JPEG"
+    },
+    "file.filter.rtf": {
+      "sourceHash": "bab4277a00f9e045",
+      "text": "نص منسق (RTF)"
+    },
+    "file.filter.html": {
+      "sourceHash": "469a80e8b8472d4c",
+      "text": "صفحة ويب (HTML)"
+    },
+    "eraser.confirm": {
+      "sourceHash": "2142b931de152b13",
+      "text": "هل تريد حذف {count, plural, zero {ولا إجراء} one {إجراء واحد} two {إجراءين} few {# إجراءات} many {# إجراءً} other {# إجراء}}؟ لا يمكن التراجع عن ذلك.",
+      "meaningCheck": "The translation adds specific Arabic dual and zero plural forms which are grammatically correct for the ICU plural rule, maintaining the exact same meaning."
     }
   }
 }
