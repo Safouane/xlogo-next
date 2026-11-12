@@ -375,7 +375,7 @@
     "max": 30
   },
   "editor.mainCommand.hint": {
-    "note": "Grey hint inside the empty main command field. Play is the toolbar button.",
+    "note": "Grey hint inside the empty main command field. Play is the toolbar button whose label is toolbar.play: use exactly the same word as that translation.",
     "max": 50
   },
   "editor.deletionNote": {
