@@ -632,6 +632,254 @@
     "eraser.confirm": {
       "sourceHash": "2142b931de152b13",
       "text": "Excluir {count, plural, one {# procedimento} many {# procedimentos} other {# procedimentos}}? Esta ação não pode ser desfeita."
+    },
+    "preferences.speed": {
+      "sourceHash": "1b514c95a2f34820",
+      "text": "Velocidade de desenho"
+    },
+    "preferences.speed.slow": {
+      "sourceHash": "ee16960d0006f8e5",
+      "text": "Lenta"
+    },
+    "preferences.speed.fast": {
+      "sourceHash": "235dcc80394e17ce",
+      "text": "Velocidade máx"
+    },
+    "preferences.turtle": {
+      "sourceHash": "f8cd29af1c58a4b2",
+      "text": "Tartaruga"
+    },
+    "preferences.turtle.shape": {
+      "sourceHash": "541e387bf9428e05",
+      "text": "Formato da tartaruga"
+    },
+    "preferences.options": {
+      "sourceHash": "9cff9082661f54db",
+      "text": "Opções"
+    },
+    "preferences.font": {
+      "sourceHash": "ee703f6653ef5f98",
+      "text": "Fonte"
+    },
+    "preferences.highlighter": {
+      "sourceHash": "01a8013a836ce638",
+      "text": "Realçador"
+    },
+    "preferences.defaultsNote": {
+      "sourceHash": "b7480cf84242664c",
+      "text": "Essas configurações se aplicam na próxima inicialização ou quando um programa executar {{prim:drawing.resetall}}."
+    },
+    "options.screenColor": {
+      "sourceHash": "f0bac35b3de7f17d",
+      "text": "Cor da tela"
+    },
+    "options.penColor": {
+      "sourceHash": "31757f4f4d7bdab7",
+      "text": "Cor da caneta"
+    },
+    "options.grid": {
+      "sourceHash": "dffe593b2c8a4f57",
+      "text": "Mostrar a grade"
+    },
+    "options.gridSize": {
+      "sourceHash": "d52b176e533bfb5f",
+      "text": "Tamanho da grade"
+    },
+    "options.gridColor": {
+      "sourceHash": "a7d02e1646b56f81",
+      "text": "Cor da grade"
+    },
+    "options.axes": {
+      "sourceHash": "a4a10f598e7196a9",
+      "text": "Mostrar os eixos"
+    },
+    "options.axisStep": {
+      "sourceHash": "439c6df709b22f70",
+      "text": "Espaçamento dos eixos"
+    },
+    "options.axisColor": {
+      "sourceHash": "de91be5f26217373",
+      "text": "Cor do eixo"
+    },
+    "options.border": {
+      "sourceHash": "48960c651a47a82b",
+      "text": "Em volta do desenho"
+    },
+    "options.border.color": {
+      "sourceHash": "11d85e6509278144",
+      "text": "Cor"
+    },
+    "options.border.themeColor": {
+      "sourceHash": "a1187e92d8ab9151",
+      "text": "Cor do tema"
+    },
+    "options.border.pattern": {
+      "sourceHash": "7f1e87c78b37347e",
+      "text": "Padrão"
+    },
+    "options.border.image": {
+      "sourceHash": "a8a08602f2bb2a2c",
+      "text": "Figura"
+    },
+    "options.border.choose": {
+      "sourceHash": "29dd3d64701e14f3",
+      "text": "Escolher uma figura…"
+    },
+    "options.border.chooseTitle": {
+      "sourceHash": "6c36919cbbb258cc",
+      "text": "Escolher uma figura para cercar o desenho"
+    },
+    "file.filter.images": {
+      "sourceHash": "65410779143eafc7",
+      "text": "Figuras"
+    },
+    "options.maxPenWidth": {
+      "sourceHash": "ee61a194cf30c33e",
+      "text": "Largura máxima da caneta"
+    },
+    "options.noLimit": {
+      "sourceHash": "18fe19771a5ad527",
+      "text": "Sem limite"
+    },
+    "options.penShape": {
+      "sourceHash": "8feecc6ae0c1b9c5",
+      "text": "Formato da caneta"
+    },
+    "options.penShape.square": {
+      "sourceHash": "884c8ee59fa459bd",
+      "text": "Quadrado"
+    },
+    "options.penShape.round": {
+      "sourceHash": "9b796db6038f2773",
+      "text": "Redondo"
+    },
+    "options.quality": {
+      "sourceHash": "de04e3c03d604965",
+      "text": "Qualidade do desenho"
+    },
+    "options.quality.normal": {
+      "sourceHash": "317b11fa6d83c2a3",
+      "text": "Normal"
+    },
+    "options.quality.high": {
+      "sourceHash": "f79f9f3583274f7a",
+      "text": "Alta"
+    },
+    "options.quality.low": {
+      "sourceHash": "e0322460b0e4c95d",
+      "text": "Baixa"
+    },
+    "options.maxTurtles": {
+      "sourceHash": "45fa9e00ffbab633",
+      "text": "Máximo de tartarugas"
+    },
+    "options.drawingSize": {
+      "sourceHash": "45a2db25b9b7accd",
+      "text": "Tamanho do desenho"
+    },
+    "options.width": {
+      "sourceHash": "6e62852e7e30ba83",
+      "text": "Largura"
+    },
+    "options.height": {
+      "sourceHash": "43211b02667638b7",
+      "text": "Altura"
+    },
+    "options.clearScreen": {
+      "sourceHash": "1433f0fa8e733db6",
+      "text": "Limpar a tela ao fechar o editor"
+    },
+    "options.clearVariables": {
+      "sourceHash": "b5a58ec3a944894a",
+      "text": "Limpar as variáveis ao fechar o editor"
+    },
+    "options.tcpPort": {
+      "sourceHash": "c03d2c7b504bcc8f",
+      "text": "Porta TCP"
+    },
+    "font.intro": {
+      "sourceHash": "c3cbd42d825af69b",
+      "text": "A fonte do histórico, da linha de comando e do editor. Os números são aqueles que {{prim:drawing.setfontname}} usa."
+    },
+    "font.name": {
+      "sourceHash": "974e6bdd31a8f966",
+      "text": "Fonte"
+    },
+    "font.default": {
+      "sourceHash": "bbf43b7d69ff8b3e",
+      "text": "Padrão"
+    },
+    "font.size": {
+      "sourceHash": "c7832490ab73ea69",
+      "text": "Tamanho"
+    },
+    "highlight.enabled": {
+      "sourceHash": "55e0c28fdb4d1d41",
+      "text": "Colorir o texto do programa"
+    },
+    "highlight.command": {
+      "sourceHash": "4b7a612ced03442c",
+      "text": "Comandos"
+    },
+    "highlight.comment": {
+      "sourceHash": "372c0cbe4d07486f",
+      "text": "Comentários"
+    },
+    "highlight.bracket": {
+      "sourceHash": "18be3bba63f760cc",
+      "text": "Colchetes e operadores"
+    },
+    "highlight.operand": {
+      "sourceHash": "90179c2f91309cba",
+      "text": "Números, palavras e variáveis"
+    },
+    "highlight.color": {
+      "sourceHash": "58e98608447a54b6",
+      "text": "Cor"
+    },
+    "highlight.themeColor": {
+      "sourceHash": "488fafe4c3170847",
+      "text": "Tema"
+    },
+    "highlight.bold": {
+      "sourceHash": "be9a970ddccd40a9",
+      "text": "Negrito"
+    },
+    "highlight.italic": {
+      "sourceHash": "8ebe172ce392198a",
+      "text": "Itálico"
+    },
+    "highlight.underline": {
+      "sourceHash": "2db2b1141b9a548c",
+      "text": "Sublinhado"
+    },
+    "highlight.reset": {
+      "sourceHash": "173d66dc2cfd2cac",
+      "text": "Restaurar as cores padrão"
+    },
+    "firstRun.title": {
+      "sourceHash": "7bbc68efd0200038",
+      "text": "Bem-vindo ao XLogo-Next"
+    },
+    "firstRun.chooseLanguage": {
+      "sourceHash": "c3757fb98c7e483a",
+      "text": "Escolha o seu idioma. Você poderá alterá-lo depois em Preferências."
+    },
+    "firstRun.continue": {
+      "sourceHash": "4d4bd5096f63ee3d",
+      "text": "Continuar"
+    },
+    "firstRun.importQuestion": {
+      "sourceHash": "c66cc6818a9ff427",
+      "text": "Configurações do antigo XLogo foram encontradas neste computador. Deseja importá-las?"
+    },
+    "firstRun.import": {
+      "sourceHash": "84384d3912097699",
+      "text": "Importar"
+    },
+    "firstRun.notNow": {
+      "sourceHash": "1463000f71c6f399",
+      "text": "Agora não"
     }
   }
 }
