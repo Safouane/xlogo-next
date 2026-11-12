@@ -35,6 +35,15 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm run check
       - run: pnpm run build
+      # Interface tests in the built app (section 12.5).
+      - run: pnpm run e2e
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: interface-tests
+          path: |
+            apps/desktop/e2e-results
+            apps/desktop/e2e-report
 
   windows-installer:
     name: Windows installer

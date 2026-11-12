@@ -11,6 +11,8 @@
     series        Optionally install a build, run a benchmark series with restarts
                   (Run-Benchmark-Series.ps1), then send all its reports.
     port-test     Listen on a TCP port (1948) for a while and report whether the PC connected.
+    layout        Optionally install a build, run its layout check (section 7.1) in some
+                  languages, and send the screenshots and reports.
     update-agent  Replace this script or the series script with newer copies, then restart.
 
   Installers are accepted only as XLogo-Next-Setup-<version>-x64.exe with the
@@ -26,7 +28,7 @@ param([switch] $Once)
 
 $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'
-$AgentVersion = '2'
+$AgentVersion = '3'
 $AgentHome = Split-Path -Parent $PSCommandPath
 $Config = Get-Content -LiteralPath (Join-Path $AgentHome 'agent-config.json') -Raw | ConvertFrom-Json
 $Headers = @{ 'X-Link-Key' = [string] $Config.key }
@@ -161,6 +163,30 @@ function Update-Agent($Job) {
   exit 0
 }
 
+# The interface's layout check at the laptop's current Windows scaling: one run
+# per language, each saving a report and screenshots, all sent back.
+function Invoke-LayoutCheck($Job) {
+  $folder = Join-Path $AgentHome "layout\$($Job.id)"
+  New-Item -ItemType Directory -Force -Path $folder | Out-Null
+  foreach ($language in @($Job.languages)) {
+    if ([string] $language -notmatch '^[a-z]{2}(-[A-Z]{2})?$') { throw "Refused language $language" }
+    Send-Status "Layout check in $language" $Job.id
+    $process = Start-Process -FilePath $AppPath -ArgumentList "--layout-check=$folder", '-lang', $language -PassThru
+    if (-not $process.WaitForExit(120000)) {
+      Stop-Process -Id $process.Id -Force -ErrorAction SilentlyContinue
+      throw "The layout check in $language did not finish in two minutes"
+    }
+  }
+  $files = @(Get-ChildItem -LiteralPath $folder -File)
+  foreach ($file in $files) { Send-File $Job $file.FullName }
+  $problems = 0
+  foreach ($report in ($files | Where-Object { $_.Name -like 'layout-*.json' })) {
+    $problems += (Get-Content -LiteralPath $report.FullName -Raw | ConvertFrom-Json).problems
+  }
+  Remove-Item -LiteralPath $folder -Recurse -Force
+  return "Layout check of $(Get-InstalledVersion) in $(@($Job.languages) -join ', '): $($files.Count) file(s), $problems problem(s)"
+}
+
 function Invoke-PortTest($Job) {
   $port = [int] $Job.port
   $listener = [System.Net.Sockets.TcpListener]::new([System.Net.IPAddress]::Any, $port)
@@ -186,6 +212,13 @@ function Invoke-LinkJob($Job) {
   Send-Status "Starting $($Job.type)" $Job.id
   switch ($Job.type) {
     'port-test' { Invoke-PortTest $Job; return }
+    'layout' {
+      Install-Build $Job.installer
+      $warm = Invoke-WarmUp ([int] $Job.warmups) $Job.id
+      $detail = Invoke-LayoutCheck $Job
+      Complete-Job $Job $true $(if ($warm) { "$detail; $warm" } else { $detail })
+      return
+    }
     'update-agent' { Update-Agent $Job; return }
     'quick' {
       Install-Build $Job.installer

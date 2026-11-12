@@ -234,6 +234,15 @@ export class PreferencesDialog {
     dialog.querySelector('[data-close]')!.addEventListener('click', () => dialog.close());
   }
 
+  /** Shows one tab, as when its name is clicked. */
+  selectTab(id: string): void {
+    this.dialog.querySelector<HTMLButtonElement>(`#tab-${id}`)?.click();
+  }
+
+  close(): void {
+    if (this.dialog.open) this.dialog.close();
+  }
+
   /** Lists the system's fonts, numbered as `setfontname` numbers them (6.4). */
   private async loadFonts(): Promise<void> {
     if (this.fontsLoaded) return;

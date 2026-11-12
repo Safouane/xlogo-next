@@ -119,6 +119,10 @@ export class BenchmarkRun {
     const list: string[] = [];
     const { environment, viewer } = scenarios;
     if (!reference) list.push('Not the reference laptop.');
+    // The budgets are judged at the reference laptop's native 100 % scaling (decided 2026-11-12).
+    if (environment.devicePixelRatio !== 1) {
+      list.push(`Windows scaling is ${Math.round(environment.devicePixelRatio * 100)} %. The budgets are judged at 100 %; this run shows the higher scaling's cost.`);
+    }
     if (this.quick) list.push('Quick run: too short to use for the decision.');
     if (!startup.coldStartLikely) list.push('Warm start. Restart the computer before running for a true cold-start figure.');
     if ((startup.processPriority ?? 0) > 0) {

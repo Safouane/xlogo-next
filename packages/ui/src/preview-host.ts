@@ -27,7 +27,7 @@ export function createPreviewHost(): HostApi {
     benchmarkFailed: (message) => console.error(message),
     files: () => Promise.resolve({ ok: false, key: 'error.fileAccess', detail: 'browser preview' }),
     startup: () =>
-      Promise.resolve({ settings, language: settings.language, version: 'preview', files: [], runMain: false, firstRun: query.has('firstRun'), oldSettings: false }),
+      Promise.resolve({ settings, language: settings.language, version: 'preview', files: [], runMain: false, firstRun: query.has('firstRun'), oldSettings: false, layoutCheck: false }),
     updateSettings: (change) => {
       settings = { ...settings, ...sanitizeSettings(change) };
       for (const handler of settingsHandlers) handler(settings);
