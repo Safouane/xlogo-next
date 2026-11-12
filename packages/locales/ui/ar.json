@@ -155,7 +155,7 @@
   "translator.note": "يتم ترجمة أسماء الأوامر. أما أسماء الإجراءات والمتغيرات والكلمات والتعليقات فتبقى كما هي.",
   "preferences.speed": "سرعة الرسم",
   "preferences.speed.slow": "بطيء",
-  "preferences.speed.fast": "السرعة القصوى",
+  "preferences.speed.fast": "أقصى سرعة",
   "preferences.turtle": "السلحفاة",
   "preferences.turtle.shape": "شكل السلحفاة",
   "preferences.options": "الخيارات",

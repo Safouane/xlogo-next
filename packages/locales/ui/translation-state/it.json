@@ -638,12 +638,12 @@
       "text": "Velocità di disegno"
     },
     "preferences.speed.slow": {
-      "sourceHash": "ee16960d0006f8e5",
-      "text": "Lenta"
+      "sourceHash": "75bac4da3d6f6b0e",
+      "text": "Lento"
     },
     "preferences.speed.fast": {
-      "sourceHash": "235dcc80394e17ce",
-      "text": "Massima"
+      "sourceHash": "f5904263444a353a",
+      "text": "Velocità massima"
     },
     "preferences.turtle": {
       "sourceHash": "f8cd29af1c58a4b2",

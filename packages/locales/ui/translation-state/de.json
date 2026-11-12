@@ -637,7 +637,7 @@
       "text": "Zeichengeschwindigkeit"
     },
     "preferences.speed.slow": {
-      "sourceHash": "ee16960d0006f8e5",
+      "sourceHash": "75bac4da3d6f6b0e",
       "text": "Langsam"
     },
     "preferences.turtle": {
@@ -876,6 +876,10 @@
     "firstRun.notNow": {
       "sourceHash": "1463000f71c6f399",
       "text": "Nicht jetzt"
+    },
+    "preferences.speed.fast": {
+      "sourceHash": "f5904263444a353a",
+      "text": "Volle Geschwindigkeit"
     }
   }
 }

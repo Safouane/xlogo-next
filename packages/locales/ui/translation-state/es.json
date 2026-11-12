@@ -639,12 +639,13 @@
       "text": "Velocidad de dibujo"
     },
     "preferences.speed.slow": {
-      "sourceHash": "ee16960d0006f8e5",
-      "text": "Lenta"
+      "sourceHash": "75bac4da3d6f6b0e",
+      "text": "Lento"
     },
     "preferences.speed.fast": {
-      "sourceHash": "235dcc80394e17ce",
-      "text": "Al máximo"
+      "sourceHash": "f5904263444a353a",
+      "text": "Velocidad máxima",
+      "meaningCheck": "The translation 'Velocidad máxima' literally means 'Maximum speed', which is a change of meaning from the English 'Full speed'."
     },
     "preferences.turtle": {
       "sourceHash": "f8cd29af1c58a4b2",

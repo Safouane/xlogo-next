@@ -639,11 +639,11 @@
       "text": "Rajzolási sebesség"
     },
     "preferences.speed.slow": {
-      "sourceHash": "ee16960d0006f8e5",
+      "sourceHash": "75bac4da3d6f6b0e",
       "text": "Lassú"
     },
     "preferences.speed.fast": {
-      "sourceHash": "235dcc80394e17ce",
+      "sourceHash": "f5904263444a353a",
       "text": "Teljes sebesség"
     },
     "preferences.turtle": {
