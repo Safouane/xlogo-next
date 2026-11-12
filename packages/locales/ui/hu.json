@@ -214,5 +214,19 @@
   "firstRun.continue": "Folytatás",
   "firstRun.importQuestion": "A régi XLogo beállításai megtalálhatók ezen a számítógépen. Importáljuk őket?",
   "firstRun.import": "Importálás",
-  "firstRun.notNow": "Most nem"
+  "firstRun.notNow": "Most nem",
+  "manual.title": "Használati útmutató",
+  "manual.search": "Keresés az útmutatóban",
+  "manual.close": "Útmutató bezárása",
+  "manual.contents": "Tartalomjegyzék",
+  "manual.lessons": "Leckék",
+  "manual.guide": "Az XLogo-Next használata",
+  "manual.reference": "Parancs-segédlet",
+  "manual.englishNote": "Ez az oldal még nincs lefordítva. A parancsok és a példák már a te nyelveden vannak.",
+  "manual.results": "{count, plural, =0 {Nincs találat} one {# találat} other {# találat}}",
+  "manual.noResults": "Nincs találat az útmutatóban erre: {query}.",
+  "manual.tryIt": "Kipróbálom",
+  "manual.tryIt.tooltip": "Beilleszti ezt a példát a parancssorba, vagy megnyitja a szerkesztőben, ha ez egy eljárás",
+  "manual.inputs": "Bemenetek:",
+  "manual.outputs": "Értéket ad vissza"
 }

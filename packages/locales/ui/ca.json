@@ -214,5 +214,19 @@
   "firstRun.continue": "Continua",
   "firstRun.importQuestion": "S'han trobat configuracions de l'antic XLogo en aquest ordinador. Voleu importar-les?",
   "firstRun.import": "Importa",
-  "firstRun.notNow": "Ara no"
+  "firstRun.notNow": "Ara no",
+  "manual.title": "Manual",
+  "manual.search": "Cerca al manual",
+  "manual.close": "Tanca el manual",
+  "manual.contents": "Contingut",
+  "manual.lessons": "Lliçons",
+  "manual.guide": "Utilització de XLogo-Next",
+  "manual.reference": "Referència d'ordres",
+  "manual.englishNote": "Aquesta pàgina encara no està traduïda. Les ordres i els exemples ja estan en la teva llengua.",
+  "manual.results": "{count, plural, =0 {Cap resultat} one {# resultat} many {# resultats} other {# resultats}}",
+  "manual.noResults": "No hi ha res al manual que coincideixi amb {query}.",
+  "manual.tryIt": "Prova-ho",
+  "manual.tryIt.tooltip": "Posa aquest exemple a la línia d'ordres, o obre'l a l'editor si és un procediment",
+  "manual.inputs": "Entrades:",
+  "manual.outputs": "Retorna un valor"
 }

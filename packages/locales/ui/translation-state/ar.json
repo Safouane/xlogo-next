@@ -882,6 +882,59 @@
     "firstRun.notNow": {
       "sourceHash": "1463000f71c6f399",
       "text": "ليس الآن"
+    },
+    "manual.title": {
+      "sourceHash": "01f133fd1f3e0e4d",
+      "text": "الدليل"
+    },
+    "manual.search": {
+      "sourceHash": "6d96b5fac4825786",
+      "text": "البحث في الدليل"
+    },
+    "manual.close": {
+      "sourceHash": "09224187680aa305",
+      "text": "إغلاق الدليل"
+    },
+    "manual.contents": {
+      "sourceHash": "2dd299f2f4c4cd8d",
+      "text": "المحتويات"
+    },
+    "manual.lessons": {
+      "sourceHash": "ffd3a368904c7cb2",
+      "text": "الدروس"
+    },
+    "manual.guide": {
+      "sourceHash": "6d7d9f9c44ca2bc0",
+      "text": "استخدام XLogo-Next"
+    },
+    "manual.reference": {
+      "sourceHash": "cc34c4d73cb6f0f0",
+      "text": "مرجع الأوامر"
+    },
+    "manual.englishNote": {
+      "sourceHash": "9d2e218ee9619f6a",
+      "text": "هذه الصفحة لم تُترجم بعد. أوامرها وأمثلتها متوفرة بلغتك بالفعل."
+    },
+    "manual.noResults": {
+      "sourceHash": "f1a418c43adbd449",
+      "text": "لا شيء في الدليل يطابق {query}.",
+      "meaningCheck": "{}"
+    },
+    "manual.tryIt": {
+      "sourceHash": "1510eeb67dea5980",
+      "text": "جرب هذا"
+    },
+    "manual.tryIt.tooltip": {
+      "sourceHash": "fe9433c833606d1d",
+      "text": "ضع هذا المثال في سطر الأوامر، أو افتحه في المحرر إذا كان إجراء"
+    },
+    "manual.inputs": {
+      "sourceHash": "9783e038eeb49932",
+      "text": "المدخلات:"
+    },
+    "manual.outputs": {
+      "sourceHash": "9d02d7f9c42f272d",
+      "text": "يعطي قيمة"
     }
   }
 }
