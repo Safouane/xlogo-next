@@ -884,6 +884,62 @@
     "firstRun.notNow": {
       "sourceHash": "1463000f71c6f399",
       "text": "Pas maintenant"
+    },
+    "manual.title": {
+      "sourceHash": "01f133fd1f3e0e4d",
+      "text": "Manuel"
+    },
+    "manual.search": {
+      "sourceHash": "6d96b5fac4825786",
+      "text": "Rechercher dans le manuel"
+    },
+    "manual.close": {
+      "sourceHash": "09224187680aa305",
+      "text": "Fermer le manuel"
+    },
+    "manual.contents": {
+      "sourceHash": "2dd299f2f4c4cd8d",
+      "text": "Sommaire"
+    },
+    "manual.lessons": {
+      "sourceHash": "ffd3a368904c7cb2",
+      "text": "Leçons"
+    },
+    "manual.guide": {
+      "sourceHash": "6d7d9f9c44ca2bc0",
+      "text": "Utiliser XLogo-Next"
+    },
+    "manual.reference": {
+      "sourceHash": "cc34c4d73cb6f0f0",
+      "text": "Référence des commandes"
+    },
+    "manual.englishNote": {
+      "sourceHash": "9d2e218ee9619f6a",
+      "text": "Cette page n'est pas encore traduite. Ses commandes et exemples sont déjà dans ta langue."
+    },
+    "manual.results": {
+      "sourceHash": "d7c63c4d5a58b250",
+      "text": "{count, plural, =0 {Aucun résultat} one {# résultat} many {# résultats} other {# résultats}}"
+    },
+    "manual.noResults": {
+      "sourceHash": "f1a418c43adbd449",
+      "text": "Rien ne correspond à {query} dans le manuel."
+    },
+    "manual.tryIt": {
+      "sourceHash": "1510eeb67dea5980",
+      "text": "Essayer"
+    },
+    "manual.tryIt.tooltip": {
+      "sourceHash": "fe9433c833606d1d",
+      "text": "Mets cet exemple sur la ligne de commande, ou ouvre-le dans l'éditeur si c'est une procédure"
+    },
+    "manual.inputs": {
+      "sourceHash": "9783e038eeb49932",
+      "text": "Entrées :"
+    },
+    "manual.outputs": {
+      "sourceHash": "9d02d7f9c42f272d",
+      "text": "Donne une valeur"
     }
   }
 }

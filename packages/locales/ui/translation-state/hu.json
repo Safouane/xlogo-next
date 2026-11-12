@@ -882,6 +882,63 @@
     "firstRun.notNow": {
       "sourceHash": "1463000f71c6f399",
       "text": "Most nem"
+    },
+    "manual.title": {
+      "sourceHash": "01f133fd1f3e0e4d",
+      "text": "Használati útmutató"
+    },
+    "manual.search": {
+      "sourceHash": "6d96b5fac4825786",
+      "text": "Keresés az útmutatóban"
+    },
+    "manual.close": {
+      "sourceHash": "09224187680aa305",
+      "text": "Útmutató bezárása"
+    },
+    "manual.contents": {
+      "sourceHash": "2dd299f2f4c4cd8d",
+      "text": "Tartalomjegyzék"
+    },
+    "manual.lessons": {
+      "sourceHash": "ffd3a368904c7cb2",
+      "text": "Leckék"
+    },
+    "manual.guide": {
+      "sourceHash": "6d7d9f9c44ca2bc0",
+      "text": "Az XLogo-Next használata"
+    },
+    "manual.reference": {
+      "sourceHash": "cc34c4d73cb6f0f0",
+      "text": "Parancs-segédlet",
+      "meaningCheck": "The translation means 'Command help' or 'Command guideline' instead of the more formal 'Command reference'."
+    },
+    "manual.englishNote": {
+      "sourceHash": "9d2e218ee9619f6a",
+      "text": "Ez az oldal még nincs lefordítva. A parancsok és a példák már a te nyelveden vannak."
+    },
+    "manual.results": {
+      "sourceHash": "d7c63c4d5a58b250",
+      "text": "{count, plural, =0 {Nincs találat} one {# találat} other {# találat}}"
+    },
+    "manual.noResults": {
+      "sourceHash": "f1a418c43adbd449",
+      "text": "Nincs találat az útmutatóban erre: {query}."
+    },
+    "manual.tryIt": {
+      "sourceHash": "1510eeb67dea5980",
+      "text": "Kipróbálom"
+    },
+    "manual.tryIt.tooltip": {
+      "sourceHash": "fe9433c833606d1d",
+      "text": "Beilleszti ezt a példát a parancssorba, vagy megnyitja a szerkesztőben, ha ez egy eljárás"
+    },
+    "manual.inputs": {
+      "sourceHash": "9783e038eeb49932",
+      "text": "Bemenetek:"
+    },
+    "manual.outputs": {
+      "sourceHash": "9d02d7f9c42f272d",
+      "text": "Értéket ad vissza"
     }
   }
 }
