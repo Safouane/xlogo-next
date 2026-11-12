@@ -1,7 +1,7 @@
 {
   "model": "gemini-3.5-flash-lite",
   "promptVersion": 2,
-  "date": "2026-11-11",
+  "date": "2026-11-12",
   "glossary": {
     "turtle": "السلحفاة",
     "procedure": "إجراء",
@@ -388,6 +388,90 @@
     "error.inProcedure": {
       "sourceHash": "b9eff8768ea082e6",
       "text": "(في {procedure})"
+    },
+    "editor.undo": {
+      "sourceHash": "511b04415df556a2",
+      "text": "تراجع"
+    },
+    "editor.redo": {
+      "sourceHash": "b602adee1ff8e7e1",
+      "text": "إعادة"
+    },
+    "editor.find": {
+      "sourceHash": "049e65b0eb4e495d",
+      "text": "بحث واستبدال"
+    },
+    "editor.print": {
+      "sourceHash": "aafc535e36a8c9eb",
+      "text": "طباعة"
+    },
+    "editor.close": {
+      "sourceHash": "86999a4f724e4296",
+      "text": "إغلاق المحرر"
+    },
+    "editor.mainCommand": {
+      "sourceHash": "eeda36be6f2540f9",
+      "text": "الأمر الرئيسي"
+    },
+    "editor.mainCommand.hint": {
+      "sourceHash": "f1a87f44811cbc31",
+      "text": "سطر واحد من لغة Logo، يتم تشغيله عبر زر التشغيل"
+    },
+    "editor.deletionNote": {
+      "sourceHash": "a756902b21b220a7",
+      "text": "إزالة نص الإجراء من هنا لا تحذف الإجراء. لحذفه، استخدم ممحي الإجراءات أو {{prim:workspace.eraseprocedure}}."
+    },
+    "editor.confirmDiscard": {
+      "sourceHash": "eb162128b29d0c76",
+      "text": "هل تريد إغلاق المحرر دون حفظ التغييرات؟"
+    },
+    "editor.keepEditing": {
+      "sourceHash": "1e4388415330ed7b",
+      "text": "مواصلة التحرير"
+    },
+    "editor.discardChanges": {
+      "sourceHash": "908d262cccd3a124",
+      "text": "تجاهل التغييرات"
+    },
+    "search.find": {
+      "sourceHash": "3dda1e57c90ea9df",
+      "text": "بحث"
+    },
+    "search.replace": {
+      "sourceHash": "d2360519b3fc56ea",
+      "text": "استبدال"
+    },
+    "search.next": {
+      "sourceHash": "05875406e7d4775a",
+      "text": "التالي"
+    },
+    "search.previous": {
+      "sourceHash": "b620e0346494c8a2",
+      "text": "السابق"
+    },
+    "search.all": {
+      "sourceHash": "e38a2ae879697397",
+      "text": "الكل"
+    },
+    "search.matchCase": {
+      "sourceHash": "709c504c0af6c886",
+      "text": "مطابقة حالة الأحرف"
+    },
+    "search.regexp": {
+      "sourceHash": "2b66f944feadb181",
+      "text": "تعبير نمطي"
+    },
+    "search.byWord": {
+      "sourceHash": "d15b267c230c91e0",
+      "text": "بالكلمة"
+    },
+    "search.replaceOne": {
+      "sourceHash": "aa0d8bc63aa93cb1",
+      "text": "استبدال"
+    },
+    "search.replaceAll": {
+      "sourceHash": "1a382e5d2dc63aab",
+      "text": "استبدال الكل"
     }
   }
 }
