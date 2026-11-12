@@ -12,6 +12,7 @@
     "build": "pnpm --filter @xlogo-next/desktop run build",
     "start": "pnpm --filter @xlogo-next/desktop run start",
     "benchmark": "pnpm --filter @xlogo-next/desktop run benchmark",
+    "e2e": "pnpm --filter @xlogo-next/desktop run e2e",
     "dist": "pnpm --filter @xlogo-next/desktop run dist",
     "carry": "pnpm --filter @xlogo-next/desktop run carry",
     "typecheck": "pnpm -r run typecheck",

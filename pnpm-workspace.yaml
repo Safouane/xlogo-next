@@ -21,6 +21,7 @@ catalog:
   '@codemirror/search': 6.7.2
   '@lezer/highlight': 1.2.5
   decimal.js: 10.6.0
+  '@playwright/test': 1.64.1
 
 allowBuilds:
   electron: true

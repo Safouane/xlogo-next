@@ -13,9 +13,11 @@
     "benchmark": "electron . --benchmark",
     "notices": "node scripts/third-party-notices.mjs",
     "dist": "pnpm run build && pnpm run notices && electron-builder --win nsis --x64 --publish never",
-    "carry": "node scripts/make-carry.mjs"
+    "carry": "node scripts/make-carry.mjs",
+    "e2e": "playwright test"
   },
   "devDependencies": {
+    "@playwright/test": "catalog:",
     "@types/node": "catalog:",
     "@xlogo-next/host-api": "workspace:*",
     "electron": "catalog:",
