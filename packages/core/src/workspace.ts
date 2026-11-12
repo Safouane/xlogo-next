@@ -65,6 +65,12 @@ export class Procedure {
 /** Procedures, global variables and property lists. */
 export class Workspace {
   readonly procedures = new Map<string, Procedure>();
+  /**
+   * Procedures from the startup files (section 8.1). They act as read-only
+   * built-in commands: they cannot be redefined or erased, and the editor and
+   * `procedures` do not list them.
+   */
+  readonly library = new Map<string, Procedure>();
   readonly globals = new Map<string, Value>();
   readonly propertyLists = new Map<string, Map<string, Value>>();
   /** Changes whenever compiled code may be stale. */
@@ -73,6 +79,23 @@ export class Workspace {
   defineProcedure(procedure: Procedure): void {
     this.procedures.set(procedure.key, procedure);
     this.generation++;
+  }
+
+  defineLibraryProcedure(procedure: Procedure): void {
+    this.library.set(procedure.key, procedure);
+    this.generation++;
+  }
+
+  /** Puts procedures in this order, for the editor; any not named keep their place after them. */
+  reorderProcedures(names: readonly string[]): void {
+    const ordered = new Map<string, Procedure>();
+    for (const name of names) {
+      const procedure = this.procedures.get(name.toLowerCase());
+      if (procedure) ordered.set(procedure.key, procedure);
+    }
+    for (const [key, procedure] of this.procedures) if (!ordered.has(key)) ordered.set(key, procedure);
+    this.procedures.clear();
+    for (const [key, procedure] of ordered) this.procedures.set(key, procedure);
   }
 
   eraseProcedure(name: string): void {

@@ -31,3 +31,4 @@ export async function loadLanguage(language: LanguageCode): Promise<Language> {
 
 export * from './message-format';
 export * from './ui';
+export * from './code-translator';

@@ -24,6 +24,8 @@ export interface Settings {
   /** What closing the editor does (7.2, 8.2 Options). */
   readonly clearScreenOnEditorClose: boolean;
   readonly clearVariablesOnEditorClose: boolean;
+  /** `.lgo` files loaded at start, whose procedures act as built-in commands (8.1). */
+  readonly startupFiles: readonly string[];
 }
 
 export const DEFAULT_SETTINGS: Settings = {
@@ -33,6 +35,7 @@ export const DEFAULT_SETTINGS: Settings = {
   syntaxHighlighting: true,
   clearScreenOnEditorClose: false,
   clearVariablesOnEditorClose: false,
+  startupFiles: [],
 };
 
 const isOneOf = <T extends string>(values: readonly T[], value: unknown): value is T => typeof value === 'string' && (values as readonly string[]).includes(value);
@@ -48,6 +51,9 @@ export function sanitizeSettings(input: unknown): Partial<Settings> {
   for (const key of ['syntaxHighlighting', 'clearScreenOnEditorClose', 'clearVariablesOnEditorClose'] as const) {
     if (typeof source[key] === 'boolean') result[key] = source[key];
   }
+  if (Array.isArray(source.startupFiles) && source.startupFiles.every((file) => typeof file === 'string')) {
+    result.startupFiles = (source.startupFiles as string[]).slice(0, 50);
+  }
   return result;
 }
 
@@ -56,6 +62,18 @@ export interface StartupState {
   readonly settings: Settings;
   readonly language: SettingsLanguage;
   readonly version: string;
+  /** Program files and URLs from the command line (9.2), and whether `-a` asks to run the main command. */
+  readonly files: readonly string[];
+  readonly runMain: boolean;
+}
+
+/** A program file read by the main process: a path, or a URL fetched as text (12.3). */
+export type ProgramFile = { readonly ok: true; readonly location: string; readonly text: string } | { readonly ok: false; readonly location: string; readonly detail: string };
+
+/** A file type offered by a save dialog, with its name in the interface's language. */
+export interface FileFilter {
+  readonly name: string;
+  readonly extensions: readonly string[];
 }
 
 /** A native menu entry, described by the interface in its language (section 8.1). */
@@ -88,6 +106,10 @@ export interface MenuDescription {
     readonly diagnosticsSavedTo: string;
     readonly diagnosticsCopy: string;
     readonly diagnosticsOpenFolder: string;
+    readonly quitTitle: string;
+    readonly quitMessage: string;
+    readonly quitButton: string;
+    readonly cancel: string;
   };
 }
 
