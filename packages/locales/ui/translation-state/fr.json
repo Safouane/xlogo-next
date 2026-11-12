@@ -642,12 +642,13 @@
       "text": "Vitesse de dessin"
     },
     "preferences.speed.slow": {
-      "sourceHash": "ee16960d0006f8e5",
-      "text": "Lente"
+      "sourceHash": "75bac4da3d6f6b0e",
+      "text": "Lent"
     },
     "preferences.speed.fast": {
-      "sourceHash": "235dcc80394e17ce",
-      "text": "Rapide"
+      "sourceHash": "f5904263444a353a",
+      "text": "Vitesse maximale",
+      "meaningCheck": "Literal translation is 'Maximum speed', which changes the meaning slightly from 'Full speed' (maximum vs. full capacity/speed)."
     },
     "preferences.turtle": {
       "sourceHash": "f8cd29af1c58a4b2",

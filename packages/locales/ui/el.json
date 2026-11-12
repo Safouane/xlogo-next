@@ -154,7 +154,7 @@
   "translator.copy": "Αντιγραφή μετάφρασης",
   "translator.note": "Τα ονόματα εντολών μεταφράζονται. Τα ονόματα διαδικασιών, οι μεταβλητές, οι λέξεις και τα σχόλια παραμένουν ως έχουν.",
   "preferences.speed": "Ταχύτητα σχεδίασης",
-  "preferences.speed.slow": "Αργά",
+  "preferences.speed.slow": "Αργό",
   "preferences.speed.fast": "Μέγιστη ταχύτητα",
   "preferences.turtle": "Χελωνάκι",
   "preferences.turtle.shape": "Σχήμα χελonακίου",

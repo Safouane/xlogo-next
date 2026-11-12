@@ -640,12 +640,12 @@
       "text": "سرعة الرسم"
     },
     "preferences.speed.slow": {
-      "sourceHash": "ee16960d0006f8e5",
+      "sourceHash": "75bac4da3d6f6b0e",
       "text": "بطيء"
     },
     "preferences.speed.fast": {
-      "sourceHash": "235dcc80394e17ce",
-      "text": "السرعة القصوى"
+      "sourceHash": "f5904263444a353a",
+      "text": "أقصى سرعة"
     },
     "preferences.turtle": {
       "sourceHash": "f8cd29af1c58a4b2",

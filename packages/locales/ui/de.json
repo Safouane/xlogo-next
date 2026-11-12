@@ -155,6 +155,7 @@
   "translator.note": "Befehlsnamen werden übersetzt. Prozedurnamen, Variablen, Wörter und Kommentare bleiben unverändert.",
   "preferences.speed": "Zeichengeschwindigkeit",
   "preferences.speed.slow": "Langsam",
+  "preferences.speed.fast": "Volle Geschwindigkeit",
   "preferences.turtle": "Schildkröte",
   "preferences.turtle.shape": "Schildkrötenform",
   "preferences.options": "Optionen",

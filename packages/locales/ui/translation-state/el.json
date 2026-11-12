@@ -641,11 +641,11 @@
       "text": "Ταχύτητα σχεδίασης"
     },
     "preferences.speed.slow": {
-      "sourceHash": "ee16960d0006f8e5",
-      "text": "Αργά"
+      "sourceHash": "75bac4da3d6f6b0e",
+      "text": "Αργό"
     },
     "preferences.speed.fast": {
-      "sourceHash": "235dcc80394e17ce",
+      "sourceHash": "f5904263444a353a",
       "text": "Μέγιστη ταχύτητα"
     },
     "preferences.turtle": {
