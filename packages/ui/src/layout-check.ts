@@ -69,6 +69,7 @@ const MUST_NOT_OVERFLOW = ['.toolbar', '.panel-cover:not([hidden]) .panel-header
 function scrollingAncestor(element: Element): Element | undefined {
   for (let parent = element.parentElement; parent; parent = parent.parentElement) {
     const { overflowY, overflowX } = getComputedStyle(parent);
+    if (parent.tagName === 'DIALOG' || parent.classList.contains('panel-cover')) return undefined;
     const scrolls = /auto|scroll/.test(overflowY) || /auto|scroll/.test(overflowX);
     if (scrolls && (parent.scrollHeight > parent.clientHeight + 1 || parent.scrollWidth > parent.clientWidth + 1)) return parent;
   }
@@ -86,6 +87,10 @@ export function measureLayout(name: string): LayoutStep {
     if (box.left < -1 || box.top < -1 || box.right > width + 1 || box.bottom > height + 1) {
       problems.push({ element: describe(element), problem: `outside the window: ${Math.round(box.left)},${Math.round(box.top)} to ${Math.round(box.right)},${Math.round(box.bottom)}` });
     }
+  }
+  // A dialog or panel that scrolls as a whole can hide its own title or buttons.
+  for (const element of document.querySelectorAll<HTMLElement>('dialog[open], .panel-cover:not([hidden])')) {
+    if (element.scrollHeight > element.clientHeight + 1) problems.push({ element: describe(element), problem: `scrolls as a whole: ${element.scrollHeight} tall in ${element.clientHeight}` });
   }
   for (const element of document.querySelectorAll<HTMLElement>(MUST_NOT_OVERFLOW)) {
     if (!isShown(element)) continue;

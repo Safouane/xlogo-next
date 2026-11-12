@@ -275,6 +275,14 @@ dialog.sheet-dialog {
   border: 1px solid var(--border); border-radius: var(--radius-2); box-shadow: var(--elevation-2);
 }
 dialog.sheet-dialog::backdrop { background: rgb(0 0 0 / 0.35); }
+/*
+ * A dialog never scrolls as a whole: its title and buttons stay in view and
+ * only its body scrolls, down to 1366 by 768 at 150 % scaling (section 7.1).
+ */
+dialog.sheet-dialog[open] { display: flex; flex-direction: column; max-height: calc(100dvh - 16px); overflow: hidden; }
+dialog.sheet-dialog > form { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; }
+dialog.sheet-dialog .dialog-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; }
+dialog.sheet-dialog .panel-header, dialog.sheet-dialog .tabs, dialog.sheet-dialog .dialog-actions { flex: none; }
 .dialog-body { display: grid; gap: var(--space-4); padding: var(--space-4); }
 .dialog-actions { display: flex; justify-content: flex-end; gap: var(--space-2); padding: var(--space-3) var(--space-4); border-top: 1px solid var(--border); }
 .field { display: grid; gap: var(--space-1); }
@@ -342,7 +350,7 @@ select, .button {
 /* Preferences (section 8.2). */
 .preferences { width: min(720px, calc(100vw - 32px)); }
 .preferences .tabs { overflow-x: auto; }
-.tab-panel { max-height: min(62vh, 520px); overflow-y: auto; }
+.preferences .tab-panel { max-height: 520px; }
 .tab-panel[hidden] { display: none; }
 .option-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-4); }
 .field.inline { display: inline-flex; align-items: center; gap: var(--space-2); }
