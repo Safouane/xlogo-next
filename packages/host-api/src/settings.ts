@@ -195,6 +195,8 @@ export interface StartupState {
   /** Program files and URLs from the command line (9.2), and whether `-a` asks to run the main command. */
   readonly files: readonly string[];
   readonly runMain: boolean;
+  /** `--layout-check`: the main process steps through the views to measure them (7.1). */
+  readonly layoutCheck: boolean;
   /** No settings were saved yet: the first-run language dialog shows (7.1, decision I4). */
   readonly firstRun: boolean;
   /** Old XLogo's settings file exists, so the first run may offer to import it (9.4). */
