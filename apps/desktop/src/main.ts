@@ -75,7 +75,8 @@ let quitConfirmed = false;
 const chosenPaths = new ChosenPaths();
 
 // One main window (12.3): a second launch, as when a .lgo file is double-clicked, hands its files to the first.
-const singleInstance = benchmarkMode || commandLine.diagnosticsOut !== undefined || app.requestSingleInstanceLock();
+const layoutMode = commandLine.layoutOut !== undefined;
+const singleInstance = benchmarkMode || layoutMode || commandLine.diagnosticsOut !== undefined || app.requestSingleInstanceLock();
 if (!singleInstance) app.quit();
 app.on('second-instance', (_event, argv) => {
   if (!mainWindow) return;
@@ -171,8 +172,9 @@ function createMainWindow(): BrowserWindow {
   const window = new BrowserWindow({
     width: Math.min(1200, width),
     height: Math.min(760, height),
-    minWidth: 800,
-    minHeight: 500,
+    // Small enough for 1366 by 768 at 150 % scaling, whose work area is about 910 by 480 (section 7.1).
+    minWidth: 640,
+    minHeight: 420,
     show: false,
     title: 'XLogo-Next',
     backgroundColor: windowBackground(),
@@ -189,7 +191,7 @@ function createMainWindow(): BrowserWindow {
   });
   // Quitting asks first (section 7.1), except during a benchmark or after `bye`.
   window.on('close', (event) => {
-    if (quitConfirmed || benchmarkMode || !mainTexts) return;
+    if (quitConfirmed || benchmarkMode || layoutMode || !mainTexts) return;
     event.preventDefault();
     const texts = mainTexts;
     void dialog
@@ -345,6 +347,7 @@ function registerIpc(): void {
     usableAt = Date.now();
     revealMainWindow();
     if (benchmark) event.sender.send('benchmark:start', { quick: commandLine.benchmarkQuick });
+    if (commandLine.layoutOut) void runLayoutCheck(commandLine.layoutOut);
   });
   ipcMain.handle('viewer:open', (event, options?: ViewerOptions) => (isTrustedSender(event) ? open3d(options) : undefined));
   ipcMain.handle('viewer:close', (event) => {
@@ -371,8 +374,9 @@ function registerIpc(): void {
           version: app.getVersion(),
           files: commandLine.files,
           runMain: commandLine.runMain,
-          // Benchmarks never wait on the first-run dialog.
-          firstRun: !settingsStore.existed && !benchmarkMode,
+          // Benchmarks and the layout check never wait on the first-run dialog.
+          firstRun: !settingsStore.existed && !benchmarkMode && !layoutMode,
+          layoutCheck: layoutMode,
           oldSettings: hasOldSettings(),
         }
       : undefined,
@@ -473,6 +477,49 @@ function registerIpc(): void {
     if (!isTrustedSender(event) || !isFileRequest(request)) return { ok: false, key: 'error.fileAccess', detail: 'refused' };
     return performFileRequest(request);
   });
+}
+
+const pause = (milliseconds: number): Promise<void> => new Promise((resolve) => setTimeout(resolve, milliseconds));
+
+/**
+ * The layout check (7.1): steps through the interface's views at the
+ * window's first size and maximised, saving what the interface measured in
+ * `layout.json` and a screenshot of each view, then quits.
+ */
+async function runLayoutCheck(folder: string): Promise<void> {
+  const window = mainWindow;
+  if (!window) return;
+  await mkdir(folder, { recursive: true });
+  const contents = window.webContents;
+  await pause(1500);
+  const display = screen.getDisplayMatching(window.getBounds());
+  const firstBounds = window.getBounds();
+  const steps = (await contents.executeJavaScript('window.xlogoLayoutSteps')) as string[];
+  const results: unknown[] = [];
+  for (const state of ['first-size', 'maximised'] as const) {
+    if (state === 'maximised') {
+      window.maximize();
+      await pause(800);
+    }
+    for (const step of steps) {
+      const measured = (await contents.executeJavaScript(`window.xlogoLayoutStep(${JSON.stringify(step)})`)) as Record<string, unknown>;
+      const image = await contents.capturePage();
+      const file = `${state}-${step.replace(/[^a-z]+/gi, '-')}.png`;
+      await writeFile(path.join(folder, file), image.toPNG());
+      results.push({ state, ...measured, screenshot: file });
+    }
+  }
+  await contents.executeJavaScript('window.xlogoLayoutStep("main")');
+  const report = {
+    version: app.getVersion(),
+    language: launchLanguage,
+    display: { bounds: display.bounds, workArea: display.workArea, scaleFactor: display.scaleFactor },
+    window: { first: firstBounds, maximised: window.getBounds(), minimum: window.getMinimumSize() },
+    problems: results.reduce<number>((sum, step) => sum + ((step as { problems: unknown[] }).problems?.length ?? 0), 0),
+    steps: results,
+  };
+  await writeFile(path.join(folder, `layout-${launchLanguage}.json`), JSON.stringify(report, null, 2), 'utf8');
+  app.exit(0);
 }
 
 async function writeDiagnosticsAndExit(file: string): Promise<void> {

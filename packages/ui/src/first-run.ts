@@ -5,18 +5,11 @@ import { confirmDialog, dialogAnswer } from './dialogs';
 import { flagSvg } from './flags';
 
 /**
- * The first run (section 7.1, decision I4): a language dialog with each
- * language's own name and its flag, French chosen, so that Enter keeps it.
- * Then, if old XLogo's settings file exists, an offer to import it (8.2,
- * 9.4). This module loads only on the first run.
+ * The first run's language dialog: each language's own name and its flag,
+ * the current language chosen, so that Enter keeps it. Shown, not yet
+ * answered; the layout check also measures it.
  */
-export async function firstRun(
-  t: Translator,
-  host: HostApi,
-  current: LanguageCode,
-  oldSettings: boolean,
-  translatorFor: (language: LanguageCode) => Promise<Translator>,
-): Promise<void> {
+export function languageDialog(t: Translator, current: LanguageCode): HTMLDialogElement {
   const dialog = document.createElement('dialog');
   dialog.className = 'sheet-dialog first-run';
   dialog.setAttribute('aria-labelledby', 'first-run-title');
@@ -38,8 +31,26 @@ export async function firstRun(
   document.body.append(dialog);
   dialog.showModal();
   dialog.querySelector<HTMLInputElement>('input:checked')?.focus();
+  return dialog;
+}
+
+/**
+ * The first run (section 7.1, decision I4): the language dialog, French
+ * chosen; then, if old XLogo's settings file exists, an offer to import it
+ * (8.2, 9.4). This module loads only on the first run.
+ */
+export async function firstRun(
+  t: Translator,
+  host: HostApi,
+  current: LanguageCode,
+  oldSettings: boolean,
+  translatorFor: (language: LanguageCode) => Promise<Translator>,
+): Promise<void> {
+  const dialog = languageDialog(t, current);
+  const chosenInput = (): HTMLInputElement | null => dialog.querySelector<HTMLInputElement>('input:checked');
+  let chosen = current;
+  dialog.addEventListener('change', () => (chosen = (chosenInput()?.value ?? current) as LanguageCode));
   await dialogAnswer(dialog);
-  const chosen = (dialog.querySelector<HTMLInputElement>('input:checked')?.value ?? current) as LanguageCode;
   // Saving the choice also records that the first run is done.
   await host.updateSettings({ language: chosen });
   // The import question comes in the language just chosen.
