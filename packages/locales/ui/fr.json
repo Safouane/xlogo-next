@@ -160,7 +160,7 @@
   "preferences.turtle.shape": "Forme de la tortue",
   "preferences.options": "Options",
   "preferences.font": "Police",
-  "preferences.highlighter": "Surligneur",
+  "preferences.highlighter": "Coloration",
   "preferences.defaultsNote": "Ces paramètres s'appliquent au prochain démarrage ou lorsqu'un programme exécute {{prim:drawing.resetall}}.",
   "options.screenColor": "Couleur de fond",
   "options.penColor": "Couleur du crayon",
