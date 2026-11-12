@@ -58,7 +58,11 @@
             <div id="history" class="history" data-label="area.history" role="log" aria-live="polite"></div>
             <button id="camera" class="camera" type="button" hidden data-title="camera.leave" data-label="camera.leave"><span data-icon="camera"></span></button>
           </div>
-          <input id="command" type="text" spellcheck="false" autocomplete="off" data-label="command.label" data-placeholder="command.placeholder" />
+          <div id="command-line" class="command-line">
+            <div id="completions" class="completions" role="listbox" hidden data-label="command.completions"></div>
+            <div class="command-colors" aria-hidden="true"></div>
+            <input id="command" type="text" spellcheck="false" autocomplete="off" role="combobox" aria-autocomplete="list" aria-controls="completions" aria-expanded="false" data-label="command.label" data-placeholder="command.placeholder" />
+          </div>
         </section>
       </main>
     </div>

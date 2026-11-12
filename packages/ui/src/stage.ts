@@ -133,6 +133,12 @@ export class Stage {
     this.reportView();
   }
 
+  /** A point of the window in drawing coordinates, for `mouseposition` (6.16). */
+  drawingPoint(clientX: number, clientY: number): readonly [number, number] {
+    const stage = this.scroller.getBoundingClientRect();
+    return [(clientX - stage.left - this.originX) / this.scale, (this.originY - (clientY - stage.top)) / this.scale];
+  }
+
   /** Resolves after the next display frame has been presented. */
   nextFrame(): Promise<void> {
     return new Promise((resolve) => this.frameWaiters.push(resolve));

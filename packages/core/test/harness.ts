@@ -8,6 +8,7 @@ import {
   type ErrorKey,
   type FileHost,
   formatValue,
+  type InterfaceHost,
   LogoError,
   type PathKind,
   type RgbaImage,
@@ -92,6 +93,8 @@ export class TestHost extends Drawing implements EngineHost {
   started = 0;
   randomValue = 0;
   readonly files = new MemoryFiles();
+  /** No interface unless a test gives one, as on a host without a window. */
+  ui: InterfaceHost | undefined = undefined;
   /** The pixels, for checking what was drawn. */
   readonly memory: MemorySurface;
 

@@ -295,6 +295,98 @@
     "diagnostics.openFolder": {
       "sourceHash": "6144a760023359ac",
       "text": "Abrir carpeta"
+    },
+    "command.completions": {
+      "sourceHash": "acaff6d7b3e34030",
+      "text": "Sugerencias"
+    },
+    "dialog.cancel": {
+      "sourceHash": "7cce8686e0717794",
+      "text": "Cancelar"
+    },
+    "error.unknownName": {
+      "sourceHash": "52998e27fa7426ba",
+      "text": "No sé cómo hacer {detail}."
+    },
+    "error.unusedValue": {
+      "sourceHash": "719cf8ebf277cc31",
+      "text": "No indicas qué hacer con {detail}."
+    },
+    "error.missingInput": {
+      "sourceHash": "4d187805e8f756e2",
+      "text": "{hasDetail, select, yes {Faltan datos de entrada para {detail}.} other {Faltan datos de entrada.}}"
+    },
+    "error.wrongType": {
+      "sourceHash": "e61679757afd17bf",
+      "text": "{command} no acepta {value} como dato de entrada."
+    },
+    "error.divideByZero": {
+      "sourceHash": "c73358ca40dfddf5",
+      "text": "División por cero en {detail}."
+    },
+    "error.undefinedVariable": {
+      "sourceHash": "8d1a485efe3e701c",
+      "text": ":{detail} no tiene valor."
+    },
+    "error.fileNotFound": {
+      "sourceHash": "e24509bee9935c26",
+      "text": "Archivo no encontrado: {detail}"
+    },
+    "error.fileAccess": {
+      "sourceHash": "dba34928b75c1929",
+      "text": "No se pudo usar el archivo {detail}."
+    },
+    "error.badPath": {
+      "sourceHash": "cfdab0cef34957fe",
+      "text": "Esta ruta no se puede usar aquí: {detail}"
+    },
+    "error.fence": {
+      "sourceHash": "3693d4f5dd7ee272",
+      "text": "La tortuga saldría del área de dibujo. Puede avanzar {detail} pasos más."
+    },
+    "error.recursionLimit": {
+      "sourceHash": "cf9126ebf7052604",
+      "text": "Hay demasiados procedimientos anidados en {detail}."
+    },
+    "error.outOfMemory": {
+      "sourceHash": "5f1bc3589d664469",
+      "text": "No hay suficiente memoria para continuar en {detail}."
+    },
+    "error.stopped": {
+      "sourceHash": "8f4ab569ebd14ff9",
+      "text": "Detenido."
+    },
+    "error.syntax": {
+      "sourceHash": "56358179a6a199be",
+      "text": "Hay un problema con los corchetes o las palabras cerca de {detail}."
+    },
+    "error.notInProcedure": {
+      "sourceHash": "a5c73fc7b86b5fba",
+      "text": "Esta instrucción solo funciona dentro de un procedimiento."
+    },
+    "error.isPrimitive": {
+      "sourceHash": "84599ced419cff67",
+      "text": "{detail} es una instrucción de Logo; un procedimiento no puede tener ese nombre."
+    },
+    "error.ambiguousName": {
+      "sourceHash": "aac43264a8b7ae49",
+      "text": "Este nombre se refiere a más de una instrucción: {detail}"
+    },
+    "error.notAvailable": {
+      "sourceHash": "835b44db2c9348fd",
+      "text": "{detail} aún no está disponible."
+    },
+    "error.screenTooLarge": {
+      "sourceHash": "b88ccad659587f31",
+      "text": "Este tamaño de dibujo es demasiado grande: {detail}"
+    },
+    "error.internal": {
+      "sourceHash": "175ddf981da04db9",
+      "text": "XLogo-Next ha tenido un problema: {detail}"
+    },
+    "error.inProcedure": {
+      "sourceHash": "b9eff8768ea082e6",
+      "text": "(en {procedure})"
     }
   }
 }

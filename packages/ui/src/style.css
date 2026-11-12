@@ -34,6 +34,11 @@
   --stage: #e4e8ee;
   --focus: #1a5fb4;
   --hover: rgb(28 36 48 / 0.07);
+  --syntax-command: #1f6f8b;
+  --syntax-procedure: #7a3db8;
+  --syntax-word: #a3501a;
+  --syntax-variable: #1a7f37;
+  --syntax-number: #b3261e;
   color-scheme: light;
 }
 
@@ -52,6 +57,11 @@
   --focus: #78aeff;
   --hover: rgb(230 234 240 / 0.08);
   --elevation-2: 0 8px 28px rgb(0 0 0 / 0.5), 0 0 0 1px rgb(255 255 255 / 0.08);
+  --syntax-command: #6cc4e0;
+  --syntax-procedure: #c79bff;
+  --syntax-word: #f0a36b;
+  --syntax-variable: #7fd88f;
+  --syntax-number: #ff8a80;
   color-scheme: dark;
 }
 
@@ -71,6 +81,11 @@
     --focus: #78aeff;
     --hover: rgb(230 234 240 / 0.08);
     --elevation-2: 0 8px 28px rgb(0 0 0 / 0.5), 0 0 0 1px rgb(255 255 255 / 0.08);
+    --syntax-command: #6cc4e0;
+    --syntax-procedure: #c79bff;
+    --syntax-word: #f0a36b;
+    --syntax-variable: #7fd88f;
+    --syntax-number: #ff8a80;
     color-scheme: dark;
   }
 }
@@ -91,6 +106,11 @@
   --focus: #00e5ff;
   --hover: rgb(255 225 0 / 0.25);
   --elevation-2: 0 0 0 2px #ffffff;
+  --syntax-command: #ffe100;
+  --syntax-procedure: #00e5ff;
+  --syntax-word: #ffffff;
+  --syntax-variable: #7dff7d;
+  --syntax-number: #ffb3b3;
   color-scheme: dark;
 }
 
@@ -174,8 +194,14 @@ body {
 
 .history-area { flex: 1; position: relative; min-height: 0; display: flex; }
 .history { flex: 1; min-height: 0; overflow-y: auto; padding: var(--space-2) var(--space-3); font: var(--text-1) / 1.45 var(--font-code); white-space: pre-wrap; overflow-wrap: anywhere; }
+/* Blocks out of view skip layout and painting, so long sessions stay fast. */
+.history-block { content-visibility: auto; contain-intrinsic-size: auto 600px; }
+.history .line { padding-inline: 2px; border-radius: 2px; cursor: pointer; }
+.history .line:hover { background: var(--hover); }
 .history .error { color: var(--danger); }
 .history .command { color: var(--muted); }
+/* Printed text is LTR or RTL by its own content, whatever the interface direction. */
+.history .line { unicode-bidi: plaintext; text-align: start; }
 /* Shown while animation mode is on; clicking it leaves the mode (section 4.8). */
 .camera {
   position: absolute; top: var(--space-2); inset-inline-end: var(--space-3); display: grid; place-items: center; width: 34px; height: 34px; padding: 0;
@@ -184,12 +210,49 @@ body {
 .camera:hover { border-color: var(--accent); color: var(--accent); }
 .camera[hidden] { display: none; }
 
+/* The command line: a transparent input over a layer that shows the coloured text. */
+.command-line { position: relative; border-top: 1px solid var(--border); background: var(--panel); }
+.command-colors, #command {
+  min-height: 38px; padding: var(--space-2) var(--space-3); font: 13px / 22px var(--font-code); letter-spacing: 0; white-space: pre;
+}
+.command-colors { position: absolute; inset: 0; overflow: hidden; color: var(--ink); pointer-events: none; }
 #command {
-  min-height: 38px; padding: var(--space-2) var(--space-3); font: 13px var(--font-code); color: var(--ink); background: var(--panel);
-  border: 0; border-top: 1px solid var(--border); outline: none;
+  position: relative; display: block; width: 100%; color: transparent; caret-color: var(--ink); background: transparent;
+  border: 0; outline: none;
 }
 #command::placeholder { color: var(--muted); }
-#command:focus { box-shadow: inset 0 0 0 2px var(--accent); }
+#command::selection { color: transparent; background: color-mix(in srgb, var(--accent) 35%, transparent); }
+.command-line:focus-within { box-shadow: inset 0 0 0 2px var(--accent); }
+@media (forced-colors: active) {
+  /* Without author colours the layer cannot be seen through the input, so the input shows its own text. */
+  .command-colors { display: none; }
+  #command { color: CanvasText; }
+}
+.syntax-command { color: var(--syntax-command); font-weight: 600; }
+.syntax-procedure { color: var(--syntax-procedure); }
+.syntax-word { color: var(--syntax-word); }
+.syntax-variable { color: var(--syntax-variable); }
+.syntax-number { color: var(--syntax-number); }
+.syntax-comment { color: var(--muted); font-style: italic; }
+.syntax-bracket, .syntax-operator { color: var(--muted); }
+
+.completions {
+  position: absolute; bottom: 100%; inset-inline-start: var(--space-2); z-index: 3; max-height: 220px; min-width: 200px; overflow-y: auto;
+  padding: var(--space-1); background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius-1); box-shadow: var(--elevation-2);
+  font: 13px var(--font-code);
+}
+.completions[hidden] { display: none; }
+.completions [role="option"] { padding: 3px var(--space-2); border-radius: var(--radius-1); cursor: pointer; }
+.completions [role="option"].procedure { color: var(--syntax-procedure); }
+.completions [role="option"][aria-selected="true"] { color: var(--accent-ink); background: var(--accent); }
+
+/* Dialogs a program opens with message and read. */
+.program-dialog .dialog-text { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.text-field {
+  min-height: 34px; padding: 0 var(--space-2); font: 13px var(--font-code); color: var(--ink); background: var(--panel);
+  border: 1px solid var(--border); border-radius: var(--radius-1);
+}
+.text-field:focus { outline: 2px solid var(--focus); outline-offset: 0; }
 
 /* Panels over the whole window: the procedure editor (decision I1). */
 .panel-cover { position: fixed; inset: 0; z-index: 5; display: flex; flex-direction: column; background: var(--panel); }

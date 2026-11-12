@@ -2,13 +2,18 @@
 import { DisplayTable, SharedSurface } from '@xlogo-next/graphics';
 import type { LanguageCode } from '@xlogo-next/locales';
 import type { RunResult, WorkerRequest, WorkerResponse } from './engine-protocol';
-import { FileBridgeServer } from './file-bridge';
+import { type BridgeRequest, FileBridgeServer } from './file-bridge';
+import type { HistoryLine } from './history-text';
+import { InputState } from './input-state';
 
 export interface EngineStartOptions {
   readonly pixelRatio: number;
   readonly defaultFont: string;
   readonly language: LanguageCode;
+  readonly separation: number;
 }
+
+export type DialogRequest = Extract<BridgeRequest, { op: 'showMessage' | 'askText' }>;
 
 /** The interface's handle on the engine worker. */
 export class EngineClient {
@@ -17,8 +22,15 @@ export class EngineClient {
   private pending: { id: number; resolve: (result: RunResult) => void } | undefined;
   surface!: SharedSurface;
   display!: DisplayTable;
+  /** Keyboard and mouse events for the running program (6.16). */
+  readonly input = InputState.allocate();
   private fileBridge: FileBridgeServer | undefined;
-  onPrint: (lines: readonly string[]) => void = () => {};
+  onPrint: (lines: readonly HistoryLine[]) => void = () => {};
+  onClearText: () => void = () => {};
+  /** `setseparation` from a program. */
+  onSeparation: (share: number) => void = () => {};
+  /** Shows the dialog of `message` or `read`; `read` resolves with the text typed. */
+  dialogs: (request: DialogRequest) => Promise<string | undefined> = () => Promise.resolve(undefined);
   /** Lists the system's font families when a program first needs them. */
   fontFamilies: () => Promise<readonly string[]> = () => Promise.resolve([]);
   /** Called when `setscreensize` gives the drawing a new pixel buffer. */
@@ -40,6 +52,7 @@ export class EngineClient {
               message.fileBridge,
               host ? (request) => host.files(request) : undefined,
               this.fontFamilies,
+              (request) => this.dialogs(request),
             );
             resolve();
             break;
@@ -62,6 +75,12 @@ export class EngineClient {
           case 'print':
             this.onPrint(message.lines);
             break;
+          case 'cleartext':
+            this.onClearText();
+            break;
+          case 'separation':
+            this.onSeparation(message.share);
+            break;
           case 'finished':
             if (this.pending?.id === message.id) {
               const { resolve: settle } = this.pending;
@@ -71,7 +90,14 @@ export class EngineClient {
             break;
         }
       };
-      this.send({ type: 'init', pixelRatio: options.pixelRatio, defaultFont: options.defaultFont, language: options.language });
+      this.send({
+        type: 'init',
+        pixelRatio: options.pixelRatio,
+        defaultFont: options.defaultFont,
+        language: options.language,
+        input: this.input.buffer,
+        separation: options.separation,
+      });
     });
   }
 
@@ -95,6 +121,11 @@ export class EngineClient {
 
   setLanguage(language: LanguageCode): void {
     this.send({ type: 'language', language });
+  }
+
+  /** The user moved the splitter; `separation` then reports the new share. */
+  setSeparation(share: number): void {
+    this.send({ type: 'separation', share });
   }
 
   /** The camera icon: leave animation mode (section 4.8). */
