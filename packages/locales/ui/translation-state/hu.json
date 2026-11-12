@@ -635,6 +635,255 @@
     "eraser.confirm": {
       "sourceHash": "2142b931de152b13",
       "text": "Törlöd a(z) {count, plural, one {# eljárást} other {# eljárást}}? Ezt nem lehet visszavonni."
+    },
+    "preferences.speed": {
+      "sourceHash": "1b514c95a2f34820",
+      "text": "Rajzolási sebesség"
+    },
+    "preferences.speed.slow": {
+      "sourceHash": "ee16960d0006f8e5",
+      "text": "Lassú"
+    },
+    "preferences.speed.fast": {
+      "sourceHash": "235dcc80394e17ce",
+      "text": "Teljes sebesség"
+    },
+    "preferences.turtle": {
+      "sourceHash": "f8cd29af1c58a4b2",
+      "text": "Teknőc"
+    },
+    "preferences.turtle.shape": {
+      "sourceHash": "541e387bf9428e05",
+      "text": "Teknőc alakja"
+    },
+    "preferences.options": {
+      "sourceHash": "9cff9082661f54db",
+      "text": "Beállítások"
+    },
+    "preferences.font": {
+      "sourceHash": "ee703f6653ef5f98",
+      "text": "Betűtípus"
+    },
+    "preferences.highlighter": {
+      "sourceHash": "01a8013a836ce638",
+      "text": "Kiemelő"
+    },
+    "preferences.defaultsNote": {
+      "sourceHash": "b7480cf84242664c",
+      "text": "Ezek a beállítások a következő indításkor lépnek életbe, vagy amikor egy program lefuttatja a következőt: {{prim:drawing.resetall}}."
+    },
+    "options.screenColor": {
+      "sourceHash": "f0bac35b3de7f17d",
+      "text": "Képernyőszín"
+    },
+    "options.penColor": {
+      "sourceHash": "31757f4f4d7bdab7",
+      "text": "Toll színe"
+    },
+    "options.grid": {
+      "sourceHash": "dffe593b2c8a4f57",
+      "text": "Rács megjelenítése"
+    },
+    "options.gridSize": {
+      "sourceHash": "d52b176e533bfb5f",
+      "text": "Rácsméret"
+    },
+    "options.gridColor": {
+      "sourceHash": "a7d02e1646b56f81",
+      "text": "Rács színe"
+    },
+    "options.axes": {
+      "sourceHash": "a4a10f598e7196a9",
+      "text": "Tengelyek megjelenítése"
+    },
+    "options.axisStep": {
+      "sourceHash": "439c6df709b22f70",
+      "text": "Tengelytávolság"
+    },
+    "options.axisColor": {
+      "sourceHash": "de91be5f26217373",
+      "text": "Tengely színe"
+    },
+    "options.border": {
+      "sourceHash": "48960c651a47a82b",
+      "text": "A rajz körül"
+    },
+    "options.border.color": {
+      "sourceHash": "11d85e6509278144",
+      "text": "Szín"
+    },
+    "options.border.themeColor": {
+      "sourceHash": "a1187e92d8ab9151",
+      "text": "Téma színe"
+    },
+    "options.border.pattern": {
+      "sourceHash": "7f1e87c78b37347e",
+      "text": "Minta"
+    },
+    "options.border.image": {
+      "sourceHash": "a8a08602f2bb2a2c",
+      "text": "Kép"
+    },
+    "options.border.choose": {
+      "sourceHash": "29dd3d64701e14f3",
+      "text": "Kép kiválasztása..."
+    },
+    "options.border.chooseTitle": {
+      "sourceHash": "6c36919cbbb258cc",
+      "text": "Válassz ki egy képet a rajz köré"
+    },
+    "file.filter.images": {
+      "sourceHash": "65410779143eafc7",
+      "text": "Képek"
+    },
+    "options.maxPenWidth": {
+      "sourceHash": "ee61a194cf30c33e",
+      "text": "Maximális tollszélesség"
+    },
+    "options.noLimit": {
+      "sourceHash": "18fe19771a5ad527",
+      "text": "Nincs korlát"
+    },
+    "options.penShape": {
+      "sourceHash": "8feecc6ae0c1b9c5",
+      "text": "Toll alakja"
+    },
+    "options.penShape.square": {
+      "sourceHash": "884c8ee59fa459bd",
+      "text": "Négyzet"
+    },
+    "options.penShape.round": {
+      "sourceHash": "9b796db6038f2773",
+      "text": "Kerek"
+    },
+    "options.quality": {
+      "sourceHash": "de04e3c03d604965",
+      "text": "Rajzolási minőség"
+    },
+    "options.quality.normal": {
+      "sourceHash": "317b11fa6d83c2a3",
+      "text": "Normál"
+    },
+    "options.quality.high": {
+      "sourceHash": "f79f9f3583274f7a",
+      "text": "Magas"
+    },
+    "options.quality.low": {
+      "sourceHash": "e0322460b0e4c95d",
+      "text": "Alacsony"
+    },
+    "options.maxTurtles": {
+      "sourceHash": "45fa9e00ffbab633",
+      "text": "Maximális teknőcök száma"
+    },
+    "options.drawingSize": {
+      "sourceHash": "45a2db25b9b7accd",
+      "text": "Rajz mérete"
+    },
+    "options.width": {
+      "sourceHash": "6e62852e7e30ba83",
+      "text": "Szélesség"
+    },
+    "options.height": {
+      "sourceHash": "43211b02667638b7",
+      "text": "Magasság"
+    },
+    "options.clearScreen": {
+      "sourceHash": "1433f0fa8e733db6",
+      "text": "Képernyő törlése a szerkesztő bezárásakor"
+    },
+    "options.clearVariables": {
+      "sourceHash": "b5a58ec3a944894a",
+      "text": "Változók törlése a szerkesztő bezárásakor"
+    },
+    "options.tcpPort": {
+      "sourceHash": "c03d2c7b504bcc8f",
+      "text": "TCP port"
+    },
+    "font.intro": {
+      "sourceHash": "c3cbd42d825af69b",
+      "text": "Az előzmények, a parancssor és a szerkesztő betűtípusa. A számok megegyeznek azzal, amit a {{prim:drawing.setfontname}} használ."
+    },
+    "font.name": {
+      "sourceHash": "974e6bdd31a8f966",
+      "text": "Betűtípus"
+    },
+    "font.default": {
+      "sourceHash": "bbf43b7d69ff8b3e",
+      "text": "Alapértelmezett"
+    },
+    "font.size": {
+      "sourceHash": "c7832490ab73ea69",
+      "text": "Méret"
+    },
+    "highlight.enabled": {
+      "sourceHash": "55e0c28fdb4d1d41",
+      "text": "Programszöveg színezése"
+    },
+    "highlight.command": {
+      "sourceHash": "4b7a612ced03442c",
+      "text": "Parancsok"
+    },
+    "highlight.comment": {
+      "sourceHash": "372c0cbe4d07486f",
+      "text": "Megjegyzések"
+    },
+    "highlight.bracket": {
+      "sourceHash": "18be3bba63f760cc",
+      "text": "Zárójelek és operátorok"
+    },
+    "highlight.operand": {
+      "sourceHash": "90179c2f91309cba",
+      "text": "Számok, szavak és változók"
+    },
+    "highlight.color": {
+      "sourceHash": "58e98608447a54b6",
+      "text": "Szín"
+    },
+    "highlight.themeColor": {
+      "sourceHash": "488fafe4c3170847",
+      "text": "Téma"
+    },
+    "highlight.bold": {
+      "sourceHash": "be9a970ddccd40a9",
+      "text": "Félkövér"
+    },
+    "highlight.italic": {
+      "sourceHash": "8ebe172ce392198a",
+      "text": "Dőlt"
+    },
+    "highlight.underline": {
+      "sourceHash": "2db2b1141b9a548c",
+      "text": "Aláhúzott"
+    },
+    "highlight.reset": {
+      "sourceHash": "173d66dc2cfd2cac",
+      "text": "Alapértelmezett színek visszaállítása"
+    },
+    "firstRun.title": {
+      "sourceHash": "7bbc68efd0200038",
+      "text": "Üdvözlünk az XLogo-Nextben!"
+    },
+    "firstRun.chooseLanguage": {
+      "sourceHash": "c3757fb98c7e483a",
+      "text": "Válaszd ki a nyelvet! Később a Beállításokban megváltoztathatod.",
+      "meaningCheck": "The English text says 'Choose your language', while the Hungarian translates literally to 'Choose the language', omitting the possessive 'your'."
+    },
+    "firstRun.continue": {
+      "sourceHash": "4d4bd5096f63ee3d",
+      "text": "Folytatás"
+    },
+    "firstRun.importQuestion": {
+      "sourceHash": "c66cc6818a9ff427",
+      "text": "A régi XLogo beállításai megtalálhatók ezen a számítógépen. Importáljuk őket?"
+    },
+    "firstRun.import": {
+      "sourceHash": "84384d3912097699",
+      "text": "Importálás"
+    },
+    "firstRun.notNow": {
+      "sourceHash": "1463000f71c6f399",
+      "text": "Most nem"
     }
   }
 }

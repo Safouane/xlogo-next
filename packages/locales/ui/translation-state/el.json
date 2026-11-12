@@ -635,6 +635,254 @@
     "eraser.confirm": {
       "sourceHash": "2142b931de152b13",
       "text": "Να διαγραφεί {count, plural, one {# διαδικασία} other {# διαδικασίες}}; Αυτή η ενέργεια δεν μπορεί να αναιρεθεί."
+    },
+    "preferences.speed": {
+      "sourceHash": "1b514c95a2f34820",
+      "text": "Ταχύτητα σχεδίασης"
+    },
+    "preferences.speed.slow": {
+      "sourceHash": "ee16960d0006f8e5",
+      "text": "Αργά"
+    },
+    "preferences.speed.fast": {
+      "sourceHash": "235dcc80394e17ce",
+      "text": "Μέγιστη ταχύτητα"
+    },
+    "preferences.turtle": {
+      "sourceHash": "f8cd29af1c58a4b2",
+      "text": "Χελωνάκι"
+    },
+    "preferences.turtle.shape": {
+      "sourceHash": "541e387bf9428e05",
+      "text": "Σχήμα χελonακίου"
+    },
+    "preferences.options": {
+      "sourceHash": "9cff9082661f54db",
+      "text": "Επιλογές"
+    },
+    "preferences.font": {
+      "sourceHash": "ee703f6653ef5f98",
+      "text": "Γραμματοσειρά"
+    },
+    "preferences.highlighter": {
+      "sourceHash": "01a8013a836ce638",
+      "text": "Επισημαντής"
+    },
+    "preferences.defaultsNote": {
+      "sourceHash": "b7480cf84242664c",
+      "text": "Αυτές οι ρυθμίσεις εφαρμόζονται στην επόμενη εκκίνηση ή όταν ένα πρόγραμμα εκτελεί {{prim:drawing.resetall}}."
+    },
+    "options.screenColor": {
+      "sourceHash": "f0bac35b3de7f17d",
+      "text": "Χρώμα οθόνης"
+    },
+    "options.penColor": {
+      "sourceHash": "31757f4f4d7bdab7",
+      "text": "Χρώμα πέννας"
+    },
+    "options.grid": {
+      "sourceHash": "dffe593b2c8a4f57",
+      "text": "Εμφάνιση πλέγματος"
+    },
+    "options.gridSize": {
+      "sourceHash": "d52b176e533bfb5f",
+      "text": "Μέγεθος πλέγματος"
+    },
+    "options.gridColor": {
+      "sourceHash": "a7d02e1646b56f81",
+      "text": "Χρώμα πλέγματος"
+    },
+    "options.axes": {
+      "sourceHash": "a4a10f598e7196a9",
+      "text": "Εμφάνιση αξόνων"
+    },
+    "options.axisStep": {
+      "sourceHash": "439c6df709b22f70",
+      "text": "Απόσταση αξόνων"
+    },
+    "options.axisColor": {
+      "sourceHash": "de91be5f26217373",
+      "text": "Χρώμα αξόνων"
+    },
+    "options.border": {
+      "sourceHash": "48960c651a47a82b",
+      "text": "Γύρω από τη σχεδίαση"
+    },
+    "options.border.color": {
+      "sourceHash": "11d85e6509278144",
+      "text": "Χρώμα"
+    },
+    "options.border.themeColor": {
+      "sourceHash": "a1187e92d8ab9151",
+      "text": "Χρώμα θέματος"
+    },
+    "options.border.pattern": {
+      "sourceHash": "7f1e87c78b37347e",
+      "text": "Μοτίβο"
+    },
+    "options.border.image": {
+      "sourceHash": "a8a08602f2bb2a2c",
+      "text": "Εικόνα"
+    },
+    "options.border.choose": {
+      "sourceHash": "29dd3d64701e14f3",
+      "text": "Επιλογή εικόνας…"
+    },
+    "options.border.chooseTitle": {
+      "sourceHash": "6c36919cbbb258cc",
+      "text": "Επιλέξτε εικόνα για το περίγραμμα της σχεδίασης"
+    },
+    "file.filter.images": {
+      "sourceHash": "65410779143eafc7",
+      "text": "Εικόνες"
+    },
+    "options.maxPenWidth": {
+      "sourceHash": "ee61a194cf30c33e",
+      "text": "Μέγιστο πλάτος πέννας"
+    },
+    "options.noLimit": {
+      "sourceHash": "18fe19771a5ad527",
+      "text": "Χωρίς όριο"
+    },
+    "options.penShape": {
+      "sourceHash": "8feecc6ae0c1b9c5",
+      "text": "Σχήμα πέννας"
+    },
+    "options.penShape.square": {
+      "sourceHash": "884c8ee59fa459bd",
+      "text": "Τετράγωνο"
+    },
+    "options.penShape.round": {
+      "sourceHash": "9b796db6038f2773",
+      "text": "Στρογγυλό"
+    },
+    "options.quality": {
+      "sourceHash": "de04e3c03d604965",
+      "text": "Ποιότητα σχεδίασης"
+    },
+    "options.quality.normal": {
+      "sourceHash": "317b11fa6d83c2a3",
+      "text": "Κανονική"
+    },
+    "options.quality.high": {
+      "sourceHash": "f79f9f3583274f7a",
+      "text": "Υψηλή"
+    },
+    "options.quality.low": {
+      "sourceHash": "e0322460b0e4c95d",
+      "text": "Χαμηλή"
+    },
+    "options.maxTurtles": {
+      "sourceHash": "45fa9e00ffbab633",
+      "text": "Μέγιστος αριθμός χελονακιών"
+    },
+    "options.drawingSize": {
+      "sourceHash": "45a2db25b9b7accd",
+      "text": "Μέγεθος σχεδίασης"
+    },
+    "options.width": {
+      "sourceHash": "6e62852e7e30ba83",
+      "text": "Πλάτος"
+    },
+    "options.height": {
+      "sourceHash": "43211b02667638b7",
+      "text": "Ύψος"
+    },
+    "options.clearScreen": {
+      "sourceHash": "1433f0fa8e733db6",
+      "text": "Καθαρισμός οθόνης κατά το κλείσιμο του επεξεργαστή"
+    },
+    "options.clearVariables": {
+      "sourceHash": "b5a58ec3a944894a",
+      "text": "Καθαρισμός μεταβλητών κατά το κλείσιμο του επεξεργαστή"
+    },
+    "options.tcpPort": {
+      "sourceHash": "c03d2c7b504bcc8f",
+      "text": "Θύρα TCP"
+    },
+    "font.intro": {
+      "sourceHash": "c3cbd42d825af69b",
+      "text": "Η γραμματοσειρά του ιστορικού, της γραμμής εντολών και του επεξεργαστή. Οι αριθμοί είναι αυτοί που χρησιμοποιεί το {{prim:drawing.setfontname}}."
+    },
+    "font.name": {
+      "sourceHash": "974e6bdd31a8f966",
+      "text": "Γραμματοσειρά"
+    },
+    "font.default": {
+      "sourceHash": "bbf43b7d69ff8b3e",
+      "text": "Προεπιλογή"
+    },
+    "font.size": {
+      "sourceHash": "c7832490ab73ea69",
+      "text": "Μέγεθος"
+    },
+    "highlight.enabled": {
+      "sourceHash": "55e0c28fdb4d1d41",
+      "text": "Χρωματισμός κειμένου προγράμματος"
+    },
+    "highlight.command": {
+      "sourceHash": "4b7a612ced03442c",
+      "text": "Εντολές"
+    },
+    "highlight.comment": {
+      "sourceHash": "372c0cbe4d07486f",
+      "text": "Σχόλια"
+    },
+    "highlight.bracket": {
+      "sourceHash": "18be3bba63f760cc",
+      "text": "Αγκύλες και τελεστές"
+    },
+    "highlight.operand": {
+      "sourceHash": "90179c2f91309cba",
+      "text": "Αριθμοί, λέξεις και μεταβλητές"
+    },
+    "highlight.color": {
+      "sourceHash": "58e98608447a54b6",
+      "text": "Χρώμα"
+    },
+    "highlight.themeColor": {
+      "sourceHash": "488fafe4c3170847",
+      "text": "Θέμα"
+    },
+    "highlight.bold": {
+      "sourceHash": "be9a970ddccd40a9",
+      "text": "Έντονα"
+    },
+    "highlight.italic": {
+      "sourceHash": "8ebe172ce392198a",
+      "text": "Πλάγια"
+    },
+    "highlight.underline": {
+      "sourceHash": "2db2b1141b9a548c",
+      "text": "Υπογράμμιση"
+    },
+    "highlight.reset": {
+      "sourceHash": "173d66dc2cfd2cac",
+      "text": "Επαναφορά προεπιλεγμένων χρωμάτων"
+    },
+    "firstRun.title": {
+      "sourceHash": "7bbc68efd0200038",
+      "text": "Καλώς ήρθατε στο XLogo-Next"
+    },
+    "firstRun.chooseLanguage": {
+      "sourceHash": "c3757fb98c7e483a",
+      "text": "Επιλέξτε τη γλώσσα σας. Μπορείτε να την αλλάξετε αργότερα στις Προτιμήσεις."
+    },
+    "firstRun.continue": {
+      "sourceHash": "4d4bd5096f63ee3d",
+      "text": "Συνέχεια"
+    },
+    "firstRun.importQuestion": {
+      "sourceHash": "c66cc6818a9ff427",
+      "text": "Βρέθηκαν ρυθμίσεις του παλιού XLogo σε αυτόν τον υπολογιστή. Νا γίνει εισαγωγή τους;"
+    },
+    "firstRun.import": {
+      "sourceHash": "84384d3912097699",
+      "text": "Εισαγωγή"
+    },
+    "firstRun.notNow": {
+      "sourceHash": "1463000f71c6f399",
+      "text": "Όχι τώρα"
     }
   }
 }
