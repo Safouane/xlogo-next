@@ -164,6 +164,8 @@ export interface InterfaceHost {
   /** Whether the mouse has been used since the program began. */
   mouseUsed(): boolean;
 
+  /** `bye`: quits the application, without the usual confirmation. */
+  quit(): void;
   /** Opens the procedure editor on these procedures, or on all of them (7.2). The program goes on. */
   edit(names: readonly string[] | undefined): void;
 

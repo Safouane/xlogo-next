@@ -9,6 +9,7 @@ import {
   clipboard,
   dialog,
   ipcMain,
+  ClipboardItem,
   Menu,
   type MenuItemConstructorOptions,
   type IpcMainEvent,
@@ -36,6 +37,7 @@ import { parseCommandLine } from './cli';
 import { performFileRequest } from './files';
 import { collectDiagnostics, formatDiagnostics, saveDiagnostics } from './diagnostics';
 import type { StartupTimes } from './report';
+import { ChosenPaths, readProgram, sanitizeFilters } from './program-files';
 import { SettingsStore } from './settings';
 import { NativeSplash } from './splash';
 
@@ -44,7 +46,8 @@ const mainScriptAt = Date.now();
 app.setName('XLogo-Next');
 mkdirSync(app.getPath('userData'), { recursive: true });
 const settingsStore = SettingsStore.inFolder(app.getPath('userData'));
-const commandLine = parseCommandLine(process.argv);
+// `electron .` from the repository passes the app folder as well as Electron itself.
+const commandLine = parseCommandLine(process.argv, app.isPackaged ? 1 : 2);
 /** `-lang` sets the language of this launch only (section 9.2). */
 const launchLanguage = commandLine.language ?? settingsStore.settings.language;
 const benchmarkMode = commandLine.benchmark;
@@ -66,6 +69,20 @@ let usableAt = 0;
 let coldStartLikely = true;
 /** The texts of the dialogs the main process shows, in the interface's language. */
 let mainTexts: MenuDescription['texts'] | undefined;
+/** Set once the user has confirmed quitting, or `bye` asked to quit. */
+let quitConfirmed = false;
+const chosenPaths = new ChosenPaths();
+
+// One main window (12.3): a second launch, as when a .lgo file is double-clicked, hands its files to the first.
+const singleInstance = benchmarkMode || commandLine.diagnosticsOut !== undefined || app.requestSingleInstanceLock();
+if (!singleInstance) app.quit();
+app.on('second-instance', (_event, argv) => {
+  if (!mainWindow) return;
+  if (mainWindow.isMinimized()) mainWindow.restore();
+  mainWindow.focus();
+  const second = parseCommandLine(argv, app.isPackaged ? 1 : 2);
+  if (second.files.length > 0) mainWindow.webContents.send('files:open', second.files, second.runMain);
+});
 
 app.commandLine.appendSwitch('js-flags', `--max-old-space-size=${ENGINE_HEAP_LIMIT_MB}`);
 // The network service runs inside the main process. The app loads nothing from the network,
@@ -169,6 +186,27 @@ function createMainWindow(): BrowserWindow {
   window.webContents.on('render-process-gone', (_event, details) => {
     void benchmark?.fail(`The renderer stopped: ${details.reason}`);
   });
+  // Quitting asks first (section 7.1), except during a benchmark or after `bye`.
+  window.on('close', (event) => {
+    if (quitConfirmed || benchmarkMode || !mainTexts) return;
+    event.preventDefault();
+    const texts = mainTexts;
+    void dialog
+      .showMessageBox(window, {
+        type: 'question',
+        title: texts.quitTitle,
+        message: texts.quitMessage,
+        buttons: [texts.quitButton, texts.cancel],
+        defaultId: 0,
+        cancelId: 1,
+        noLink: true,
+      })
+      .then(({ response }) => {
+        if (response !== 0) return;
+        quitConfirmed = true;
+        window.close();
+      });
+  });
   window.on('closed', () => {
     mainWindow = undefined;
     splash?.close();
@@ -258,7 +296,7 @@ function runMenuEntry(id: string): void {
   const texts = mainTexts;
   switch (id as (typeof MAIN_MENU_IDS)[number]) {
     case 'quit':
-      app.quit();
+      mainWindow?.close();
       return;
     case 'scene3d':
       void open3d();
@@ -323,7 +361,9 @@ function registerIpc(): void {
     if (isTrustedSender(event)) void benchmark?.fail(message);
   });
   ipcMain.handle('settings:startup', (event): StartupState | undefined =>
-    isTrustedSender(event) ? { settings: settingsStore.settings, language: launchLanguage, version: app.getVersion() } : undefined,
+    isTrustedSender(event)
+      ? { settings: settingsStore.settings, language: launchLanguage, version: app.getVersion(), files: commandLine.files, runMain: commandLine.runMain }
+      : undefined,
   );
   ipcMain.handle('settings:update', (event, change: unknown) => {
     if (!isTrustedSender(event)) return settingsStore.settings;
@@ -334,6 +374,59 @@ function registerIpc(): void {
   });
   ipcMain.on('menu:set', (event, description: MenuDescription) => {
     if (isTrustedSender(event) && event.sender === mainWindow?.webContents && Array.isArray(description?.entries)) setMenu(description);
+  });
+  ipcMain.handle('program:open', async (event, title: unknown, filters: unknown) => {
+    if (!isTrustedSender(event) || !mainWindow) return undefined;
+    const { canceled, filePaths } = await dialog.showOpenDialog(mainWindow, { title: String(title ?? ''), filters: sanitizeFilters(filters), properties: ['openFile'] });
+    if (canceled || !filePaths[0]) return undefined;
+    // A program the user opened may be saved back to its file.
+    chosenPaths.add(filePaths[0]);
+    return readProgram(filePaths[0]);
+  });
+  ipcMain.handle('program:read', async (event, location: unknown) => {
+    if (!isTrustedSender(event)) return undefined;
+    const file = await readProgram(String(location));
+    // A local program from the command line may be saved back to its file too.
+    if (file.ok && !/^https?:/i.test(file.location)) chosenPaths.add(file.location);
+    return file;
+  });
+  ipcMain.handle('program:choose', async (event, title: unknown, filters: unknown) => {
+    if (!isTrustedSender(event) || !mainWindow) return [];
+    const { canceled, filePaths } = await dialog.showOpenDialog(mainWindow, {
+      title: String(title ?? ''),
+      filters: sanitizeFilters(filters),
+      properties: ['openFile', 'multiSelections'],
+    });
+    return canceled ? [] : filePaths;
+  });
+  ipcMain.handle('file:chooseSave', async (event, title: unknown, filters: unknown, defaultName: unknown) => {
+    if (!isTrustedSender(event) || !mainWindow) return undefined;
+    const { canceled, filePath } = await dialog.showSaveDialog(mainWindow, {
+      title: String(title ?? ''),
+      filters: sanitizeFilters(filters),
+      defaultPath: path.basename(String(defaultName ?? '')),
+    });
+    if (canceled || !filePath) return undefined;
+    chosenPaths.add(filePath);
+    return filePath;
+  });
+  ipcMain.handle('file:write', (event, target: unknown, data: unknown) => {
+    if (!isTrustedSender(event)) return false;
+    try {
+      return chosenPaths.write(target, data);
+    } catch {
+      return false;
+    }
+  });
+  ipcMain.on('clipboard:image', (event, png: unknown) => {
+    if (isTrustedSender(event) && png instanceof Uint8Array) {
+      void clipboard.write([new ClipboardItem({ 'image/png': new Blob([new Uint8Array(png)], { type: 'image/png' }) })]);
+    }
+  });
+  ipcMain.on('app:quit', (event) => {
+    if (!isTrustedSender(event)) return;
+    quitConfirmed = true;
+    app.quit();
   });
   ipcMain.on('edit:command', (event, command: unknown) => {
     if (!isTrustedSender(event)) return;
@@ -355,6 +448,7 @@ async function writeDiagnosticsAndExit(file: string): Promise<void> {
 }
 
 void app.whenReady().then(() => {
+  if (!singleInstance) return;
   appReadyAt = Date.now();
   if (!commandLine.diagnosticsOut) {
     splash = NativeSplash.show();
