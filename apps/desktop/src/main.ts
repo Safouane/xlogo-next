@@ -37,7 +37,8 @@ import { parseCommandLine } from './cli';
 import { performFileRequest } from './files';
 import { collectDiagnostics, formatDiagnostics, saveDiagnostics } from './diagnostics';
 import type { StartupTimes } from './report';
-import { ChosenPaths, readProgram, sanitizeFilters } from './program-files';
+import { hasOldSettings, importOldSettings } from './old-settings';
+import { ChosenPaths, imageDataUrl, readProgram, sanitizeFilters } from './program-files';
 import { SettingsStore } from './settings';
 import { NativeSplash } from './splash';
 
@@ -362,7 +363,16 @@ function registerIpc(): void {
   });
   ipcMain.handle('settings:startup', (event): StartupState | undefined =>
     isTrustedSender(event)
-      ? { settings: settingsStore.settings, language: launchLanguage, version: app.getVersion(), files: commandLine.files, runMain: commandLine.runMain }
+      ? {
+          settings: settingsStore.settings,
+          language: launchLanguage,
+          version: app.getVersion(),
+          files: commandLine.files,
+          runMain: commandLine.runMain,
+          // Benchmarks never wait on the first-run dialog.
+          firstRun: !settingsStore.existed && !benchmarkMode,
+          oldSettings: hasOldSettings(),
+        }
       : undefined,
   );
   ipcMain.handle('settings:update', (event, change: unknown) => {
@@ -422,6 +432,29 @@ function registerIpc(): void {
     if (isTrustedSender(event) && png instanceof Uint8Array) {
       void clipboard.write([new ClipboardItem({ 'image/png': new Blob([new Uint8Array(png)], { type: 'image/png' }) })]);
     }
+  });
+  ipcMain.handle('settings:importOld', (event) => {
+    if (!isTrustedSender(event)) return { found: false, imported: [] };
+    const found = importOldSettings();
+    if (!found) return { found: false, imported: [] };
+    const settings = settingsStore.update(found);
+    applyTheme(settings);
+    for (const window of BrowserWindow.getAllWindows()) window.webContents.send('settings:changed', settings);
+    return { found: true, imported: Object.keys(found) };
+  });
+  ipcMain.handle('border:choose', async (event, title: unknown, filters: unknown) => {
+    if (!isTrustedSender(event) || !mainWindow) return undefined;
+    const { canceled, filePaths } = await dialog.showOpenDialog(mainWindow, { title: String(title ?? ''), filters: sanitizeFilters(filters), properties: ['openFile'] });
+    const chosen = filePaths[0];
+    const url = !canceled && chosen ? imageDataUrl(chosen) : undefined;
+    if (!url || !chosen) return undefined;
+    const settings = settingsStore.update({ borderImage: chosen, borderKind: 'image' });
+    for (const window of BrowserWindow.getAllWindows()) window.webContents.send('settings:changed', settings);
+    return url;
+  });
+  ipcMain.handle('border:read', (event) => {
+    if (!isTrustedSender(event) || !settingsStore.settings.borderImage) return undefined;
+    return imageDataUrl(settingsStore.settings.borderImage);
   });
   ipcMain.on('app:quit', (event) => {
     if (!isTrustedSender(event)) return;

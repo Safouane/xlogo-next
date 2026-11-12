@@ -5,7 +5,21 @@ import type { FileFilter, ProgramFile } from '@xlogo-next/host-api';
 import { isProgramLocation } from './cli';
 
 /** The file types the interface may offer in dialogs. */
-const ALLOWED_EXTENSIONS = new Set(['lgo', 'png', 'jpg', 'jpeg', 'rtf', 'html', 'htm', 'txt']);
+const ALLOWED_EXTENSIONS = new Set(['lgo', 'png', 'jpg', 'jpeg', 'gif', 'webp', 'rtf', 'html', 'htm', 'txt']);
+const MAX_IMAGE_BYTES = 10 * 1024 * 1024;
+const IMAGE_TYPES: Readonly<Record<string, string>> = { '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.gif': 'image/gif', '.webp': 'image/webp' };
+
+/** A picture file as a data URL, for the border around the drawing; undefined if it is not a readable picture. */
+export function imageDataUrl(file: string): string | undefined {
+  const type = IMAGE_TYPES[path.extname(file).toLowerCase()];
+  if (!type) return undefined;
+  try {
+    const bytes = readFileSync(file);
+    return bytes.length <= MAX_IMAGE_BYTES ? `data:${type};base64,${bytes.toString('base64')}` : undefined;
+  } catch {
+    return undefined;
+  }
+}
 const MAX_PROGRAM_BYTES = 5 * 1024 * 1024;
 const FETCH_TIMEOUT_MS = 15_000;
 

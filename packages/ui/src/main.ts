@@ -3,6 +3,7 @@ import './style.css';
 import type { Settings } from '@xlogo-next/host-api';
 import { commandNamesOf, createTranslator, type LanguageCode, loadLanguage, loadUiStrings, type Translator } from '@xlogo-next/locales';
 import { runBenchmark } from './benchmark';
+import { applyAppearance, drawingDefaults } from './appearance';
 import { CaptureSelection, captureImage, printImage } from './capture';
 import { CommandLine } from './command-line';
 import { confirmDialog, ProgramDialogs } from './dialogs';
@@ -84,7 +85,14 @@ async function start(): Promise<void> {
   let languageCode: LanguageCode = startup.language;
   let [{ t, commandNames }] = await Promise.all([
     loadTranslator(languageCode),
-    engine.start({ pixelRatio: window.devicePixelRatio, defaultFont: defaultFontFamily(), language: languageCode, separation: settings.separation }),
+    engine.start({
+      pixelRatio: window.devicePixelRatio,
+      defaultFont: defaultFontFamily(),
+      language: languageCode,
+      separation: settings.separation,
+      defaults: drawingDefaults(settings),
+      speed: settings.drawingSpeed,
+    }),
   ]);
   const dialogs = new ProgramDialogs(() => t);
   engine.dialogs = (request) => dialogs.show(request);
@@ -118,6 +126,12 @@ async function start(): Promise<void> {
   };
   // `setseparation` moves the splitter for this session; only the user's own moves are saved.
   engine.onSeparation = (share) => splitter.set(share);
+  // The look Preferences gives the history, editor and the border around the drawing (8.2).
+  const showAppearance = async (): Promise<void> => {
+    const image = settings.borderKind === 'image' && settings.borderImage ? await host.borderImage() : undefined;
+    applyAppearance(settings, $('stage'), image);
+  };
+  void showAppearance();
   const stage = new Stage($('scroller'), $<HTMLCanvasElement>('drawing'), document.getElementById('overlay') as unknown as SVGSVGElement, {
     surface: () => engine.surface,
     display: () => engine.display,
@@ -176,7 +190,7 @@ async function start(): Promise<void> {
   const openPreferences = async (): Promise<void> => {
     if (!preferences) {
       const { PreferencesDialog } = await import('./preferences');
-      preferences = new PreferencesDialog(t, (change) => void host.updateSettings(change));
+      preferences = new PreferencesDialog(t, host, systemFontFamilies);
     }
     preferences.show(settings);
   };
@@ -319,6 +333,8 @@ async function start(): Promise<void> {
   host.onSettingsChanged((changed) => {
     settings = changed;
     applyTheme(settings);
+    void showAppearance();
+    engine.setPreferences(drawingDefaults(settings), settings.drawingSpeed);
     if (settings.separation !== splitter.value) {
       splitter.set(settings.separation);
       engine.setSeparation(settings.separation);
@@ -354,6 +370,8 @@ async function start(): Promise<void> {
   });
 
   host.onBenchmarkStart((request) => {
+    // Benchmarks run at full drawing speed, whatever the preferences say.
+    engine.setPreferences(drawingDefaults(settings), 10);
     runBenchmark(engine, stage, request, status).then(
       (scenarios) => host.benchmarkDone(scenarios),
       (error: unknown) => host.benchmarkFailed(error instanceof Error ? (error.stack ?? error.message) : String(error)),
@@ -365,6 +383,12 @@ async function start(): Promise<void> {
   $('splash').remove();
   commandLine.input.focus();
   host.mark('usable', { crossOriginIsolated: window.crossOriginIsolated });
+
+  // The first run asks for the language, French chosen (7.1, decision I4).
+  if (startup.firstRun) {
+    const { firstRun } = await import('./first-run');
+    await firstRun(t, host, languageCode, startup.oldSettings, async (code) => (await loadTranslator(code)).t);
+  }
 
   // After the window is usable: startup files (8.1), then the command line's programs (9.2).
   if (settings.startupFiles.length > 0) {
