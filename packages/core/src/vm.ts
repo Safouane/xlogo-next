@@ -16,6 +16,8 @@ export interface LanguageWords {
   readonly false: string;
   readonly mainCommandLabel: string;
   readonly returns: string;
+  /** Text style names for `setstyle` and `style` (6.6), keyed as in `language-words.json`. */
+  readonly styles: Readonly<Record<string, string>>;
 }
 
 export interface Language {

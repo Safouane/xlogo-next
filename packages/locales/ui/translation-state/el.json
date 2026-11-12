@@ -297,6 +297,98 @@
     "diagnostics.openFolder": {
       "sourceHash": "6144a760023359ac",
       "text": "Άνοιγμα φακέλου"
+    },
+    "command.completions": {
+      "sourceHash": "acaff6d7b3e34030",
+      "text": "Προτάσεις"
+    },
+    "dialog.cancel": {
+      "sourceHash": "7cce8686e0717794",
+      "text": "Άκυρο"
+    },
+    "error.unknownName": {
+      "sourceHash": "52998e27fa7426ba",
+      "text": "Δεν ξέρω πώς να κάνω το {detail}."
+    },
+    "error.unusedValue": {
+      "sourceHash": "719cf8ebf277cc31",
+      "text": "Δεν λες τι να κάνω με το {detail}."
+    },
+    "error.missingInput": {
+      "sourceHash": "4d187805e8f756e2",
+      "text": "{hasDetail, select, yes {Δεν υπάρχουν αρκετές είσοδοι για το {detail}.} other {Δεν υπάρχουν αρκετές είσοδοι.}}"
+    },
+    "error.wrongType": {
+      "sourceHash": "e61679757afd17bf",
+      "text": "Το {command} δεν δέχεται το {value} ως είσοδο."
+    },
+    "error.divideByZero": {
+      "sourceHash": "c73358ca40dfddf5",
+      "text": "Διαίρεση με το μηδέν στο {detail}."
+    },
+    "error.undefinedVariable": {
+      "sourceHash": "8d1a485efe3e701c",
+      "text": ":{detail} δεν έχει τιμή."
+    },
+    "error.fileNotFound": {
+      "sourceHash": "e24509bee9935c26",
+      "text": "Το αρχείο δεν βρέθηκε: {detail}"
+    },
+    "error.fileAccess": {
+      "sourceHash": "dba34928b75c1929",
+      "text": "Δεν ήταν δυνατή η χρήση του αρχείου {detail}."
+    },
+    "error.badPath": {
+      "sourceHash": "cfdab0cef34957fe",
+      "text": "Αυτή η διαδρομή δεν μπορεί να χρησιμοποιηθεί εδώ: {detail}"
+    },
+    "error.fence": {
+      "sourceHash": "3693d4f5dd7ee272",
+      "text": "Το χελωνάκι θα φύγει από την περιοχή σχεδίασης. Μπορεί να προχωρήσει {detail} βήματα ακόμα."
+    },
+    "error.recursionLimit": {
+      "sourceHash": "cf9126ebf7052604",
+      "text": "Πάρα πολλές διαδικασίες η μία μέσα στην άλλη, στο {detail}."
+    },
+    "error.outOfMemory": {
+      "sourceHash": "5f1bc3589d664469",
+      "text": "Δεν υπάρχει αρκετή μνήμη για να συνεχιστεί, στο {detail}."
+    },
+    "error.stopped": {
+      "sourceHash": "8f4ab569ebd14ff9",
+      "text": "Διακόπηκε."
+    },
+    "error.syntax": {
+      "sourceHash": "56358179a6a199be",
+      "text": "Κάτι δεν πάει καλά με τις αγκύλες ή τις λέξεις κοντά στο {detail}."
+    },
+    "error.notInProcedure": {
+      "sourceHash": "a5c73fc7b86b5fba",
+      "text": "Αυτή η εντολή λειτουργεί μόνο μέσα σε διαδικασία."
+    },
+    "error.isPrimitive": {
+      "sourceHash": "84599ced419cff67",
+      "text": "Το {detail} είναι εντολή της Logo· μια διαδικασία δεν μπορεί να έχει αυτό το όνομα."
+    },
+    "error.ambiguousName": {
+      "sourceHash": "aac43264a8b7ae49",
+      "text": "Αυτό το όνομα αντιστοιχεί σε περισσότερες από μία εντολές: {detail}"
+    },
+    "error.notAvailable": {
+      "sourceHash": "835b44db2c9348fd",
+      "text": "Το {detail} δεν είναι διαθέσιμο ακόμα."
+    },
+    "error.screenTooLarge": {
+      "sourceHash": "b88ccad659587f31",
+      "text": "Αυτό το μέγεθος σχεδίασης είναι πολύ μεγάλο: {detail}"
+    },
+    "error.internal": {
+      "sourceHash": "175ddf981da04db9",
+      "text": "Το XLogo-Next αντιμετώπισε ένα πρόβλημα: {detail}"
+    },
+    "error.inProcedure": {
+      "sourceHash": "b9eff8768ea082e6",
+      "text": "(στη διαδικασία {procedure})"
     }
   }
 }

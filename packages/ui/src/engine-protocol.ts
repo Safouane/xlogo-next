@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 import type { LanguageCode } from '@xlogo-next/locales';
 import type { BridgeMessage } from './file-bridge';
+import type { HistoryLine } from './history-text';
 
 export type WorkerRequest =
   | {
@@ -9,10 +10,16 @@ export type WorkerRequest =
       /** The default label font, until the system font list arrives. */
       defaultFont: string;
       language: LanguageCode;
+      /** Keyboard and mouse state, shared with the interface (6.16). */
+      input: SharedArrayBuffer;
+      /** The drawing's share of the window, for `separation`. */
+      separation: number;
     }
   | { type: 'run'; id: number; source: string }
   /** The command language changed (section 10.1); programs use it from their next run. */
-  | { type: 'language'; language: LanguageCode };
+  | { type: 'language'; language: LanguageCode }
+  /** The user moved the splitter. */
+  | { type: 'separation'; share: number };
 
 export type WorkerResponse =
   | {
@@ -28,7 +35,11 @@ export type WorkerResponse =
   | { type: 'surface'; buffer: SharedArrayBuffer; width: number; height: number }
   /** The turtle table outgrew its buffer. */
   | { type: 'display'; buffer: SharedArrayBuffer }
-  | { type: 'print'; lines: string[] }
+  | { type: 'print'; lines: HistoryLine[] }
+  /** `cleartext`. */
+  | { type: 'cleartext' }
+  /** `setseparation`. */
+  | { type: 'separation'; share: number }
   | BridgeMessage
   | {
       type: 'finished';
@@ -40,6 +51,10 @@ export type WorkerResponse =
       stoppedAt?: number;
       errorKey?: string;
       detail?: string;
+      /** The procedure that was running when the error happened. */
+      procedure?: string;
+      /** The workspace's procedure names after the run, for completion on the command line. */
+      procedures: string[];
     };
 
 export type RunResult = Extract<WorkerResponse, { type: 'finished' }>;
