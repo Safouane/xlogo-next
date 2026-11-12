@@ -67,9 +67,27 @@ function latinWords(message: Message): string[] {
   return cleaned.match(/[A-Za-z]{3,}/g) ?? [];
 }
 
+/**
+ * Whether exact cases stand in for a plural category: Arabic `zero` holds
+ * only 0, so `=0` covers it. Whole numbers up to 1000 are tested; a
+ * category with any number outside the exact cases is not covered.
+ */
+function coveredExactly(rules: Intl.PluralRules, category: string, cases: ReadonlySet<string>): boolean {
+  const exact = new Set([...cases].filter((name) => /^=\d+$/.test(name)).map((name) => Number(name.slice(1))));
+  if (exact.size === 0) return false;
+  let members = 0;
+  for (let n = 0; n <= 1000; n++) {
+    if (rules.select(n) !== category) continue;
+    if (!exact.has(n)) return false;
+    members++;
+  }
+  return members > 0;
+}
+
 export function checkTranslation(language: LanguageCode, strings: Readonly<Record<string, string>>): TranslationProblem[] {
   const problems: TranslationProblem[] = [];
-  const needed = new Intl.PluralRules(language).resolvedOptions().pluralCategories;
+  const rules = new Intl.PluralRules(language);
+  const needed = rules.resolvedOptions().pluralCategories;
   for (const [key, text] of Object.entries(strings)) {
     const englishText = (englishStrings as Record<string, string>)[key];
     if (englishText === undefined) {
@@ -91,7 +109,7 @@ export function checkTranslation(language: LanguageCode, strings: Readonly<Recor
     const actualCommands = (text.match(COMMAND_PLACEHOLDER) ?? []).sort().join(' ');
     if (expectedCommands !== actualCommands) problems.push({ key, problem: `command placeholders ${actualCommands} instead of ${expectedCommands}` });
     for (const [name, cases] of pluralCases(message)) {
-      const missing = needed.filter((category) => !cases.has(category));
+      const missing = needed.filter((category) => !cases.has(category) && !coveredExactly(rules, category, cases));
       if (missing.length > 0) problems.push({ key, problem: `plural {${name}} lacks ${missing.join(', ')}` });
     }
     // A menu entry ending in "…" opens a dialog; the translation must say so too.
