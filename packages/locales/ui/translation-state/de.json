@@ -473,6 +473,162 @@
     "search.replaceAll": {
       "sourceHash": "1a382e5d2dc63aab",
       "text": "alle ersetzen"
+    },
+    "quit.title": {
+      "sourceHash": "0d9f0464d68ec7e2",
+      "text": "XLogo-Next beenden"
+    },
+    "quit.message": {
+      "sourceHash": "6cd1256a7a5c0152",
+      "text": "XLogo-Next wirklich beenden? Alles, was du nicht gespeichert hast, geht verloren."
+    },
+    "quit.button": {
+      "sourceHash": "7937689102f907be",
+      "text": "Beenden"
+    },
+    "file.filter.lgo": {
+      "sourceHash": "047af1d0324235e2",
+      "text": "Logo-Programme"
+    },
+    "file.filter.png": {
+      "sourceHash": "144b84752fc0f2a6",
+      "text": "PNG-Bild"
+    },
+    "file.filter.jpeg": {
+      "sourceHash": "2bb6c422dd7335bb",
+      "text": "JPEG-Bild"
+    },
+    "file.filter.rtf": {
+      "sourceHash": "bab4277a00f9e045",
+      "text": "Formatierter Text (RTF)"
+    },
+    "file.filter.html": {
+      "sourceHash": "469a80e8b8472d4c",
+      "text": "Webseite (HTML)"
+    },
+    "file.filter.text": {
+      "sourceHash": "1d73975758f70998",
+      "text": "Nur-Text"
+    },
+    "file.open.title": {
+      "sourceHash": "4a682486c3e6cfed",
+      "text": "Logo-Programm öffnen"
+    },
+    "file.save.title": {
+      "sourceHash": "efbba15ff9a7b9e4",
+      "text": "Logo-Programm speichern"
+    },
+    "file.untitled": {
+      "sourceHash": "1d28d9f0e2cc5e67",
+      "text": "Programm"
+    },
+    "file.new.confirm": {
+      "sourceHash": "bd17161803a9c01c",
+      "text": "Alle Prozeduren und Variablen löschen, um ein neues Programm zu starten?"
+    },
+    "file.new.button": {
+      "sourceHash": "36ecec2235b9400e",
+      "text": "Alle löschen"
+    },
+    "file.loaded": {
+      "sourceHash": "b32ece52287f9599",
+      "text": "{name} geladen."
+    },
+    "file.saved": {
+      "sourceHash": "a2ce35eabb53216a",
+      "text": "{name} gespeichert."
+    },
+    "file.openError": {
+      "sourceHash": "4ae7dd9965aaf002",
+      "text": "Konnte {location} nicht öffnen: {detail}"
+    },
+    "file.saveError": {
+      "sourceHash": "5abfbf68b49ad8aa",
+      "text": "Konnte {name} nicht speichern."
+    },
+    "capture.save.title": {
+      "sourceHash": "0fb791b71d7f84ab",
+      "text": "Ein Bild der Zeichnung speichern"
+    },
+    "capture.copied": {
+      "sourceHash": "c2c7e6a5020eef0c",
+      "text": "Das Bild ist in der Zwischenablage."
+    },
+    "capture.selection": {
+      "sourceHash": "d07993b15a46c359",
+      "text": "Ziehe auf der Zeichenfläche einen Bereich auf, um ihn aufzunehmen; klicke, um die gesamte Fläche auszuwählen."
+    },
+    "history.save.title": {
+      "sourceHash": "43477005ac4ecaba",
+      "text": "Verlauf speichern"
+    },
+    "startup.intro": {
+      "sourceHash": "dd596d70c9e0eaac",
+      "text": "Diese Programme werden bei jedem Start von XLogo-Next geladen. Ihre Prozeduren funktionieren wie eingebaute Befehle und können nicht geändert oder gelöscht werden."
+    },
+    "startup.add": {
+      "sourceHash": "8f48256eef36d31d",
+      "text": "Hinzufügen…"
+    },
+    "startup.remove": {
+      "sourceHash": "31252ec344594666",
+      "text": "Entfernen"
+    },
+    "startup.empty": {
+      "sourceHash": "ec4ec3609bee5ddc",
+      "text": "Keine Startdateien."
+    },
+    "startup.choose.title": {
+      "sourceHash": "6660758da10d6b15",
+      "text": "Startdateien auswählen"
+    },
+    "eraser.intro": {
+      "sourceHash": "c07ad31e1544f1c7",
+      "text": "Wähle die Prozeduren zum Löschen aus oder verschiebe sie, um die Reihenfolge im Editor zu ändern."
+    },
+    "eraser.delete": {
+      "sourceHash": "c047becb6b8255f2",
+      "text": "Ausgewählte löschen"
+    },
+    "eraser.up": {
+      "sourceHash": "5acad95b6e9a7ef7",
+      "text": "Nach oben"
+    },
+    "eraser.down": {
+      "sourceHash": "10a3421afc1906be",
+      "text": "Nach unten"
+    },
+    "eraser.empty": {
+      "sourceHash": "421c415640b833d4",
+      "text": "Es sind keine Prozeduren vorhanden."
+    },
+    "translator.from": {
+      "sourceHash": "9b34b2c1b0bf897c",
+      "text": "Von"
+    },
+    "translator.to": {
+      "sourceHash": "e3dd4624ceb7d385",
+      "text": "Nach"
+    },
+    "translator.source": {
+      "sourceHash": "3da74970ec6e611f",
+      "text": "Zu übersetzendes Programm"
+    },
+    "translator.result": {
+      "sourceHash": "829826e5c11e4557",
+      "text": "Übersetzung"
+    },
+    "translator.translate": {
+      "sourceHash": "397aaead6c0d35a4",
+      "text": "Übersetzen"
+    },
+    "translator.copy": {
+      "sourceHash": "9fee61166388ad7b",
+      "text": "Übersetzung kopieren"
+    },
+    "translator.note": {
+      "sourceHash": "39085a445162ef29",
+      "text": "Befehlsnamen werden übersetzt. Prozedurnamen, Variablen, Wörter und Kommentare bleiben unverändert."
     }
   }
 }
