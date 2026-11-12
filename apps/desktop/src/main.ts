@@ -504,7 +504,7 @@ async function runLayoutCheck(folder: string): Promise<void> {
     for (const step of steps) {
       const measured = (await contents.executeJavaScript(`window.xlogoLayoutStep(${JSON.stringify(step)})`)) as Record<string, unknown>;
       const image = await contents.capturePage();
-      const file = `${state}-${step.replace(/[^a-z]+/gi, '-')}.png`;
+      const file = `${launchLanguage}-${state}-${step.replace(/[^a-z]+/gi, '-')}.png`;
       await writeFile(path.join(folder, file), image.toPNG());
       results.push({ state, ...measured, screenshot: file });
     }
