@@ -34,6 +34,7 @@ export class HistoryView {
   private readonly blocks: HTMLElement[] = [];
   private queued: HistoryLine[] = [];
   private frame = 0;
+  private timer: ReturnType<typeof setTimeout> | undefined;
   /** Called with a line's text when the user clicks it. */
   onPick: (text: string) => void = () => {};
 
@@ -48,7 +49,10 @@ export class HistoryView {
 
   append(lines: readonly HistoryLine[]): void {
     this.queued.push(...lines);
-    this.frame ||= requestAnimationFrame(() => this.flush());
+    if (this.frame) return;
+    this.frame = requestAnimationFrame(() => this.flush());
+    // A hidden or minimised window gets no frames; the lines still arrive.
+    this.timer = setTimeout(() => this.flush(), 250);
   }
 
   appendText(text: string, kind?: HistoryLine['kind']): void {
@@ -70,6 +74,7 @@ export class HistoryView {
   /** Shows queued lines now, as before a test reads the page. */
   flush(): void {
     cancelAnimationFrame(this.frame);
+    clearTimeout(this.timer);
     this.frame = 0;
     if (this.queued.length === 0) return;
     const atBottom = this.container.scrollHeight - this.container.scrollTop - this.container.clientHeight < 24;

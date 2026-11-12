@@ -166,6 +166,11 @@ class WorkerInterface implements InterfaceHost {
     return this.input.mouseUsed();
   }
 
+  edit(names: readonly string[] | undefined): void {
+    flushPrinted();
+    post({ type: 'edit', ...(names ? { names } : {}) });
+  }
+
   setSeparation(share: number): void {
     this.share = share;
     post({ type: 'separation', share });
@@ -326,6 +331,34 @@ async function initialise(pixelRatio: number, defaultFont: string, code: Languag
   });
 }
 
+const procedureNames = (engine: Vm): string[] => [...engine.workspace.procedures.values()].map((entry) => entry.name);
+
+/**
+ * The editor's text (7.2): the procedures asked for, or all of them. A name
+ * that is not a procedure yet gets an empty one to fill in.
+ */
+function editorText(id: number, names: readonly string[] | undefined): WorkerResponse {
+  const engine = vm!;
+  const { to, end } = engine.language.words;
+  const all = [...engine.workspace.procedures.values()];
+  const blocks = names
+    ? names.map((name) => engine.workspace.procedures.get(name.toLowerCase())?.source(to, end).trimEnd() ?? `${to} ${name}\n${end}`)
+    : all.map((procedure) => procedure.source(to, end).trimEnd());
+  return { type: 'editorText', id, text: blocks.join('\n\n'), mainCommand: engine.mainCommand };
+}
+
+function define(id: number, text: string, mainCommand: string): WorkerResponse {
+  const engine = vm!;
+  try {
+    engine.defineFromSource(text);
+    engine.mainCommand = mainCommand.trim();
+    return { type: 'defined', id, ok: true, procedures: procedureNames(engine) };
+  } catch (error) {
+    const logoError = error instanceof LogoError ? error : new LogoError('error.syntax', error instanceof Error ? error.message : String(error));
+    return { type: 'defined', id, ok: false, errorKey: logoError.key, detail: logoError.detail, procedures: procedureNames(engine) };
+  }
+}
+
 /** Lets queued messages through. A MessageChannel avoids the setTimeout clamp. */
 function yieldToEventLoop(): Promise<void> {
   return new Promise((resolve) => {
@@ -358,7 +391,7 @@ async function runProgram(id: number, source: string): Promise<void> {
       ...(errorKey === undefined ? {} : { errorKey }),
       ...(detail === undefined ? {} : { detail }),
       ...(procedure === undefined ? {} : { procedure }),
-      procedures: [...engine.workspace.procedures.values()].map((entry) => entry.name),
+      procedures: procedureNames(engine),
     });
   };
 
@@ -397,6 +430,14 @@ scope.onmessage = (event: MessageEvent<WorkerRequest>): void => {
   if (message.type === 'init') void initialise(message.pixelRatio, message.defaultFont, message.language, new InputState(message.input), message.separation);
   else if (message.type === 'separation') {
     if (host) host.ui.share = message.share;
+  } else if (message.type === 'editorText') post(editorText(message.id, message.names));
+  else if (message.type === 'define') post(define(message.id, message.text, message.mainCommand));
+  else if (message.type === 'editorClosed') {
+    if (message.clearVariables) vm?.workspace.globals.clear();
+    if (message.clearScreen && host) {
+      host.clearScreen();
+      host.publishIfLive();
+    }
   }
   else if (message.type === 'language') void loadLanguage(message.language).then((language) => vm?.setLanguage(language));
   else void runProgram(message.id, message.source);

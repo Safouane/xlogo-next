@@ -58,7 +58,9 @@ function applyTheme(settings: Settings): void {
 /** Loads a language's interface text and command names together. */
 async function loadTranslator(code: LanguageCode): Promise<{ t: Translator; commandNames: ReadonlySet<string> }> {
   const [language, strings] = await Promise.all([loadLanguage(code), loadUiStrings(code)]);
-  return { t: createTranslator(code, strings, language.names), commandNames: commandNamesOf(language.names) };
+  // The words that open and close a procedure are coloured as commands too.
+  const commandNames = new Set([...commandNamesOf(language.names), language.words.to.toLowerCase(), language.words.end.toLowerCase()]);
+  return { t: createTranslator(code, strings, language.names), commandNames };
 }
 
 async function start(): Promise<void> {
@@ -85,13 +87,20 @@ async function start(): Promise<void> {
   engine.dialogs = (request) => dialogs.show(request);
   const commandLine = new CommandLine($<HTMLInputElement>('command'), $('command-line'));
   let procedures: string[] = [];
+  /** The main command (7.2, 9.1), run by Play. */
+  let mainCommand = '';
+  const play = $<HTMLButtonElement>('play');
+  const showPlay = (): void => {
+    play.disabled = mainCommand === '';
+    play.title = mainCommand === '' ? t('toolbar.play.none') : t('toolbar.play.command', { command: mainCommand });
+  };
   history.onPick = (text) => commandLine.set(text);
 
   const showLanguage = (): void => {
     applyLanguage(t);
     applyTexts(document, t);
     host.setMenu(describeMenu(t, startup.version));
-    $('play').title = t('toolbar.play.none');
+    showPlay();
     commandLine.setNames(commandNames, procedures);
   };
   placeIcons(document);
@@ -136,13 +145,30 @@ async function start(): Promise<void> {
 
   // The editor and Preferences load on first use.
   let editor: EditorPanel | undefined;
-  const openEditor = async (): Promise<void> => {
+  const editorState = () => ({ t, commands: commandNames, procedures: new Set(procedures.map((name) => name.toLowerCase())), highlighting: settings.syntaxHighlighting });
+  const openEditor = async (names?: readonly string[]): Promise<void> => {
     if (!editor) {
       const { EditorPanel } = await import('./editor-panel');
-      editor = new EditorPanel(t, commandNames, (source) => void run(source));
+      editor = new EditorPanel(editorState(), {
+        load: (wanted) => engine.editorText(wanted),
+        save: async (text, command) => {
+          const reply = await engine.define(text, command);
+          procedures = reply.procedures;
+          commandLine.setNames(commandNames, procedures);
+          if (!reply.ok) return errorText(t, reply);
+          mainCommand = command.trim();
+          showPlay();
+          return undefined;
+        },
+        closed: () => engine.editorClosed(settings.clearScreenOnEditorClose, settings.clearVariablesOnEditorClose),
+        editCommand: (command) => host.editCommand(command),
+      });
+    } else {
+      editor.update(editorState());
     }
-    editor.open();
+    await editor.open(names);
   };
+  engine.onEdit = (names) => void openEditor(names);
   let preferences: PreferencesDialog | undefined;
   const openPreferences = async (): Promise<void> => {
     if (!preferences) {
@@ -159,6 +185,11 @@ async function start(): Promise<void> {
     copy: () => host.editCommand('copy'),
     paste: () => host.editCommand('paste'),
     editor: () => void openEditor(),
+    play: () => {
+      if (mainCommand === '' || engine.busy) return;
+      history.appendText(mainCommand, 'command');
+      void run(mainCommand);
+    },
     stop: () => engine.stop(),
     preferences: () => void openPreferences(),
   };
@@ -215,6 +246,7 @@ async function start(): Promise<void> {
       engine.setSeparation(settings.separation);
     }
     preferences?.refresh(settings);
+    editor?.update(editorState());
     if (settings.language !== languageCode) {
       const code = settings.language;
       void loadTranslator(code).then((loaded) => {
@@ -223,7 +255,7 @@ async function start(): Promise<void> {
         ({ t, commandNames } = loaded);
         engine.setLanguage(code);
         showLanguage();
-        editor?.setLanguage(t, commandNames);
+        editor?.update(editorState());
         preferences?.setLanguage(t);
       });
     }

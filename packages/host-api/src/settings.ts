@@ -19,12 +19,20 @@ export interface Settings {
   readonly theme: Theme;
   /** The drawing's share of the window, 0 to 1, as `setseparation` (section 6.3). */
   readonly separation: number;
+  /** Colours in the procedure editor (7.2, 8.2 Highlighter). */
+  readonly syntaxHighlighting: boolean;
+  /** What closing the editor does (7.2, 8.2 Options). */
+  readonly clearScreenOnEditorClose: boolean;
+  readonly clearVariablesOnEditorClose: boolean;
 }
 
 export const DEFAULT_SETTINGS: Settings = {
   language: 'fr',
   theme: 'system',
   separation: 0.62,
+  syntaxHighlighting: true,
+  clearScreenOnEditorClose: false,
+  clearVariablesOnEditorClose: false,
 };
 
 const isOneOf = <T extends string>(values: readonly T[], value: unknown): value is T => typeof value === 'string' && (values as readonly string[]).includes(value);
@@ -37,6 +45,9 @@ export function sanitizeSettings(input: unknown): Partial<Settings> {
   if (isOneOf(SETTINGS_LANGUAGES, source.language)) result.language = source.language;
   if (isOneOf(THEMES, source.theme)) result.theme = source.theme;
   if (typeof source.separation === 'number' && source.separation >= 0 && source.separation <= 1) result.separation = source.separation;
+  for (const key of ['syntaxHighlighting', 'clearScreenOnEditorClose', 'clearVariablesOnEditorClose'] as const) {
+    if (typeof source[key] === 'boolean') result[key] = source[key];
+  }
   return result;
 }
 

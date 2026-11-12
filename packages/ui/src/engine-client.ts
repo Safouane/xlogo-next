@@ -29,6 +29,9 @@ export class EngineClient {
   onClearText: () => void = () => {};
   /** `setseparation` from a program. */
   onSeparation: (share: number) => void = () => {};
+  /** `edit` or `editall` from a program: open the editor on these procedures, or all. */
+  onEdit: (names: readonly string[] | undefined) => void = () => {};
+  private readonly replies = new Map<number, (reply: WorkerResponse) => void>();
   /** Shows the dialog of `message` or `read`; `read` resolves with the text typed. */
   dialogs: (request: DialogRequest) => Promise<string | undefined> = () => Promise.resolve(undefined);
   /** Lists the system's font families when a program first needs them. */
@@ -81,6 +84,14 @@ export class EngineClient {
           case 'separation':
             this.onSeparation(message.share);
             break;
+          case 'edit':
+            this.onEdit(message.names);
+            break;
+          case 'editorText':
+          case 'defined':
+            this.replies.get(message.id)?.(message);
+            this.replies.delete(message.id);
+            break;
           case 'finished':
             if (this.pending?.id === message.id) {
               const { resolve: settle } = this.pending;
@@ -121,6 +132,32 @@ export class EngineClient {
 
   setLanguage(language: LanguageCode): void {
     this.send({ type: 'language', language });
+  }
+
+  /** The editor's text and main command, for these procedures or all of them. */
+  editorText(names?: readonly string[]): Promise<{ text: string; mainCommand: string }> {
+    const id = this.nextId++;
+    return new Promise((resolve) => {
+      this.replies.set(id, (reply) => {
+        if (reply.type === 'editorText') resolve({ text: reply.text, mainCommand: reply.mainCommand });
+      });
+      this.send({ type: 'editorText', id, ...(names ? { names } : {}) });
+    });
+  }
+
+  /** Defines the editor's procedures, all or none, and sets the main command. */
+  define(text: string, mainCommand: string): Promise<Extract<WorkerResponse, { type: 'defined' }>> {
+    const id = this.nextId++;
+    return new Promise((resolve) => {
+      this.replies.set(id, (reply) => {
+        if (reply.type === 'defined') resolve(reply);
+      });
+      this.send({ type: 'define', id, text, mainCommand });
+    });
+  }
+
+  editorClosed(clearScreen: boolean, clearVariables: boolean): void {
+    this.send({ type: 'editorClosed', clearScreen, clearVariables });
   }
 
   /** The user moved the splitter; `separation` then reports the new share. */

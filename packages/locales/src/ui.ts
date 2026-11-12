@@ -57,7 +57,9 @@ export function createTranslator(language: LanguageCode, strings: UiStrings, com
   const translate = (key: UiKey, values: MessageValues = {}): string => {
     let message = parsed.get(key);
     if (!message) {
-      const text = (strings[key] ?? englishStrings[key] ?? key).replace(COMMAND_PLACEHOLDER, (_all, name: string) => commands[name]?.[0] ?? name);
+      // A command shows by its longest name, which is its full name rather than an abbreviation.
+      const fullName = (name: string): string => (commands[name] ?? [name]).reduce((longest, alias) => (alias.length > longest.length ? alias : longest), '');
+      const text = (strings[key] ?? englishStrings[key] ?? key).replace(COMMAND_PLACEHOLDER, (_all, name: string) => fullName(name));
       try {
         message = parseMessage(text);
       } catch {

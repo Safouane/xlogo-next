@@ -51,6 +51,14 @@ class Parser {
         literal += this.quoted(inPlural);
         continue;
       }
+      // `{{prim:turtle.forward}}` names a command (section 10.4); it is text here, replaced by the translator.
+      if (char === '{' && this.text.startsWith('{{prim:', this.index)) {
+        const end = this.text.indexOf('}}', this.index);
+        if (end < 0) this.fail('unclosed command placeholder');
+        literal += this.text.slice(this.index, end + 2);
+        this.index = end + 2;
+        continue;
+      }
       if (char === '{') {
         flush();
         parts.push(this.argument());

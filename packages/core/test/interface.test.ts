@@ -18,6 +18,7 @@ class FakeInterface implements InterfaceHost {
   position: readonly [number, number] = [0, 0];
   usedMouse = false;
   share = 0.6;
+  edits: (readonly string[] | undefined)[] = [];
 
   clearText(): void {
     this.cleared++;
@@ -67,6 +68,9 @@ class FakeInterface implements InterfaceHost {
   }
   mouseUsed(): boolean {
     return this.usedMouse;
+  }
+  edit(names: readonly string[] | undefined): void {
+    this.edits.push(names);
   }
   setSeparation(share: number): void {
     this.share = share;
@@ -157,5 +161,22 @@ describe('keyboard, mouse and dialogs (6.16)', () => {
 
   it('reports the commands as not available without an interface', () => {
     expect(session().errorOf('readchar')).toBe('error.notAvailable');
+  });
+});
+
+describe('the procedure editor (7.2)', () => {
+  it('opens on the procedures asked for, or on all of them', () => {
+    const { s, fake } = withInterface();
+    s.run('edit "square ed [square circle] editall');
+    expect(fake.edits).toEqual([['square'], ['square', 'circle'], undefined]);
+  });
+
+  it('defines all the procedures of the editor text, or none of them', () => {
+    const { s } = withInterface();
+    expect(s.vm.defineFromSource(['to one', 'print 1', 'end', '', 'to two', 'print 2', 'end', 'stray text'].join('\n'))).toEqual(['one', 'two']);
+    expect(() => s.vm.defineFromSource(['to three', 'print 3', 'end', 'to forward', 'end'].join('\n'))).toThrow();
+    expect(s.vm.workspace.procedures.has('three')).toBe(false);
+    s.run('two');
+    expect(s.host.lines).toEqual(['2']);
   });
 });
