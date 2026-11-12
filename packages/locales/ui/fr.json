@@ -98,7 +98,7 @@
   "editor.print": "Imprimer",
   "editor.close": "Fermer l'éditeur",
   "editor.mainCommand": "Commande principale",
-  "editor.mainCommand.hint": "Une ligne de Logo, lancée par Lecture",
+  "editor.mainCommand.hint": "Une ligne de Logo, lancée par Exécuter",
   "editor.deletionNote": "Effacer le texte d'une procédure ici ne supprime pas la procédure. Pour la supprimer, utilise l'effaceur de procédure ou {{prim:workspace.eraseprocedure}}.",
   "editor.confirmDiscard": "Fermer l'éditeur sans enregistrer tes modifications ?",
   "editor.keepEditing": "Continuer l'édition",
