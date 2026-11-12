@@ -56,7 +56,7 @@ export function describeMenu(t: Translator, version: string): MenuDescription {
       {
         label: t('menu.help'),
         submenu: [
-          item('manual', 'menu.help.manual', { accelerator: 'F1', ...later }),
+          item('manual', 'menu.help.manual', { accelerator: 'F1' }),
           item('licence', 'menu.help.licence'),
           item('translate', 'menu.help.translate', later),
           item('diagnostics', 'menu.help.diagnostics'),

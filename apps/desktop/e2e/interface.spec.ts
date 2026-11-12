@@ -167,3 +167,23 @@ test('a program given on the command line loads, and -a runs it', async () => {
   await expect.poll(() => xlogo.history()).toContain('brille');
   await expect(xlogo.page.locator('#play')).toBeEnabled();
 });
+
+test('the manual opens with F1, searches, and Try it fills the command line or the editor', async () => {
+  xlogo = await launch();
+  const { page } = xlogo;
+  await xlogo.menu('manual');
+  const manual = page.locator('.manual-panel');
+  await expect(manual).toBeVisible();
+  await expect(manual.locator('.manual-sample pre').first()).toHaveText('avance 100');
+  await manual.locator('.manual-search').fill('repète');
+  await expect(manual.locator('.manual-results a').first()).toBeVisible();
+  await manual.locator('.manual-search').fill('');
+  await manual.locator('.manual-nav a', { hasText: 'Arithmetic' }).click();
+  await manual.locator('#command-sum [data-try]').click();
+  await expect(manual).toBeHidden();
+  await expect(page.locator('#command')).toHaveValue('ecris somme 3 4');
+  await xlogo.menu('manual');
+  await manual.locator('.manual-nav a', { hasText: 'Making your own commands' }).click();
+  await manual.locator('.manual-sample [data-try]').first().click();
+  await expect(page.locator('.editor-panel .cm-content')).toContainText('pour square');
+});
