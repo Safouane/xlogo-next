@@ -214,5 +214,19 @@
   "firstRun.continue": "Συνέχεια",
   "firstRun.importQuestion": "Βρέθηκαν ρυθμίσεις του παλιού XLogo σε αυτόν τον υπολογιστή. Νا γίνει εισαγωγή τους;",
   "firstRun.import": "Εισαγωγή",
-  "firstRun.notNow": "Όχι τώρα"
+  "firstRun.notNow": "Όχι τώρα",
+  "manual.title": "Εγχειρίδιο",
+  "manual.search": "Αναζήτηση στο εγχειρίδιο",
+  "manual.close": "Κλείσιμο εγχειριδίου",
+  "manual.contents": "Περιεχόμενα",
+  "manual.lessons": "Μαθήματα",
+  "manual.guide": "Χρήση του XLogo-Next",
+  "manual.reference": "Εγχειρίδιο εντολών",
+  "manual.englishNote": "Αυτή η σελίδα δεν έχει μεταφραστεί ακόμα. Οι εντολές και τα παραδείγματά της είναι ήδη στη γλώσσα σου.",
+  "manual.results": "{count, plural, =0 {Κανένα αποτέλεσμα} one {# αποτέλεσμα} other {# αποτελέσματα}}",
+  "manual.noResults": "Δεν βρέθηκε τίποτα στο εγχειρίδιο που να ταιριάζει με το {query}.",
+  "manual.tryIt": "Δοκίμασέ το",
+  "manual.tryIt.tooltip": "Βάλ' το στη γραμμή εντολών ή άνοιξέ το στον επεξεργαστή αν είναι διαδικασία",
+  "manual.inputs": "Είσοδοι:",
+  "manual.outputs": "Δίνει μια τιμή"
 }

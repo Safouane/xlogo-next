@@ -834,5 +834,59 @@
   "firstRun.notNow": {
     "note": "Button.",
     "max": 16
+  },
+  "manual.title": {
+    "note": "Title of the user manual panel.",
+    "max": 30
+  },
+  "manual.search": {
+    "note": "Hint inside the search field of the manual, and its screen-reader label.",
+    "max": 40
+  },
+  "manual.close": {
+    "note": "Tooltip of the manual's close button (an X).",
+    "max": 34
+  },
+  "manual.contents": {
+    "note": "Screen-reader label of the manual's table of contents.",
+    "max": 30
+  },
+  "manual.lessons": {
+    "note": "Heading in the table of contents: the step-by-step lessons for pupils.",
+    "max": 30
+  },
+  "manual.guide": {
+    "note": "Heading in the table of contents: pages about the application. XLogo-Next is a name.",
+    "max": 40
+  },
+  "manual.reference": {
+    "note": "Heading in the table of contents and title of the page listing every Logo command.",
+    "max": 40
+  },
+  "manual.englishNote": {
+    "note": "Note at the top of a manual page whose text is still in English. Write it in a way a pupil understands."
+  },
+  "manual.results": {
+    "note": "Heading above the search results. {count} is a number.",
+    "max": 40
+  },
+  "manual.noResults": {
+    "note": "Shown when a search finds nothing. {query} is what the user typed."
+  },
+  "manual.tryIt": {
+    "note": "Button under each example in the manual: puts the example on the command line, or opens it in the editor.",
+    "max": 16
+  },
+  "manual.tryIt.tooltip": {
+    "note": "Tooltip of the Try it button. The editor is the procedure editor.",
+    "max": 120
+  },
+  "manual.inputs": {
+    "note": "Label before a command's inputs in the command reference, such as 'n' or 'list'.",
+    "max": 16
+  },
+  "manual.outputs": {
+    "note": "Marks, in the command reference, a command that reports a value.",
+    "max": 24
   }
 }

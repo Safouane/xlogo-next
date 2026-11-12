@@ -141,13 +141,19 @@ export class EditorPanel {
     this.editor?.reconfigure(this.options());
   }
 
-  /** Opens on these procedures, or on all of them (`edit`, `editall`, EDITOR, Alt+E). */
-  async open(names?: readonly string[]): Promise<void> {
+  /**
+   * Opens on these procedures, or on all of them (`edit`, `editall`, EDITOR,
+   * Alt+E). `extra` is added after them, as a manual example to try; it
+   * counts as a change until saved.
+   */
+  async open(names?: readonly string[], extra?: string): Promise<void> {
     if (this.isOpen) return;
     this.returnFocus = document.activeElement as HTMLElement | null;
     this.loaded = await this.host.load(names);
+    const before = this.loaded.text.trim() ? `${this.loaded.text.trimEnd()}\n\n` : '';
+    const text = extra ? `${before}${extra}` : this.loaded.text;
     this.editor?.destroy();
-    this.editor = new LogoEditor(this.body, this.loaded.text, this.options());
+    this.editor = new LogoEditor(this.body, text, this.options());
     this.mainField.value = this.loaded.mainCommand;
     this.showProblem(undefined);
     this.cover.hidden = false;

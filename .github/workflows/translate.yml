@@ -11,6 +11,10 @@ on:
         description: Languages, comma-separated (empty for all nine)
         required: false
         default: ''
+      redo:
+        description: Keys to translate again, comma-separated (empty for none)
+        required: false
+        default: ''
       pilot:
         description: Pilot run, first 50 strings only
         type: boolean
@@ -41,11 +45,13 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           LANGUAGES: ${{ inputs.languages }}
           PILOT: ${{ inputs.pilot }}
+          REDO: ${{ inputs.redo }}
         run: |
           set -o pipefail
           arguments=()
           if [ -n "$LANGUAGES" ]; then arguments+=(--languages "$LANGUAGES"); fi
           if [ "$PILOT" = "true" ]; then arguments+=(--pilot); fi
+          if [ -n "$REDO" ]; then arguments+=(--redo "$REDO"); fi
           pnpm translate "${arguments[@]}" | tee translate-report.txt
       - run: pnpm vitest run packages/locales
       - name: Open a pull request
