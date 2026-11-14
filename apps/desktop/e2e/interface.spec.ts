@@ -274,3 +274,21 @@ test('sequence and play reach the synthesiser and wait for the music; STOP silen
   await xlogo.run('jouemp3 "absent.mp3');
   await expect.poll(async () => (await xlogo.history()).some((line) => line.includes('absent.mp3'))).toBe(true);
 });
+
+test('Preferences > Sound lists the 128 instruments, and programs follow the chosen one (8.2)', async () => {
+  xlogo = await launch();
+  const { page } = xlogo;
+  await xlogo.menu('preferences');
+  await page.locator('#tab-sound').click();
+  const instruments = page.locator('.instrument-list option');
+  await expect(instruments).toHaveCount(128);
+  await expect(instruments.nth(40)).toHaveText(/^40 /);
+  await page.locator('.instrument-list').selectOption('73');
+  await expect(page.locator('.midi-list option').first()).toHaveAttribute('value', '');
+  await page.keyboard.press('Escape');
+  await xlogo.run('ecris instr');
+  await expect.poll(() => xlogo.history()).toContain('73');
+  // A program's own choice wins over Preferences.
+  await xlogo.run('finstr 12 ecris instr');
+  await expect.poll(async () => (await xlogo.history()).at(-1)).toBe('12');
+});

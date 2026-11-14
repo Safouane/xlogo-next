@@ -17,6 +17,8 @@ const LIVE_DRAWING_PROGRAM = 'videecran repetetoujours [av 3 td 1]';
  * (polyview), as a program would.
  */
 const SCENE_3D_PROGRAM = 'perspective videecran cachetortue repete 720 [polydef repete 36 [av 15 td 10] polyfin rd 0.5 cabre 1] polyaf';
+/** About two seconds of music in three instruments, the first notes of a session: the SoundFont loads. */
+const SOUND_PROGRAM = 'efseq seq [0.15 do re mi fa sol la si :+ do] finstr 40 findseq 0 seq [0.3 sol mi do :- sol] finstr 73 findseq 0 seq [1.2 :+ do] joue';
 const TYPICAL_2D_PROGRAM = `videecran fixecouleurcrayon [31 122 92]
 repete 120 [repete 90 [av 6 td 4] td 3]
 levecrayon origine baissecrayon fixecouleurcrayon [179 38 30]
@@ -138,6 +140,13 @@ export async function runBenchmark(
   await host.close3d();
   await expectDone('fenetre videecran');
 
+  say('sound');
+  await delay(request.quick ? 300 : 2000);
+  await host.memorySection('after 3d');
+  await expectDone(SOUND_PROGRAM);
+  await delay(request.quick ? 300 : 2000);
+  const memorySound = await host.memorySection('sound');
+
   return {
     environment: {
       crossOriginIsolated: window.crossOriginIsolated,
@@ -171,5 +180,6 @@ export async function runBenchmark(
     memory2d,
     memory3d,
     viewer,
+    memorySound,
   };
 }

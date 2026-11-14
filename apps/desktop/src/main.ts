@@ -128,8 +128,9 @@ function denyRemoteContent(): void {
     { urls: ['http://*/*', 'https://*/*', 'ws://*/*', 'wss://*/*'] },
     (_details, respond) => respond({ cancel: true }),
   );
-  // Only the system font list (setfontname, section 6.4) is allowed, and only for the app's own pages.
-  const fontsAllowed = (permission: string, origin: string): boolean => permission === 'local-fonts' && origin.startsWith(APP_ORIGIN);
+  // Only the system font list (setfontname, section 6.4) and MIDI output without system-exclusive
+  // messages (Preferences > Sound, 8.2) are allowed, and only for the app's own pages.
+  const fontsAllowed = (permission: string, origin: string): boolean => (permission === 'local-fonts' || permission === 'midi') && origin.startsWith(APP_ORIGIN);
   defaultSession.setPermissionRequestHandler((contents, permission, respond) => respond(fontsAllowed(permission, contents.getURL())));
   defaultSession.setPermissionCheckHandler((_contents, permission, origin) => fontsAllowed(permission, origin));
 }
