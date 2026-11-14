@@ -1014,6 +1014,10 @@
     "file.filter.corrections": {
       "sourceHash": "37d607dad584ba9e",
       "text": "Korrekturen (JSON)"
+    },
+    "error.only3d": {
+      "sourceHash": "92f77200dff2abb0",
+      "text": "{detail} funktioniert nur in 3D, nach {{prim:drawing.perspective}}."
     }
   }
 }

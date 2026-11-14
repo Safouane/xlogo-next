@@ -90,6 +90,7 @@
   "error.ambiguousName": "هذا الاسم يعبر عن أكثر من أمر: {detail}",
   "error.notAvailable": "{detail} غير متوفر حتى الآن.",
   "error.screenTooLarge": "حجم الرسم هذا كبير جداً: {detail}",
+  "error.only3d": "{detail} يعمل فقط في ثلاثي الأبعاد، بعد {{prim:drawing.perspective}}.",
   "error.internal": "حدثت مشكلة في XLogo-Next: {detail}",
   "error.inProcedure": "(في {procedure})",
   "editor.undo": "تراجع",
