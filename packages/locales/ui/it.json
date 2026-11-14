@@ -90,6 +90,7 @@
   "error.ambiguousName": "Questo nome corrisponde a più di un comando: {detail}",
   "error.notAvailable": "{detail} non è ancora disponibile.",
   "error.screenTooLarge": "Questa dimensione di disegno è troppo grande: {detail}",
+  "error.only3d": "{detail} funziona solo in 3D, dopo {{prim:drawing.perspective}}.",
   "error.internal": "XLogo-Next ha riscontrato un problema: {detail}",
   "error.inProcedure": "(in {procedure})",
   "editor.undo": "Annulla",

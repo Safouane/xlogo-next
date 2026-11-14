@@ -8,3 +8,5 @@ The reference images in `../../reference-images/graphics/` were made by XLogo-Ne
 Labels use a box renderer in the tests (every character is a solid box), so `020-label` checks placement and colour, not glyph shapes.
 
 To remake the engine images after an intended change, run `UPDATE_REFERENCE_IMAGES=1 pnpm test`, then look at every changed image before committing.
+
+Programs 041 to 060 use perspective mode (section 5). They are drawn through the provisional straight-on camera of decision D1 of the 3D plan, so a shape at z = 0 shows at half size. When item C6 settles old XLogo's camera, their images will change with it.

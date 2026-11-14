@@ -1,0 +1,2 @@
+# Lines at three depths: nearer is larger
+perspective setpc red pu setpos [-200 0 400] pd setx 200 setpc green pu setpos [-200 -50 0] pd setx 200 setpc blue pu setpos [-200 -100 -800] pd setx 200

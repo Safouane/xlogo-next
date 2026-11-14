@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-import type { Rgb } from '@xlogo-next/core';
+import type { Rgb, Scene } from '@xlogo-next/core';
 import type { DrawingDefaults } from '@xlogo-next/graphics';
 import type { LanguageCode } from '@xlogo-next/locales';
 import type { BridgeMessage } from './file-bridge';
@@ -70,6 +70,8 @@ export type WorkerResponse =
   | { type: 'cleartext' }
   /** `setseparation`. */
   | { type: 'separation'; share: number }
+  /** `polyview`: the recorded 3D scene (5.4). */
+  | { type: 'scene'; scene: Scene }
   /** `edit` or `editall` from a program. */
   | { type: 'edit'; names?: readonly string[] }
   | { type: 'editorText'; id: number; text: string; mainCommand: string }

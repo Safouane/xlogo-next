@@ -90,6 +90,7 @@
   "error.ambiguousName": "Dieser Name bedeutet mehr als einen Befehl: {detail}",
   "error.notAvailable": "{detail} ist noch nicht verfügbar.",
   "error.screenTooLarge": "Diese Zeichenfläche ist zu groß: {detail}",
+  "error.only3d": "{detail} funktioniert nur in 3D, nach {{prim:drawing.perspective}}.",
   "error.internal": "XLogo-Next hatte ein Problem: {detail}",
   "error.inProcedure": "(in {procedure})",
   "editor.undo": "Rückgängig",

@@ -1,0 +1,2 @@
+# A helix rising towards the camera: each loop nearer and larger
+perspective repeat 720 [fd 4 rt 2 setz z + 0.5]

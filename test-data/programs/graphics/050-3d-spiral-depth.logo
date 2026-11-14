@@ -1,0 +1,2 @@
+# A square spiral going away from the camera
+perspective pu setz 300 pd repeat 40 [fd repcount * 10 rt 90 setz z - 20]

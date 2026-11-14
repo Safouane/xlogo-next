@@ -1,0 +1,2 @@
+# A square drawn after an up pitch of 60
+perspective up 60 repeat 4 [fd 250 rt 90]

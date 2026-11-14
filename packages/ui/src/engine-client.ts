@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 import { DisplayTable, type DrawingDefaults, SharedSurface } from '@xlogo-next/graphics';
 import type { LanguageCode } from '@xlogo-next/locales';
+import type { Scene } from '@xlogo-next/core';
 import type { EngineRequest, RunResult, WorkerRequest, WorkerResponse } from './engine-protocol';
 import { type BridgeRequest, FileBridgeServer } from './file-bridge';
 import type { HistoryLine } from './history-text';
@@ -31,6 +32,8 @@ export class EngineClient {
   onClearText: () => void = () => {};
   /** `setseparation` from a program. */
   onSeparation: (share: number) => void = () => {};
+  /** `polyview` asks to show the recorded 3D scene. */
+  onScene: (scene: Scene) => void = () => {};
   /** `edit` or `editall` from a program: open the editor on these procedures, or all. */
   onEdit: (names: readonly string[] | undefined) => void = () => {};
   /** `bye`. */
@@ -87,6 +90,9 @@ export class EngineClient {
             break;
           case 'separation':
             this.onSeparation(message.share);
+            break;
+          case 'scene':
+            this.onScene(message.scene);
             break;
           case 'edit':
             this.onEdit(message.names);
