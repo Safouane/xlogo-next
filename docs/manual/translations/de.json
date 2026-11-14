@@ -451,18 +451,18 @@
       ]
     },
     "reference/6.15": {
-      "sourceHash": "d420569a98048897",
+      "sourceHash": "55226cf71038b518",
       "segments": [
-        "Ton",
-        "Füge Noten an der Cursorposition zur gespeicherten Sequenz hinzu.",
-        "Spiele die gespeicherte Sequenz ab.",
-        "Nummer des aktuellen Instruments.",
-        "Wähle das General-MIDI-Instrument n.",
-        "Cursorposition.",
-        "Verschiebe den Cursor, sodass spätere Noten über frühere gelegt werden.",
-        "Lösche die gespeicherte Sequenz.",
-        "Spiele eine MP3-Datei von einem relativen Pfad oder einer URL ab.",
-        "Stoppe die MP3-Datei."
+        "Klang",
+        "Füge Noten ab dem Cursor zum Lied hinzu. Die Noten sind {{word:notes.do}}, {{word:notes.re}}, {{word:notes.mi}}, {{word:notes.fa}}, {{word:notes.sol}}, {{word:notes.la}} und {{word:notes.si}}, beginnend beim c' (eingestrichenes C). Setze ein + hinter eine Note für einen Halbton höher oder ein - für einen tieferen Halbton. {{code:1}} verschiebt die folgenden Noten eine Oktave nach oben und {{code:2}} nach unten. Eine Zahl legt fest, wie viele Sekunden jede nachfolgende Note dauert; sie beginnt in jeder Liste bei 1.",
+        "Spiele das Lied ab. Das Programm wartet, bis die Musik endet. {{ui:button.stop}} bringt es sofort zum Schweigen.",
+        "Die Nummer des Instruments, das neue Noten verwenden, von 0 bis 127. Sie beginnt mit dem in den Einstellungen gewählten Instrument.",
+        "Wähle das Instrument für die ab jetzt hinzugefügten Noten von 0 bis 127: Zum Beispiel ist 0 ein Klavier, 40 eine Violine und 73 eine Flöte. Noten, die sich bereits im Lied befinden, behalten ihr Instrument.",
+        "Die Position der nächsten Noten im Lied, in Sekunden ab dem Start.",
+        "Verschiebe den Cursor um diese Anzahl von Sekunden ab dem Beginn des Liedes. Neu hinzugefügte Noten werden zur gleichen Zeit wie die bereits vorhandenen gespielt, sodass du Akkorde und Harmonien erstellen kannst.",
+        "Lösche das Lied und setze den Cursor an den Anfang zurück.",
+        "Spiele eine MP3-Datei ab, entweder über einen Dateinamen relativ zum aktuellen Ordner oder über eine Webadresse. Das Programm läuft währenddessen weiter.",
+        "Stoppe die abgespielte MP3-Datei."
       ]
     },
     "reference/6.16": {

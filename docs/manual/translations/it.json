@@ -451,18 +451,18 @@
       ]
     },
     "reference/6.15": {
-      "sourceHash": "d420569a98048897",
+      "sourceHash": "55226cf71038b518",
       "segments": [
         "Suono",
-        "Aggiungi note alla sequenza memorizzata in corrispondenza del cursore.",
-        "Riproduci la sequenza memorizzata.",
-        "Numero dello strumento attuale.",
-        "Scegli lo strumento MIDI generale n.",
-        "Posizione del cursore.",
-        "Sposta il cursore, in modo che le note successive suonino sovrapposte a quelle precedenti.",
-        "Cancella la sequenza memorizzata.",
-        "Riproduci un MP3 da un percorso relativo o da un URL.",
-        "Ferma l'MP3."
+        "Aggiunge note alla melodia, partendo dal cursore. Le note sono {{word:notes.do}}, {{word:notes.re}}, {{word:notes.mi}}, {{word:notes.fa}}, {{word:notes.sol}}, {{word:notes.la}} e {{word:notes.si}}, a partire dal Do centrale. Metti + dopo una nota per alzarla di un semitono, o - per abbassarla. {{code:1}} sposta le note successive in alto di un'ottava, e {{code:2}} le sposta in basso. Un numero stabilisce quanti secondi dura ciascuna nota seguente; inizia da 1 in ogni lista.",
+        "Suona la melodia. Il programma attende finché la musica non finisce. Il pulsante {{ui:button.stop}} la zittisce subito.",
+        "Il numero dello strumento usato dalle nuove note, da 0 a 127. Inizia con lo strumento scelto nelle Preferenze.",
+        "Sceglie lo strumento per le note aggiunte da adesso in poi, da 0 a 127: per esempio 0 è un pianoforte, 40 un violino e 73 un flauto. Le note già presenti nella melodia mantengono il loro strumento.",
+        "La posizione in cui andranno le note successive nella melodia, in secondi dall'inizio.",
+        "Sposta il cursore a quel numero di secondi dall'inizio della melodia. Le note aggiunte in seguito suonano nello stesso momento di quelle già presenti, così puoi creare accordi e armonie.",
+        "Cancella la melodia e riporta il cursore all'inizio.",
+        "Riproduce un file MP3, a partire da un nome di file relativo alla cartella corrente o da un indirizzo web. Il programma va avanti mentre la musica suona.",
+        "Ferma l'MP3 che sta suonando."
       ]
     },
     "reference/6.16": {

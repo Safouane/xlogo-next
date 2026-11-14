@@ -450,19 +450,20 @@
       ]
     },
     "reference/6.15": {
-      "sourceHash": "d420569a98048897",
+      "sourceHash": "55226cf71038b518",
       "segments": [
         "Son",
-        "Ajoute des notes à la séquence enregistrée au niveau du curseur.",
-        "Joue la séquence enregistrée.",
-        "Numéro de l'instrument actuel.",
-        "Choisit l'instrument General MIDI n.",
-        "Position du curseur.",
-        "Déplace le curseur pour que les notes suivantes se superposent aux précédentes.",
-        "Efface la séquence enregistrée.",
-        "Joue un fichier MP3 à partir d'un chemin relatif ou d'une URL.",
-        "Arrête le MP3."
-      ]
+        "Ajoute des notes à la mélodie, en commençant au curseur. Les notes sont {{word:notes.do}}, {{word:notes.re}}, {{word:notes.mi}}, {{word:notes.fa}}, {{word:notes.sol}}, {{word:notes.la}} et {{word:notes.si}}, à partir du do central. Mets + après une note pour la monter d'un demi-ton, ou - pour la baisser. {{code:1}} monte les notes suivantes d'une octave, et {{code:2}} les descend. Un nombre définit la durée de chaque note en secondes ; elle commence à 1 dans chaque liste.",
+        "Joue la mélodie. Le programme attend que la musique se termine. Le bouton {{ui:button.stop}} l'arrête immédiatement.",
+        "Le numéro de l'instrument utilisé par les nouvelles notes, de 0 à 127. Il commence avec l'instrument choisi dans les préférences.",
+        "Choisis l'instrument pour les notes ajoutées à partir de maintenant, de 0 à 127 : par exemple 0 est un piano, 40 un violon et 73 une flûte. Les notes déjà présentes dans la mélodie gardent leur instrument.",
+        "L'endroit où vont les notes suivantes dans la mélodie, en secondes depuis le début.",
+        "Déplace le curseur à ce nombre de secondes depuis le début de la mélodie. Les notes ajoutées ensuite jouent en même temps que celles qui y sont déjà, pour que tu puisses faire des accords et des harmonies.",
+        "Efface la mélodie et remet le curseur au début.",
+        "Joue un fichier MP3, à partir d'un nom de fichier relatif au dossier courant ou d'une adresse web. Le programme continue pendant qu'il joue.",
+        "Arrête le fichier MP3 qui est en train de jouer."
+      ],
+      "meaningCheck": "In segment 2, the French translation says 'elle commence à 1' (referring to the duration/la durée), whereas the English says 'it starts at 1 in every list' (referring to the duration value/setting, or the concept, but 'elle' incorrectly attributes the feminine pronoun of 'durée' to something that in English applies to the duration setting or list context, though minor; however, more importantly, in segment 7 'remet' is a spelling mistake for 'remets' with an imperative 'tu' implied by the style). Actually, looking at segment 2: 'Un nombre définit la durée de chaque note en secondes ; elle commence à 1 dans chaque liste' - 'elle' (she/it, feminine) refers to 'durée', but in English 'it starts at 1' refers to the default duration value. Furthermore, segment 7 'remet' has a grammar error (should be 'remets' to match the imperative mood used throughout)."
     },
     "reference/6.16": {
       "sourceHash": "dbbbe6c8d4c22e7d",

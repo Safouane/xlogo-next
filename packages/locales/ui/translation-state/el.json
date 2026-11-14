@@ -1107,6 +1107,474 @@
     "viewer.fog.density": {
       "sourceHash": "3dfb07a2e93d70a7",
       "text": "Πυκνότητα"
+    },
+    "preferences.sound": {
+      "sourceHash": "026cf26122ddc962",
+      "text": "Ήχος"
+    },
+    "sound.instrument": {
+      "sourceHash": "24647cdbe6e2d236",
+      "text": "Όργανο"
+    },
+    "sound.instrumentNote": {
+      "sourceHash": "289e87e32b9baeca",
+      "text": "Τα προγράμματα παίζουν με αυτό το όργανο μέχρι να επιλέξουν άλλο με την εντολή {{prim:sound.setinstrument}}."
+    },
+    "sound.output": {
+      "sourceHash": "cce7667de509891e",
+      "text": "Αναπαραγωγή μέσω"
+    },
+    "sound.output.builtIn": {
+      "sourceHash": "f457d283b9e7ac4a",
+      "text": "Ενσωματωμένος συνθετικός ήχος"
+    },
+    "sound.output.noDevices": {
+      "sourceHash": "94a78bbf76157f5b",
+      "text": "Δεν έχει συνδεθεί συσκευή MIDI."
+    },
+    "sound.volume": {
+      "sourceHash": "224b562f6c9b916a",
+      "text": "Ένταση"
+    },
+    "sound.try": {
+      "sourceHash": "5fa47b16ed79e828",
+      "text": "Δοκιμή"
+    },
+    "instrument.0": {
+      "sourceHash": "0bd5b1483d1550fa",
+      "text": "Ακουστικό πιάνο με ουρά"
+    },
+    "instrument.1": {
+      "sourceHash": "08d046b134410b65",
+      "text": "Λαμπερό ακουστικό πιάνο"
+    },
+    "instrument.2": {
+      "sourceHash": "e90573bab7e555ac",
+      "text": "Ηλεκτρικό πιάνο με ουρά"
+    },
+    "instrument.3": {
+      "sourceHash": "820d24af2e0aa630",
+      "text": "Πιάνο χονκι-τονκ"
+    },
+    "instrument.4": {
+      "sourceHash": "113e98c2a85041f4",
+      "text": "Ηλεκτρικό πιάνο 1"
+    },
+    "instrument.5": {
+      "sourceHash": "b8c1eaf399f749b5",
+      "text": "Ηλεκτρικό πιάνο 2"
+    },
+    "instrument.6": {
+      "sourceHash": "1bed18f888a9d9d2",
+      "text": "Τσέμπαλο"
+    },
+    "instrument.7": {
+      "sourceHash": "cb82b7247ceb007a",
+      "text": "Κλαβικόρντο"
+    },
+    "instrument.8": {
+      "sourceHash": "f785bb594af6a377",
+      "text": "Τσελέστα"
+    },
+    "instrument.9": {
+      "sourceHash": "729b01e6dee8e65a",
+      "text": "Γκλόκενσπιλ"
+    },
+    "instrument.10": {
+      "sourceHash": "e35e5a72f8478741",
+      "text": "Μουσικό κουτί"
+    },
+    "instrument.11": {
+      "sourceHash": "e56cc2910cf3e3b5",
+      "text": "Βιμπράφωνο"
+    },
+    "instrument.12": {
+      "sourceHash": "2bc031885b956590",
+      "text": "Μαρίμπα"
+    },
+    "instrument.13": {
+      "sourceHash": "930a4cafd51cfd12",
+      "text": "Ξυλόφωνο"
+    },
+    "instrument.14": {
+      "sourceHash": "10afe1568d53ec06",
+      "text": "Σωληνωτές καμπάνες"
+    },
+    "instrument.15": {
+      "sourceHash": "85ae706144699585",
+      "text": "Νταλσίμερ"
+    },
+    "instrument.16": {
+      "sourceHash": "514fecd43c1d925e",
+      "text": "Εκκλησιαστικό όργανο με συρτόφωνα"
+    },
+    "instrument.17": {
+      "sourceHash": "13eef3a48f565e4a",
+      "text": "Κρουστό όργανο"
+    },
+    "instrument.18": {
+      "sourceHash": "67d8ea09b8b9532f",
+      "text": "Όργανο ροκ"
+    },
+    "instrument.19": {
+      "sourceHash": "e8c6c8b906c861e1",
+      "text": "Εκκλησιαστικό όργανο"
+    },
+    "instrument.20": {
+      "sourceHash": "df2f3e1a756580a9",
+      "text": "Όργανο με γλωττίδες"
+    },
+    "instrument.21": {
+      "sourceHash": "c9f0402c8824cb41",
+      "text": "Ακορντεόν"
+    },
+    "instrument.22": {
+      "sourceHash": "1e5dd97011af6286",
+      "text": "Φυσαρμόνικα"
+    },
+    "instrument.23": {
+      "sourceHash": "78c67d9e03f1b770",
+      "text": "Ακορντεόν τάνγκο"
+    },
+    "instrument.24": {
+      "sourceHash": "5bcc0b77772ba1d3",
+      "text": "Ακουστική κιθάρα (νάιλον)"
+    },
+    "instrument.25": {
+      "sourceHash": "f0d1ca6de38b4565",
+      "text": "Ακουστική κιθάρα (ατσάλι)"
+    },
+    "instrument.26": {
+      "sourceHash": "0678f7d6158f0844",
+      "text": "Ηλεκτρική κιθάρα (τζαζ)"
+    },
+    "instrument.27": {
+      "sourceHash": "dbc74af1a4ad28ba",
+      "text": "Ηλεκτρική κιθάρα (καθαρή)"
+    },
+    "instrument.28": {
+      "sourceHash": "f67d75a3e746c83b",
+      "text": "Ηλεκτρική κιθάρα (σιγασμένη)"
+    },
+    "instrument.29": {
+      "sourceHash": "f43f026842a3ef74",
+      "text": "Υπερφορτωμένη κιθάρα"
+    },
+    "instrument.30": {
+      "sourceHash": "6f5f8190590999ac",
+      "text": "Κιθάρα παραμόρφωσης"
+    },
+    "instrument.31": {
+      "sourceHash": "cfe9b387b561e0bb",
+      "text": "Αρμονικές κιθάρας"
+    },
+    "instrument.32": {
+      "sourceHash": "a86a6c6492a1eb98",
+      "text": "Ακουστικό μπάσο"
+    },
+    "instrument.33": {
+      "sourceHash": "14240b3d65020541",
+      "text": "Ηλεκτρικό μπάσο (με δάχτυλα)"
+    },
+    "instrument.34": {
+      "sourceHash": "af126d27cae69d1a",
+      "text": "Ηλεκτρικό μπάσο (με πένα)"
+    },
+    "instrument.35": {
+      "sourceHash": "1ca065a2fcb18176",
+      "text": "Μπάσο χωρίς τάστα"
+    },
+    "instrument.36": {
+      "sourceHash": "655e356fa36f39e1",
+      "text": "Μπάσο σλαπ 1"
+    },
+    "instrument.37": {
+      "sourceHash": "70e43ff33b2a7e46",
+      "text": "Μπάσο σλαπ 2"
+    },
+    "instrument.38": {
+      "sourceHash": "54a4700cbe8eea38",
+      "text": "Συνθετικό μπάσο 1"
+    },
+    "instrument.39": {
+      "sourceHash": "e92720e7ad0e9b3c",
+      "text": "Συνθετικό μπάσο 2"
+    },
+    "instrument.40": {
+      "sourceHash": "0b97eb8060de99a6",
+      "text": "Βιολί"
+    },
+    "instrument.41": {
+      "sourceHash": "5159e959e4c64741",
+      "text": "Βιόλα"
+    },
+    "instrument.42": {
+      "sourceHash": "87d4fd0060b4330c",
+      "text": "Βιολοντσέλο"
+    },
+    "instrument.43": {
+      "sourceHash": "dd975a69256a1675",
+      "text": "Κοντραμπάσο"
+    },
+    "instrument.44": {
+      "sourceHash": "5bf7c38b90c96ef5",
+      "text": "Έγχορδα τρεμολό"
+    },
+    "instrument.45": {
+      "sourceHash": "dca7131739858979",
+      "text": "Έγχορδα πιτσικάτο"
+    },
+    "instrument.46": {
+      "sourceHash": "f5c604ad35f12fd1",
+      "text": "Ορχηστρική άρπα"
+    },
+    "instrument.47": {
+      "sourceHash": "65bb2ab171cb869d",
+      "text": "Τύμπανα ορχήστρας"
+    },
+    "instrument.48": {
+      "sourceHash": "12d6393116f87b0d",
+      "text": "Σύνολο εγχόρδων 1"
+    },
+    "instrument.49": {
+      "sourceHash": "649a159f5da9d9ed",
+      "text": "Σύνολο εγχόρδων 2"
+    },
+    "instrument.50": {
+      "sourceHash": "65123e09001c2ac0",
+      "text": "Συνθετικά έγχορδα 1"
+    },
+    "instrument.51": {
+      "sourceHash": "946457153b27f018",
+      "text": "Συνθετικά έγχορδα 2"
+    },
+    "instrument.54": {
+      "sourceHash": "5998027e739744db",
+      "text": "Συνθετική φωνή"
+    },
+    "instrument.55": {
+      "sourceHash": "4ccb71edc20fc510",
+      "text": "Χτύπημα ορχήστρας"
+    },
+    "instrument.56": {
+      "sourceHash": "46ddff8c5015113c",
+      "text": "Τρομπέτα"
+    },
+    "instrument.57": {
+      "sourceHash": "a27ae47b4abcda7a",
+      "text": "Τρομπόνι"
+    },
+    "instrument.58": {
+      "sourceHash": "443a1d0af816ba62",
+      "text": "Τούμπα"
+    },
+    "instrument.59": {
+      "sourceHash": "d8ad6cf1ba5fddd4",
+      "text": "Σιγασμένη τρομπέτα"
+    },
+    "instrument.60": {
+      "sourceHash": "a75842bc5d62e1fb",
+      "text": "Γαλλικό κόρνο"
+    },
+    "instrument.61": {
+      "sourceHash": "6c082ba160c39b94",
+      "text": "Τμήμα χάλκινων πνευστών"
+    },
+    "instrument.62": {
+      "sourceHash": "1195ebd36a1437b1",
+      "text": "Συνθετικά χάλκινα 1"
+    },
+    "instrument.63": {
+      "sourceHash": "c4207cf067d96254",
+      "text": "Συνθετικά χάλκινα 2"
+    },
+    "instrument.64": {
+      "sourceHash": "5e030e8b54a7b032",
+      "text": "Σοπράνο σαξόφωνο"
+    },
+    "instrument.65": {
+      "sourceHash": "89f8f12da9702b23",
+      "text": "Άλτο σαξόφωνο"
+    },
+    "instrument.66": {
+      "sourceHash": "6bc97d1b0d6fe96e",
+      "text": "Τενόρο σαξόφωνο"
+    },
+    "instrument.67": {
+      "sourceHash": "bdb93ae42d7f0bef",
+      "text": "Βαρύτονο σαξόφωνο"
+    },
+    "instrument.68": {
+      "sourceHash": "3d41dea27a5121e3",
+      "text": "Όμποε"
+    },
+    "instrument.69": {
+      "sourceHash": "74f6a51129eb6c3d",
+      "text": "Αγγλικό κόρνο"
+    },
+    "instrument.70": {
+      "sourceHash": "d2b6a4cf7cfaa392",
+      "text": "Φαγκότο"
+    },
+    "instrument.71": {
+      "sourceHash": "7ea9770c5dc55e7b",
+      "text": "Κλαρινέτο"
+    },
+    "instrument.72": {
+      "sourceHash": "f7872ed6252b9dc8",
+      "text": "Πικόλο"
+    },
+    "instrument.73": {
+      "sourceHash": "18fc54f86626d721",
+      "text": "Φλάουτο"
+    },
+    "instrument.74": {
+      "sourceHash": "70f278e092c95cd0",
+      "text": "Φλογέρα"
+    },
+    "instrument.75": {
+      "sourceHash": "fd95bb00f00cad8d",
+      "text": "Φλάουτο παν"
+    },
+    "instrument.76": {
+      "sourceHash": "dc45b6c47cf6f939",
+      "text": "Φύσημα σε μπουκάλι"
+    },
+    "instrument.77": {
+      "sourceHash": "6db8e0cfad4172c0",
+      "text": "Σακουχάτσι"
+    },
+    "instrument.78": {
+      "sourceHash": "bfca063e293b5f2a",
+      "text": "Σφύριγμα"
+    },
+    "instrument.79": {
+      "sourceHash": "b4a90f23430f828b",
+      "text": "Ωκαρίνα"
+    },
+    "instrument.96": {
+      "sourceHash": "d6addce2699019d3",
+      "text": "FX 1 (βροχή)"
+    },
+    "instrument.97": {
+      "sourceHash": "89e66b9ba8504166",
+      "text": "FX 2 (μουσική επένδυση)"
+    },
+    "instrument.98": {
+      "sourceHash": "0c33fcbe518a2d8c",
+      "text": "FX 3 (κρύσταλλο)"
+    },
+    "instrument.99": {
+      "sourceHash": "6ae0a42ab7d4746a",
+      "text": "FX 4 (ατμόσφαιρα)"
+    },
+    "instrument.100": {
+      "sourceHash": "f82b63a21cd6429d",
+      "text": "FX 5 (φωτεινότητα)"
+    },
+    "instrument.102": {
+      "sourceHash": "e64fd9b548202cd0",
+      "text": "FX 7 (ηχώ)"
+    },
+    "instrument.103": {
+      "sourceHash": "6d8e1e1ca98b0e0f",
+      "text": "FX 8 (επιστημονική φαντασία)"
+    },
+    "instrument.104": {
+      "sourceHash": "eb36128d0813f3a1",
+      "text": "Σιτάρ"
+    },
+    "instrument.105": {
+      "sourceHash": "06064acb25ad6bc5",
+      "text": "Μπάντζο"
+    },
+    "instrument.106": {
+      "sourceHash": "fc01db31955f7df4",
+      "text": "Σαμισέν"
+    },
+    "instrument.107": {
+      "sourceHash": "0da532d4645c8a8c",
+      "text": "Κότο"
+    },
+    "instrument.108": {
+      "sourceHash": "6824de5e469f147e",
+      "text": "Καλίμπα"
+    },
+    "instrument.109": {
+      "sourceHash": "46f01bc4d9148a08",
+      "text": "Γκάιντα"
+    },
+    "instrument.110": {
+      "sourceHash": "15952cff6e1dbc15",
+      "text": "Φιντλ"
+    },
+    "instrument.111": {
+      "sourceHash": "0470c6e515e884ec",
+      "text": "Σανάι"
+    },
+    "instrument.112": {
+      "sourceHash": "edc6d906e5a5e99f",
+      "text": "Καμπανάκι"
+    },
+    "instrument.113": {
+      "sourceHash": "caadfa1057888188",
+      "text": "Αγκόγκο"
+    },
+    "instrument.114": {
+      "sourceHash": "e76a293eedbc7982",
+      "text": "Ατσάλινα τύμπανα"
+    },
+    "instrument.115": {
+      "sourceHash": "1ed5508146ea9008",
+      "text": "Ξύλινο ταμπλό"
+    },
+    "instrument.116": {
+      "sourceHash": "a282de2c0924f905",
+      "text": "Τύμπανο τάικο"
+    },
+    "instrument.117": {
+      "sourceHash": "159781cb4408ac59",
+      "text": "Μελοδικό τομ"
+    },
+    "instrument.118": {
+      "sourceHash": "641c28466dc590d9",
+      "text": "Συνθετικό τύμπανο"
+    },
+    "instrument.119": {
+      "sourceHash": "2b6f472fb8554f1a",
+      "text": "Ανεστραμμένο κύμβαλο"
+    },
+    "instrument.120": {
+      "sourceHash": "f9702e53ca538355",
+      "text": "Θόρυβος τάστων κιθάρας"
+    },
+    "instrument.121": {
+      "sourceHash": "f81f53b5fa2ab472",
+      "text": "Θόρυβος αναπνοής"
+    },
+    "instrument.122": {
+      "sourceHash": "84b414bef9e378d7",
+      "text": "Ακρογιαλιά"
+    },
+    "instrument.123": {
+      "sourceHash": "34b2547e75f22194",
+      "text": "Κελάηδημα πουλιού"
+    },
+    "instrument.124": {
+      "sourceHash": "2a5afbbcd59b76b4",
+      "text": "Κουδούνισμα τηλεφώνου"
+    },
+    "instrument.125": {
+      "sourceHash": "9cc78f419fce1841",
+      "text": "Ελικόπτερο"
+    },
+    "instrument.126": {
+      "sourceHash": "2b2ad406a7a6b796",
+      "text": "Χειροκρότημα"
+    },
+    "instrument.127": {
+      "sourceHash": "876bc2cfa7a2c064",
+      "text": "Πυροβολισμός"
     }
   }
 }
