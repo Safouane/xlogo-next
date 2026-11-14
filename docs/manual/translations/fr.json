@@ -1,6 +1,138 @@
 {
   "date": "2026-11-14",
   "sections": {
+    "colours/": {
+      "sourceHash": "3a38bbeb6cf458a6",
+      "segments": [
+        "Couleurs et crayon"
+      ]
+    },
+    "colours/filling-a-shape": {
+      "sourceHash": "d3a75c09b87e7172",
+      "segments": [
+        "Remplir une forme",
+        "{{prim:fill}} verse la couleur du crayon dans la forme fermée autour de la tortue, comme un pot de peinture. Dessine une forme, déplace la tortue à l'intérieur le crayon levé, puis remplis :"
+      ]
+    },
+    "colours/moving-without-drawing": {
+      "sourceHash": "6bd45dcc94af3feb",
+      "segments": [
+        "Se déplacer sans dessiner",
+        "Lève le crayon avec {{prim:penup}} pour te déplacer sans dessiner, puis repose-le avec {{prim:pendown}} :",
+        "{{prim:hideturtle}} cache la tortue pour que tu voies mieux ton dessin, et {{prim:showturtle}} la fait réapparaître."
+      ]
+    },
+    "colours/pen-colour": {
+      "sourceHash": "f0802add5f0808e6",
+      "segments": [
+        "Couleur du crayon",
+        "{{prim:setpencolor}} choisit la couleur du crayon de la tortue. Tu peux lui donner le nom d'une couleur :",
+        "Il existe 17 noms de couleurs, comme {{prim:blue}}, {{prim:green}}, {{prim:orange}} et {{prim:purple}}. Tu peux aussi donner une liste de trois nombres de 0 à 255 pour doser le rouge, le vert et le bleu de la couleur :"
+      ]
+    },
+    "colours/pen-width": {
+      "sourceHash": "56d8c5708bac12b7",
+      "segments": [
+        "Épaisseur du crayon",
+        "{{prim:setpenwidth}} rend les traits plus épais :"
+      ]
+    },
+    "colours/screen-colour": {
+      "sourceHash": "4e412381cd9c6e40",
+      "segments": [
+        "Couleur de fond",
+        "{{prim:setscreencolor}} colorie tout le fond du dessin :"
+      ]
+    },
+    "colours/writing-on-the-drawing": {
+      "sourceHash": "373c1452722ff1e7",
+      "segments": [
+        "Écrire sur le dessin",
+        "{{prim:label}} écrit du texte là où se trouve la tortue :"
+      ]
+    },
+    "conditions/": {
+      "sourceHash": "92df26e165bcbdd2",
+      "segments": [
+        "Choisir et répéter avec des conditions"
+      ]
+    },
+    "conditions/a-procedure-that-calls-itself": {
+      "sourceHash": "d5296a315b7b552a",
+      "segments": [
+        "Une procédure qui s'appelle elle-même",
+        "Une procédure peut s'utiliser elle-même. À chaque fois, elle dessine un petit bout et s'appelle à nouveau avec un paramètre différent. Elle doit s'arrêter à un moment donné : {{prim:stop}} termine la procédure."
+      ]
+    },
+    "conditions/a-tree": {
+      "sourceHash": "3b8c6428b846bed9",
+      "segments": [
+        "Un arbre",
+        "La même idée permet de dessiner un arbre : chaque branche porte deux branches plus petites."
+      ]
+    },
+    "conditions/if": {
+      "sourceHash": "eb0daeae882b0bc5",
+      "segments": [
+        "Si",
+        "{{prim:if}} exécute une liste d'ordres uniquement lorsqu'une condition est vraie :",
+        "Avec une deuxième liste, il exécute celle-ci si la condition est fausse :",
+        "Tu peux comparer avec {{code:1}}, {{code:2}} et {{code:3}}."
+      ]
+    },
+    "conditions/stopping-a-program": {
+      "sourceHash": "dbd2258e23b74f5f",
+      "segments": [
+        "Arrêter un programme",
+        "Si un programme tourne trop longtemps, ou indéfiniment, appuie sur le bouton rouge **{{ui:button.stop}}**. Le programme s'arrête aussitôt et tu peux le modifier."
+      ]
+    },
+    "editor/": {
+      "sourceHash": "3c4ead1d3e3e15b6",
+      "segments": [
+        "L'éditeur et le bouton Lecture"
+      ]
+    },
+    "editor/colours-in-your-program": {
+      "sourceHash": "3775db9630cdeb97",
+      "segments": [
+        "Les couleurs dans ton programme",
+        "L'éditeur colore ce que tu tapes : les commandes d'une couleur, tes propres procédures d'une autre, les nombres, les mots et les variables encore autrement, et les commentaires en gris. Un **commentaire** commence par {{code:1}} et s'adresse aux humains, pas à la tortue :",
+        "Tu peux changer ces couleurs, ou les désactiver, dans les Préférences."
+      ]
+    },
+    "editor/finding-and-replacing": {
+      "sourceHash": "a9416abcaedc033d",
+      "segments": [
+        "Rechercher et remplacer",
+        "Le bouton en forme de loupe ouvre une barre de recherche en haut de l'éditeur. Tape un mot pour le trouver ; ouvre le deuxième champ pour le remplacer. Annuler et rétablir sont également disponibles, et tu peux imprimer tes procédures avec le bouton de l'imprimante."
+      ]
+    },
+    "editor/opening-the-editor": {
+      "sourceHash": "c4473433bd8b4ed8",
+      "segments": [
+        "Ouvrir l'éditeur",
+        "L'**éditeur** te sert à écrire des procédures. Ouvre-le avec le bouton ÉDITEUR en haut à droite, avec Alt+E, ou en tapant {{prim:editall}} sur la ligne de commande. Pour l'ouvrir sur une seule procédure, utilise {{prim:edit}} :",
+        "Si cette procédure n'existe pas encore, l'éditeur en crée une vide que tu peux remplir."
+      ]
+    },
+    "editor/saving-or-not": {
+      "sourceHash": "8dc9b7af7257ed44",
+      "segments": [
+        "Enregistrer ou non",
+        "**{{ui:editor.save}}** (Alt+Q) définit toutes les procédures du texte. Si l'une d'elles contient une erreur, rien ne change : l'éditeur reste ouvert et t'indique le problème.",
+        "**{{ui:editor.discard}}** (Alt+C) oublie tes modifications.",
+        "Le bouton **X** te demande d'abord si tu as modifié quelque chose."
+      ]
+    },
+    "editor/the-main-command": {
+      "sourceHash": "b8410f1abe6526cf",
+      "segments": [
+        "La commande principale",
+        "Au bas de l'éditeur se trouve un champ appelé **{{ui:editor.mainCommand}}**. Écris-y une ligne de code Logo, souvent le nom de ta meilleure procédure avec ses paramètres :",
+        "Après avoir enregistré, le bouton **{{ui:toolbar.play}}** de la barre d'outils lance cette ligne. Quand tu sauvegardes ton programme dans un fichier, la commande principale est enregistrée avec lui, de sorte que quiconque ouvre le fichier peut appuyer directement sur Lecture."
+      ]
+    },
     "first-steps/": {
       "sourceHash": "9d652e8577e9a70c",
       "segments": [
@@ -54,6 +186,131 @@
         "{{prim:left}} tourne vers la gauche. Tourner ne dessine rien : la tortue change seulement de direction."
       ]
     },
+    "menus/": {
+      "sourceHash": "e05a5ae45f09e0fd",
+      "segments": [
+        "Les menus"
+      ]
+    },
+    "menus/menu-edit": {
+      "sourceHash": "75ae6e703a8d2d4f",
+      "segments": [
+        "{{ui:menu.edit}}",
+        "Couper, copier, coller et tout sélectionner, sur la ligne de commande ou partout où tu écris."
+      ]
+    },
+    "menus/menu-file": {
+      "sourceHash": "9f87164b4eaf57e4",
+      "segments": [
+        "{{ui:menu.file}}",
+        "**{{ui:menu.file.new}}** efface toutes les procédures et variables, après demande.",
+        "**{{ui:menu.file.open}}**, **{{ui:menu.file.save}}** et **{{ui:menu.file.saveAs}}** fonctionnent avec des fichiers de programme Logo, qui se terminent par {{code:1}}.",
+        "**{{ui:menu.file.capture}}** enregistre, imprime ou copie une image du dessin, ou de la partie que tu as sélectionnée en glissant dessus.",
+        "**{{ui:menu.file.text}}, {{ui:menu.file.text.saveAs}}** enregistre l'historique sous forme de texte formaté (RTF), de page web (HTML) ou de texte brut.",
+        "**{{ui:menu.file.quit}}** ferme XLogo-Next, après demande. Les programmes peuvent quitter avec {{prim:bye}}."
+      ]
+    },
+    "menus/menu-help": {
+      "sourceHash": "1af6a0dba7225f74",
+      "segments": [
+        "{{ui:menu.help}}",
+        "Le manuel que tu es en train de lire, la licence, un rapport de **{{ui:menu.help.diagnostics}}** sur l'ordinateur pour l'assistance, et **{{ui:menu.help.about}}**."
+      ]
+    },
+    "menus/menu-tools": {
+      "sourceHash": "86cb366022d832c7",
+      "segments": [
+        "{{ui:menu.tools}}",
+        "**{{ui:menu.tools.penColor}}** et **{{ui:menu.tools.screenColor}}** ouvrent un sélecteur de couleurs.",
+        "**{{ui:menu.tools.startupFiles}}** choisit les programmes qui se chargent à chaque démarrage de XLogo-Next. Leurs procédures fonctionnent comme des commandes intégrées et ne peuvent pas être modifiées ni effacées.",
+        "**{{ui:menu.tools.codeTranslator}}** convertit un programme d'une langue à une autre.",
+        "**{{ui:menu.tools.procedureEraser}}** supprime des procédures et modifie l'ordre dans lequel l'éditeur les affiche.",
+        "**{{ui:menu.tools.preferences}}** ouvre les paramètres."
+      ]
+    },
+    "preferences/": {
+      "sourceHash": "45a9f1cbf7cdd678",
+      "segments": [
+        "Préférences",
+        "Ouvre **{{ui:menu.tools}}, {{ui:menu.tools.preferences}}**. Chaque modification prend effet immédiatement et est conservée pour la fois suivante."
+      ]
+    },
+    "preferences/preferences-font": {
+      "sourceHash": "509e49c4fe5f7e93",
+      "segments": [
+        "{{ui:preferences.font}}",
+        "La police et la taille de l'historique, de la ligne de commande et de l'éditeur. Les polices sont numérotées selon la numérotation de {{prim:setfontname}}."
+      ]
+    },
+    "preferences/preferences-general": {
+      "sourceHash": "c2416f8189916328",
+      "segments": [
+        "{{ui:preferences.general}}",
+        "**{{ui:preferences.language}}** : la langue des menus, des messages et des commandes. Les programmes doivent utiliser les noms de commandes de cette langue.",
+        "**{{ui:preferences.theme}}** : clair, sombre, contraste élevé, ou identique à celui de Windows.",
+        "**{{ui:preferences.speed}}** : ralentis-la pour regarder la tortue dessiner pas à pas."
+      ]
+    },
+    "preferences/preferences-highlighter": {
+      "sourceHash": "bdd3c5d5d6038c2e",
+      "segments": [
+        "{{ui:preferences.highlighter}}",
+        "Active ou désactive les couleurs du texte du programme, et choisis la couleur et le style des commandes, des commentaires, des parenthèses, ainsi que des nombres, des mots et des variables."
+      ]
+    },
+    "preferences/preferences-options": {
+      "sourceHash": "dc657ba184c75032",
+      "segments": [
+        "{{ui:preferences.options}}",
+        "Les couleurs de l'écran et du crayon, la grille et les axes, ce qui entoure le dessin, l'épaisseur maximale du crayon, la forme du crayon, la qualité du dessin, le nombre de tortues, la taille du dessin et ce qui se passe lorsque l'éditeur se ferme.",
+        "Ces paramètres s'appliquent au prochain démarrage de XLogo-Next ou lorsqu'un programme exécute {{prim:resetall}}, de sorte qu'ils ne modifient jamais un dessin en cours de création."
+      ]
+    },
+    "preferences/preferences-turtle": {
+      "sourceHash": "9e9f52c3dcf1bed6",
+      "segments": [
+        "{{ui:preferences.turtle}}",
+        "Choisis l'une des sept formes de tortue."
+      ]
+    },
+    "procedures/": {
+      "sourceHash": "7f513f2bae27fb14",
+      "segments": [
+        "Créer tes propres commandes"
+      ]
+    },
+    "procedures/a-new-word-for-the-turtle": {
+      "sourceHash": "921b6652f7c1c9b1",
+      "segments": [
+        "Un nouveau mot pour la tortue",
+        "Une **procédure** est une commande que tu inventes. Tu lui donnes un nom et tu expliques à la tortue ce qu'elle doit faire. Ouvre l'éditeur avec le bouton ÉDITEUR, ou Alt+E, et tape :",
+        "Une procédure commence par {{word:to}}, suivi de son nom, et se termine par {{word:end}}. Clique sur **{{ui:editor.save}}** (Alt+Q). Maintenant, la tortue connaît un nouveau mot :"
+      ]
+    },
+    "procedures/changing-and-deleting": {
+      "sourceHash": "4557f7a1a9a3354a",
+      "segments": [
+        "Modifier et effacer",
+        "Pour modifier une procédure, ouvre de nouveau l'éditeur : il affiche toutes tes procédures. Modifie le texte et enregistre.",
+        "Supprimer le texte d'une procédure dans l'éditeur ne supprime **pas** la procédure. Pour l'effacer, utilise le **{{ui:menu.tools.procedureEraser}}** dans le menu Outils, ou tape {{prim:eraseprocedure}} :",
+        "**Astuce :** une procédure ne peut pas porter le nom d'une commande de base. Si tu essaies, l'éditeur reste ouvert et t'explique pourquoi."
+      ]
+    },
+    "procedures/giving-it-an-input": {
+      "sourceHash": "f548c386371fa2ef",
+      "segments": [
+        "Lui donner un paramètre",
+        "Un carré qui fait toujours 100 pas n'est pas très pratique. Donne un **paramètre** à ta procédure : un nom qui commence par un deux-points.",
+        "Maintenant, tu choisis la taille à chaque fois :"
+      ]
+    },
+    "procedures/procedures-that-use-procedures": {
+      "sourceHash": "a63047cb8316fa42",
+      "segments": [
+        "Des procédures qui utilisent d'autres procédures",
+        "Une fois que carre existe, d'autres procédures peuvent l'utiliser, tout comme elles utilisent {{prim:forward}} :"
+      ]
+    },
     "reference/6.1": {
       "sourceHash": "dc867d5855b9369b",
       "segments": [
@@ -79,6 +336,386 @@
         "Cap actuel.",
         "Cap qui pointerait vers le point indiqué.",
         "Nombre de pas entre la tortue et le point indiqué."
+      ]
+    },
+    "reference/6.10": {
+      "sourceHash": "7a9aaa459962e676",
+      "segments": [
+        "Mots et listes",
+        "Assemble en un seul mot. La forme générale est acceptée.",
+        "Nouvelle liste contenant les entrées. La forme générale est acceptée.",
+        "Nouvelle liste. Les listes en entrée sont aplaties d'un niveau. La forme générale est acceptée.",
+        "Ajoute a au début.",
+        "Ajoute a à la fin.",
+        "Éléments dans l'ordre inversé.",
+        "Une lettre ou un élément choisi au hasard.",
+        "Copie sans aucun élément égal à a.",
+        "La nième lettre ou le nième élément.",
+        "Première lettre ou premier élément.",
+        "Dernière lettre ou dernier élément.",
+        "Tout sauf le premier.",
+        "Tout sauf le dernier.",
+        "Copie dont la position n est remplacée par a.",
+        "Copie avec a inséré à la position n.",
+        "Nombre de lettres ou d'éléments.",
+        "La fin de la liste à partir de la première correspondance, ou le mot faux s'il n'y en a pas.",
+        "Code du caractère.",
+        "Caractère ayant le code n."
+      ]
+    },
+    "reference/6.11": {
+      "sourceHash": "2ad19c52229543d5",
+      "segments": [
+        "Contrôle",
+        "Voir 3.4.",
+        "Prend toujours les deux listes.",
+        "Exécute la liste n fois.",
+        "Itération actuelle de la boucle {{code:1}} la plus imbriquée, en partant de 1.",
+        "La première liste est {{code:1}} ou {{code:2}} ; le pas par défaut est 1, et il peut être négatif ou décimal. La boucle s'exécute tant que la valeur n'a pas dépassé la fin.",
+        "Évalue la première liste ; tant qu'elle est vraie, exécute la seconde. La première peut empêcher toute exécution.",
+        "Associe la variable à chaque élément d'une liste ou lettre d'un mot tour à tour, puis exécute la liste.",
+        "Exécute la liste jusqu'à ce qu'elle soit arrêtée.",
+        "Exécute la première liste, puis répète tant que la seconde est vraie. S'exécute au moins une fois.",
+        "Exécute la première liste, puis répète jusqu'à ce que la seconde soit vraie. S'exécute au moins une fois.",
+        "À l'intérieur d'une boucle, quitte cette boucle. Sinon, quitte la procédure en cours. Cela diffère des autres dialectes de Logo et doit être préservé.",
+        "Termine tout le programme.",
+        "Quitte la procédure en renvoyant la valeur.",
+        "Exécute la liste en tant qu'instructions.",
+        "Active le suivi des appels.",
+        "Le désactive."
+      ]
+    },
+    "reference/6.12": {
+      "sourceHash": "eca7bafc27be9061",
+      "segments": [
+        "Espace de travail",
+        "Affecte comme en 3.7.",
+        "Crée des variables locales non initialisées.",
+        "Crée et affecte une variable locale.",
+        "Valeur de la variable nommée.",
+        "Crée une procédure. Le premier élément de la liste énumère les noms des entrées, y compris les optionnelles ; chaque élément suivant est une ligne du corps.",
+        "La même structure, pour une procédure existante.",
+        "Supprime des procédures.",
+        "Supprime des variables.",
+        "Supprime des listes de propriétés.",
+        "Supprime toutes les procédures, variables et listes de propriétés.",
+        "Noms de toutes les procédures.",
+        "Noms de toutes les variables.",
+        "Noms de toutes les listes de propriétés.",
+        "Trois listes : noms des procédures, des variables et des listes de propriétés.",
+        "Une liste contenant une liste d'alias par commande intégrée de la langue active.",
+        "Définit une clé dans une liste de propriétés, en créant la liste si nécessaire.",
+        "La valeur, ou une liste vide si elle est absente.",
+        "Supprime la clé.",
+        "Toutes les clés et valeurs sous forme d'une seule liste plate, la clé puis la valeur.",
+        "Ouvre l'éditeur avec ces procédures.",
+        "Ouvre l'éditeur avec toutes les procédures.",
+        "Quitte l'application.",
+        "Lance un programme. La liste contient une liste par mot de la ligne de commande, ce qui permet de conserver les espaces dans les chemins : {{code:1}}. Bloqué par défaut pour les commandes provenant du réseau."
+      ]
+    },
+    "reference/6.13": {
+      "sourceHash": "e1e8233372561b22",
+      "segments": [
+        "Tortues multiples",
+        "Voir 4.7.",
+        "Numéro de la tortue active.",
+        "Numéros des tortues existantes.",
+        "Supprime cette tortue.",
+        "Définit le maximum.",
+        "Maximum actuel."
+      ]
+    },
+    "reference/6.14": {
+      "sourceHash": "37b640f6c073c9b7",
+      "segments": [
+        "Fichiers",
+        "Définit le répertoire courant à partir d'un chemin absolu.",
+        "Le modifie par rapport au répertoire courant ; {{code:1}} désigne le parent.",
+        "Répertoire courant.",
+        "Affiche le contenu du répertoire courant dans l'historique.",
+        "Écrit les procédures listées dans un fichier {{code:1}}. Chemin relatif uniquement ; extension ajoutée si elle est absente.",
+        "Écrit toutes les procédures. Mêmes règles de chemin.",
+        "Lit un fichier {{code:1}}. Chemin relatif uniquement.",
+        "Dessine un fichier PNG ou JPEG avec son coin supérieur gauche sur la tortue. Chemin relatif.",
+        "Enregistre le dessin au format PNG ou JPEG ; PNG s'il n'y a pas d'extension. La liste est {{code:1}} ou vide pour tout.",
+        "Ouvre un fichier sous l'identifiant n.",
+        "Une liste {{code:1}} par flux ouvert.",
+        "Ligne suivante, sous forme de liste de ses mots.",
+        "Code du caractère suivant.",
+        "Écrit une ligne. Les lignes écrites entre l'ouverture et la fermeture remplacent tout le contenu du fichier, dans l'ordre où elles sont écrites. Prend effet à la fermeture.",
+        "Ajoute une ligne à la fin. Prend effet à la fermeture.",
+        "La fin a-t-elle été atteinte ?",
+        "Ferme le flux."
+      ]
+    },
+    "reference/6.15": {
+      "sourceHash": "d420569a98048897",
+      "segments": [
+        "Son",
+        "Ajoute des notes à la séquence enregistrée au niveau du curseur.",
+        "Joue la séquence enregistrée.",
+        "Numéro de l'instrument actuel.",
+        "Choisit l'instrument General MIDI n.",
+        "Position du curseur.",
+        "Déplace le curseur pour que les notes suivantes se superposent aux précédentes.",
+        "Efface la séquence enregistrée.",
+        "Joue un fichier MP3 à partir d'un chemin relatif ou d'une URL.",
+        "Arrête le MP3."
+      ]
+    },
+    "reference/6.16": {
+      "sourceHash": "dbbbe6c8d4c22e7d",
+      "segments": [
+        "Clavier et souris",
+        "Une touche a-t-elle été pressée depuis le début du programme ?",
+        "La dernière touche si {{code:1}} est vrai ; sinon, attend qu'une touche soit pressée.",
+        "Affiche une boîte de dialogue dont le titre est donné par la liste, et enregistre la réponse dans la variable nommée sous forme de mot, ou de liste si elle comporte plusieurs mots.",
+        "Attend un événement de souris : 0 déplacée, 1 bouton gauche, 2 bouton suivant, et ainsi de suite.",
+        "Position du pointeur dans les coordonnées du dessin.",
+        "La souris a-t-elle été utilisée depuis le début du programme ?"
+      ]
+    },
+    "reference/6.17": {
+      "sourceHash": "4accfebe9dcefa1f",
+      "segments": [
+        "Commandes à l'écran",
+        "Crée un bouton avec un identifiant et un libellé.",
+        "Crée une liste déroulante avec un identifiant et des éléments.",
+        "Place-le aux coordonnées sur l'aire de dessin. Par défaut, c'est le coin supérieur gauche.",
+        "Pour un bouton, les instructions à exécuter au clic. Pour un menu, une liste d'instructions par élément.",
+        "Affiche le contrôle sur le dessin.",
+        "Supprime le contrôle."
+      ]
+    },
+    "reference/6.18": {
+      "sourceHash": "4609c9ab92c48fc6",
+      "segments": [
+        "Temps",
+        "Fais une pause de n/60 de seconde.",
+        "Lance un minuteur de n secondes sans faire de pause.",
+        "Vrai lorsqu'aucun minuteur ne tourne.",
+        "{{code:1}}",
+        "{{code:1}}",
+        "Secondes écoulées depuis le lancement de l'application."
+      ]
+    },
+    "reference/6.19": {
+      "sourceHash": "da4540071663bec6",
+      "segments": [
+        "Réseau",
+        "Attends un autre ordinateur et traite ce qu'il envoie.",
+        "Exécute les instructions sur l'ordinateur nommé, qui doit être à l'écoute.",
+        "Ouvre des fenêtres de discussion sur les deux ordinateurs en affichant le message.",
+        "Envoie des données et renvoie la réponse. Un autre XLogo répond OK ; un robot peut répondre différemment."
+      ]
+    },
+    "reference/6.2": {
+      "sourceHash": "3b58c0dda89b2682",
+      "segments": [
+        "Pen, screen and turtle appearance",
+        "Montre la tortue.",
+        "Cache la tortue.",
+        "Indique si la tortue est visible.",
+        "Efface le dessin et remet la tortue à sa position de départ.",
+        "Efface le dessin et laisse la tortue sur place.",
+        "Rétablit les valeurs par défaut de 4.3 et efface le dessin.",
+        "Baisse le crayon.",
+        "Lève le crayon.",
+        "Indique si le crayon est baissé.",
+        "Utilise le mode effacement.",
+        "Baisse le crayon en mode inverse.",
+        "Baisse le crayon en mode peinture.",
+        "Définit la couleur du crayon.",
+        "Couleur du crayon sous forme de {{code:1}}.",
+        "Définit la couleur de fond.",
+        "Fond sous forme de {{code:1}}.",
+        "Couleur du pixel au point donné sous forme de {{code:1}}.",
+        "Définit l'épaisseur du trait en pas ; 1 par défaut. Limitée par la préférence de largeur maximale du crayon.",
+        "Épaisseur actuelle.",
+        "0 donne des coins carrés, 1 des coins ronds.",
+        "Numéro de forme de crayon actuel.",
+        "0 normal, 1 haut, 2 bas. Le mode haut adoucit les bords.",
+        "Numéro de qualité actuel.",
+        "Choisis l'une des 7 formes de tortue ; 0 est le triangle.",
+        "Numéro de forme actuel.",
+        "Voir 4.6.",
+        "Voir 4.6.",
+        "Voir 4.6."
+      ]
+    },
+    "reference/6.3": {
+      "sourceHash": "c3c295bcd0f7e505",
+      "segments": [
+        "Drawing area",
+        "Mode fenêtre.",
+        "Mode tore.",
+        "Mode barrière.",
+        "Mode perspective.",
+        "Définit la taille logique de l'aire de dessin {{code:1}}. Efface le dessin.",
+        "Taille logique de l'aire de dessin.",
+        "Quatre nombres : coins supérieur gauche et inférieur droit de la partie visible du dessin, dans les coordonnées du dessin.",
+        "Définit l'échelle d'affichage par rapport à la taille logique.",
+        "Échelle actuelle.",
+        "Partie de la fenêtre accordée au dessin ; 1 c'est tout pour le dessin, 0 c'est tout pour l'historique.",
+        "Partie actuelle.",
+        "Affiche une grille de fond avec des cellules de a par b.",
+        "Retire la grille.",
+        "Définit la couleur de la grille.",
+        "Couleur de la grille.",
+        "Indique si la grille est visible.",
+        "Affiche les deux axes avec une graduation tous les n pas.",
+        "Affiche uniquement l'axe horizontal.",
+        "Affiche uniquement l'axe vertical.",
+        "Retire les deux axes.",
+        "Définit la couleur des axes.",
+        "Couleur des axes.",
+        "Indique si l'axe horizontal est visible.",
+        "Indique si l'axe vertical est visible.",
+        "Entre en mode animation (4.8).",
+        "Quitte le mode animation.",
+        "Affiche le dessin en mémoire tampon."
+      ]
+    },
+    "reference/6.4": {
+      "sourceHash": "ac14f0c5d350f8ee",
+      "segments": [
+        "Texte sur le dessin",
+        "Taille du texte de {{code:1}} ; par défaut 12.",
+        "Taille actuelle.",
+        "Utilise la police numéro n dans la liste des préférences de polices, numérotée à partir de 0 dans l'ordre alphabétique des polices du système. Les numéros ne sont pas portables d'un ordinateur à l'autre.",
+        "{{code:1}}.",
+        "{{code:1}}. h : 0 à gauche, 1 au centre, 2 à droite. v : 0 en bas, 1 au centre, 2 en haut.",
+        "{{code:1}} actuel.",
+        "Largeur qu'occuperait le texte avec la police actuelle."
+      ],
+      "meaningCheck": "In the fourth segment, 'police numéro n' translates to 'font number n', but the original English uses 'font number n' while the French translation uses 'numéro n' generically; however, the meaning is preserved. Wait, segment 6: '0 left, 1 centre, 2 right' becomes '0 à gauche, 1 au centre, 2 à droite' (0 on the left, 1 in the centre, 2 on the right), which adds words not present in the English. Meaning is kept."
+    },
+    "reference/6.5": {
+      "sourceHash": "2e3efbc29295da5f",
+      "segments": [
+        "Colour names",
+        "La couleur {{code:1}}, numéro 0, pour toute entrée de couleur, comme dans {{code:2}}.",
+        "La couleur {{code:1}}, numéro 1, pour toute entrée de couleur, comme dans {{code:2}}.",
+        "La couleur {{code:1}}, numéro 2, pour toute entrée de couleur, comme dans {{code:2}}.",
+        "La couleur {{code:1}}, numéro 3, pour toute entrée de couleur, comme dans {{code:2}}.",
+        "La couleur {{code:1}}, numéro 4, pour toute entrée de couleur, comme dans {{code:2}}.",
+        "La couleur {{code:1}}, numéro 5, pour toute entrée de couleur, comme dans {{code:2}}.",
+        "La couleur {{code:1}}, numéro 6, pour toute entrée de couleur, comme dans {{code:2}}.",
+        "La couleur {{code:1}}, numéro 7, pour toute entrée de couleur, comme dans {{code:2}}.",
+        "La couleur {{code:1}}, numéro 8, pour toute entrée de couleur, comme dans {{code:2}}.",
+        "La couleur {{code:1}}, numéro 9, pour toute entrée de couleur, comme dans {{code:2}}.",
+        "La couleur {{code:1}}, numéro 10, pour toute entrée de couleur, comme dans {{code:2}}.",
+        "La couleur {{code:1}}, numéro 11, pour toute entrée de couleur, comme dans {{code:2}}.",
+        "La couleur {{code:1}}, numéro 12, pour toute entrée de couleur, comme dans {{code:2}}.",
+        "La couleur {{code:1}}, numéro 13, pour toute entrée de couleur, comme dans {{code:2}}.",
+        "La couleur {{code:1}}, numéro 14, pour toute entrée de couleur, comme dans {{code:2}}.",
+        "La couleur {{code:1}}, numéro 15, pour toute entrée de couleur, comme dans {{code:2}}.",
+        "La couleur {{code:1}}, numéro 16, pour toute entrée de couleur, comme dans {{code:2}}."
+      ]
+    },
+    "reference/6.6": {
+      "sourceHash": "5b7f9bff7bcadfa4",
+      "segments": [
+        "History text",
+        "Affiche la valeur dans l'historique et va à la ligne. Une liste s'affiche sans ses crochets extérieurs. Forme générale autorisée.",
+        "Pareil, sans aller à la ligne.",
+        "Vide l'historique.",
+        "Taille du texte affiché.",
+        "Taille actuelle.",
+        "Couleur du texte affiché.",
+        "Couleur actuelle.",
+        "Numéro de police pour le texte affiché.",
+        "{{code:1}}.",
+        "Un nom de style issu de {{code:1}} ; en anglais none, bold, italic, strike, underline, superscript, subscript. Une liste combine plusieurs styles. Les noms dans d'autres langues ne sont pas vérifiés {{code:2}}.",
+        "Styles actuels sous forme de liste.",
+        "Affiche le texte dans une boîte de dialogue et attend que tu cliques sur OK."
+      ]
+    },
+    "reference/6.7": {
+      "sourceHash": "1a75e959e8e8bb24",
+      "segments": [
+        "3D",
+        "Penche à droite autour de l'axe longitudinal de la tortue.",
+        "Penche à gauche.",
+        "Lève le nez autour de l'axe latéral.",
+        "Baisse le nez.",
+        "Va au point.",
+        "Modifie uniquement z.",
+        "Définit {{code:1}}.",
+        "{{code:1}} actuel.",
+        "Définit l'angle de roulis.",
+        "Roulis actuel.",
+        "Définit l'angle de cabrement.",
+        "Cabrement actuel.",
+        "Commence à enregistrer un polygone à partir des sommets de la tortue.",
+        "Termine et enregistre le polygone.",
+        "Commence à enregistrer une suite de lignes.",
+        "Termine et l'enregistre.",
+        "Commence à enregistrer un ensemble de points.",
+        "Termine et l'enregistre.",
+        "Enregistre chaque {{code:1}} suivant pour la vue 3D.",
+        "Arrête d'enregistrer les étiquettes.",
+        "Ouvre la vue 3D (5.4)."
+      ]
+    },
+    "reference/6.8": {
+      "sourceHash": "4fcc3a4213f222c7",
+      "segments": [
+        "Arithmetic",
+        "Addition. Forme générale autorisée.",
+        "a moins b.",
+        "Opposé.",
+        "Multiplication. Forme générale autorisée.",
+        "Division exacte : {{code:1}} donne 0.5.",
+        "Division entière : {{code:1}} donne 2.",
+        "Reste dont le signe est celui de a.",
+        "Résultat dont le signe est celui de b. Voir le tableau ci-dessous.",
+        "Nombre entier le plus proche.",
+        "Supprime la partie décimale.",
+        "a puissance b.",
+        "Racine carrée.",
+        "Logarithme népérien.",
+        "Logarithme décimal.",
+        "e puissance a.",
+        "Degrés.",
+        "Degrés.",
+        "Degrés.",
+        "Angle de 0 à 180.",
+        "Angle en degrés.",
+        "Angle en degrés.",
+        "3.141592653589793",
+        "Nombre entier de 0 à n-1.",
+        "Nombre aléatoire de 0 à 1.",
+        "Valeur absolue.",
+        "Voir 3.8.",
+        "Paramètre de décimales actuel.",
+        "Forme nommée de {{code:1}}.",
+        "Forme nommée de {{code:1}}.",
+        "Forme nommée de {{code:1}}.",
+        "Forme nommée de {{code:1}}."
+      ]
+    },
+    "reference/6.9": {
+      "sourceHash": "cd4d7d86bd1ce1db",
+      "segments": [
+        "Logique et tests",
+        "Le mot VRAI.",
+        "Le mot FAUX.",
+        "Vrai si toutes les entrées sont vraies. La forme générale est acceptée.",
+        "Vrai si une entrée au moins est vraie. La forme générale est acceptée.",
+        "Inverse une condition.",
+        "Est-ce un mot ?",
+        "Est-ce un nombre ?",
+        "Est-ce un nombre entier ?",
+        "Est-ce une liste ?",
+        "Est-ce un mot ou une liste vide ?",
+        "Les valeurs sont-elles égales ?",
+        "Le mot a se place-t-il avant le mot b dans l'ordre alphabétique ?",
+        "Est-ce que a est un élément de la liste b, ou une lettre du mot b ?",
+        "Est-ce une commande intégrée ?",
+        "Est-ce une procédure créée par l'utilisateur ?",
+        "Est-ce une variable définie ?"
       ]
     },
     "repeat/": {
@@ -117,6 +754,156 @@
         "Le dire une seule fois",
         "Le carré de la leçon précédente demandait les deux mêmes ordres quatre fois. {{prim:repeat}} fait cela pour toi. Il prend un nombre et une liste d'ordres entre crochets :",
         "La tortue exécute 4 fois ce qui se trouve à l'intérieur des crochets."
+      ]
+    },
+    "saving/": {
+      "sourceHash": "0c4a23dbe1c574bc",
+      "segments": [
+        "Enregistrer ton travail"
+      ]
+    },
+    "saving/programs-in-other-languages": {
+      "sourceHash": "51231ccd0d12f9c6",
+      "segments": [
+        "Programmes dans d'autres langues",
+        "Un programme écrit dans une autre langue utilise les noms de commandes de cette langue. **{{ui:menu.tools}}, {{ui:menu.tools.codeTranslator}}** le convertit : colle le programme, choisis les deux langues et appuie sur **{{ui:translator.translate}}**."
+      ]
+    },
+    "saving/saving-a-picture-of-the-drawing": {
+      "sourceHash": "8d1630de613ca6d7",
+      "segments": [
+        "Enregistrer une image du dessin",
+        "**{{ui:menu.file}}, {{ui:menu.file.capture}}, {{ui:menu.file.capture.save}}** enregistre le dessin sous forme d'image PNG ou JPEG. Pour n'en enregistrer qu'une partie, glisse d'abord un rectangle sur le dessin avec la souris, puis enregistre. Un clic sur le dessin le sélectionne à nouveau en entier.",
+        "Le même menu permet d'imprimer l'image ou de la copier pour pouvoir la coller dans un autre programme."
+      ]
+    },
+    "saving/saving-a-program": {
+      "sourceHash": "e475aac95cc982f0",
+      "segments": [
+        "Enregistrer un programme",
+        "**{{ui:menu.file}}, {{ui:menu.file.saveAs}}** conserve toutes tes procédures et la commande principale dans un fichier qui se termine par {{code:1}}. La fois suivante, **{{ui:menu.file}}, {{ui:menu.file.open}}** les ramène. **{{ui:menu.file}}, {{ui:menu.file.save}}** enregistre à nouveau dans le même fichier.",
+        "**{{ui:menu.file}}, {{ui:menu.file.new}}** efface toutes les procédures et variables pour démarrer un nouveau programme. Il demande d'abord."
+      ]
+    },
+    "saving/saving-the-history": {
+      "sourceHash": "b373a93de628f216",
+      "segments": [
+        "Enregistrer l'historique",
+        "**{{ui:menu.file}}, {{ui:menu.file.text}}, {{ui:menu.file.text.saveAs}}** enregistre tout l'historique, avec ses couleurs, sous forme de document que tu peux ouvrir dans un traitement de texte."
+      ]
+    },
+    "starting/": {
+      "sourceHash": "66365f3701a915b0",
+      "segments": [
+        "Démarrer XLogo-Next avec un programme"
+      ]
+    },
+    "starting/opening-a-file-from-windows": {
+      "sourceHash": "1de410d684636eb3",
+      "segments": [
+        "Ouvrir un fichier depuis Windows",
+        "Double-clique sur un fichier {{code:1}} pour l'ouvrir dans XLogo-Next. Si XLogo-Next est déjà ouvert, le programme s'ouvre dans la fenêtre active."
+      ]
+    },
+    "starting/programs-as-built-in-commands": {
+      "sourceHash": "02fc351d81966676",
+      "segments": [
+        "Programmes en tant que commandes intégrées",
+        "**{{ui:menu.tools}}, {{ui:menu.tools.startupFiles}}** permet de choisir des programmes qui se chargent à chaque démarrage. Leurs procédures fonctionnent alors comme des commandes intégrées : les élèves peuvent les utiliser mais ne peuvent ni les modifier ni les effacer. C'est pratique pour fournir de nouvelles commandes à une classe."
+      ]
+    },
+    "starting/shortcuts-for-teachers": {
+      "sourceHash": "a7728244cee86723",
+      "segments": [
+        "Raccourcis pour les enseignants",
+        "Un raccourci Windows peut lancer XLogo-Next avec des options :",
+        "un fichier de programme ou une adresse web, pour le charger au démarrage ;",
+        "{{code:1}}, pour lancer directement la commande principale du programme ;",
+        "{{code:1}} suivi d'un code de langue comme {{code:2}} ou {{code:3}}, pour utiliser cette langue juste pour ce démarrage.",
+        "Par exemple, un raccourci dont la cible se termine par {{code:1}} ouvre la leçon et l'exécute."
+      ]
+    },
+    "variables/": {
+      "sourceHash": "3365f04e53023ead",
+      "segments": [
+        "Nombres, mots et variables"
+      ]
+    },
+    "variables/asking-a-question": {
+      "sourceHash": "a82b9f4b41a91c76",
+      "segments": [
+        "Poser une question",
+        "{{prim:read}} ouvre une boîte où tu peux taper une réponse. Elle conserve cette réponse dans une variable :"
+      ]
+    },
+    "variables/changing-a-variable": {
+      "sourceHash": "0235381c049270e7",
+      "segments": [
+        "Modifier une variable",
+        "Une variable peut changer pendant qu'un programme tourne. Cette spirale grandit un peu à chaque tour :"
+      ]
+    },
+    "variables/printing-in-the-history": {
+      "sourceHash": "0102fcec9bae51b3",
+      "segments": [
+        "Afficher dans l'historique",
+        "{{prim:print}} affiche une valeur dans l'historique :",
+        "La tortue peut faire des calculs avec {{code:1}}, {{code:2}}, {{code:3}} pour multiplier et {{code:4}} pour diviser."
+      ]
+    },
+    "variables/random-numbers": {
+      "sourceHash": "57153d0668689f69",
+      "segments": [
+        "Nombres aléatoires",
+        "{{prim:random}} donne un nombre différent à chaque fois : un nombre entier compris entre 0 et le nombre que tu donnes, exclu."
+      ]
+    },
+    "variables/variables": {
+      "sourceHash": "4b10de962c3f1037",
+      "segments": [
+        "Variables",
+        "Une **variable** est un nom qui retient une valeur. {{prim:make}} lui attribue une valeur ; un deux-points placé devant son nom permet de la récupérer :",
+        "Le guillemet avant {{code:1}} indique qu'il s'agit du mot size lui-même, et non d'une commande à exécuter."
+      ]
+    },
+    "window/": {
+      "sourceHash": "559ace64bcb4d443",
+      "segments": [
+        "La fenêtre"
+      ]
+    },
+    "window/animation-mode": {
+      "sourceHash": "8656953a886ec7a3",
+      "segments": [
+        "Mode animation",
+        "Lorsqu'un programme utilise {{prim:animation}}, le dessin ne change que lorsque le programme le demande avec {{prim:refresh}}. Une icône d'appareil photo apparaît à côté de l'historique tant que ce mode est actif ; clique dessus pour quitter le mode."
+      ]
+    },
+    "window/on-the-command-line": {
+      "sourceHash": "d743ecd329e7e582",
+      "segments": [
+        "Sur la ligne de commande",
+        "Les flèches **Haut** et **Bas** rappellent les commandes que tu as tapées précédemment.",
+        "La touche **Tab** complète le nom que tu es en train de taper. Si plusieurs noms conviennent, une liste apparaît : choisis-en un avec les flèches et appuie sur Entrée.",
+        "Les noms de commandes, tes procédures, les nombres, les mots et les variables s'affichent dans des couleurs différentes au fur et à mesure que tu tapes."
+      ]
+    },
+    "window/the-parts-of-the-window": {
+      "sourceHash": "c946a812797c539b",
+      "segments": [
+        "Les parties de la fenêtre",
+        "L'**aire de dessin** à gauche est l'endroit où la tortue dessine. Glisse dessus pour choisir une partie du dessin pour **{{ui:menu.file.capture}}**.",
+        "L'**historique** à droite montre chaque commande que tu as tapée, ce qu'elle a affiché et les éventuelles erreurs en rouge. Clique sur une ligne pour la remonter sur la ligne de commande.",
+        "La **ligne de commande** sous l'historique est l'endroit où tu tapes les commandes. Appuie sur Entrée pour les exécuter.",
+        "Tu peux faire glisser la barre entre le dessin et l'historique pour donner plus de place à l'un ou à l'autre. Les programmes peuvent la déplacer avec {{prim:setseparation}}."
+      ]
+    },
+    "window/the-toolbar": {
+      "sourceHash": "9471d157e5d8452c",
+      "segments": [
+        "La barre d'outils",
+        "De gauche à droite : zoom avant et zoom arrière, couper, copier et coller, puis **{{ui:toolbar.play}}**, qui lance la commande principale. À droite se trouvent le bouton **{{ui:button.editor}}** (Alt+E) et le bouton rouge **{{ui:button.stop}}**, qui arrête immédiatement un programme en cours.",
+        "Pour zoomer avec la souris, maintiens la touche Ctrl enfoncée et fais tourner la molette au-dessus du dessin. Les programmes peuvent zoomer avec {{prim:setzoom}}."
       ]
     }
   }
