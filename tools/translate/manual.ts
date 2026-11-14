@@ -215,7 +215,8 @@ const systemFor = (language: LanguageCode, terms: Record<string, string>): strin
 function requestFor(sections: readonly Section[], language: LanguageCode, problems?: Map<string, string[]>): string {
   const items = sections.map((section) => ({
     id: section.id,
-    page: section.title,
+    // A reference group's own title is its first segment, to translate; given as the page too, it was taken for a name and left in English.
+    page: section.id.startsWith('reference/') ? 'Command reference' : section.title,
     segmentCount: section.segments.length,
     segments: section.segments.map((segment) => {
       const code = codeMeanings(segment.codes, language);
