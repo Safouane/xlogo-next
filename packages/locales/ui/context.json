@@ -976,8 +976,8 @@
     "max": 40
   },
   "viewer.help": {
-    "note": "Short help in the 3D viewer toolbar about the mouse.",
-    "max": 60
+    "note": "Short help in the 3D viewer toolbar about the mouse. Keep all three parts: dragging with the left button turns the scene, dragging with the right mouse button moves it, and the mouse wheel zooms.",
+    "max": 80
   },
   "viewer.empty": {
     "note": "Shown in the 3D viewer when the program recorded nothing. The {{prim:...}} parts become Logo command names."
@@ -1006,7 +1006,7 @@
     "max": 20
   },
   "viewer.light.spot": {
-    "note": "A type of light in the 3D viewer: a cone of light from one point, like a torch.",
+    "note": "A type of light in the 3D viewer: a spotlight, a cone of light from one point, like a torch. Different from the point light, which shines in every direction.",
     "max": 20
   },
   "viewer.light.color": {
