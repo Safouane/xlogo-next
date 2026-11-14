@@ -1060,8 +1060,9 @@
       "text": "Puntiforme"
     },
     "viewer.light.spot": {
-      "sourceHash": "82f8871c86514529",
-      "text": "Faretto"
+      "sourceHash": "6e9a978cec545bf9",
+      "text": "Faretto",
+      "meaningCheck": "The literal back-translation of 'Faretto' is 'Small spotlight', whereas the English is 'Spot' (spotlight). However, in the context of lighting, 'Faretto' is the standard and exact term for a spotlight, so the meaning is preserved."
     },
     "viewer.light.color": {
       "sourceHash": "eff10960bcb07a81",
@@ -1102,6 +1103,10 @@
     "viewer.fog.density": {
       "sourceHash": "3dfb07a2e93d70a7",
       "text": "Densità"
+    },
+    "viewer.help": {
+      "sourceHash": "34141f9089b07e98",
+      "text": "Trascina per girare, tasto destro per muovere, rotella per zoom"
     }
   }
 }

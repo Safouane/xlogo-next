@@ -1034,9 +1034,8 @@
       "text": "إظهار المشهد بأكمله"
     },
     "viewer.help": {
-      "sourceHash": "155abe58d6b4758c",
-      "text": "اسحب للدوران، اسحب يميناً للحركة، العجلة للتكبير",
-      "meaningCheck": "The translation literally means 'Drag to turn, drag to the right to move, the wheel to zoom', changing 'right-drag' (dragging with the right mouse button) to 'drag to the right'."
+      "sourceHash": "34141f9089b07e98",
+      "text": "اسحب للدوران، اسحب باليمين للتحريك، وعجلة الفأرة للتكبير"
     },
     "viewer.empty": {
       "sourceHash": "be873b11b8bfa0f6",
@@ -1067,8 +1066,9 @@
       "text": "نقطي"
     },
     "viewer.light.spot": {
-      "sourceHash": "82f8871c86514529",
-      "text": "كشاف"
+      "sourceHash": "6e9a978cec545bf9",
+      "text": "بقعة",
+      "meaningCheck": "The translation 'بقعة' (spot/stain/patch) in this context refers to a physical spot or stain rather than a spotlight in a 3D viewer, resulting in a change of meaning."
     },
     "viewer.light.color": {
       "sourceHash": "eff10960bcb07a81",

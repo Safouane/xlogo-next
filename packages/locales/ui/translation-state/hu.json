@@ -1035,8 +1035,8 @@
       "text": "Teljes jelenet mutatása"
     },
     "viewer.help": {
-      "sourceHash": "155abe58d6b4758c",
-      "text": "Húzás: forgatás, jobb húzás: mozgatás, görgő: nagyítás"
+      "sourceHash": "34141f9089b07e98",
+      "text": "Húzással forgatás, jobb egérgombbal mozgás, görgővel nagyítás"
     },
     "viewer.empty": {
       "sourceHash": "be873b11b8bfa0f6",
@@ -1067,9 +1067,9 @@
       "text": "Pont"
     },
     "viewer.light.spot": {
-      "sourceHash": "82f8871c86514529",
-      "text": "Vetítőfény",
-      "meaningCheck": "The translation 'Vetítőfény' means 'projector light' or 'spotlight' in Hungarian, which is a broader and slightly different term than the simple lighting term 'Spot' used in 3D viewers."
+      "sourceHash": "6e9a978cec545bf9",
+      "text": "Spotlámpa",
+      "meaningCheck": "The translation 'Spotlámpa' means 'spotlight' in English, which adds a noun ('lámpa' / lamp) to the original concise term 'Spot'."
     },
     "viewer.light.color": {
       "sourceHash": "eff10960bcb07a81",

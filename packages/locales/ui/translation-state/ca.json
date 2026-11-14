@@ -1035,8 +1035,8 @@
       "text": "Mostra tota l'escena"
     },
     "viewer.help": {
-      "sourceHash": "155abe58d6b4758c",
-      "text": "Arrossega per girar, botó dret per moure, roda per zoom"
+      "sourceHash": "34141f9089b07e98",
+      "text": "Arrossega per girar, botó dret per moure, roda per ampliar"
     },
     "viewer.empty": {
       "sourceHash": "be873b11b8bfa0f6",
@@ -1067,7 +1067,7 @@
       "text": "Puntual"
     },
     "viewer.light.spot": {
-      "sourceHash": "82f8871c86514529",
+      "sourceHash": "6e9a978cec545bf9",
       "text": "Focus"
     },
     "viewer.light.color": {

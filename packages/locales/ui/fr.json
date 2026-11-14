@@ -252,7 +252,7 @@
   "viewer.light": "Lumière {number}",
   "viewer.fog": "Brouillard",
   "viewer.resetView": "Afficher toute la scène",
-  "viewer.help": "Glisse pour tourner, clic droit pour bouger",
+  "viewer.help": "Glisse pour tourner, clic droit pour déplacer, molette pour zoomer",
   "viewer.empty": "Rien n'a encore été enregistré. En 3D, dessine entre {{prim:3d.polystart}} et {{prim:3d.polyend}}, puis utilise {{prim:3d.polyview}}.",
   "viewer.noWebgl": "La 3D ne peut pas être affichée sur cet ordinateur : {detail}",
   "viewer.kind": "Type",

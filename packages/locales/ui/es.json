@@ -252,7 +252,7 @@
   "viewer.light": "Luz {number}",
   "viewer.fog": "Niebla",
   "viewer.resetView": "Ver toda la escena",
-  "viewer.help": "Arrastra para girar, clic derecho para mover, rueda para zum",
+  "viewer.help": "Arrastra para girar, clic derecho para mover, rueda para zoom",
   "viewer.empty": "Aún no hay nada grabado. En 3D, dibuja entre {{prim:3d.polystart}} y {{prim:3d.polyend}}, y luego usa {{prim:3d.polyview}}.",
   "viewer.noWebgl": "No se puede mostrar 3D en este equipo: {detail}",
   "viewer.kind": "Tipo",

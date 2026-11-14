@@ -252,7 +252,7 @@
   "viewer.light": "Llum {number}",
   "viewer.fog": "Boira",
   "viewer.resetView": "Mostra tota l'escena",
-  "viewer.help": "Arrossega per girar, botó dret per moure, roda per zoom",
+  "viewer.help": "Arrossega per girar, botó dret per moure, roda per ampliar",
   "viewer.empty": "Encara no s'ha registrat res. En 3D, dibuixa entre {{prim:3d.polystart}} i {{prim:3d.polyend}}, i després fes servir {{prim:3d.polyview}}.",
   "viewer.noWebgl": "No es pot mostrar el 3D en aquest ordinador: {detail}",
   "viewer.kind": "Tipus",

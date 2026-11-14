@@ -1037,9 +1037,9 @@
       "text": "Afficher toute la scène"
     },
     "viewer.help": {
-      "sourceHash": "155abe58d6b4758c",
-      "text": "Glisse pour tourner, clic droit pour bouger",
-      "meaningCheck": "The translation is missing the zoom instruction (wheel to zoom)."
+      "sourceHash": "34141f9089b07e98",
+      "text": "Glisse pour tourner, clic droit pour déplacer, molette pour zoomer",
+      "meaningCheck": "The translation uses singular imperatives ('Glisse', 'clic droit', 'zoomer') which translate to 'Slide to turn, right click to move, wheel to zoom', omitting the continuous action implied by 'Drag' and 'right-drag'."
     },
     "viewer.empty": {
       "sourceHash": "be873b11b8bfa0f6",
@@ -1070,7 +1070,7 @@
       "text": "Ponctuelle"
     },
     "viewer.light.spot": {
-      "sourceHash": "82f8871c86514529",
+      "sourceHash": "6e9a978cec545bf9",
       "text": "Projecteur"
     },
     "viewer.light.color": {
