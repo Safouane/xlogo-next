@@ -1015,6 +1015,98 @@
       "sourceHash": "92f77200dff2abb0",
       "text": "{detail} només funciona en 3D, després de {{prim:drawing.perspective}}.",
       "meaningCheck": "The meaning is kept."
+    },
+    "viewer.title": {
+      "sourceHash": "b25071b1b03ec2b6",
+      "text": "Vista 3D"
+    },
+    "viewer.light": {
+      "sourceHash": "14dc02f57b0b4bce",
+      "text": "Llum {number}"
+    },
+    "viewer.fog": {
+      "sourceHash": "c7c8c7510ba10cd0",
+      "text": "Boira"
+    },
+    "viewer.resetView": {
+      "sourceHash": "d0787cc79b2710b7",
+      "text": "Mostra tota l'escena"
+    },
+    "viewer.help": {
+      "sourceHash": "155abe58d6b4758c",
+      "text": "Arrossega per girar, botó dret per moure, roda per zoom"
+    },
+    "viewer.empty": {
+      "sourceHash": "be873b11b8bfa0f6",
+      "text": "Encara no s'ha registrat res. En 3D, dibuixa entre {{prim:3d.polystart}} i {{prim:3d.polyend}}, i després fes servir {{prim:3d.polyview}}."
+    },
+    "viewer.noWebgl": {
+      "sourceHash": "963f5079e58f051a",
+      "text": "No es pot mostrar el 3D en aquest ordinador: {detail}"
+    },
+    "viewer.kind": {
+      "sourceHash": "137c4efd8df42d41",
+      "text": "Tipus"
+    },
+    "viewer.light.off": {
+      "sourceHash": "4d4cc5d8f96882ca",
+      "text": "Apagat"
+    },
+    "viewer.light.ambient": {
+      "sourceHash": "941a4e1e07309c15",
+      "text": "Ambient"
+    },
+    "viewer.light.directional": {
+      "sourceHash": "41fd96e3b8c368cb",
+      "text": "Direccional"
+    },
+    "viewer.light.point": {
+      "sourceHash": "5438ef8c674f093b",
+      "text": "Puntual"
+    },
+    "viewer.light.spot": {
+      "sourceHash": "82f8871c86514529",
+      "text": "Focus"
+    },
+    "viewer.light.color": {
+      "sourceHash": "eff10960bcb07a81",
+      "text": "Color"
+    },
+    "viewer.light.position": {
+      "sourceHash": "c529f077e8ee74bd",
+      "text": "Posició"
+    },
+    "viewer.light.direction": {
+      "sourceHash": "0bc6345530852174",
+      "text": "Direcció"
+    },
+    "viewer.light.angle": {
+      "sourceHash": "9ef076a15f6e370d",
+      "text": "Angle del con (graus)"
+    },
+    "viewer.fog.off": {
+      "sourceHash": "0d68c8236bf07d49",
+      "text": "Apagada"
+    },
+    "viewer.fog.linear": {
+      "sourceHash": "3a88024127b853d9",
+      "text": "Lineal"
+    },
+    "viewer.fog.uniform": {
+      "sourceHash": "461a15ab36a6353e",
+      "text": "Uniforme"
+    },
+    "viewer.fog.start": {
+      "sourceHash": "1e385710a758d929",
+      "text": "Comença a"
+    },
+    "viewer.fog.end": {
+      "sourceHash": "1cd86b68d2968f98",
+      "text": "Ple a"
+    },
+    "viewer.fog.density": {
+      "sourceHash": "3dfb07a2e93d70a7",
+      "text": "Densitat"
     }
   }
 }

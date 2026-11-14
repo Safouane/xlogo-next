@@ -1014,6 +1014,99 @@
       "sourceHash": "92f77200dff2abb0",
       "text": "{detail} يعمل فقط في ثلاثي الأبعاد، بعد {{prim:drawing.perspective}}.",
       "meaningCheck": "The placeholder '{{prim:drawing.perspective}}' was completely omitted in the Arabic translation."
+    },
+    "viewer.title": {
+      "sourceHash": "b25071b1b03ec2b6",
+      "text": "عرض ثلاثي الأبعاد"
+    },
+    "viewer.light": {
+      "sourceHash": "14dc02f57b0b4bce",
+      "text": "الضوء {number}"
+    },
+    "viewer.fog": {
+      "sourceHash": "c7c8c7510ba10cd0",
+      "text": "الضباب"
+    },
+    "viewer.resetView": {
+      "sourceHash": "d0787cc79b2710b7",
+      "text": "إظهار المشهد بأكمله"
+    },
+    "viewer.help": {
+      "sourceHash": "155abe58d6b4758c",
+      "text": "اسحب للدوران، اسحب يميناً للحركة، العجلة للتكبير",
+      "meaningCheck": "The translation literally means 'Drag to turn, drag to the right to move, the wheel to zoom', changing 'right-drag' (dragging with the right mouse button) to 'drag to the right'."
+    },
+    "viewer.empty": {
+      "sourceHash": "be873b11b8bfa0f6",
+      "text": "لم يتم تسجيل أي شيء بعد. في وضع ثلاثي الأبعاد، ارسم بين {{prim:3d.polystart}} و {{prim:3d.polyend}}، ثم استخدم {{prim:3d.polyview}}."
+    },
+    "viewer.noWebgl": {
+      "sourceHash": "963f5079e58f051a",
+      "text": "لا يمكن عرض الرسوم ثلاثية الأبعاد على هذا الحاسوب: {detail}"
+    },
+    "viewer.kind": {
+      "sourceHash": "137c4efd8df42d41",
+      "text": "النوع"
+    },
+    "viewer.light.off": {
+      "sourceHash": "4d4cc5d8f96882ca",
+      "text": "متوقف"
+    },
+    "viewer.light.ambient": {
+      "sourceHash": "941a4e1e07309c15",
+      "text": "محيطي"
+    },
+    "viewer.light.directional": {
+      "sourceHash": "41fd96e3b8c368cb",
+      "text": "مُوَجَّه"
+    },
+    "viewer.light.point": {
+      "sourceHash": "5438ef8c674f093b",
+      "text": "نقطي"
+    },
+    "viewer.light.spot": {
+      "sourceHash": "82f8871c86514529",
+      "text": "كشاف"
+    },
+    "viewer.light.color": {
+      "sourceHash": "eff10960bcb07a81",
+      "text": "اللون"
+    },
+    "viewer.light.position": {
+      "sourceHash": "c529f077e8ee74bd",
+      "text": "الموضع"
+    },
+    "viewer.light.direction": {
+      "sourceHash": "0bc6345530852174",
+      "text": "الاتجاه"
+    },
+    "viewer.light.angle": {
+      "sourceHash": "9ef076a15f6e370d",
+      "text": "زاوية المخروط (درجات)"
+    },
+    "viewer.fog.off": {
+      "sourceHash": "0d68c8236bf07d49",
+      "text": "متوقف"
+    },
+    "viewer.fog.linear": {
+      "sourceHash": "3a88024127b853d9",
+      "text": "خطي"
+    },
+    "viewer.fog.uniform": {
+      "sourceHash": "461a15ab36a6353e",
+      "text": "منتظم"
+    },
+    "viewer.fog.start": {
+      "sourceHash": "1e385710a758d929",
+      "text": "يبدأ من"
+    },
+    "viewer.fog.end": {
+      "sourceHash": "1cd86b68d2968f98",
+      "text": "يكتمل عند"
+    },
+    "viewer.fog.density": {
+      "sourceHash": "3dfb07a2e93d70a7",
+      "text": "الكثافة"
     }
   }
 }

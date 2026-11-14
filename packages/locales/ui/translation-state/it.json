@@ -1012,6 +1012,94 @@
     "error.only3d": {
       "sourceHash": "92f77200dff2abb0",
       "text": "{detail} funziona solo in 3D, dopo {{prim:drawing.perspective}}."
+    },
+    "viewer.title": {
+      "sourceHash": "b25071b1b03ec2b6",
+      "text": "Vista 3D"
+    },
+    "viewer.light": {
+      "sourceHash": "14dc02f57b0b4bce",
+      "text": "Luce {number}"
+    },
+    "viewer.fog": {
+      "sourceHash": "c7c8c7510ba10cd0",
+      "text": "Nebbia"
+    },
+    "viewer.resetView": {
+      "sourceHash": "d0787cc79b2710b7",
+      "text": "Mostra tutta la scena"
+    },
+    "viewer.empty": {
+      "sourceHash": "be873b11b8bfa0f6",
+      "text": "Non è stato registrato ancora nulla. In 3D, disegna tra {{prim:3d.polystart}} e {{prim:3d.polyend}}, poi usa {{prim:3d.polyview}}."
+    },
+    "viewer.noWebgl": {
+      "sourceHash": "963f5079e58f051a",
+      "text": "Il 3D non può essere mostrato su questo computer: {detail}"
+    },
+    "viewer.kind": {
+      "sourceHash": "137c4efd8df42d41",
+      "text": "Tipo"
+    },
+    "viewer.light.off": {
+      "sourceHash": "4d4cc5d8f96882ca",
+      "text": "Spento"
+    },
+    "viewer.light.ambient": {
+      "sourceHash": "941a4e1e07309c15",
+      "text": "Ambiente"
+    },
+    "viewer.light.directional": {
+      "sourceHash": "41fd96e3b8c368cb",
+      "text": "Direzionale"
+    },
+    "viewer.light.point": {
+      "sourceHash": "5438ef8c674f093b",
+      "text": "Puntiforme"
+    },
+    "viewer.light.spot": {
+      "sourceHash": "82f8871c86514529",
+      "text": "Faretto"
+    },
+    "viewer.light.color": {
+      "sourceHash": "eff10960bcb07a81",
+      "text": "Colore"
+    },
+    "viewer.light.position": {
+      "sourceHash": "c529f077e8ee74bd",
+      "text": "Posizione"
+    },
+    "viewer.light.direction": {
+      "sourceHash": "0bc6345530852174",
+      "text": "Direzione"
+    },
+    "viewer.light.angle": {
+      "sourceHash": "9ef076a15f6e370d",
+      "text": "Angolo del cono (gradi)"
+    },
+    "viewer.fog.off": {
+      "sourceHash": "0d68c8236bf07d49",
+      "text": "Spento"
+    },
+    "viewer.fog.linear": {
+      "sourceHash": "3a88024127b853d9",
+      "text": "Lineare"
+    },
+    "viewer.fog.uniform": {
+      "sourceHash": "461a15ab36a6353e",
+      "text": "Uniforme"
+    },
+    "viewer.fog.start": {
+      "sourceHash": "1e385710a758d929",
+      "text": "Inizia a"
+    },
+    "viewer.fog.end": {
+      "sourceHash": "1cd86b68d2968f98",
+      "text": "Piena a"
+    },
+    "viewer.fog.density": {
+      "sourceHash": "3dfb07a2e93d70a7",
+      "text": "Densità"
     }
   }
 }
