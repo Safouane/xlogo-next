@@ -2,7 +2,7 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { type InterfaceHost, LogoError, type Rgb, type TextStyle } from '../../core/src/index';
+import { type InterfaceHost, LogoError, type Rgb, type SoundHost, type TextStyle } from '../../core/src/index';
 import { session } from '../../core/test/harness';
 import { languageCodes } from '../src/all';
 import { parseInline, parsePage } from '../src/manual';
@@ -103,6 +103,14 @@ class QuietInterface implements InterfaceHost {
     return 0.6;
   }
 }
+
+/** Sound that plays nothing and returns at once. */
+const quietSound: SoundHost = {
+  defaultInstrument: () => 0,
+  play: () => {},
+  playMp3: () => {},
+  stopMp3: () => {},
+};
 
 describe('the manual sources (8.1)', () => {
   it('reads front matter, headings, lists, samples and inline marks', () => {
@@ -215,6 +223,7 @@ describe('the built manual', () => {
     const manual = buildManual(language, pages, reference, translationOf(language));
     const s = session(language);
     s.host.ui = new QuietInterface();
+    s.host.sound = quietSound;
     for (const page of manual.pages) {
       let ambiguity = false;
       for (const block of page.blocks) {
@@ -231,6 +240,7 @@ describe('the built manual', () => {
     const manual = buildManual(language, pages, reference, translationOf(language));
     const s = session(language);
     s.host.ui = new QuietInterface();
+    s.host.sound = quietSound;
     const skipped = clashingWithWords(language, s.vm.language.names, s.vm.language.words);
     for (const group of manual.reference) {
       for (const command of group.commands) {

@@ -450,18 +450,18 @@
       ]
     },
     "reference/6.15": {
-      "sourceHash": "d420569a98048897",
+      "sourceHash": "55226cf71038b518",
       "segments": [
         "Hang",
-        "Adj hozzá hangokat a tárolt sorozathoz a kurzornál.",
-        "Játszd le a tárolt sorozatot.",
-        "Aktuális hangszerszám.",
-        "Válassz ki egy n sorszámú General MIDI hangszert.",
-        "Kurzor pozíciója.",
-        "Mozgasd el a kurzort, hogy a későbbi hangok a korábbiakra rétegződve szólaljanak meg.",
-        "Töröld a tárolt sorozatot.",
-        "Játszd le egy MP3-fájl hangját relatív útvonalról vagy URL-címről.",
-        "Állítsd meg az MP3-at."
+        "Hangjegyeket adsz a dallamhoz a kurzortól kezdve. A hangjegyek a következők: {{word:notes.do}}, {{word:notes.re}}, {{word:notes.mi}}, {{word:notes.fa}}, {{word:notes.sol}}, {{word:notes.la}} és {{word:notes.si}}, a közép C-től kezdve. Tegyél +-t egy hangjegy után, hogy fél hanggal magasabb legyen, vagy --t, hogy alacsonyabb. A {{code:1}} egy oktávval feljebb viszi az utána következő hangjegyeket, a {{code:2}} pedig lejjebb. Egy szám beállítja, hogy az egyes következő hangjegyek hány másodpercig tartanak; ez minden listában 1-gyel kezdődik.",
+        "Eljátszod a dallamot. A program vár, amíg a zene véget ér. A {{ui:button.stop}} gomb azonnal elnémítja.",
+        "Az új hangjegyek által használt hangszer száma 0-tól 127-ig. A Beállításokban kiválasztott hangszerrel indul.",
+        "Kiválasztod a hangszerét az ezután hozzáadott hangjegyeknek 0-tól 127-ig: például a 0 a zongora, a 40 a hegedű és a 73 a fuvola. A dallamban már szereplő hangjegyek megtartják a hangszerüket.",
+        "Ahol a következő hangjegyek a dallamba kerülnek, másodpercben megadva a kezdetétől számítva.",
+        "A kurzort a dallam kezdetétől számított ennyi másodperchez viszed. A legközelebb hozzáadott hangjegyek egyszerre szólnak a már ott lévőkkel, így akkordokat és harmóniákat készíthetsz.",
+        "Törlöd a dallamot, és visszaviszed a kurzort a kezdetéhez.",
+        "Lejátszol egy MP3 fájlt az aktuális mappához képest megadott fájlnévből vagy webcímről. A program fut tovább, miközben az szól.",
+        "Megállítod a szóló MP3-at."
       ]
     },
     "reference/6.16": {

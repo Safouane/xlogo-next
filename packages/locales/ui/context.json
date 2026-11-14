@@ -620,6 +620,550 @@
     "note": "Tab of the settings dialog: the colours of program text.",
     "max": 20
   },
+  "preferences.sound": {
+    "note": "Tab of the Preferences dialog: the settings of the sound commands.",
+    "max": 16
+  },
+  "sound.instrument": {
+    "note": "Preferences > Sound: label of the list of musical instruments.",
+    "max": 24
+  },
+  "sound.instrumentNote": {
+    "note": "Preferences > Sound: note under the instrument list. {{prim:...}} becomes the command name; keep it as it is.",
+    "max": 160
+  },
+  "sound.output": {
+    "note": "Preferences > Sound: label of the list that chooses where the music is played: the built-in synthesiser or a connected MIDI device.",
+    "max": 24
+  },
+  "sound.output.builtIn": {
+    "note": "Preferences > Sound: the choice that plays music with the program's own synthesiser, through the computer's speakers.",
+    "max": 40
+  },
+  "sound.output.noDevices": {
+    "note": "Preferences > Sound: shown when no external MIDI instrument or device is connected.",
+    "max": 60
+  },
+  "sound.volume": {
+    "note": "Preferences > Sound: label of the volume slider.",
+    "max": 24
+  },
+  "sound.try": {
+    "note": "Preferences > Sound: button that plays a few notes with the chosen instrument, to hear it.",
+    "max": 16
+  },
+  "instrument.0": {
+    "note": "General MIDI instrument name, in the instrument list of Preferences > Sound. Use the usual name of this instrument in your language.",
+    "max": 40
+  },
+  "instrument.1": {
+    "note": "General MIDI instrument name, in the instrument list of Preferences > Sound. Use the usual name of this instrument in your language.",
+    "max": 40
+  },
+  "instrument.2": {
+    "note": "General MIDI instrument name, in the instrument list of Preferences > Sound. Use the usual name of this instrument in your language.",
+    "max": 40
+  },
+  "instrument.3": {
+    "note": "General MIDI instrument name, in the instrument list of Preferences > Sound. Use the usual name of this instrument in your language.",
+    "max": 40
+  },
+  "instrument.4": {
+    "note": "General MIDI instrument name, in the instrument list of Preferences > Sound. Use the usual name of this instrument in your language.",
+    "max": 40
+  },
+  "instrument.5": {
+    "note": "General MIDI instrument name, in the instrument list of Preferences > Sound. Use the usual name of this instrument in your language.",
+    "max": 40
+  },
+  "instrument.6": {
+    "note": "General MIDI instrument name, in the instrument list of Preferences > Sound. Use the usual name of this instrument in your language.",
+    "max": 40
+  },
+  "instrument.7": {
+    "note": "General MIDI instrument name, in the instrument list of Preferences > Sound. Use the usual name of this instrument in your language.",
+    "max": 40
+  },
+  "instrument.8": {
+    "note": "General MIDI instrument name, in the instrument list of Preferences > Sound. Use the usual name of this instrument in your language.",
+    "max": 40
+  },
+  "instrument.9": {
+    "note": "General MIDI instrument name, in the instrument list of Preferences > Sound. Use the usual name of this instrument in your language.",
+    "max": 40
+  },
+  "instrument.10": {
+    "note": "General MIDI instrument name, in the instrument list of Preferences > Sound. Use the usual name of this instrument in your language.",
+    "max": 40
+  },
+  "instrument.11": {
+    "note": "General MIDI instrument name, in the instrument list of Preferences > Sound. Use the usual name of this instrument in your language.",
+    "max": 40
+  },
+  "instrument.12": {
+    "note": "General MIDI instrument name, in the instrument list of Preferences > Sound. Use the usual name of this instrument in your language.",
+    "max": 40
+  },
+  "instrument.13": {
+    "note": "General MIDI instrument name, in the instrument list of Preferences > Sound. Use the usual name of this instrument in your language.",
+    "max": 40
+  },
+  "instrument.14": {
+    "note": "General MIDI instrument name, in the instrument list of Preferences > Sound. Use the usual name of this instrument in your language.",
+    "max": 40
+  },
+  "instrument.15": {
+    "note": "General MIDI instrument name, in the instrument list of Preferences > Sound. Use the usual name of this instrument in your language.",
+    "max": 40
+  },
+  "instrument.16": {
+    "note": "General MIDI instrument name, in the instrument list of Preferences > Sound. Use the usual name of this instrument in your language.",
+    "max": 40
+  },
+  "instrument.17": {
+    "note": "General MIDI instrument name, in the instrument list of Preferences > Sound. Use the usual name of this instrument in your language.",
+    "max": 40
+  },
+  "instrument.18": {
+    "note": "General MIDI instrument name, in the instrument list of Preferences > Sound. Use the usual name of this instrument in your language.",
+    "max": 40
+  },
+  "instrument.19": {
+    "note": "General MIDI instrument name, in the instrument list of Preferences > Sound. Use the usual name of this instrument in your language.",
+    "max": 40
+  },
+  "instrument.20": {
+    "note": "General MIDI instrument name, in the instrument list of Preferences > Sound. Use the usual name of this instrument in your language.",
+    "max": 40
+  },
+  "instrument.21": {
+    "note": "General MIDI instrument name, in the instrument list of Preferences > Sound. Use the usual name of this instrument in your language.",
+    "max": 40
+  },
+  "instrument.22": {
+    "note": "General MIDI instrument name, in the instrument list of Preferences > Sound. Use the usual name of this instrument in your language.",
+    "max": 40
+  },
+  "instrument.23": {
+    "note": "General MIDI instrument name, in the instrument list of Preferences > Sound. Use the usual name of this instrument in your language.",
+    "max": 40
+  },
+  "instrument.24": {
+    "note": "General MIDI instrument name, in the instrument list of Preferences > Sound. Use the usual name of this instrument in your language.",
+    "max": 40
+  },
+  "instrument.25": {
+    "note": "General MIDI instrument name, in the instrument list of Preferences > Sound. Use the usual name of this instrument in your language.",
+    "max": 40
+  },
+  "instrument.26": {
+    "note": "General MIDI instrument name, in the instrument list of Preferences > Sound. Use the usual name of this instrument in your language.",
+    "max": 40
+  },
+  "instrument.27": {
+    "note": "General MIDI instrument name, in the instrument list of Preferences > Sound. Use the usual name of this instrument in your language.",
+    "max": 40
+  },
+  "instrument.28": {
+    "note": "General MIDI instrument name, in the instrument list of Preferences > Sound. Use the usual name of this instrument in your language.",
+    "max": 40
+  },
+  "instrument.29": {
+    "note": "General MIDI instrument name, in the instrument list of Preferences > Sound. Use the usual name of this instrument in your language.",
+    "max": 40
+  },
+  "instrument.30": {
+    "note": "General MIDI instrument name, in the instrument list of Preferences > Sound. Use the usual name of this instrument in your language.",
+    "max": 40
+  },
+  "instrument.31": {
+    "note": "General MIDI instrument name, in the instrument list of Preferences > Sound. Use the usual name of this instrument in your language.",
+    "max": 40
+  },
+  "instrument.32": {
+    "note": "General MIDI instrument name, in the instrument list of Preferences > Sound. Use the usual name of this instrument in your language.",
+    "max": 40
+  },
+  "instrument.33": {
+    "note": "General MIDI instrument name, in the instrument list of Preferences > Sound. Use the usual name of this instrument in your language.",
+    "max": 40
+  },
+  "instrument.34": {
+    "note": "General MIDI instrument name, in the instrument list of Preferences > Sound. Use the usual name of this instrument in your language.",
+    "max": 40
+  },
+  "instrument.35": {
+    "note": "General MIDI instrument name, in the instrument list of Preferences > Sound. Use the usual name of this instrument in your language.",
+    "max": 40
+  },
+  "instrument.36": {
+    "note": "General MIDI instrument name, in the instrument list of Preferences > Sound. Use the usual name of this instrument in your language.",
+    "max": 40
+  },
+  "instrument.37": {
+    "note": "General MIDI instrument name, in the instrument list of Preferences > Sound. Use the usual name of this instrument in your language.",
+    "max": 40
+  },
+  "instrument.38": {
+    "note": "General MIDI instrument name, in the instrument list of Preferences > Sound. Use the usual name of this instrument in your language.",
+    "max": 40
+  },
+  "instrument.39": {
+    "note": "General MIDI instrument name, in the instrument list of Preferences > Sound. Use the usual name of this instrument in your language.",
+    "max": 40
+  },
+  "instrument.40": {
+    "note": "General MIDI instrument name, in the instrument list of Preferences > Sound. Use the usual name of this instrument in your language.",
+    "max": 40
+  },
+  "instrument.41": {
+    "note": "General MIDI instrument name, in the instrument list of Preferences > Sound. Use the usual name of this instrument in your language.",
+    "max": 40
+  },
+  "instrument.42": {
+    "note": "General MIDI instrument name, in the instrument list of Preferences > Sound. Use the usual name of this instrument in your language.",
+    "max": 40
+  },
+  "instrument.43": {
+    "note": "General MIDI instrument name, in the instrument list of Preferences > Sound. Use the usual name of this instrument in your language.",
+    "max": 40
+  },
+  "instrument.44": {
+    "note": "General MIDI instrument name, in the instrument list of Preferences > Sound. Use the usual name of this instrument in your language.",
+    "max": 40
+  },
+  "instrument.45": {
+    "note": "General MIDI instrument name, in the instrument list of Preferences > Sound. Use the usual name of this instrument in your language.",
+    "max": 40
+  },
+  "instrument.46": {
+    "note": "General MIDI instrument name, in the instrument list of Preferences > Sound. Use the usual name of this instrument in your language.",
+    "max": 40
+  },
+  "instrument.47": {
+    "note": "General MIDI instrument name, in the instrument list of Preferences > Sound. Use the usual name of this instrument in your language.",
+    "max": 40
+  },
+  "instrument.48": {
+    "note": "General MIDI instrument name, in the instrument list of Preferences > Sound. Use the usual name of this instrument in your language.",
+    "max": 40
+  },
+  "instrument.49": {
+    "note": "General MIDI instrument name, in the instrument list of Preferences > Sound. Use the usual name of this instrument in your language.",
+    "max": 40
+  },
+  "instrument.50": {
+    "note": "General MIDI instrument name, in the instrument list of Preferences > Sound. Use the usual name of this instrument in your language.",
+    "max": 40
+  },
+  "instrument.51": {
+    "note": "General MIDI instrument name, in the instrument list of Preferences > Sound. Use the usual name of this instrument in your language.",
+    "max": 40
+  },
+  "instrument.52": {
+    "note": "General MIDI instrument name, in the instrument list of Preferences > Sound: a choir singing \"aah\". Write the sound in your language's own way, in its own script.",
+    "max": 40
+  },
+  "instrument.53": {
+    "note": "General MIDI instrument name, in the instrument list of Preferences > Sound: voices singing \"ooh\". Write the sound in your language's own way, in its own script.",
+    "max": 40
+  },
+  "instrument.54": {
+    "note": "General MIDI instrument name, in the instrument list of Preferences > Sound. Use the usual name of this instrument in your language.",
+    "max": 40
+  },
+  "instrument.55": {
+    "note": "General MIDI instrument name, in the instrument list of Preferences > Sound. Use the usual name of this instrument in your language.",
+    "max": 40
+  },
+  "instrument.56": {
+    "note": "General MIDI instrument name, in the instrument list of Preferences > Sound. Use the usual name of this instrument in your language.",
+    "max": 40
+  },
+  "instrument.57": {
+    "note": "General MIDI instrument name, in the instrument list of Preferences > Sound. Use the usual name of this instrument in your language.",
+    "max": 40
+  },
+  "instrument.58": {
+    "note": "General MIDI instrument name, in the instrument list of Preferences > Sound. Use the usual name of this instrument in your language.",
+    "max": 40
+  },
+  "instrument.59": {
+    "note": "General MIDI instrument name, in the instrument list of Preferences > Sound. Use the usual name of this instrument in your language.",
+    "max": 40
+  },
+  "instrument.60": {
+    "note": "General MIDI instrument name, in the instrument list of Preferences > Sound. Use the usual name of this instrument in your language.",
+    "max": 40
+  },
+  "instrument.61": {
+    "note": "General MIDI instrument name, in the instrument list of Preferences > Sound. Use the usual name of this instrument in your language.",
+    "max": 40
+  },
+  "instrument.62": {
+    "note": "General MIDI instrument name, in the instrument list of Preferences > Sound. Use the usual name of this instrument in your language.",
+    "max": 40
+  },
+  "instrument.63": {
+    "note": "General MIDI instrument name, in the instrument list of Preferences > Sound. Use the usual name of this instrument in your language.",
+    "max": 40
+  },
+  "instrument.64": {
+    "note": "General MIDI instrument name, in the instrument list of Preferences > Sound. Use the usual name of this instrument in your language.",
+    "max": 40
+  },
+  "instrument.65": {
+    "note": "General MIDI instrument name, in the instrument list of Preferences > Sound. Use the usual name of this instrument in your language.",
+    "max": 40
+  },
+  "instrument.66": {
+    "note": "General MIDI instrument name, in the instrument list of Preferences > Sound. Use the usual name of this instrument in your language.",
+    "max": 40
+  },
+  "instrument.67": {
+    "note": "General MIDI instrument name, in the instrument list of Preferences > Sound. Use the usual name of this instrument in your language.",
+    "max": 40
+  },
+  "instrument.68": {
+    "note": "General MIDI instrument name, in the instrument list of Preferences > Sound. Use the usual name of this instrument in your language.",
+    "max": 40
+  },
+  "instrument.69": {
+    "note": "General MIDI instrument name, in the instrument list of Preferences > Sound. Use the usual name of this instrument in your language.",
+    "max": 40
+  },
+  "instrument.70": {
+    "note": "General MIDI instrument name, in the instrument list of Preferences > Sound. Use the usual name of this instrument in your language.",
+    "max": 40
+  },
+  "instrument.71": {
+    "note": "General MIDI instrument name, in the instrument list of Preferences > Sound. Use the usual name of this instrument in your language.",
+    "max": 40
+  },
+  "instrument.72": {
+    "note": "General MIDI instrument name, in the instrument list of Preferences > Sound. Use the usual name of this instrument in your language.",
+    "max": 40
+  },
+  "instrument.73": {
+    "note": "General MIDI instrument name, in the instrument list of Preferences > Sound. Use the usual name of this instrument in your language.",
+    "max": 40
+  },
+  "instrument.74": {
+    "note": "General MIDI instrument name, in the instrument list of Preferences > Sound. Use the usual name of this instrument in your language.",
+    "max": 40
+  },
+  "instrument.75": {
+    "note": "General MIDI instrument name, in the instrument list of Preferences > Sound. Use the usual name of this instrument in your language.",
+    "max": 40
+  },
+  "instrument.76": {
+    "note": "General MIDI instrument name, in the instrument list of Preferences > Sound. Use the usual name of this instrument in your language.",
+    "max": 40
+  },
+  "instrument.77": {
+    "note": "General MIDI instrument name, in the instrument list of Preferences > Sound. Use the usual name of this instrument in your language.",
+    "max": 40
+  },
+  "instrument.78": {
+    "note": "General MIDI instrument name, in the instrument list of Preferences > Sound. Use the usual name of this instrument in your language.",
+    "max": 40
+  },
+  "instrument.79": {
+    "note": "General MIDI instrument name, in the instrument list of Preferences > Sound. Use the usual name of this instrument in your language.",
+    "max": 40
+  },
+  "instrument.80": {
+    "note": "General MIDI instrument name, in the instrument list of Preferences > Sound. A synthesiser sound: translate the type (Lead is a solo melody sound, Pad a soft background sound, FX a sound effect) and the description in brackets, keeping the number. Write it entirely in your language's own script.",
+    "max": 40
+  },
+  "instrument.81": {
+    "note": "General MIDI instrument name, in the instrument list of Preferences > Sound. A synthesiser sound: translate the type (Lead is a solo melody sound, Pad a soft background sound, FX a sound effect) and the description in brackets, keeping the number. Write it entirely in your language's own script.",
+    "max": 40
+  },
+  "instrument.82": {
+    "note": "General MIDI instrument name, in the instrument list of Preferences > Sound. A synthesiser sound: translate the type (Lead is a solo melody sound, Pad a soft background sound, FX a sound effect) and the description in brackets, keeping the number. Write it entirely in your language's own script.",
+    "max": 40
+  },
+  "instrument.83": {
+    "note": "General MIDI instrument name, in the instrument list of Preferences > Sound. A synthesiser sound: translate the type (Lead is a solo melody sound, Pad a soft background sound, FX a sound effect) and the description in brackets, keeping the number. Write it entirely in your language's own script.",
+    "max": 40
+  },
+  "instrument.84": {
+    "note": "General MIDI instrument name, in the instrument list of Preferences > Sound. A synthesiser sound: translate the type (Lead is a solo melody sound, Pad a soft background sound, FX a sound effect) and the description in brackets, keeping the number. Write it entirely in your language's own script.",
+    "max": 40
+  },
+  "instrument.85": {
+    "note": "General MIDI instrument name, in the instrument list of Preferences > Sound. A synthesiser sound: translate the type (Lead is a solo melody sound, Pad a soft background sound, FX a sound effect) and the description in brackets, keeping the number. Write it entirely in your language's own script.",
+    "max": 40
+  },
+  "instrument.86": {
+    "note": "General MIDI instrument name, in the instrument list of Preferences > Sound. A synthesiser sound: translate the type (Lead is a solo melody sound, Pad a soft background sound, FX a sound effect) and the description in brackets, keeping the number. Write it entirely in your language's own script.",
+    "max": 40
+  },
+  "instrument.87": {
+    "note": "General MIDI instrument name, in the instrument list of Preferences > Sound. A synthesiser sound: translate the type (Lead is a solo melody sound, Pad a soft background sound, FX a sound effect) and the description in brackets, keeping the number. Write it entirely in your language's own script.",
+    "max": 40
+  },
+  "instrument.88": {
+    "note": "General MIDI instrument name, in the instrument list of Preferences > Sound. A synthesiser sound: translate the type (Lead is a solo melody sound, Pad a soft background sound, FX a sound effect) and the description in brackets, keeping the number. Write it entirely in your language's own script.",
+    "max": 40
+  },
+  "instrument.89": {
+    "note": "General MIDI instrument name, in the instrument list of Preferences > Sound. A synthesiser sound: translate the type (Lead is a solo melody sound, Pad a soft background sound, FX a sound effect) and the description in brackets, keeping the number. Write it entirely in your language's own script.",
+    "max": 40
+  },
+  "instrument.90": {
+    "note": "General MIDI instrument name, in the instrument list of Preferences > Sound. A synthesiser sound: translate the type (Lead is a solo melody sound, Pad a soft background sound, FX a sound effect) and the description in brackets, keeping the number. Write it entirely in your language's own script.",
+    "max": 40
+  },
+  "instrument.91": {
+    "note": "General MIDI instrument name, in the instrument list of Preferences > Sound. A synthesiser sound: translate the type (Lead is a solo melody sound, Pad a soft background sound, FX a sound effect) and the description in brackets, keeping the number. Write it entirely in your language's own script.",
+    "max": 40
+  },
+  "instrument.92": {
+    "note": "General MIDI instrument name, in the instrument list of Preferences > Sound. A synthesiser sound: translate the type (Lead is a solo melody sound, Pad a soft background sound, FX a sound effect) and the description in brackets, keeping the number. Write it entirely in your language's own script.",
+    "max": 40
+  },
+  "instrument.93": {
+    "note": "General MIDI instrument name, in the instrument list of Preferences > Sound. A synthesiser sound: translate the type (Lead is a solo melody sound, Pad a soft background sound, FX a sound effect) and the description in brackets, keeping the number. Write it entirely in your language's own script.",
+    "max": 40
+  },
+  "instrument.94": {
+    "note": "General MIDI instrument name, in the instrument list of Preferences > Sound. A synthesiser sound: translate the type (Lead is a solo melody sound, Pad a soft background sound, FX a sound effect) and the description in brackets, keeping the number. Write it entirely in your language's own script.",
+    "max": 40
+  },
+  "instrument.95": {
+    "note": "General MIDI instrument name, in the instrument list of Preferences > Sound. A synthesiser sound: translate the type (Lead is a solo melody sound, Pad a soft background sound, FX a sound effect) and the description in brackets, keeping the number. Write it entirely in your language's own script.",
+    "max": 40
+  },
+  "instrument.96": {
+    "note": "General MIDI instrument name, in the instrument list of Preferences > Sound. A synthesiser sound: translate the type (Lead is a solo melody sound, Pad a soft background sound, FX a sound effect) and the description in brackets, keeping the number. Write it entirely in your language's own script.",
+    "max": 40
+  },
+  "instrument.97": {
+    "note": "General MIDI instrument name, in the instrument list of Preferences > Sound. A synthesiser sound: translate the type (Lead is a solo melody sound, Pad a soft background sound, FX a sound effect) and the description in brackets, keeping the number. Write it entirely in your language's own script.",
+    "max": 40
+  },
+  "instrument.98": {
+    "note": "General MIDI instrument name, in the instrument list of Preferences > Sound. A synthesiser sound: translate the type (Lead is a solo melody sound, Pad a soft background sound, FX a sound effect) and the description in brackets, keeping the number. Write it entirely in your language's own script.",
+    "max": 40
+  },
+  "instrument.99": {
+    "note": "General MIDI instrument name, in the instrument list of Preferences > Sound. A synthesiser sound: translate the type (Lead is a solo melody sound, Pad a soft background sound, FX a sound effect) and the description in brackets, keeping the number. Write it entirely in your language's own script.",
+    "max": 40
+  },
+  "instrument.100": {
+    "note": "General MIDI instrument name, in the instrument list of Preferences > Sound. A synthesiser sound: translate the type (Lead is a solo melody sound, Pad a soft background sound, FX a sound effect) and the description in brackets, keeping the number. Write it entirely in your language's own script.",
+    "max": 40
+  },
+  "instrument.101": {
+    "note": "General MIDI instrument name, in the instrument list of Preferences > Sound: a synthesiser sound effect named after goblins, small mischievous creatures of folk tales. Translate the word goblins.",
+    "max": 40
+  },
+  "instrument.102": {
+    "note": "General MIDI instrument name, in the instrument list of Preferences > Sound. A synthesiser sound: translate the type (Lead is a solo melody sound, Pad a soft background sound, FX a sound effect) and the description in brackets, keeping the number. Write it entirely in your language's own script.",
+    "max": 40
+  },
+  "instrument.103": {
+    "note": "General MIDI instrument name, in the instrument list of Preferences > Sound. A synthesiser sound: translate the type (Lead is a solo melody sound, Pad a soft background sound, FX a sound effect) and the description in brackets, keeping the number. Write it entirely in your language's own script.",
+    "max": 40
+  },
+  "instrument.104": {
+    "note": "General MIDI instrument name, in the instrument list of Preferences > Sound. Use the usual name of this instrument in your language.",
+    "max": 40
+  },
+  "instrument.105": {
+    "note": "General MIDI instrument name, in the instrument list of Preferences > Sound. Use the usual name of this instrument in your language.",
+    "max": 40
+  },
+  "instrument.106": {
+    "note": "General MIDI instrument name, in the instrument list of Preferences > Sound. Use the usual name of this instrument in your language.",
+    "max": 40
+  },
+  "instrument.107": {
+    "note": "General MIDI instrument name, in the instrument list of Preferences > Sound. Use the usual name of this instrument in your language.",
+    "max": 40
+  },
+  "instrument.108": {
+    "note": "General MIDI instrument name, in the instrument list of Preferences > Sound. Use the usual name of this instrument in your language.",
+    "max": 40
+  },
+  "instrument.109": {
+    "note": "General MIDI instrument name, in the instrument list of Preferences > Sound. Use the usual name of this instrument in your language.",
+    "max": 40
+  },
+  "instrument.110": {
+    "note": "General MIDI instrument name, in the instrument list of Preferences > Sound. Use the usual name of this instrument in your language.",
+    "max": 40
+  },
+  "instrument.111": {
+    "note": "General MIDI instrument name, in the instrument list of Preferences > Sound. Use the usual name of this instrument in your language.",
+    "max": 40
+  },
+  "instrument.112": {
+    "note": "General MIDI instrument name, in the instrument list of Preferences > Sound. Use the usual name of this instrument in your language.",
+    "max": 40
+  },
+  "instrument.113": {
+    "note": "General MIDI instrument name, in the instrument list of Preferences > Sound. Use the usual name of this instrument in your language.",
+    "max": 40
+  },
+  "instrument.114": {
+    "note": "General MIDI instrument name, in the instrument list of Preferences > Sound. Use the usual name of this instrument in your language.",
+    "max": 40
+  },
+  "instrument.115": {
+    "note": "General MIDI instrument name, in the instrument list of Preferences > Sound. Use the usual name of this instrument in your language.",
+    "max": 40
+  },
+  "instrument.116": {
+    "note": "General MIDI instrument name, in the instrument list of Preferences > Sound. Use the usual name of this instrument in your language.",
+    "max": 40
+  },
+  "instrument.117": {
+    "note": "General MIDI instrument name, in the instrument list of Preferences > Sound. Use the usual name of this instrument in your language.",
+    "max": 40
+  },
+  "instrument.118": {
+    "note": "General MIDI instrument name, in the instrument list of Preferences > Sound. Use the usual name of this instrument in your language.",
+    "max": 40
+  },
+  "instrument.119": {
+    "note": "General MIDI instrument name, in the instrument list of Preferences > Sound. Use the usual name of this instrument in your language.",
+    "max": 40
+  },
+  "instrument.120": {
+    "note": "General MIDI instrument name, in the instrument list of Preferences > Sound. Use the usual name of this instrument in your language.",
+    "max": 40
+  },
+  "instrument.121": {
+    "note": "General MIDI instrument name, in the instrument list of Preferences > Sound. Use the usual name of this instrument in your language.",
+    "max": 40
+  },
+  "instrument.122": {
+    "note": "General MIDI instrument name, in the instrument list of Preferences > Sound. Use the usual name of this instrument in your language.",
+    "max": 40
+  },
+  "instrument.123": {
+    "note": "General MIDI instrument name, in the instrument list of Preferences > Sound. Use the usual name of this instrument in your language.",
+    "max": 40
+  },
+  "instrument.124": {
+    "note": "General MIDI instrument name, in the instrument list of Preferences > Sound. Use the usual name of this instrument in your language.",
+    "max": 40
+  },
+  "instrument.125": {
+    "note": "General MIDI instrument name, in the instrument list of Preferences > Sound. Use the usual name of this instrument in your language.",
+    "max": 40
+  },
+  "instrument.126": {
+    "note": "General MIDI instrument name, in the instrument list of Preferences > Sound. Use the usual name of this instrument in your language.",
+    "max": 40
+  },
+  "instrument.127": {
+    "note": "General MIDI instrument name, in the instrument list of Preferences > Sound. Use the usual name of this instrument in your language.",
+    "max": 40
+  },
   "preferences.defaultsNote": {
     "note": "Note under the drawing settings. Keep {{prim:drawing.resetall}} exactly: it becomes the command's name."
   },

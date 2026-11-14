@@ -28,6 +28,12 @@ describe('Code Translator (10.3)', () => {
     );
   });
 
+  it('translates note names in the list after sequence, and nowhere else', () => {
+    expect(translateProgram('sequence [0.5 doh ray+ :+ me- fah] print [la soh]', en, de)).toBe('folge [0.5 do re+ :+ mich- fa] druckezeile [la soh]');
+    expect(translateProgram('seq [do re mi] ecris [la mer]', fr, en)).toBe('seq [doh ray me] print [la mer]');
+    expect(translateProgram('seq :tune', fr, en)).toBe('seq :tune');
+  });
+
   it('round-trips through another language', () => {
     const program = 'repeat 36 [repeat 4 [forward 200 right 90] right 10]';
     expect(translateProgram(translateProgram(program, en, de), de, en)).toBe(program);

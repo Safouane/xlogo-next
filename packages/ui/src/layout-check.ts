@@ -27,6 +27,7 @@ export const LAYOUT_STEPS = [
   'preferences:general',
   'preferences:turtle',
   'preferences:options',
+  'preferences:sound',
   'preferences:font',
   'preferences:highlighter',
   'editor',

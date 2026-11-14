@@ -4,11 +4,17 @@
   "private": true,
   "license": "Apache-2.0",
   "type": "module",
-  "exports": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./sequence": "./src/sequence.ts"
+  },
   "scripts": {
     "typecheck": "tsc -p tsconfig.json"
   },
   "devDependencies": {
     "typescript": "catalog:"
+  },
+  "dependencies": {
+    "spessasynth_lib": "catalog:"
   }
 }

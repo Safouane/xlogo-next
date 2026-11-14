@@ -8,6 +8,10 @@ XLogo-Next takes inspiration from XLogo by Loïc Le Coq, and uses XLogo as its
 compatibility target. XLogo-Next is an independent reimplementation and
 contains none of the code of XLogo.
 
+The sound commands play the MuseScore General SoundFont by S. Christian
+Collins, based on FluidR3 by Frank Wen and FluidR3Mono by Michael Cowgill,
+under the MIT licence. Its full notice is in THIRD-PARTY-NOTICES.txt.
+
 Third-party components bundled in the Windows application are listed in
 THIRD-PARTY-NOTICES.txt, installed beside this file. Electron's own licences
 are installed as LICENSE.electron.txt and LICENSES.chromium.html.

@@ -16,6 +16,8 @@ export interface LanguageWords {
   readonly false: string;
   readonly mainCommandLabel: string;
   readonly returns: string;
+  /** The seven note names of `sequence` (6.15), keyed as in `language-words.json`. */
+  readonly notes: Readonly<Record<string, string>>;
   /** Text style names for `setstyle` and `style` (6.6), keyed as in `language-words.json`. */
   readonly styles: Readonly<Record<string, string>>;
 }
@@ -116,6 +118,8 @@ export class Vm implements Resolver {
   mainCommand = '';
   /** State owned by the file commands. */
   fileState: unknown;
+  /** State owned by the sound commands. */
+  soundState: unknown;
 
   constructor(
     readonly host: EngineHost,

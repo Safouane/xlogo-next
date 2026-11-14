@@ -38,7 +38,7 @@ function files(vm: Vm, name: string): { host: FileHost; state: FileState } {
 }
 
 /** A path that must be relative, resolved against the current directory. */
-function relativePath(vm: Vm, path: string, name: string): string {
+export function relativePath(vm: Vm, path: string, name: string): string {
   const { host, state } = files(vm, name);
   if (host.isAbsolute(path)) throw new LogoError('error.badPath', path);
   return host.resolve(state.directory, path);

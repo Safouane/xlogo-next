@@ -2685,7 +2685,8 @@
           ],
           "inputs": "list",
           "outputs": false,
-          "behaviour": "Add notes to the stored sequence at the cursor."
+          "behaviour": "Add notes to the tune, starting at the cursor. The notes are {{word:notes.do}}, {{word:notes.re}}, {{word:notes.mi}}, {{word:notes.fa}}, {{word:notes.sol}}, {{word:notes.la}} and {{word:notes.si}}, starting from middle C. Put + after a note to make it a semitone higher, or - to make it lower. `:+` moves the notes after it up an octave, and `:-` moves them down. A number sets how many seconds each following note lasts; it starts at 1 in every list.",
+          "example": "sequence [0.5 doh ray me fah soh] play"
         },
         {
           "key": "play",
@@ -2694,7 +2695,8 @@
           ],
           "inputs": "",
           "outputs": false,
-          "behaviour": "Play the stored sequence."
+          "behaviour": "Play the tune. The program waits until the music ends. {{ui:button.stop}} silences it at once.",
+          "example": "sequence [doh me soh :+ doh] play"
         },
         {
           "key": "instrument",
@@ -2704,7 +2706,8 @@
           ],
           "inputs": "",
           "outputs": true,
-          "behaviour": "Current instrument number."
+          "behaviour": "The number of the instrument that new notes use, from 0 to 127. It starts with the instrument chosen in Preferences.",
+          "example": "print instrument"
         },
         {
           "key": "setinstrument",
@@ -2714,7 +2717,8 @@
           ],
           "inputs": "n",
           "outputs": false,
-          "behaviour": "Choose General MIDI instrument n."
+          "behaviour": "Choose the instrument for the notes added from now on, from 0 to 127: for example 0 is a piano, 40 a violin and 73 a flute. Notes already in the tune keep their instrument.",
+          "example": "setinstrument 73 sequence [soh lah te] play"
         },
         {
           "key": "indexsequence",
@@ -2724,7 +2728,8 @@
           ],
           "inputs": "",
           "outputs": true,
-          "behaviour": "Cursor position."
+          "behaviour": "Where the next notes go in the tune, in seconds from its start.",
+          "example": "sequence [doh ray] print indexsequence"
         },
         {
           "key": "setindexsequence",
@@ -2734,7 +2739,8 @@
           ],
           "inputs": "n",
           "outputs": false,
-          "behaviour": "Move the cursor, so that later notes play layered over earlier ones."
+          "behaviour": "Move the cursor to that many seconds from the start of the tune. Notes added next play at the same time as the ones already there, so you can make chords and harmonies.",
+          "example": "sequence [doh ray me] setindexsequence 0 sequence [me fah soh] play"
         },
         {
           "key": "deletesequence",
@@ -2744,7 +2750,8 @@
           ],
           "inputs": "",
           "outputs": false,
-          "behaviour": "Clear the stored sequence."
+          "behaviour": "Clear the tune and move the cursor back to the start.",
+          "example": "deletesequence sequence [doh] play"
         },
         {
           "key": "mp3play",
@@ -2753,7 +2760,8 @@
           ],
           "inputs": "word",
           "outputs": false,
-          "behaviour": "Play an MP3 from a relative path or URL."
+          "behaviour": "Play an MP3 file, from a file name relative to the current directory or from a web address. The program goes on while it plays.",
+          "example": "mp3play \"song.mp3"
         },
         {
           "key": "mp3stop",
@@ -2762,7 +2770,8 @@
           ],
           "inputs": "",
           "outputs": false,
-          "behaviour": "Stop the MP3."
+          "behaviour": "Stop the MP3 that is playing.",
+          "example": "mp3stop"
         }
       ]
     },
