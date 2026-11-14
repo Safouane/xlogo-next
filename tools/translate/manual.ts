@@ -38,8 +38,8 @@ import {
 } from '../../packages/locales/src/manual-sections';
 import { checkModel, generate, glossary, LANGUAGE_NAMES, model, options, readJson, root, uiFolder, writeJson } from './common';
 
-/** 1: the first manual prompt. */
-const PROMPT_VERSION = 1;
+/** 1: the first manual prompt. 2: articles agree with the label a token shows, and the check sees the labels. */
+const PROMPT_VERSION = 2;
 /** About this many English words go in one request. */
 const BATCH_WORDS = 900;
 
@@ -121,7 +121,7 @@ const systemFor = (language: LanguageCode, terms: Record<string, string>): strin
     'The manual comes in sections. Each section is a list of segments: a title, a heading, a paragraph, a list item, a reference group title, or the description of one Logo command.',
     'Rules:',
     '- Give exactly one translation per segment, in the same order. Never merge, split, drop or add segments.',
-    '- Keep every {{...}} token exactly as written, as many times as in the English, and never translate inside the braces. The tokens list says what each one shows in this language; build the sentence around it so it reads correctly.',
+    '- Keep every {{...}} token exactly as written, as many times as in the English, and never translate inside the braces. The tokens list says what each one shows in this language; build the sentence around it so it reads correctly, with articles, prepositions and agreement that fit the word shown (its gender and number), not the English.',
     '- {{code:N}} is a piece of Logo code shown in a code font. It is not translated by you.',
     '- Keep Markdown as in the English: **bold** and *italic* around the same words, and links written [text](#page): translate the text, keep (#page) exactly.',
     '- A command description may name the command\'s inputs, such as n, list or word; those names stay exactly as they are.',
@@ -154,12 +154,12 @@ function requestFor(sections: readonly Section[], language: LanguageCode, proble
 async function backTranslate(language: LanguageCode, sections: readonly Section[], results: Record<string, string[]>): Promise<Record<string, string>> {
   const items = sections
     .filter((section) => results[section.id])
-    .map((section) => ({ id: section.id, english: section.segments.map((segment) => segment.text), translation: results[section.id] }));
+    .map((section) => ({ id: section.id, english: section.segments.map((segment) => segment.text), translation: results[section.id], tokens: tokenMeanings(section, language) }));
   if (items.length === 0) return {};
   const prompt = [
     `Each item is a section of a user manual for school pupils: its English segments and their ${LANGUAGE_NAMES[language]} translation. Tokens in {{...}} braces are placeholders and stay as they are.`,
     'Translate the translation back into English, literally, and decide whether each section keeps the meaning of the English. Small changes of wording are fine, and so is simpler wording for children; a change of meaning, a missing part or an added part is not.',
-    'Report grammar mistakes too.',
+    'Report grammar mistakes too. Read each token as the word the tokens list says it shows: an article or agreement that does not fit that word (its gender or number) is a mistake.',
     'Answer with a JSON object mapping the id of each section whose meaning changed to a short explanation in English, naming the segment. Answer {} if every meaning is kept.',
     JSON.stringify(items, null, 2),
   ].join('\n');
