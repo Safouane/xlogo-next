@@ -311,4 +311,4 @@ export interface MenuDescription {
   };
 }
 
-export const MAIN_MENU_IDS = ['quit', 'scene3d', 'licence', 'diagnostics', 'about'] as const;
+export const MAIN_MENU_IDS = ['quit', 'licence', 'diagnostics', 'about'] as const;

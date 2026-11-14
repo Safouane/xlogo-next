@@ -23,6 +23,10 @@ const ICONS = {
   undo: '<path class="flip" d="m9 5.5-5 5 5 5M4 10.5h10a5.5 5.5 0 0 1 0 11h-3"/>',
   redo: '<path class="flip" d="m15 5.5 5 5-5 5M20 10.5H10a5.5 5.5 0 0 0 0 11h3"/>',
   close: '<path d="m6 6 12 12M18 6 6 18"/>',
+  // The 3D viewer's light and fog buttons (5.4), and its reset view.
+  light: '<path d="M9 17.5h6M10 20.5h4M12 3.5a5.5 5.5 0 0 0-3.4 9.8c.6.5.9 1.2.9 1.9v.3h5v-.3c0-.7.3-1.4.9-1.9A5.5 5.5 0 0 0 12 3.5z"/>',
+  fog: '<path d="M3.5 8c2-1.6 3.7-1.6 5.7 0s3.7 1.6 5.7 0 3.7-1.6 5.6 0M3.5 12.5c2-1.6 3.7-1.6 5.7 0s3.7 1.6 5.7 0 3.7-1.6 5.6 0M3.5 17c2-1.6 3.7-1.6 5.7 0s3.7 1.6 5.7 0 3.7-1.6 5.6 0"/>',
+  resetView: '<circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="2.5"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3"/>',
 } as const;
 
 export type IconName = keyof typeof ICONS;

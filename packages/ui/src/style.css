@@ -448,3 +448,19 @@ input[type="color"] { width: 44px; height: 30px; padding: 2px; background: var(-
 .translate-problem[hidden] { display: none; }
 .translate-footer { flex: none; min-height: 28px; padding: var(--space-1) var(--space-4); border-top: 1px solid var(--border); }
 .translate-status { margin: 0; color: var(--muted); }
+
+/* The 3D viewer window (5.4) */
+body.viewer { display: flex; flex-direction: column; height: 100vh; margin: 0; overflow: hidden; color: var(--ink); background: var(--bg); font-family: var(--font-ui); font-size: var(--text-2); }
+.viewer-toolbar .spacer { flex: 1; }
+.viewer-help { padding: 0 var(--space-2); color: var(--muted); font-size: var(--text-1); }
+.viewer-stage { position: relative; flex: 1; min-height: 0; background: var(--stage); }
+.viewer-stage canvas { position: absolute; inset: 0; display: block; }
+.viewer-empty { position: absolute; inset-inline: 0; bottom: var(--space-4); margin: 0 auto; max-width: 520px; padding: var(--space-2) var(--space-3); color: var(--ink); background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius-2); text-align: center; }
+.viewer-empty[hidden], .viewer-message[hidden] { display: none; }
+.viewer-message { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; padding: var(--space-4); text-align: center; }
+.viewer-dialog { width: min(420px, calc(100vw - 32px)); }
+.viewer-diagram { display: flex; justify-content: center; color: var(--muted); }
+.viewer-triple { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: 0; padding: 0; border: 0; }
+.viewer-triple > legend { padding: 0; margin-bottom: var(--space-1); }
+.viewer-triple input { width: 6em; }
+.viewer-triple[hidden], .viewer-dialog .field[hidden] { display: none; }
