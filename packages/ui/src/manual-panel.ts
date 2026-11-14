@@ -139,14 +139,14 @@ export class ManualPanel {
     for (const link of this.nav.querySelectorAll<HTMLElement>('[data-to]')) {
       link.toggleAttribute('aria-current', link.dataset.to === page && (page !== REFERENCE || link.dataset.anchor === anchor));
     }
-    const note = manual.englishText ? `<p class="manual-note">${escape(this.t('manual.englishNote'))}</p>` : '';
+    const note = (english: boolean): string => (english ? `<p class="manual-note">${escape(this.t('manual.englishNote'))}</p>` : '');
     if (page === REFERENCE) {
-      this.content.innerHTML = `${note}<h1>${escape(this.t('manual.reference'))}</h1>${manual.reference
+      this.content.innerHTML = `${note(manual.reference.some((group) => group.englishText))}<h1>${escape(this.t('manual.reference'))}</h1>${manual.reference
         .map((group) => `<section id="group-${group.section}"><h2>${escape(group.title)}</h2>${group.commands.map((command) => this.commandHtml(command)).join('')}</section>`)
         .join('')}`;
     } else {
       const found = manual.pages.find((candidate) => candidate.id === page) ?? manual.pages[0]!;
-      this.content.innerHTML = `${note}<h1>${escape(found.title)}</h1>${found.blocks.map((block, index) => this.blockHtml(block, index)).join('')}`;
+      this.content.innerHTML = `${note(found.englishText)}<h1>${escape(found.title)}</h1>${found.blocks.map((block, index) => this.blockHtml(block, index)).join('')}`;
     }
     this.wireTryIt();
     const target = anchor ? this.content.querySelector(`#${CSS.escape(anchor)}`) : undefined;

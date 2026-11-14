@@ -1,0 +1,911 @@
+{
+  "model": "gemini-3.5-flash-lite",
+  "promptVersion": 4,
+  "date": "2026-11-14",
+  "sections": {
+    "colours/": {
+      "sourceHash": "3a38bbeb6cf458a6",
+      "segments": [
+        "Colors i llapis"
+      ]
+    },
+    "colours/filling-a-shape": {
+      "sourceHash": "d3a75c09b87e7172",
+      "segments": [
+        "Omplir una figura",
+        "{{prim:fill}} aboca el color del llapis a la figura tancada al voltant de la tortuga, com un pot de pintura. Dibuixa una figura, mou-hi la tortuga a l'interior amb el llapis aixecat i després omple-la:"
+      ]
+    },
+    "colours/moving-without-drawing": {
+      "sourceHash": "6bd45dcc94af3feb",
+      "segments": [
+        "Moure's sense dibuixar",
+        "Aixeca el llapis amb {{prim:penup}} per moure't sense dibuixar, i torna'l a baixar amb {{prim:pendown}}:",
+        "{{prim:hideturtle}} amaga la tortuga perquè vegis millor el teu dibuix, i {{prim:showturtle}} la torna a mostrar."
+      ]
+    },
+    "colours/pen-colour": {
+      "sourceHash": "f0802add5f0808e6",
+      "segments": [
+        "Color del llapis",
+        "{{prim:setpencolor}} tria el color del llapis de la tortuga. Pots donar-li el nom d'un color:",
+        "Hi ha 17 noms de color, com ara {{prim:blue}}, {{prim:green}}, {{prim:orange}} i {{prim:purple}}. També pots indicar una llista de tres nombres del 0 al 255 per a la llum vermella, verda i blava del color:"
+      ]
+    },
+    "colours/pen-width": {
+      "sourceHash": "56d8c5708bac12b7",
+      "segments": [
+        "Gruix del llapis",
+        "{{prim:setpenwidth}} fa que les línies siguin més gruixudes:"
+      ]
+    },
+    "colours/screen-colour": {
+      "sourceHash": "4e412381cd9c6e40",
+      "segments": [
+        "Color de fons",
+        "{{prim:setscreencolor}} pinta tot el fons del dibuix:"
+      ]
+    },
+    "colours/writing-on-the-drawing": {
+      "sourceHash": "373c1452722ff1e7",
+      "segments": [
+        "Escriure al dibuix",
+        "{{prim:label}} escriu text allà on hi ha la tortuga:"
+      ]
+    },
+    "conditions/": {
+      "sourceHash": "92df26e165bcbdd2",
+      "segments": [
+        "Triar i repetir amb condicions"
+      ]
+    },
+    "conditions/a-procedure-that-calls-itself": {
+      "sourceHash": "d5296a315b7b552a",
+      "segments": [
+        "Un procediment que es crida a si mateix",
+        "Un procediment pot fer servir el seu propi nom. Cada vegada, dibuixa una mica i es torna a cridar amb un valor diferent. S'ha d'aturar en algun moment: {{prim:stop}} finalitza el procediment."
+      ]
+    },
+    "conditions/a-tree": {
+      "sourceHash": "3b8c6428b846bed9",
+      "segments": [
+        "Un arbre",
+        "La mateixa idea dibuixa un arbre: cada branca té dues branques més petites."
+      ]
+    },
+    "conditions/if": {
+      "sourceHash": "eb0daeae882b0bc5",
+      "segments": [
+        "Si",
+        "{{prim:if}} executa una llista d'ordres només quan alguna cosa és certa:",
+        "Amb una segona llista, executa aquesta altra quan la condició és falsa:",
+        "Pots comparar amb {{code:1}}, {{code:2}} i {{code:3}}."
+      ]
+    },
+    "conditions/stopping-a-program": {
+      "sourceHash": "dbd2258e23b74f5f",
+      "segments": [
+        "Aturar un programa",
+        "Si un programa triga massa a executar-se, o no s'acaba mai, prem el botó vermell **{{ui:button.stop}}**. El programa s'atura a l'instant i el pots modificar."
+      ]
+    },
+    "editor/": {
+      "sourceHash": "3c4ead1d3e3e15b6",
+      "segments": [
+        "L'editor i el botó Executa"
+      ]
+    },
+    "editor/colours-in-your-program": {
+      "sourceHash": "3775db9630cdeb97",
+      "segments": [
+        "Colors al teu programa",
+        "L'editor posa color al que escrius: les ordres d'un color, els teus propis procediments d'un altre, els nombres, les paraules i les variables d'uns altres, i els comentaris en gris. Un **comentari** comença amb {{code:1}} i és per a les persones, no per a la tortuga:",
+        "Pots canviar aquests colors, o desactivar-los, a Preferències."
+      ]
+    },
+    "editor/finding-and-replacing": {
+      "sourceHash": "a9416abcaedc033d",
+      "segments": [
+        "Cercar i substituir",
+        "El botó de la lupa obre una barra de cerca a la part superior de l'editor. Escriu una paraula per trobar-la; obre el segon camp per substituir-la. Desfer i refer també hi són, i pots imprimir els teus procediments amb el botó de la impressora."
+      ]
+    },
+    "editor/opening-the-editor": {
+      "sourceHash": "c4473433bd8b4ed8",
+      "segments": [
+        "Obrir l'editor",
+        "L'**editor** és on escrius els procediments. Obre'l amb el botó EDITOR a dalt a la dreta, amb Alt+E, o escrivint {{prim:editall}} a la línia d'ordres. Per obrir-lo només per a un procediment, fes servir {{prim:edit}}:",
+        "Si aquest procediment encara no existeix, l'editor en crea un de buit perquè l'omplis."
+      ]
+    },
+    "editor/saving-or-not": {
+      "sourceHash": "8dc9b7af7257ed44",
+      "segments": [
+        "Desar o no desar",
+        "**{{ui:editor.save}}** (Alt+Q) defineix tots els procediments del text. Si un d'ells té un error, res no canvia: l'editor es queda obert i t'indica què falla.",
+        "**{{ui:editor.discard}}** (Alt+C) descarta els canvis.",
+        "El botó **X** et pregunta primer si has modificat alguna cosa."
+      ]
+    },
+    "editor/the-main-command": {
+      "sourceHash": "b8410f1abe6526cf",
+      "segments": [
+        "L'ordre principal",
+        "A la part inferior de l'editor hi ha un camp anomenat **{{ui:editor.mainCommand}}**. Escriu-hi una línia de Logo, sovint el nom del teu millor procediment amb les seves dades d'entrada:",
+        "Després de desar, el botó **{{ui:toolbar.play}}** de la barra d'eines executa aquesta línia. Quan deses el programa en un fitxer, l'ordre principal hi va inclosa, de manera que qui obri el fitxer pot prémer Executa immediatament."
+      ]
+    },
+    "first-steps/": {
+      "sourceHash": "9d652e8577e9a70c",
+      "segments": [
+        "Primers passos amb la tortuga"
+      ]
+    },
+    "first-steps/drawing-a-square": {
+      "sourceHash": "e56612343830ddd1",
+      "segments": [
+        "Dibuixar un quadrat",
+        "Un quadrat té quatre costats i quatre quarts de volta. Pots posar diverses ordres en una sola línia:"
+      ]
+    },
+    "first-steps/if-something-goes-wrong": {
+      "sourceHash": "78a0d8f705dc42de",
+      "segments": [
+        "Si alguna cosa no va bé",
+        "Si t'equivoques, apareix un missatge en vermell a l'historial. Llegeix-lo: t'indica quina paraula no ha entès la tortuga. Fes clic a una línia de l'historial per tornar-la a posar a la línia d'ordres, corregeix-la i torna a prémer Retorn."
+      ]
+    },
+    "first-steps/meet-the-turtle": {
+      "sourceHash": "0cd936507ea8b2ff",
+      "segments": [
+        "Coneix la tortuga",
+        "Al mig de l'àrea de dibuix hi ha un triangle petit. Aquesta és la **tortuga**. Apunta cap amunt i porta un llapis. Quan es mou, dibuixa una línia.",
+        "Dones ordres a la tortuga escrivint-les a la **línia d'ordres**, el camp llarg que hi ha sota l'historial, i prement Retorn."
+      ]
+    },
+    "first-steps/moving-forward": {
+      "sourceHash": "0598eb37bc2058c8",
+      "segments": [
+        "Moure's endavant",
+        "Escriu això i prem Retorn:",
+        "La tortuga avança 100 passos i dibuixa una línia. {{prim:forward}} necessita un nombre: quina distància ha de recórrer. Prova amb un nombre més gran i després amb un de més petit.",
+        "Per anar cap a l'altra banda, fes servir {{prim:back}}:"
+      ]
+    },
+    "first-steps/starting-again": {
+      "sourceHash": "1c7be822e1c6f317",
+      "segments": [
+        "Tornar a començar",
+        "{{prim:clearscreen}} esborra el dibuix i torna la tortuga al mig, apuntant cap amunt.",
+        "**Consell:** la majoria d'ordres també tenen un nom curt, com ara {{short:forward}} per a {{prim:forward}}. [{{ui:manual.reference}}](#reference) les llista totes."
+      ]
+    },
+    "first-steps/turning": {
+      "sourceHash": "4af1f20cd0bc207d",
+      "segments": [
+        "Girar",
+        "{{prim:right}} gira la tortuga cap a la dreta un nombre de graus. Un gir d'un quart de volta són 90 graus.",
+        "{{prim:left}} gira cap a l'esquerra. Girar no dibuixa res: la tortuga només canvia de direcció."
+      ]
+    },
+    "menus/": {
+      "sourceHash": "e05a5ae45f09e0fd",
+      "segments": [
+        "Els menús"
+      ]
+    },
+    "menus/menu-edit": {
+      "sourceHash": "75ae6e703a8d2d4f",
+      "segments": [
+        "{{ui:menu.edit}}",
+        "Retalla, copia, enganxa i selecciona-ho tot, ja sigui a la línia d'ordres o allà on estiguis escrivint."
+      ]
+    },
+    "menus/menu-file": {
+      "sourceHash": "9f87164b4eaf57e4",
+      "segments": [
+        "{{ui:menu.file}}",
+        "**{{ui:menu.file.new}}** esborra tots els procediments i variables, prèvia pregunta.",
+        "**{{ui:menu.file.open}}**, **{{ui:menu.file.save}}** i **{{ui:menu.file.saveAs}}** funcionen amb fitxers de programes de Logo, que acaben amb {{code:1}}.",
+        "**{{ui:menu.file.capture}}** desa, imprimeix o copia una imatge del dibuix, o de la part que has seleccionat arrossegant el ratolí.",
+        "**{{ui:menu.file.text}}, {{ui:menu.file.text.saveAs}}** desa l'historial com a text enriquit (RTF), pàgina web (HTML) o text pla.",
+        "**{{ui:menu.file.quit}}** tanca XLogo-Next, després de preguntar-t'ho. Els programes poden sortir amb {{prim:bye}}."
+      ]
+    },
+    "menus/menu-help": {
+      "sourceHash": "1af6a0dba7225f74",
+      "segments": [
+        "{{ui:menu.help}}",
+        "El manual que estàs llegint, la llicència, un informe **{{ui:menu.help.diagnostics}}** de l'ordinador per si necessites ajuda, i **{{ui:menu.help.about}}**."
+      ]
+    },
+    "menus/menu-tools": {
+      "sourceHash": "86cb366022d832c7",
+      "segments": [
+        "{{ui:menu.tools}}",
+        "**{{ui:menu.tools.penColor}}** i **{{ui:menu.tools.screenColor}}** obren un selector de colors.",
+        "**{{ui:menu.tools.startupFiles}}** tria els programes que es carreguen cada vegada que s'inicia XLogo-Next. Els seus procediments funcionen com les ordres predeterminades i no es poden modificar ni esborrar.",
+        "**{{ui:menu.tools.codeTranslator}}** converteix un programa d'una llengua a una altra.",
+        "**{{ui:menu.tools.procedureEraser}}** suprimeix procediments i canvia l'ordre en què l'editor els mostra.",
+        "**{{ui:menu.tools.preferences}}** obre la configuració."
+      ]
+    },
+    "preferences/": {
+      "sourceHash": "45a9f1cbf7cdd678",
+      "segments": [
+        "Preferències",
+        "Obre **{{ui:menu.tools}}, {{ui:menu.tools.preferences}}**. Cada canvi s'aplica a l'instant i es guarda per a la propera vegada."
+      ]
+    },
+    "preferences/preferences-font": {
+      "sourceHash": "509e49c4fe5f7e93",
+      "segments": [
+        "{{ui:preferences.font}}",
+        "El tipus de lletra i la mida de l'historial, de la línia d'ordres i de l'editor. Els tipus de lletra estan numerats tal com els numera {{prim:setfontname}}."
+      ]
+    },
+    "preferences/preferences-general": {
+      "sourceHash": "c2416f8189916328",
+      "segments": [
+        "{{ui:preferences.general}}",
+        "**{{ui:preferences.language}}**: la llengua dels menús, dels missatges i de les ordres. Els programes han d'utilitzar els noms d'ordre d'aquesta llengua.",
+        "**{{ui:preferences.theme}}**: clar, fosc, alt contrast o el mateix de Windows.",
+        "**{{ui:preferences.speed}}**: încetinseix-la per mirar com la tortuga dibuixa pas a pas."
+      ]
+    },
+    "preferences/preferences-highlighter": {
+      "sourceHash": "bdd3c5d5d6038c2e",
+      "segments": [
+        "{{ui:preferences.highlighter}}",
+        "Activa o desactiva els colors del text del programa, i tria el color i l'estil de les ordres, els comentaris, els claudàtors, els nombres, les paraules i les variables."
+      ]
+    },
+    "preferences/preferences-options": {
+      "sourceHash": "dc657ba184c75032",
+      "segments": [
+        "{{ui:preferences.options}}",
+        "Els colors de la pantalla i del llapis, la quadrícula i els eixos, allò que envolta el dibuix, el gruix màxim del llapis, la forma del llapis, la qualitat del dibuix, el nombre de tortugues, la mida del dibuix i què passa quan es tanca l'editor.",
+        "Aquests paràmetres s'apliquen la propera vegada que s'iniciï XLogo-Next, o quan s'executa un programa amb {{prim:resetall}}, de manera que no canvien mai cap dibuix que estiguis fent."
+      ]
+    },
+    "preferences/preferences-turtle": {
+      "sourceHash": "9e9f52c3dcf1bed6",
+      "segments": [
+        "{{ui:preferences.turtle}}",
+        "Tria una de les set formes de tortuga."
+      ]
+    },
+    "procedures/": {
+      "sourceHash": "7f513f2bae27fb14",
+      "segments": [
+        "Fer les teves pròpies ordres"
+      ]
+    },
+    "procedures/a-new-word-for-the-turtle": {
+      "sourceHash": "83a501344a1e896f",
+      "segments": [
+        "Un mot nou per a la tortuga",
+        "Un **procediment** és una ordre que fas tu mateix. Li dones un nom i li dius a la tortuga què significa. Obre l'editor amb el botó **{{ui:button.editor}}**, o Alt+E, i escriu:",
+        "Un procediment comença amb {{word:to}}, després el seu nom, i acaba amb {{word:end}}. Clica **{{ui:editor.save}}** (Alt+Q). Ara la tortuga coneix un mot nou:"
+      ]
+    },
+    "procedures/changing-and-deleting": {
+      "sourceHash": "4557f7a1a9a3354a",
+      "segments": [
+        "Canviar i suprimir",
+        "Per modificar un procediment, torna a obrir l'editor: s'hi veuen tots els teus procediments. Canvia el text i desa.",
+        "Esborrar el text d'un procediment a l'editor **no** suprimeix el procediment. Per suprimir-lo, fes servir el **{{ui:menu.tools.procedureEraser}}** al menú Eines, o {{prim:eraseprocedure}}:",
+        "**Consell:** un procediment no pot tenir el nom d'una ordre predefinida. Si ho provues, l'editor es queda obert i t'explica per què."
+      ]
+    },
+    "procedures/giving-it-an-input": {
+      "sourceHash": "f548c386371fa2ef",
+      "segments": [
+        "Donar-li una dada d'entrada",
+        "Un quadrat que sempre fa 100 passos no és gaire útil. Dona una **entrada** al procediment: un nom que comença amb dos punts.",
+        "Ara pots triar la mida cada vegada:"
+      ]
+    },
+    "procedures/procedures-that-use-procedures": {
+      "sourceHash": "a63047cb8316fa42",
+      "segments": [
+        "Procediments que fan servir procediments",
+        "Un cop existeix quadrat, altres procediments el poden fer servir, igual que fan servir {{prim:forward}}:"
+      ]
+    },
+    "reference/6.1": {
+      "sourceHash": "dc867d5855b9369b",
+      "segments": [
+        "Moviment",
+        "Avança n passos.",
+        "Retrocedeix n passos.",
+        "Gira a la dreta n graus.",
+        "Gira a l'esquerra n graus.",
+        "Dibuixa un cercle de radi r centrat a la tortuga, la qual es queda on és.",
+        "Dibuixa la part d'aquell cercle en sentit horari des de la direcció de brúixola a fins a la direcció de brúixola b. Les direccions són absolutes, i la tortuga no es mou ni gira.",
+        "Vés a l'origen amb direcció 0.",
+        "Vés a {{code:1}}, o bé a {{code:2}} en 3D.",
+        "Canvia només x.",
+        "Canvia només y.",
+        "Vés al punt indicat com a dos paràmetres separats.",
+        "Vés cap a la direcció de brúixola n.",
+        "Dibuixa el text a la posició de la tortuga al llarg de la seva direcció, amb el color del llapis.",
+        "Marca un punt a les coordenades donades amb el color del llapis.",
+        "Coordenades actuals com a llista.",
+        "X actual.",
+        "Y actual.",
+        "Z actual, només en mode 3D.",
+        "Direcció actual.",
+        "Direcció que apuntaria cap al punt donat.",
+        "Passos entre la tortuga i el punt donat."
+      ]
+    },
+    "reference/6.10": {
+      "sourceHash": "7a9aaa459962e676",
+      "segments": [
+        "Paraules i llistes",
+        "Combina en una sola paraula. S'admet la forma general.",
+        "Llista nova que conté les entrades. S'admet la forma general.",
+        "Llista nova. Les entrades de llista s'aplanen un nivell. S'admet la forma general.",
+        "Afegeix a al principi.",
+        "Afegeix a al final.",
+        "Elements en ordre invers.",
+        "Una lletra o element aleatori.",
+        "Còpia sense cap element igual a a.",
+        "La n-èsima lletra o element.",
+        "Primera lletra o element.",
+        "Última lletra o element.",
+        "Tot excepte el primer.",
+        "Tot excepte l'últim.",
+        "Còpia amb la posició n substituïda per a.",
+        "Còpia amb a inserida a la posició n.",
+        "Nombre de lletres o elements.",
+        "La cua que comença a la primera coincidència, o la paraula fals si no n'hi ha cap.",
+        "Codi del caràcter.",
+        "Caràcter amb el codi n."
+      ]
+    },
+    "reference/6.11": {
+      "sourceHash": "59c36fb4e41d327b",
+      "segments": [
+        "Control",
+        "Executa la llista si la prova és certa. Una segona llista, escrita tot seguit, s'executa quan la prova és falsa. Si les llistes estan en variables, utilitza {{prim:ifelse}}.",
+        "Accepta sempre totes dues llistes.",
+        "Executa la llista n vegades.",
+        "Iteració actual del {{code:1}} més intern, comptant des d'1.",
+        "La primera llista és {{code:1}} o {{code:2}}; el pas predeterminat és 1, i pot ser negatiu o fraccionari. El bucle s'executa mentre el valor no hagi superat el final.",
+        "Avalua la primera llista; mentre sigui certa, executa la segona. Pot ser que la primera no arribi a executar-se mai.",
+        "Assigna a la variable cada element d'una llista o lletra d'una paraula per torn, i executa la llista.",
+        "Executa la llista fins que s'aturi.",
+        "Executa la primera llista i després repeteix-la tantes vegades com calgui mentre la segona sigui certa. S'executa almenys un cop.",
+        "Executa la primera llista i després repeteix-la tantes vegades com calgui mentre la segona sigui falsa; s'atura tan a el moment en què esdevé certa. S'executa almenys un cop.",
+        "Dins d'un bucle, surt d'aquest bucle. Si no, surt del procediment actual.",
+        "Finalitza tot el programa.",
+        "Surt del procediment retornant el valor.",
+        "Executa la llista com a instruccions.",
+        "Mostra a l'historial cada crida a un procediment, amb les seves dades d'entrada i cada valor que retorna.",
+        "Desactiva-ho."
+      ]
+    },
+    "reference/6.12": {
+      "sourceHash": "7eb7a0faf509f0e9",
+      "segments": [
+        "Espai de treball",
+        "Assigna un valor a una variable global, visible per a qualsevol procediment.",
+        "Crea variables locals sense inicialitzar.",
+        "Crea i assigna una variable local.",
+        "El valor de la variable indicada.",
+        "Crea un procediment. El primer element de la llista indica els noms dels paràmetres, inclosos els opcionals; cada element següent és una línia del cos.",
+        "La mateixa estructura, per a un procediment existent.",
+        "Esborra procediments.",
+        "Esborra variables.",
+        "Esborra llistes de propietats.",
+        "Esborra tots els procediments, variables i llistes de propietats.",
+        "Els noms de tots els procediments.",
+        "Els noms de totes les variables.",
+        "Els noms de totes les llistes de propietats.",
+        "Tres llistes: els noms dels procediments, de les variables i de les llistes de propietats.",
+        "Una llista que conté una llista d'àlies per a cada ordre integrada de l'idioma actiu.",
+        "Estableix una clau en una llista de propietats, i crea la llista si cal.",
+        "El valor, o una llista buida si no hi és.",
+        "Esborra la clau.",
+        "Totes les claus i valors en una sola llista plana, primer la clau i després el valor.",
+        "Obre l'editor amb aquests procediments.",
+        "Obre l'editor amb tots els procediments.",
+        "Surt de l'aplicació.",
+        "Executa un programa. La llista conté una llista per cada mot de la línia d'ordres, de manera que els espais en les rutes no fallen: {{code:1}}. Bloquejat per defecte per a les ordres d'origen remot."
+      ]
+    },
+    "reference/6.13": {
+      "sourceHash": "29823d73b1d93542",
+      "segments": [
+        "Múltiples tortugues",
+        "Fes que la tortuga n sigui la qui obeeix. Una tortuga nova comença amagada al mig. Pot haver-hi fins a 16 tortugues tret que es canviï el límit.",
+        "Número de la tortuga activa.",
+        "Nombres de les tortugues existents.",
+        "Esborra aquesta tortuga.",
+        "Estableix el màxim.",
+        "Màxim actual."
+      ]
+    },
+    "reference/6.14": {
+      "sourceHash": "37b640f6c073c9b7",
+      "segments": [
+        "Fitxers",
+        "Estableix el directori actual a partir d'una ruta absoluta.",
+        "Canvia'l de manera relativa a l'actual; {{code:1}} significa el pare.",
+        "Directori actual.",
+        "Mostra el contingut del directori actual a l'historial.",
+        "Escriu els procediments llistats en un fitxer {{code:1}}. Només ruta relativa; s'afegeix l'extensió si falta.",
+        "Escriu tots els procediments. Mateixes regles de ruta.",
+        "Llegeix un fitxer {{code:1}}. Només ruta relativa.",
+        "Dibuixa un PNG o JPEG amb el cantó superior esquerre a la tortuga. Ruta relativa.",
+        "Desa el dibuix com a PNG o JPEG; PNG si no hi ha extensió. La llista és {{code:1}} o buida per a tot.",
+        "Obre un fitxer amb l'identificador n.",
+        "Una llista {{code:1}} per cada flux obert.",
+        "Línia següent, com a llista de les seves paraules.",
+        "Codi del caràcter següent.",
+        "Escriu una línia. Les línies escrites entre l'obertura i el tancament substitueixen tot el contingut del fitxer, en l'ordre escrit. Té efecte al tancar.",
+        "Afegeix una línia al final. Té efecte al tancar.",
+        "S'ha arribat al final?",
+        "Tanca el flux."
+      ]
+    },
+    "reference/6.15": {
+      "sourceHash": "d420569a98048897",
+      "segments": [
+        "So",
+        "Afegeix notes a la seqüència desada a la posició del cursor.",
+        "Reprodueix la seqüència desada.",
+        "Número de l'instrument actual.",
+        "Tria l'instrument General MIDI n.",
+        "Posició del cursor.",
+        "Mou el cursor, de manera que les notes posteriors sonin superposades a les anteriors.",
+        "Neteja la seqüència desada.",
+        "Reprodueix un MP3 des d'una ruta relativa o URL.",
+        "Atura el MP3."
+      ]
+    },
+    "reference/6.16": {
+      "sourceHash": "dbbbe6c8d4c22e7d",
+      "segments": [
+        "Teclat i ratolí",
+        "S'ha premut alguna tecla des que ha començat el programa?",
+        "L'última tecla si {{code:1}} és cert; si no, espera'n una.",
+        "Mostra un diàleg amb el títol de la llista i desa la resposta a la variable indicada com a paraula, o com a llista si té diverses paraules.",
+        "Espera un esdeveniment del ratolí: 0 mogut, 1 botó esquerre, 2 botó següent, i així successivament.",
+        "Posició del cursor en coordenades de dibuix.",
+        "S'ha utilitzat el ratolí des que ha començat el programa?"
+      ]
+    },
+    "reference/6.17": {
+      "sourceHash": "4accfebe9dcefa1f",
+      "segments": [
+        "Controls en pantalla",
+        "Crea un botó amb un identificador i un títol.",
+        "Crea una llista desplegable amb un identificador i elements.",
+        "Col·loca'l a les coordenades de dibuix. Per defecte és el cantó superior esquerre.",
+        "Per a un botó, les instruccions a executar en fer clic. Per a un menú, una llista d'instruccions per element.",
+        "Mostra el control al dibuix.",
+        "Esborra el control."
+      ]
+    },
+    "reference/6.18": {
+      "sourceHash": "4609c9ab92c48fc6",
+      "segments": [
+        "Temps",
+        "Fes una pausa de n/60 de segon.",
+        "Inicia un temporitzador de n segons sense fer pausa.",
+        "Cert quan no hi ha cap temporitzador en marxa.",
+        "{{code:1}}",
+        "{{code:1}}",
+        "Segons des que ha començat l'aplicació."
+      ]
+    },
+    "reference/6.19": {
+      "sourceHash": "da4540071663bec6",
+      "segments": [
+        "Xarxa",
+        "Espera un altre ordinador i gestiona el que envia.",
+        "Executa les instruccions a l'ordinador indicat, que ha d'estar a l'escolta.",
+        "Obre finestres de xat a tots dos ordinadors, mostrant el missatge.",
+        "Envia dades i retorna la resposta. Un altre XLogo respon OK; un robot pot respondre d'una altra manera."
+      ]
+    },
+    "reference/6.2": {
+      "sourceHash": "4edd378e547c09c5",
+      "segments": [
+        "Llapis, pantalla i aspecte de la tortuga",
+        "Fes visible la tortuga.",
+        "Amaga la tortuga.",
+        "Comprova si la tortuga és visible.",
+        "Neteja el dibuix i torna la tortuga a l'estat inicial.",
+        "Neteja el dibuix i deixa la tortuga al seu lloc.",
+        "Neteja el dibuix i torna a la configuració inicial: llapis negre sobre pantalla blanca, mode d'animació desactivat, text de 12 punts, llapis quadrat, qualitat normal, fins a 16 tortugues, sense rastre i un dibuix de 1000 per 1000.",
+        "Baixa el llapis.",
+        "Aixeca el llapis.",
+        "Comprova si el llapis està abaixat.",
+        "Utilitza el mode d'esborrat.",
+        "Baixa el llapis en mode invers.",
+        "Baixa el llapis en mode de pintura.",
+        "Estableix el color del llapis.",
+        "Color del llapis com a {{code:1}}.",
+        "Estableix el color de fons.",
+        "Fons com a {{code:1}}.",
+        "Color del píxel al punt indicat com a {{code:1}}.",
+        "Estableix el gruix de la línia en passos; per defecte és 1. Està limitat per la preferència de l'amplada màxima del llapis.",
+        "Gruix actual.",
+        "0 és quadrat, 1 és rodó.",
+        "Número de la forma de llapis actual.",
+        "0 normal, 1 alt, 2 baix. L'alt suavitza les vores.",
+        "Número de qualitat actual.",
+        "Tria una de les 7 formes de tortuga; 0 és el triangle.",
+        "Número de forma actual.",
+        "Pinta, amb el color del llapis, la zona al voltant de la tortuga que té el mateix color que el punt de sota. El llapis ha d'estar abaixat.",
+        "Pinta cap enfora des de la tortuga, amb el color del llapis, fins a trobar línies del color del llapis. El llapis ha d'estar abaixat.",
+        "Executa la llista i omple la forma que dibuixen les línies, un triangle per a cada línia nova."
+      ]
+    },
+    "reference/6.3": {
+      "sourceHash": "5d4d704442cf52f3",
+      "segments": [
+        "Àrea de dibuix",
+        "Mode finestra, el de sempre: la tortuga pot sortir de la zona de dibuix i allà no es dibuixa res.",
+        "Mode enrotlla: una línia que surt per una vora torna a entrar per la vora oposada.",
+        "Mode gàbia: la tortuga no pot travessar la vora; si ho intenta, dona un error.",
+        "Mode perspectiva: la tortuga es mou en un espai tridimensional. Les ordres {{prim:window}}, {{prim:wrap}} o {{prim:fence}} surten d'aquest mode.",
+        "Estableix la mida lògica del dibuix amb {{code:1}}. Esborra el dibuix.",
+        "Mida lògica del dibuix.",
+        "Quatre nombres: cantonades superior esquerra i inferior dreta de la part visible del dibuix, en coordenades de dibuix.",
+        "Estableix l'escala de visualització en relació amb la mida lògica.",
+        "Escala actual.",
+        "Part de la finestra dedicada al dibuix; 1 és tot dibuix, 0 és tot historial.",
+        "Part actual.",
+        "Mostra una graella de fons amb caselles de a per b.",
+        "Amaga la graella.",
+        "Estableix el color de la graella.",
+        "Color de la graella.",
+        "Indica si la graella és visible.",
+        "Mostra tots dos eixos amb una divisió cada n passos.",
+        "Mostra només l'eix horitzontal, amb una divisió cada n passos.",
+        "Mostra només l'eix vertical, amb una divisió cada n passos.",
+        "Amaga tots dos eixos.",
+        "Estableix el color dels eixos.",
+        "Color dels eixos.",
+        "Indica si l'eix horitzontal és visible.",
+        "Indica si l'eix vertical és visible.",
+        "Inicia el mode d'animació: el dibuix només canvia a la pantalla quan ho demana {{prim:refresh}}. Apareix una icona de càmera al costat de l'historial; fes-hi clic per sortir d'aquest mode.",
+        "Surt del mode d'animació.",
+        "En mode d'animació, mostra a la pantalla tot el que s'ha dibuixat fins al moment."
+      ]
+    },
+    "reference/6.4": {
+      "sourceHash": "ac14f0c5d350f8ee",
+      "segments": [
+        "Text al dibuix",
+        "Mida del text de {{code:1}}; per defecte és 12.",
+        "Mida actual.",
+        "Utilitza el tipus de lletra número n de la llista de preferències de tipus de lletra, numerats a partir de 0 en ordre alfabètic dels tipus de lletra del sistema. Els nombres no es poden portar d'un ordinador a un altre.",
+        "{{code:1}}.",
+        "{{code:1}}. h: 0 esquerra, 1 centre, 2 dreta. v: 0 baix, 1 centre, 2 dalt.",
+        "{{code:1}} actual.",
+        "Amplada que ocuparia el text amb el tipus de lletra actual."
+      ]
+    },
+    "reference/6.5": {
+      "sourceHash": "2e3efbc29295da5f",
+      "segments": [
+        "Noms de colors",
+        "El color {{code:1}}, número 0, per a qualsevol entrada de color, com ara a {{code:2}}.",
+        "El color {{code:1}}, número 1, per a qualsevol entrada de color, com ara a {{code:2}}.",
+        "El color {{code:1}}, número 2, per a qualsevol entrada de color, com ara a {{code:2}}.",
+        "El color {{code:1}}, número 3, per a qualsevol entrada de color, com ara a {{code:2}}.",
+        "El color {{code:1}}, número 4, per a qualsevol entrada de color, com ara a {{code:2}}.",
+        "El color {{code:1}}, número 5, per a qualsevol entrada de color, com ara a {{code:2}}.",
+        "El color {{code:1}}, número 6, per a qualsevol entrada de color, com ara a {{code:2}}.",
+        "El color {{code:1}}, número 7, per a qualsevol entrada de color, com ara a {{code:2}}.",
+        "El color {{code:1}}, número 8, per a qualsevol entrada de color, com ara a {{code:2}}.",
+        "El color {{code:1}}, número 9, per a qualsevol entrada de color, com ara a {{code:2}}.",
+        "El color {{code:1}}, número 10, per a qualsevol entrada de color, com ara a {{code:2}}.",
+        "El color {{code:1}}, número 11, per a qualsevol entrada de color, com ara a {{code:2}}.",
+        "El color {{code:1}}, número 12, per a qualsevol entrada de color, com ara a {{code:2}}.",
+        "El color {{code:1}}, número 13, per a qualsevol entrada de color, com ara a {{code:2}}.",
+        "El color {{code:1}}, número 14, per a qualsevol entrada de color, com ara a {{code:2}}.",
+        "El color {{code:1}}, número 15, per a qualsevol entrada de color, com ara a {{code:2}}.",
+        "El color {{code:1}}, número 16, per a qualsevol entrada de color, com ara a {{code:2}}."
+      ]
+    },
+    "reference/6.6": {
+      "sourceHash": "8adb30141869729d",
+      "segments": [
+        "Text de l'historial",
+        "Mostra el valor a l'historial i acaba la línia. Una llista s'imprimeix sense claudàtors exteriors. S'admet la forma general.",
+        "El mateix, sense acabar la línia.",
+        "Buida l'historial.",
+        "Mida del text imprès.",
+        "Mida actual.",
+        "Color del text imprès.",
+        "Color actual.",
+        "Número de tipus de lletra per al text imprès.",
+        "{{code:1}}.",
+        "Estableix l'estil del text imprès: {{word:styles.none}}, {{word:styles.bold}}, {{word:styles.italic}}, {{word:styles.underline}}, {{word:styles.strike}}, {{word:styles.exposant}} o {{word:styles.subscript}}. Una llista n'estableix uns quants alhora.",
+        "Estils actuals com a llista.",
+        "Mostra el text en un diàleg i espera a prémer D'acord."
+      ]
+    },
+    "reference/6.7": {
+      "sourceHash": "8a0bb7fba56e35b4",
+      "segments": [
+        "3D",
+        "Inclina't a la dreta al voltant de l'eix llarg de la tortuga.",
+        "Inclina't a l'esquerra.",
+        "Gira amunt al voltant de l'eix lateral.",
+        "Gira avall.",
+        "Vés al punt.",
+        "Canvia només z.",
+        "Estableix {{code:1}}.",
+        "Actual {{code:1}}.",
+        "Estableix l'angle d'inclinació lateral.",
+        "Inclinació lateral actual.",
+        "Estableix l'angle de gir.",
+        "Gir actual.",
+        "Comença a enregistrar un polígon a partir dels vèrtexs de la tortuga.",
+        "Acaba i desa el polígon.",
+        "Comença a enregistrar una línia poligonal.",
+        "Acaba i desa-la.",
+        "Comença a enregistrar un conjunt de punts.",
+        "Acaba i desa-lo.",
+        "Enregistra cada {{code:1}} següent per a l'observador.",
+        "Atura l'enregistrament d'etiquetes.",
+        "Obre el visor 3D amb tot el que s'ha dibuixat en 3D. Arrossega per girar l'escena, arrossega amb el botó dret per moure-la i gira la roda per apropar o allunyar."
+      ]
+    },
+    "reference/6.8": {
+      "sourceHash": "83d2453cb3776c1d",
+      "segments": [
+        "Aritmètica",
+        "Suma. S'admet el format general.",
+        "a menys b.",
+        "Negació.",
+        "Multiplicació. S'admet el format general.",
+        "Divisió exacta: {{code:1}} dona 0,5.",
+        "Divisió entera: {{code:1}} dona 2.",
+        "El residu de dividir a entre b, amb el signe de a: {{code:1}} dona 2.",
+        "El residu de dividir a entre b, amb el signe de b: {{code:1}} dona 3, mentre que {{code:2}} dona -2.",
+        "Nombre enter més proper.",
+        "Elimina la part decimal.",
+        "a elevat a b.",
+        "Arrel quadrada.",
+        "Logaritme neperià.",
+        "Logaritme en base 10.",
+        "e elevat a a.",
+        "Graus.",
+        "Graus.",
+        "Graus.",
+        "Angle de 0 a 180.",
+        "Angle en graus.",
+        "Angle en graus.",
+        "3,141592653589793",
+        "Nombre enter de 0 a n-1.",
+        "Nombre aleatori de 0 a 1.",
+        "Valor absolut.",
+        "Tria com s'arrodoneixen els resultats: 0 manté només els nombres enters, de l'1 al 16 arrodoneix a tants decimals, més de 16 calcula amb tants dígits, i un nombre negatiu torna al mètode habitual.",
+        "Configuració actual de dígits.",
+        "Forma amb nom de {{code:1}}.",
+        "Forma amb nom de {{code:1}}.",
+        "Forma amb nom de {{code:1}}.",
+        "Forma amb nom de {{code:1}}."
+      ]
+    },
+    "reference/6.9": {
+      "sourceHash": "cd4d7d86bd1ce1db",
+      "segments": [
+        "Lògica i proves",
+        "La paraula veritat.",
+        "La paraula fals.",
+        "Cert quan totes les entrades són certes. S'admet la forma general.",
+        "Cert quan alguna entrada és certa. S'admet la forma general.",
+        "Inverteix una condició.",
+        "És una paraula?",
+        "És un nombre?",
+        "És un nombre sencer?",
+        "És una llista?",
+        "És una paraula o llista buida?",
+        "Són iguals els valors?",
+        "La paraula a va abans que la paraula b en l'ordenació?",
+        "És a un element de la llista b, o una lletra de la paraula b?",
+        "És una ordre integrada?",
+        "És un procediment d'usuari?",
+        "És una variable definida?"
+      ]
+    },
+    "repeat/": {
+      "sourceHash": "237807faff1ecfa3",
+      "segments": [
+        "Repetir"
+      ]
+    },
+    "repeat/a-star": {
+      "sourceHash": "9b1cd11ebeaa17e5",
+      "segments": [
+        "Una estrella",
+        "Si la tortuga gira més del compte, les línies es creuen i formen una estrella:"
+      ]
+    },
+    "repeat/other-shapes": {
+      "sourceHash": "fd8c9d5094586383",
+      "segments": [
+        "Altres formes",
+        "Un triangle té 3 costats. Per tornar al punt d'on ha sortit, la tortuga ha de girar 360 graus en total, així que cada gir és 360 dividit per 3:",
+        "La mateixa idea funciona per a qualsevol nombre de costats. Prova amb 5, 6, 8 o 36:",
+        "Amb molts costats curts, la forma sembla un cercle:"
+      ]
+    },
+    "repeat/repeating-a-repeat": {
+      "sourceHash": "ba72312af8688991",
+      "segments": [
+        "Repetir una repetició",
+        "Pots posar un {{prim:repeat}} dins d'un altre. Això dibuixa 12 quadrats, girant una mica després de cadascun:",
+        "**Consell:** {{prim:repcount}} t'indica per quina volta va la tortuga: 1, després 2, després 3, i així successivament."
+      ]
+    },
+    "repeat/saying-it-once": {
+      "sourceHash": "af536a23f087c314",
+      "segments": [
+        "Dir-ho un cop",
+        "El quadrat de la lliçó anterior necessitava les mateixes dues ordres quatre vegades. {{prim:repeat}} ho fa per tu. Necessita un nombre i una llista d'ordres entre claudàtors:",
+        "La tortuga executa el que hi ha dins dels claudàtors 4 vegades."
+      ]
+    },
+    "saving/": {
+      "sourceHash": "0c4a23dbe1c574bc",
+      "segments": [
+        "Desar la feina"
+      ]
+    },
+    "saving/programs-in-other-languages": {
+      "sourceHash": "51231ccd0d12f9c6",
+      "segments": [
+        "Programes en altres llengües",
+        "Un programa escrit en una altra llengua utilitza els noms d'ordres d'aquella llengua. **{{ui:menu.tools}}, {{ui:menu.tools.codeTranslator}}** el converteix: enganxa el programa, tria les dues llengües i prem **{{ui:translator.translate}}**."
+      ]
+    },
+    "saving/saving-a-picture-of-the-drawing": {
+      "sourceHash": "8d1630de613ca6d7",
+      "segments": [
+        "Desar una imatge del dibuix",
+        "Amb **{{ui:menu.file}}, {{ui:menu.file.capture}}, {{ui:menu.file.capture.save}}** guardaràs el dibuix com una imatge PNG o JPEG. Si només vols desar una part, primer arrossega un rectangle damunt del dibuix amb el ratolí i després desa'l. Si cliques al damunt del dibuix, el tornaràs a seleccionar sencer.",
+        "Des del mateix menú podràs imprimir la imatge o copiar-la per enganxar-la a un altre programa."
+      ]
+    },
+    "saving/saving-a-program": {
+      "sourceHash": "e475aac95cc982f0",
+      "segments": [
+        "Desar un programa",
+        "**{{ui:menu.file}}, {{ui:menu.file.saveAs}}** desa tots els teus procediments i l'ordre principal en un fitxer que acaba amb {{code:1}}. La propera vegada, **{{ui:menu.file}}, {{ui:menu.file.open}}** els tornarà a carregar. **{{ui:menu.file}}, {{ui:menu.file.save}}** torna a desar al mateix fitxer.",
+        "**{{ui:menu.file}}, {{ui:menu.file.new}}** esborra tots els procediments i variables per començar un programa nou. Abans et preguntarà si vols fer-ho."
+      ]
+    },
+    "saving/saving-the-history": {
+      "sourceHash": "b373a93de628f216",
+      "segments": [
+        "Desar l'historial",
+        "**{{ui:menu.file}}, {{ui:menu.file.text}}, {{ui:menu.file.text.saveAs}}** desa tot el contingut de l'historial, amb els seus colors, com un document que pots obrir amb un processador de textos."
+      ]
+    },
+    "starting/": {
+      "sourceHash": "66365f3701a915b0",
+      "segments": [
+        "Començar XLogo-Next amb un programa"
+      ]
+    },
+    "starting/opening-a-file-from-windows": {
+      "sourceHash": "1de410d684636eb3",
+      "segments": [
+        "Obrir un fitxer des de Windows",
+        "Fes doble clic a un fitxer {{code:1}} per obrir-lo a XLogo-Next. Si XLogo-Next ja està obert, el programa s'obre a la mateixa finestra."
+      ]
+    },
+    "starting/programs-as-built-in-commands": {
+      "sourceHash": "02fc351d81966676",
+      "segments": [
+        "Programes com a ordres integrades",
+        "**{{ui:menu.tools}}, {{ui:menu.tools.startupFiles}}** serveix per triar els programes que es carreguen en cada inici. Així, els seus procediments funcionen com les ordres integrades: els alumnes els poden fer servir però no modificar ni esborrar. Això va molt bé per donar ordres noves a tota la classe."
+      ]
+    },
+    "starting/shortcuts-for-teachers": {
+      "sourceHash": "a7728244cee86723",
+      "segments": [
+        "Dreceres per a professors",
+        "Una drecera de Windows pot engegar XLogo-Next amb opcions:",
+        "un fitxer de programa o una adreça web, per carregar-lo en iniciar;",
+        "{{code:1}}, per executar l'ordre principal del programa de seguida;",
+        "{{code:1}} seguit d'un codi d'idioma com {{code:2}} o {{code:3}}, per fer servir aquesta llengua només en aquest inici.",
+        "Per exemple, una drecera que acabi amb {{code:1}} al destí obre la llicó i l'executa."
+      ]
+    },
+    "variables/": {
+      "sourceHash": "3365f04e53023ead",
+      "segments": [
+        "Nombres, paraules i variables"
+      ]
+    },
+    "variables/asking-a-question": {
+      "sourceHash": "a82b9f4b41a91c76",
+      "segments": [
+        "Fer una pregunta",
+        "{{prim:read}} obre un quadre on pots escriure una resposta. Desa la resposta en una variable:"
+      ]
+    },
+    "variables/changing-a-variable": {
+      "sourceHash": "0235381c049270e7",
+      "segments": [
+        "Canviar una variable",
+        "Una variable pot canviar mentre s'executa un programa. Aquesta espiral creix una mica a cada volta:"
+      ]
+    },
+    "variables/printing-in-the-history": {
+      "sourceHash": "0102fcec9bae51b3",
+      "segments": [
+        "Imprimir a l'historial",
+        "{{prim:print}} mostra un valor a l'historial:",
+        "La tortuga pot fer càlculs amb {{code:1}}, {{code:2}}, {{code:3}} per a les multiplicacions i {{code:4}} per a les divisions."
+      ]
+    },
+    "variables/random-numbers": {
+      "sourceHash": "57153d0668689f69",
+      "segments": [
+        "Nombres a l'atzar",
+        "{{prim:random}} dóna un nombre diferent cada vegada: un nombre enter des de 0 fins al nombre que donis, sense incloure'l."
+      ]
+    },
+    "variables/variables": {
+      "sourceHash": "76817916f15467a3",
+      "segments": [
+        "Variables",
+        "Una **variable** és un nom per a un valor. {{prim:make}} li assigna un valor; uns dos punts davant del nom el recuperen:",
+        "El signe de cometes abans de {{code:1}} diu \"la paraula {{code:2}} en si mateixa\", no alguna cosa a executar."
+      ]
+    },
+    "window/": {
+      "sourceHash": "559ace64bcb4d443",
+      "segments": [
+        "La finestra"
+      ]
+    },
+    "window/animation-mode": {
+      "sourceHash": "8656953a886ec7a3",
+      "segments": [
+        "Mode d'animació",
+        "Quan un programa utilitza {{prim:animation}}, el dibuix només canvia quan el programa ho demana amb {{prim:refresh}}. Apareix una icona de càmera al costat de l'historial mentre aquest mode està activat; clica-hi per sortir-ne."
+      ]
+    },
+    "window/on-the-command-line": {
+      "sourceHash": "d743ecd329e7e582",
+      "segments": [
+        "A la línia d'ordres",
+        "Les tecles **Amunt** i **Avall** recuperen les ordres que has escrit abans.",
+        "La tecla **Tabulador** completa el nom que estàs escrivint. Si coincideixen diversos noms, apareix una llista: tria'n un amb les fletxes i prem Retorn.",
+        "Els noms de les ordres, els teus procediments, nombres, paraules i variables es mostren amb diferents colors a mesura que escrius."
+      ]
+    },
+    "window/the-parts-of-the-window": {
+      "sourceHash": "c946a812797c539b",
+      "segments": [
+        "Les parts de la finestra",
+        "L'**àrea de dibuix** de l'esquerra és on dibuixa la tortuga. Arrossega-hi el ratolí per triar una part del dibuix per a **{{ui:menu.file.capture}}**.",
+        "L'**historial** de la dreta mostra cada ordre que has escrit, el que ha imprimit i qualsevol error en vermell. Clica a sobre d'una línia per tornar-la a posar a la línia d'ordres.",
+        "La **línia d'ordres** sota l'historial és on escrius les ordres. Prem Retorn per executar-les.",
+        "La barra entre el dibuix i l'historial es pot arrossegar per donar més espai a l'un o a l'altre. Els programes la poden moure amb {{prim:setseparation}}."
+      ]
+    },
+    "window/the-toolbar": {
+      "sourceHash": "9471d157e5d8452c",
+      "segments": [
+        "La barra d'eines",
+        "D'esquerra a dreta: apropar i allunyar, retallar, copiar i enganxar, i després **{{ui:toolbar.play}}**, que posa en marxa l'ordre principal. A la dreta hi ha el botó **{{ui:button.editor}}** (Alt+E) i el botó vermell **{{ui:button.stop}}**, que atura un programa en marxa a l'instant.",
+        "Per fer zoom amb el ratolí, mantingues premuda la tecla Ctrl i gira la rodeta a sobre del dibuix. Els programes poden fer zoom amb {{prim:setzoom}}."
+      ]
+    }
+  }
+}

@@ -60,11 +60,17 @@ function visibleLength(parts: readonly MessagePart[]): number {
  * units, and file-format names in capitals such as PNG or HTML.
  */
 function latinWords(message: Message): string[] {
-  const cleaned = visibleText(message)
-    .replace(COMMAND_PLACEHOLDER, '')
+  return latinWordsIn(visibleText(message));
+}
+
+/** Latin words in plain text, as for an interface string; `allowed` words are names that stay as they are. */
+export function latinWordsIn(text: string, allowed: readonly string[] = []): string[] {
+  const kept = new Set(allowed.map((word) => word.toLowerCase()));
+  const cleaned = text
+    .replace(/\{\{[a-z]+:[^}]+\}\}/g, '')
     .replace(/Apache License, Version 2\.0|XLogo-Next|XLogo|Loïc Le Coq|LICENSE\.txt|Apache|Windows|Logo|STOP|Alt\+[A-Z]|\bOK\b|\bms\b|\b(?:Enter|Shift|Ctrl|Alt|Esc|Tab)\b/g, '')
     .replace(/\b[A-Z]{2,5}\b/g, '');
-  return cleaned.match(/[A-Za-z]{3,}/g) ?? [];
+  return (cleaned.match(/[A-Za-z]{3,}/g) ?? []).filter((word) => !kept.has(word.toLowerCase()));
 }
 
 /**

@@ -19,32 +19,21 @@
  *      regeneration never touches.
  *
  * The key comes from GEMINI_API_KEY. The model is GEMINI_MODEL, or the
- * default below; the model, prompt version and date are recorded per language.
+ * default in common.ts; the model, prompt version and date are recorded per language.
  */
 import { createHash } from 'node:crypto';
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { dirname, join } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { join } from 'node:path';
 import { languageCodes, type LanguageCode } from '../../packages/locales/src/build';
 import { checkTranslation, keyContext, type TranslationProblem } from '../../packages/locales/src/ui-checks';
 import { englishStrings, nativeLanguageNames, type UiKey } from '../../packages/locales/src/ui';
+import { checkModel, generate, glossary, LANGUAGE_NAMES, model, options, readJson, uiFolder, writeJson } from './common';
 
-const DEFAULT_MODEL = 'gemini-3.5-flash-lite';
 /** 2: per-language style rules (French "tu"). */
 const PROMPT_VERSION = 2;
 const PILOT_SIZE = 50;
-const API = 'https://generativelanguage.googleapis.com/v1beta';
 
-const here = dirname(fileURLToPath(import.meta.url));
-const uiFolder = join(here, '../../packages/locales/ui');
 const stateFolder = join(uiFolder, 'translation-state');
 const overridesFolder = join(uiFolder, 'overrides');
-const glossary = JSON.parse(readFileSync(join(here, 'glossary.json'), 'utf8')) as {
-  keep: string[];
-  /** How each language addresses the user, and similar house-style rules. */
-  style: Partial<Record<string, string>>;
-  terms: Record<string, string>;
-};
 
 interface Entry {
   sourceHash: string;
@@ -61,65 +50,15 @@ interface LanguageState {
   entries: Record<string, Entry>;
 }
 
-const args = process.argv.slice(2);
-const option = (name: string): string | undefined => {
-  const index = args.indexOf(`--${name}`);
-  return index >= 0 ? args[index + 1] : undefined;
-};
-const dryRun = args.includes('--dry-run');
-const pilot = args.includes('--pilot');
+const { option, flag } = options();
+const dryRun = flag('dry-run');
+const pilot = flag('pilot');
 /** `--redo key1,key2`: translate these keys again, even if their English has not changed. */
 const redo = new Set(option('redo')?.split(',') ?? []);
-const model = process.env.GEMINI_MODEL ?? DEFAULT_MODEL;
 const targets = (option('languages')?.split(',') ?? languageCodes.filter((code) => code !== 'en')) as LanguageCode[];
-
-const LANGUAGE_NAMES: Readonly<Record<LanguageCode, string>> = {
-  ar: 'Arabic (Modern Standard Arabic)',
-  ca: 'Catalan',
-  de: 'German',
-  el: 'Greek',
-  en: 'English',
-  es: 'Spanish (neutral, for Spain and Latin America)',
-  fr: 'French (France)',
-  hu: 'Hungarian',
-  it: 'Italian',
-  'pt-BR': 'Brazilian Portuguese',
-};
 
 const hashOf = (key: UiKey): string =>
   createHash('sha256').update(`${englishStrings[key]}\n${keyContext(key).note ?? ''}\n${keyContext(key).max ?? ''}`).digest('hex').slice(0, 16);
-
-function readJson<T>(file: string, fallback: T): T {
-  return existsSync(file) ? (JSON.parse(readFileSync(file, 'utf8')) as T) : fallback;
-}
-
-function writeJson(file: string, value: unknown): void {
-  mkdirSync(dirname(file), { recursive: true });
-  writeFileSync(file, `${JSON.stringify(value, null, 2)}\n`, 'utf8');
-}
-
-async function generate(system: string, prompt: string): Promise<unknown> {
-  const key = process.env.GEMINI_API_KEY;
-  if (!key) throw new Error('GEMINI_API_KEY is not set.');
-  const response = await fetch(`${API}/models/${encodeURIComponent(model)}:generateContent`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
-    body: JSON.stringify({
-      systemInstruction: { parts: [{ text: system }] },
-      contents: [{ role: 'user', parts: [{ text: prompt }] }],
-      generationConfig: { responseMimeType: 'application/json', temperature: 0.2 },
-    }),
-  });
-  if (!response.ok) throw new Error(`Gemini API ${response.status}: ${(await response.text()).slice(0, 400)}`);
-  const body = (await response.json()) as { candidates?: { content?: { parts?: { text?: string }[] } }[] };
-  const text = body.candidates?.[0]?.content?.parts?.map((part) => part.text ?? '').join('') ?? '';
-  return JSON.parse(text);
-}
-
-async function checkModel(): Promise<void> {
-  const response = await fetch(`${API}/models/${encodeURIComponent(model)}`, { headers: { 'x-goog-api-key': process.env.GEMINI_API_KEY ?? '' } });
-  if (!response.ok) throw new Error(`Model ${model} is not available (${response.status}). Set GEMINI_MODEL to a current model.`);
-}
 
 const systemFor = (language: LanguageCode): string =>
   [

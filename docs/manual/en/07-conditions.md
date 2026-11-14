@@ -59,4 +59,4 @@ tree 80
 
 ## Stopping a program
 
-If a program runs too long, or for ever, press the red **STOP** button. The program stops at once, and you can change it.
+If a program runs too long, or for ever, press the red **{{ui:button.stop}}** button. The program stops at once, and you can change it.

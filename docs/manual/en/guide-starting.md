@@ -21,4 +21,4 @@ For example, a shortcut whose target ends with `-a lesson.lgo` opens the lesson 
 
 ## Programs as built-in commands
 
-**Tools, Startup files** chooses programs that load at every start. Their procedures then work like the built-in commands: pupils can use them but not change or erase them. This is useful for giving a class new commands.
+**{{ui:menu.tools}}, {{ui:menu.tools.startupFiles}}** chooses programs that load at every start. Their procedures then work like the built-in commands: pupils can use them but not change or erase them. This is useful for giving a class new commands.
