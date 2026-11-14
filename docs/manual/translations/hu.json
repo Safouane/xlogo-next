@@ -14,6 +14,14 @@
         "A {{prim:fill}} beleönti a toll színét a teknőc körüli zárt alakzatba, mint egy festékesdoboz. Rajzolj egy formát, vidd bele a teknőcöt a felemelt tollal, aztán tölts:"
       ]
     },
+    "colours/moving-without-drawing": {
+      "sourceHash": "6bd45dcc94af3feb",
+      "segments": [
+        "Rajzolás nélküli mozgás",
+        "Emeld fel a tollat a {{prim:penup}} paranccsal, ha rajzolás nélkül szeretnél mozogni, majd tedd le újra a {{prim:pendown}} paranccsal:",
+        "A {{prim:hideturtle}} elrejti a teknőcöt, hogy jobban lásd a rajzodat, a {{prim:showturtle}} pedig újra láthatóvá teszi."
+      ]
+    },
     "colours/pen-colour": {
       "sourceHash": "f0802add5f0808e6",
       "segments": [
@@ -206,7 +214,7 @@
       "sourceHash": "1af6a0dba7225f74",
       "segments": [
         "{{ui:menu.help}}",
-        "A kézikönyv, amit olvasol, a licenc, egy **{{ui:menu.help.diagnostics}}** jelentés a számítógépedről a hibaelhárításhoz, és **{{ui:menu.help.about}}**."
+        "Az útmutató, amit éppen olvasol, a licenc, egy **{{ui:menu.help.diagnostics}}** jelentés a számítógépedről a hibaelhárításhoz, valamint **{{ui:menu.help.about}}**."
       ]
     },
     "menus/menu-tools": {
@@ -218,6 +226,13 @@
         "A **{{ui:menu.tools.codeTranslator}}** átalakít egy programot az egyik nyelvből a másikba.",
         "Az **{{ui:menu.tools.procedureEraser}}** törli az eljárásokat, és megváltoztatja a sorrendet, amelyben a szerkesztő mutatja őket.",
         "A **{{ui:menu.tools.preferences}}** megnyitja a beállításokat."
+      ]
+    },
+    "preferences/": {
+      "sourceHash": "45a9f1cbf7cdd678",
+      "segments": [
+        "Beállítások",
+        "Nyisd meg a **{{ui:menu.tools}}, {{ui:menu.tools.preferences}}** menüpontot. Minden változtatás azonnal életbe lép, és a program megjegyzi azt a következő alkalomra."
       ]
     },
     "preferences/preferences-font": {
@@ -349,36 +364,37 @@
       ]
     },
     "reference/6.11": {
-      "sourceHash": "2ad19c52229543d5",
+      "sourceHash": "aa44e5409f30dafd",
       "segments": [
         "Vezérlés",
-        "Lásd a 3.4-et.",
-        "Mindig mindkét listát használja.",
-        "A lista ismétlése n alkalommal.",
-        "A legbelső {{code:1}} aktuális lépése 1-től kezdve.",
-        "Az első lista a {{code:1}} vagy a {{code:2}}; az alapértelmezett lépésköz 1, amely lehet negatív vagy tört is. A ciklus addig fut, amíg az érték el nem éri a véget.",
-        "Kiértékeli az első listát; amíg igaz, futtatja a másodikat. Az első miatt lehet, hogy egyszer sem fut le.",
-        "A változó felveszi a lista minden elemét vagy a szó minden betűjét sorban, és futtatja a listát.",
-        "A lista futtatása addig, amíg le nem állítják.",
-        "Futtatja az első listát, majd ismétli, amíg a második igaz. Legalább egyszer lefut.",
-        "Futtatja az első listát, majd ismétli, amíg a második hamis lesz. Legalább egyszer lefut.",
-        "Cikluson belül kilép abból a ciklusból. Különben kilép az aktuális eljárásból. Ez eltér más Logo dialektusoktól, és meg kell tartani.",
-        "Az egész program leállítása.",
-        "Kilépés az eljárásból az érték visszatérítésével.",
-        "A lista futtatása utasításokként.",
-        "Híváskövetés bekapcsolása.",
-        "Kikapcsolás."
-      ]
+        "Futtasd a listát, ha a feltétel igaz. Egy második lista, amely közvetlenül az első után van írva, akkor fut le, amikor a feltétel hamis. Ha a listák változókban vannak, használd a {{prim:ifelse}} parancsot.",
+        "Mindig mindkét listát megkapja.",
+        "Futtasd a listát n alkalommal.",
+        "A legbelső {{code:1}} aktuális lépése, 1-től számolva.",
+        "Az első lista a {{code:1}} vagy a {{code:2}}; az alapértelmezett lépésköz 1, és lehet negatív vagy tört is. A ciklus addig fut, amíg az érték túl nem halad a végén.",
+        "Értékeld ki az első listát; amíg igaz, futtasd a másodikat. Az első lehet, hogy egyszer sem engedi meg a futást.",
+        "Állítsd be a változót egy lista minden elemére vagy egy szó minden betűjére sorban, és futtasd a listát.",
+        "Futtasd a listát addig, amíg meg nem állítják.",
+        "Futtasd az első listát, majd ismételd, amíg a második igaz. Egyszer mindenképpen lefut.",
+        "Futtasd az első listát, majd ismételd, amíg a második igaz lesz. Egyszer mindenképpen lefut.",
+        "Egy cikluson belül lépj ki abból a ciklusból. Különben lépj ki az aktuális eljárásból. Ez eltér a többi Logo dialektustól, és ezt meg kell őrizni.",
+        "Végezd be az egész programot.",
+        "Lépj ki az eljárásból, és add vissza az értéket.",
+        "Futtasd a listát utasításokként.",
+        "Kapcsold be a híváskövetést.",
+        "Kapcsold ki."
+      ],
+      "meaningCheck": "In segment 11, the English text says 'repeat until the second is true', but the Hungarian translation says 'amíg a második igaz lesz' (while the second becomes true, effectively 'while the second is true'), changing 'until' to 'while'."
     },
     "reference/6.12": {
-      "sourceHash": "eca7bafc27be9061",
+      "sourceHash": "7eb7a0faf509f0e9",
       "segments": [
         "Munkaterület",
-        "Értékadás, mint a 3.7.-ben.",
-        "Hozz létre nem kezdőértékelt helyi változókat.",
-        "Hozz létre és adj értéket egy helyi változónak.",
-        "A megadott nevű változó értéke.",
-        "Hozz létre egy eljárást. A lista első eleme felsorolja a bemeneti neveket, beleértve az opcionálisakat is; minden további elem a törzs egy-egy sora.",
+        "Adj értéket egy globális változónak, amelyet minden eljárás láthat.",
+        "Hozz létre kezdőérték nélküli helyi változókat.",
+        "Hozz létre és állíts be egy helyi változót.",
+        "A megnevezett változó értéke.",
+        "Hozz létre egy eljárást. A lista első eleme felsorolja a bemenő neveket, beleértve az opcionálisakat is; minden további elem a törzs egy-egy sora.",
         "Ugyanez a szerkezet egy létező eljáráshoz.",
         "Töröld az eljárásokat.",
         "Töröld a változókat.",
@@ -388,24 +404,24 @@
         "Az összes változó neve.",
         "Az összes tulajdonságlista neve.",
         "Három lista: az eljárások, a változók és a tulajdonságlisták nevei.",
-        "Egy lista, amely az aktív nyelv minden beépített parancsához tartalmaz egy-egy aliaslistát.",
-        "Állíts be egy kulcsot egy tulajdonságlistában, szükség esetén létrehozva a listát.",
+        "Egy lista, amely az aktív nyelv minden beépített parancsához egy-egy álnévlistát tartalmaz.",
+        "Állíts be egy kulcsot egy tulajdonságlistában, és ha szükséges, hozd létre a listát.",
         "Az érték, vagy egy üres lista, ha hiányzik.",
         "Töröld a kulcsot.",
-        "Minden kulcs és érték egyetlen lapos listában, először a kulcs, utána az érték.",
-        "Nyisd meg a szerkesztőt ezekkel az eljárásokkal.",
+        "Minden kulcs és érték egyetlen sima listaként, először a kulcs, majd az érték.",
+        "Nyisd meg a szerkesztőt azokkal az eljárásokkal.",
         "Nyisd meg a szerkesztőt az összes eljárással.",
         "Lépj ki az alkalmazásból.",
-        "Indíts el egy programot. A lista parancssori szavanként egy listát tartalmaz, így a szóközök megmaradnak az útvonalakban: {{code:1}}. Hálózatról indított parancsok esetén alapértelmezés szerint letiltva."
+        "Indíts el egy programot. A lista parancssori szavanként egy listát tartalmaz, így az útvonalakban lévő szóközök megmaradnak: {{code:1}}. Alapesetben letiltva a hálózatról indított parancsok számára."
       ]
     },
     "reference/6.13": {
-      "sourceHash": "e1e8233372561b22",
+      "sourceHash": "29823d73b1d93542",
       "segments": [
         "Több teknőc",
-        "Lásd a 4.7-et.",
+        "Legyen az n teknőc az, amelyik szót fogad. Az új teknőc rejtve indul középen. Legfeljebb 16 teknőc lehet, hacsak meg nem változtatod a határt.",
         "Az aktív teknőc száma.",
-        "A létező teknőcök sorszámai.",
+        "A létező teknőcök számai.",
         "Töröld azt a teknőcöt.",
         "Állítsd be a maximumot.",
         "Az aktuális maximum."
@@ -496,72 +512,72 @@
       ]
     },
     "reference/6.2": {
-      "sourceHash": "3b58c0dda89b2682",
+      "sourceHash": "4edd378e547c09c5",
       "segments": [
         "Toll, képernyő és a teknőc megjelenése",
-        "Mutasd a teknőcöt.",
-        "Vedd el a teknőcöt.",
-        "Látszik-e a teknőc.",
-        "Töröld a rajzot, és tedd vissza a teknőcöt a kezdőállapotába.",
-        "Töröld a rajzot, és hagyd a teknőcöt a helyén.",
-        "Állítsd vissza a 4.3 alatti alapértelmezéseket, és töröld a rajzot.",
-        "Engedd le a tollat.",
-        "Emeld fel a tollat.",
-        "Lent van-e a toll.",
-        "Használj törlő módot.",
-        "Engedd le a tollat fordított módban.",
-        "Engedd le a tollat festék módban.",
-        "Állítsd be a toll színét.",
-        "A toll színe mint {{code:1}}.",
-        "Állítsd be a háttszín színét.",
-        "A háttér mint {{code:1}}.",
-        "A megadott pontban lévő képpont színe mint {{code:1}}.",
-        "Állítsd be a vonalvastagságot lépésekben; alapértelmezés szerint 1. A maximális tollvastagság beállítás korlátozza.",
-        "Jelenlegi vastagság.",
-        "A 0 négyzetes, az 1 kerek.",
-        "Jelenlegi tollforma száma.",
-        "0 normál, 1 magas, 2 alacsony. A magas simítja az éleket.",
-        "Jelenlegi minőségi szám.",
-        "Válassz egyet a 7 teknőcforma közül; a 0 a háromszög.",
-        "Jelenlegi alakzatszám.",
-        "Lásd a 4.6-ot.",
-        "Lásd a 4.6-ot.",
-        "Lásd a 4.6-ot."
+        "Megmutatja a teknőcöt.",
+        "Elrejti a teknőcöt.",
+        "Megmutatja, hogy a teknőc látható-e.",
+        "Törli a rajzot, és a teknőcet a kiinduló helyzetébe állítja.",
+        "Törli a rajzot, és a teknőcöt a helyén hagyja.",
+        "Törli a rajzot, és visszaállítja az alapbeállításokat: fekete toll fehér képernyőn, kikapcsolt animációs mód, 12 pontos szöveg, szögletes toll, normál minőség, legfeljebb 16 teknőc, nyomvonal nélkül, valamint egy 1000-szer 1000-es rajzterület.",
+        "Leteszi a tollat.",
+        "Felemeli a tollat.",
+        "Megmutatja, hogy a toll lent van-e.",
+        "Radírozó módba kapcsol.",
+        "Leteszi a tollat fordított módban.",
+        "Leteszi a tollat festő módban.",
+        "Beállítja a toll színét.",
+        "A toll színe a következő formában: {{code:1}}.",
+        "Beállítja a háttér színét.",
+        "A háttér a következő formában: {{code:1}}.",
+        "A megadott ponton lévő képpont színe a következő formában: {{code:1}}.",
+        "Beállítja a vonal vastagságát lépésekben; az alapértelmezett az 1. A megadott értéket a maximális tollvastagság beállítása korlátozza.",
+        "Az aktuális vastagság.",
+        "A 0 szögletes, az 1 kerek.",
+        "A toll aktuális alakjának száma.",
+        "A 0 a normál, az 1 a magas, a 2 az alacsony. A magas elsimítja az éleket.",
+        "Az aktuális minőség száma.",
+        "Válassz egyet a 7 teknőcalak közül; a 0 a háromszög.",
+        "Az aktuális alak száma.",
+        "A toll színével befestékezi a teknőc körüli területet, amelynek a színe megegyezik az alatta lévő pont színével. A tollnak lent kell lennie.",
+        "Kifelé haladva a teknőctől befestékezi a területet a toll színével, amíg a toll színű vonalakba nem ütközik. A tollnak lent kell lennie.",
+        "Végrehajtja a listát, és kitölti az általa rajzolt alakzatot, minden új vonalhoz egy háromszöget rajzolva."
       ]
     },
     "reference/6.3": {
-      "sourceHash": "c3c295bcd0f7e505",
+      "sourceHash": "4652741659c34ed5",
       "segments": [
         "Rajzterület",
         "Ablak mód.",
-        "Átutazó mód.",
+        "Átfolyó mód.",
         "Kerítés mód.",
         "Perspektíva mód.",
-        "Állítsd be a logikai rajzméretet {{code:1}}-re. Törli a rajzot.",
-        "Logikai rajzméret.",
+        "Beállítja a logikai rajzméretet ezzel a paranccsal: {{code:1}}. Törli a rajzot.",
+        "A logikai rajzméret.",
         "Négy szám: a rajz látható részének bal felső és jobb alsó sarka, rajzkoordinátákban.",
-        "Állítsd be a kijelző méretarányát a logikai mérethez képest.",
-        "Jelenlegi méretarány.",
-        "Az ablakból a rajznak jutó rész; az 1 a teljes rajz, a 0 a teljes előzmények.",
-        "Jelenlegi rész.",
-        "Mutass egy háttérrácsot a következő cellamérettel: a és b.",
-        "Vedd el a rácsot.",
-        "Állítsd be a rács színét.",
-        "Rácsszín.",
-        "Látszik-e a rács.",
-        "Mutasd mindkét tengelyt n lépésenkénti beosztással.",
-        "Csak a vízszintes tengely mutatása.",
-        "Csak a függőleges tengely mutatása.",
-        "Mindkét tengely eltávolítása.",
-        "Állítsd be a tengely színét.",
-        "Tengelyszín.",
-        "Látszik-e a vízszintes tengely.",
-        "Látszik-e a függőleges tengely.",
-        "Lépj be animációs módba (4.8).",
-        "Lépj ki az animációs módból.",
-        "Mutasd a pufferelt rajzot."
+        "Beállítja a megjelenítési skálát a logikai mérethez képest.",
+        "Az aktuális skála.",
+        "A rajznak jutó arány az ablakból; az 1 a teljes rajz, a 0 a teljes előzmények.",
+        "Az aktuális arány.",
+        "Megjelenít egy háttérrácsot a by b cellákkal.",
+        "Eltávolítja a rácsot.",
+        "Beállítja a rács színét.",
+        "A rács színe.",
+        "Megmutatja, hogy látható-e a rács.",
+        "Megjeleníti mindkét tengelyt n lépésenkénti beosztással.",
+        "Csak a vízszintes tengelyt jeleníti meg n lépésenkénti beosztással.",
+        "Csak a függőleges tengelyt jeleníti meg n lépésenkénti beosztással.",
+        "Eltávolítja mindkét tengelyt.",
+        "Beállítja a tengely színét.",
+        "A tengely színe.",
+        "Megmutatja, hogy látható-e a vízszintes tengely.",
+        "Megmutatja, hogy látható-e a függőleges tengely.",
+        "Elindítja az animációs módot: a rajz csak akkor változik a képernyőn, amikor a {{prim:refresh}} kéri. Egy fényképezőgép ikon jelenik meg az előzmények mellett; kattints rá a módból való kilépéshez.",
+        "Kilép az animációs módból.",
+        "Megjeleníti a pufferelt rajzot."
       ],
-      "meaningCheck": "In segment 3, \"Wrap mode.\" was translated as \"Átutazó mód.\" (Transit/passing-through mode) instead of wrap/torus mode."
+      "meaningCheck": "In segments 'Show the horizontal axis only.' and 'Show the vertical axis only.', the translation incorrectly adds 'n lépésenkénti beosztással' (with a division every n steps), which is not present in the English source."
     },
     "reference/6.4": {
       "sourceHash": "ac14f0c5d350f8ee",
@@ -600,69 +616,69 @@
       ]
     },
     "reference/6.6": {
-      "sourceHash": "5b7f9bff7bcadfa4",
+      "sourceHash": "8adb30141869729d",
       "segments": [
-        "Előzmény szövege",
-        "Megjeleníti az értéket az előzményekben, és lezárja a sort. A lista a külső zárójelei nélkül íródik ki. Az általános forma engedélyezett.",
-        "Ugyanez, de a sor nem záródik le.",
+        "Előzmények szövege",
+        "Kiírja az értéket az előzményekbe, és lezárja a sort. A listák a külső zárójeleik nélkül jelennek meg. Az általános forma megengedett.",
+        "Ugyanez, a sor lezárása nélkül.",
         "Kiüríti az előzményeket.",
-        "A kiírt szöveg mérete.",
+        "A nyomtatott szöveg mérete.",
         "Az aktuális méret.",
-        "A kiírt szöveg színe.",
+        "A nyomtatott szöveg színe.",
         "Az aktuális szín.",
-        "A kiírt szöveg betűtípusának száma.",
+        "A nyomtatott szöveg betűtípusának száma.",
         "{{code:1}}.",
-        "Egy stílusnév innen: {{code:1}}; angolul nincs, vastag, dőlt, áthúzott, aláhúzott, felső index, alsó index. Egy lista többet is egyesíthet. Más nyelveken a nevek nincsenek ellenőrizve: {{code:2}}.",
-        "Az aktuális stílusok listaként.",
-        "Megjeleníti a szöveget egy párbeszédablakban, és az OK gombra vár."
+        "Beállítja a nyomtatott szöveg stílusát: {{word:styles.none}}, {{word:styles.bold}}, {{word:styles.italic}}, {{word:styles.underline}}, {{word:styles.strike}}, {{word:styles.exposant}} vagy {{word:styles.subscript}}. Egy listával egyszerre többet is beállíthatsz.",
+        "Az aktuális stílusok listája.",
+        "Megjeleníti a szöveget egy párbeszédablakban, és megvárja, amíg az OK gombra kattintasz."
       ]
     },
     "reference/6.7": {
-      "sourceHash": "1a75e959e8e8bb24",
+      "sourceHash": "8a0bb7fba56e35b4",
       "segments": [
         "3D",
-        "Oldalra dőlés jobbra a teknőc hossztengelye körül.",
-        "Oldalra dőlés balra.",
-        "Bólintás felfelé az oldalsó tengely körül.",
-        "Bólintás lefelé.",
+        "Jobbra dőlés a teknőc hossztengelye körül.",
+        "Balra dőlés.",
+        "Felfelé bólintás az oldalsó tengely körül.",
+        "Lefelé bólintás.",
         "Ugrás a pontra.",
-        "Csak a z koordináta módosítása.",
-        "A {{code:1}} beállítása.",
+        "Csak a z érték megváltoztatása.",
+        "Beállítja ezt: {{code:1}}.",
         "Az aktuális {{code:1}}.",
-        "A dőlésszög beállítása.",
+        "Beállítja a dőlésszöget.",
         "Az aktuális dőlés.",
-        "A bólintási szög beállítása.",
+        "Beállítja a bólintási szöget.",
         "Az aktuális bólintás.",
-        "Egy sokszög rögzítésének indítása a teknőc csúcspontjaiból.",
-        "A sokszög befejezése és mentése.",
-        "Egy vonalsor rögzítésének indítása.",
-        "Befejezés és mentés.",
-        "Egy ponthalmaz rögzítésének indítása.",
-        "Befejezés és mentés.",
+        "Elkezdi rögzíteni egy sokszöget a teknőc csúcspontjaiból.",
+        "Befejezi és elmenti a sokszöget.",
+        "Elkezdi egy vonallánc rögzítését.",
+        "Befejezi és elmenti.",
+        "Elkezdi egy ponthalmaz rögzítését.",
+        "Befejezi és elmenti.",
         "Minden ezt követő {{code:1}} rögzítése a néző számára.",
-        "A címkék rögzítésének leállítása.",
-        "A 3D nézegető megnyitása (5.4)."
+        "Leállítja a feliratok rögzítését.",
+        "Megnyitja a 3D nézőt az összes 3D-ben megrajzolt elemmel. Húzd az egeret a jelenet elforgatásához, a jobb gombbal húzva mozoghatsz, a görgőt tekerve pedig nagyíthatsz."
       ]
     },
     "reference/6.8": {
-      "sourceHash": "4fcc3a4213f222c7",
+      "sourceHash": "f2173411c88247dc",
       "segments": [
-        "Aritmetika",
-        "Összeadás. Az általános forma engedélyezett.",
-        "Az a mínusz b.",
+        "Számtan",
+        "Összeadás. Az általános forma megengedett.",
+        "a mínusz b.",
         "Ellentett.",
-        "Szorzás. Az általános forma engedélyezett.",
-        "Pontos osztás: a {{code:1}} értéke 0.5.",
-        "Egész osztás: a {{code:1}} értéke 2.",
-        "Maradék, amely az a előjelét veszi fel.",
-        "Eredmény, amely a b előjelét veszi fel. Lásd az alábbi táblázatot.",
+        "Szorzás. Az általános forma megengedett.",
+        "Pontos osztás: a {{code:1}} eredménye 0,5.",
+        "Egész osztás: a {{code:1}} eredménye 2.",
+        "Maradék az előjelét tekintve a-nak megfelelő módon.",
+        "Eredmény b előjelével. Lásd az alábbi táblázatot.",
         "A legközelebbi egész szám.",
-        "A törtrész elhagyása.",
-        "Az a a b-edik hatványon.",
+        "Eldobja a törtrészt.",
+        "az a a b-edik hatványon.",
         "Négyzetgyök.",
         "Természetes alapú logaritmus.",
-        "10-es alapú logaritmus.",
-        "Az e az a-adik hatványon.",
+        "Tízes alapú logaritmus.",
+        "az e az a-adik hatványon.",
         "Fokok.",
         "Fokok.",
         "Fokok.",
@@ -672,13 +688,13 @@
         "3.141592653589793",
         "Egész szám 0-tól n-1-ig.",
         "Véletlen szám 0 és 1 között.",
-        "Abszolút érték.",
-        "Lásd a 3.8-at.",
+        "Abszolútérték.",
+        "Kiválaszthatod, hogyan kerekítse a program az eredményeket: a 0 csak az egész számokat tartja meg, az 1-től 16-ig terjedő értékek ennyi tizedesjegyre kerekítenek, a 16-nál nagyobb számok ennyi számjeggyel számolnak, a negatív számok pedig visszatérnek a szokásos módhoz.",
         "Az aktuális számjegybeállítás.",
-        "A {{code:1}} nevesített formája.",
-        "A {{code:1}} nevesített formája.",
-        "A {{code:1}} nevesített formája.",
-        "A {{code:1}} nevesített formája."
+        "A {{code:1}} elnevezett formája.",
+        "A {{code:1}} elnevezett formája.",
+        "A {{code:1}} elnevezett formája.",
+        "A {{code:1}} elnevezett formája."
       ]
     },
     "reference/6.9": {
@@ -752,6 +768,14 @@
       "segments": [
         "Programok más nyelveken",
         "Egy más nyelven írt program az adott nyelv parancsnevét használja. Az **{{ui:menu.tools}}, {{ui:menu.tools.codeTranslator}}** átalakítja: illeszd be a programot, válaszd ki a két nyelvet, és nyomd meg a **{{ui:translator.translate}}** gombot."
+      ]
+    },
+    "saving/saving-a-picture-of-the-drawing": {
+      "sourceHash": "8d1630de613ca6d7",
+      "segments": [
+        "A rajz elmentése képként",
+        "A **{{ui:menu.file}}, {{ui:menu.file.capture}}, {{ui:menu.file.capture.save}}** PNG- vagy JPEG-képként menti el a rajzot. Ha csak egy részét szeretnéd menteni, először húzz köré egy téglalapot az egérrel a rajzon, majd mentsd el. A rajzra kattintva ismét az egészet kiválaszthatod.",
+        "Ugyanebből a menüből ki is nyomtathatod a képet, vagy a vágólapra másolhatod, hogy beilleszthesd egy másik programba."
       ]
     },
     "saving/saving-a-program": {

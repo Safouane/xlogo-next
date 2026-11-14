@@ -18,8 +18,8 @@
       "sourceHash": "6bd45dcc94af3feb",
       "segments": [
         "Moverse sin dibujar",
-        "Levanta el lápiz con {{prim:penup}} para moverte sin dibujar, y vuelve a bajarlo con {{prim:pendown}}:",
-        "{{prim:hideturtle}} oculta la tortuga para que veas mejor tu dibujo, y {{prim:showturtle}} la vuelve a mostrar."
+        "Sube el lápiz con {{prim:penup}} para moverte sin dibujar, y vuelve a bajarlo con {{prim:pendown}}:",
+        "{{prim:hideturtle}} oculta la tortuga para que veas mejor tu dibujo, y {{prim:showturtle}} la muestra de nuevo."
       ]
     },
     "colours/pen-colour": {
@@ -214,7 +214,7 @@
       "sourceHash": "1af6a0dba7225f74",
       "segments": [
         "{{ui:menu.help}}",
-        "El manual que estás leyendo, la licencia, un informe de **{{ui:menu.help.diagnostics}}** sobre el ordenador para soporte técnico y **{{ui:menu.help.about}}**."
+        "El manual que estás leyendo, la licencia, un informe **{{ui:menu.help.diagnostics}}** sobre el ordenador para recibir ayuda, y **{{ui:menu.help.about}}**."
       ]
     },
     "menus/menu-tools": {
@@ -364,37 +364,37 @@
       ]
     },
     "reference/6.11": {
-      "sourceHash": "2ad19c52229543d5",
+      "sourceHash": "aa44e5409f30dafd",
       "segments": [
         "Control",
-        "Consulta 3.4.",
+        "Ejecuta la lista si la prueba es verdadera. Una segunda lista, escrita justo después de la primera, se ejecuta cuando la prueba es falsa. Cuando las listas están en variables, usa {{prim:ifelse}}.",
         "Siempre toma ambas listas.",
         "Ejecuta la lista n veces.",
-        "Iteración actual del {{code:1}} más interno, contando desde 1.",
+        "Iteración actual del bucle interno {{code:1}}, contando desde 1.",
         "La primera lista es {{code:1}} o {{code:2}}; el paso por defecto es 1, y puede ser negativo o fraccionario. El bucle se ejecuta mientras el valor no haya pasado del final.",
-        "Evalúa la primera lista; mientras sea verdadera, ejecuta la segunda. Es posible que la primera nunca permita la ejecución.",
-        "Asigna a la variable cada elemento de una lista o letra de una palabra por turno, y ejecuta la lista.",
+        "Evalúa la primera lista; mientras sea verdadera, ejecuta la segunda. Es posible que la primera no permita ninguna ejecución.",
+        "Asigna la variable a cada elemento de una lista o letra de una palabra por turno, y ejecuta la lista.",
         "Ejecuta la lista hasta que se detenga.",
-        "Ejecuta la primera lista y luego repite mientras la segunda sea verdadera. Se ejecuta al menos una vez.",
-        "Ejecuta la primera lista y luego repite hasta que la segunda sea verdadera. Se ejecuta al menos una vez.",
-        "Dentro de un bucle, sale de ese bucle. Si no, sale del procedimiento actual. Esto difiere de otros dialectos de Logo y debe conservarse.",
+        "Ejecuta la primera lista, luego repite mientras la segunda sea verdadera. Se ejecuta al menos una vez.",
+        "Ejecuta la primera lista, luego repite hasta que la segunda sea verdadera. Se ejecuta al menos una vez.",
+        "Dentro de un bucle, sal de ese bucle. De lo contrario, sal del procedimiento actual. Esto difiere de otros dialectos de Logo y debe conservarse.",
         "Termina todo el programa.",
-        "Sale del procedimiento devolviendo el valor.",
+        "Sal del procedimiento, devolviendo el valor.",
         "Ejecuta la lista como instrucciones.",
         "Activa el rastreo de llamadas.",
         "Desactívalo."
       ]
     },
     "reference/6.12": {
-      "sourceHash": "eca7bafc27be9061",
+      "sourceHash": "7eb7a0faf509f0e9",
       "segments": [
         "Espacio de trabajo",
-        "Asigna como en el 3.7.",
+        "Asigna un valor a una variable global, una que todos los procedimientos pueden ver.",
         "Crea variables locales sin inicializar.",
         "Crea y asigna una variable local.",
-        "Valor de la variable con ese nombre.",
+        "Valor de la variable nombrada.",
         "Crea un procedimiento. El primer elemento de la lista enumera los nombres de entrada, incluidos los opcionales; cada elemento posterior es una línea del cuerpo.",
-        "La misma estructura para un procedimiento existente.",
+        "La misma estructura, para un procedimiento existente.",
         "Elimina procedimientos.",
         "Elimina variables.",
         "Elimina listas de propiedades.",
@@ -405,20 +405,20 @@
         "Tres listas: nombres de procedimientos, de variables y de listas de propiedades.",
         "Una lista que contiene una lista de alias por cada instrucción integrada del idioma activo.",
         "Establece una clave en una lista de propiedades, creando la lista si es necesario.",
-        "El valor, o una lista vacía si no está presente.",
+        "El valor, o una lista vacía si está ausente.",
         "Elimina la clave.",
-        "Todas las claves y valores como una sola lista plana: primero la clave, luego el valor.",
+        "Todas las claves y valores como una sola lista plana, la clave seguida del valor.",
         "Abre el editor con esos procedimientos.",
         "Abre el editor con todos los procedimientos.",
         "Sale de la aplicación.",
-        "Inicia un programa. La lista contiene una lista por cada palabra de la línea de comandos, para que los espacios en las rutas no se pierdan: {{code:1}}. Bloqueado de forma predeterminada para instrucciones originadas en la red."
+        "Lanza un programa. La lista contiene una lista por cada palabra de la línea de comandos, de modo que los espacios en las rutas se conservan: {{code:1}}. Bloqueado por defecto para instrucciones originadas en la red."
       ]
     },
     "reference/6.13": {
-      "sourceHash": "e1e8233372561b22",
+      "sourceHash": "29823d73b1d93542",
       "segments": [
         "Múltiples tortugas",
-        "Consulta el 4.7.",
+        "Haz que la tortuga n sea la que obedece. Una tortuga nueva comienza oculta en el medio. Puede haber hasta 16 tortugas a menos que se cambie el límite.",
         "Número de la tortuga activa.",
         "Números de las tortugas existentes.",
         "Elimina esa tortuga.",
@@ -511,18 +511,18 @@
       ]
     },
     "reference/6.2": {
-      "sourceHash": "3b58c0dda89b2682",
+      "sourceHash": "4edd378e547c09c5",
       "segments": [
-        "Apariencia del lápiz, la pantalla y la tortuga",
+        "Pen, screen and turtle appearance",
         "Muestra la tortuga.",
         "Oculta la tortuga.",
         "Indica si la tortuga está visible.",
         "Borra el dibujo y devuelve la tortuga a su estado inicial.",
         "Borra el dibujo y deja la tortuga en su sitio.",
-        "Restaura los valores predeterminados de 4.3 y borra el dibujo.",
+        "Borra el dibujo y vuelve a los ajustes iniciales: lápiz negro sobre pantalla blanca, modo animación desactivado, texto de 12 puntos, lápiz cuadrado, calidad normal, hasta 16 tortugas, sin rastro y un dibujo de 1000 por 1000.",
         "Baja el lápiz.",
         "Sube el lápiz.",
-        "Indica si el lápiz está bajado.",
+        "Indica si el lápiz está abajo.",
         "Usa el modo borrador.",
         "Baja el lápiz en modo inverso.",
         "Baja el lápiz en modo pintura.",
@@ -531,29 +531,29 @@
         "Establece el color de fondo.",
         "Fondo como {{code:1}}.",
         "Color del píxel en el punto indicado como {{code:1}}.",
-        "Establece el grosor de línea en pasos; por defecto 1. Limitado por la preferencia de grosor máximo del lápiz.",
+        "Establece el grosor de la línea en pasos; por defecto 1. Limitado por la preferencia del ancho máximo del lápiz.",
         "Grosor actual.",
         "0 es cuadrado, 1 es redondo.",
-        "Número de forma de lápiz actual.",
+        "Número actual de la forma del lápiz.",
         "0 normal, 1 alta, 2 baja. Alta suaviza los bordes.",
         "Número de calidad actual.",
         "Elige una de las 7 formas de tortuga; 0 es el triángulo.",
         "Número de forma actual.",
-        "Ver 4.6.",
-        "Ver 4.6.",
-        "Ver 4.6."
+        "Pinta, con el color del lápiz, el área alrededor de la tortuga que tenga el mismo color que el punto bajo ella. El lápiz debe estar abajo.",
+        "Pinta hacia afuera desde la tortuga, con el color del lápiz, hasta encontrar líneas del color del lápiz. El lápiz debe estar abajo.",
+        "Ejecuta la lista y rellena la forma que dibujan sus líneas, un triángulo por cada línea nueva."
       ]
     },
     "reference/6.3": {
-      "sourceHash": "c3c295bcd0f7e505",
+      "sourceHash": "4652741659c34ed5",
       "segments": [
-        "Área de dibujo",
+        "Drawing area",
         "Modo ventana.",
-        "Modo toroide.",
-        "Modo barrera.",
+        "Modo bucle.",
+        "Modo valla.",
         "Modo perspectiva.",
-        "Establece el tamaño lógico de dibujo {{code:1}}. Borra el dibujo.",
-        "Tamaño lógico de dibujo.",
+        "Establece el tamaño lógico del dibujo {{code:1}}. Borra el dibujo.",
+        "Tamaño lógico del dibujo.",
         "Cuatro números: esquinas superior izquierda e inferior derecha de la parte visible del dibujo, en coordenadas de dibujo.",
         "Establece la escala de visualización en relación con el tamaño lógico.",
         "Escala actual.",
@@ -568,13 +568,13 @@
         "Muestra solo el eje horizontal.",
         "Muestra solo el eje vertical.",
         "Elimina ambos ejes.",
-        "Establece el color de los ejes.",
-        "Color de los ejes.",
+        "Establece el color del eje.",
+        "Color del eje.",
         "Indica si el eje horizontal está visible.",
         "Indica si el eje vertical está visible.",
-        "Entra en modo animación (4.8).",
+        "Inicia el modo animación: el dibujo cambia en la pantalla solo cuando lo pide {{prim:refresh}}. Aparece un icono de cámara junto al historial; haz clic en él para salir de este modo.",
         "Sale del modo animación.",
-        "Muestra el dibujo almacenado en búfer."
+        "Muestra el dibujo almacenado en el búfer."
       ]
     },
     "reference/6.4": {
@@ -614,9 +614,9 @@
       ]
     },
     "reference/6.6": {
-      "sourceHash": "5b7f9bff7bcadfa4",
+      "sourceHash": "8adb30141869729d",
       "segments": [
-        "Texto del historial",
+        "History text",
         "Muestra el valor en el historial y termina la línea. Una lista se imprime sin sus corchetes exteriores. Se permite la forma general.",
         "Igual, sin terminar la línea.",
         "Vacía el historial.",
@@ -626,19 +626,19 @@
         "Color actual.",
         "Número de fuente para el texto impreso.",
         "{{code:1}}.",
-        "Un nombre de estilo de {{code:1}}; en inglés none, bold, italic, strike, underline, superscript, subscript. Una lista combina varios. Los nombres en otros idiomas no están verificados {{code:2}}.",
+        "Establece el estilo del texto impreso: {{word:styles.none}}, {{word:styles.bold}}, {{word:styles.italic}}, {{word:styles.underline}}, {{word:styles.strike}}, {{word:styles.exposant}} o {{word:styles.subscript}}. Una lista establece varios a la vez.",
         "Estilos actuales como lista.",
-        "Muestra el texto en un cuadro de diálogo y espera a OK."
+        "Muestra el texto en un diálogo y espera a que hagas clic en Aceptar."
       ]
     },
     "reference/6.7": {
-      "sourceHash": "1a75e959e8e8bb24",
+      "sourceHash": "8a0bb7fba56e35b4",
       "segments": [
         "3D",
         "Inclina a la derecha alrededor del eje longitudinal de la tortuga.",
         "Inclina a la izquierda.",
-        "Cabecea hacia arriba alrededor del eje lateral.",
-        "Cabecea hacia abajo.",
+        "Rota hacia arriba alrededor del eje lateral.",
+        "Rota hacia abajo.",
         "Va al punto.",
         "Cambia solo z.",
         "Establece {{code:1}}.",
@@ -655,13 +655,13 @@
         "Termina y guárdalo.",
         "Registra cada {{code:1}} siguiente para el visor.",
         "Deja de registrar etiquetas.",
-        "Abre el visor 3D (5.4)."
+        "Abre el visor 3D con todo lo dibujado en 3D. Arrastra para girar la escena, arrastra con el botón derecho para moverla y gira la rueda para hacer zoom."
       ]
     },
     "reference/6.8": {
-      "sourceHash": "4fcc3a4213f222c7",
+      "sourceHash": "f2173411c88247dc",
       "segments": [
-        "Aritmética",
+        "Arithmetic",
         "Suma. Se permite la forma general.",
         "a menos b.",
         "Negación.",
@@ -687,8 +687,8 @@
         "Número entero de 0 a n-1.",
         "Número aleatorio de 0 a 1.",
         "Valor absoluto.",
-        "Consulta 3.8.",
-        "Configuración actual de dígitos.",
+        "Elige cómo se redondean los resultados: 0 mantiene solo los números enteros, del 1 al 16 redondea a tantos decimales, más de 16 calcula con tantas cifras y un número negativo vuelve al modo habitual.",
+        "Ajuste actual de cifras.",
         "Forma con nombre de {{code:1}}.",
         "Forma con nombre de {{code:1}}.",
         "Forma con nombre de {{code:1}}.",
