@@ -228,6 +228,10 @@ export function checkSection(language: LanguageCode, section: Section, translate
     if (count(text, /\*\*/g) % 2 !== 0 || count(text.replace(/\*\*/g, ''), /\*/g) % 2 !== 0) problems.push(`${where}: a **bold** or *italic* mark is not closed`);
     if (text.includes('`')) problems.push(`${where}: has a backtick; inline code must stay as {{code:N}}`);
     if (/\n/.test(text)) problems.push(`${where}: has a line break`);
+    // Text the same as the English, with words in it, was not translated (reference group titles came back so).
+    if (language !== 'en' && text.trim() === english.text.trim() && (english.text.replace(/\{\{[^}]+\}\}/g, '').match(/[A-Za-z]{3,}/g) ?? []).length >= 2) {
+      problems.push(`${where}: left in English`);
+    }
     if (language === 'ar' || language === 'el') {
       const latin = latinWordsIn(text.replace(/\]\(#[\w-]+\)/g, ']'), [...KEPT_WORDS, ...(english.inputs ?? [])]);
       if (latin.length > 0) problems.push(`${where}: English left: ${latin.join(', ')}`);
