@@ -1,5 +1,5 @@
 {
-  "date": "2026-11-12",
+  "date": "2026-11-14",
   "glossary": {
     "turtle": "tartaruga",
     "procedure": "procedura",
@@ -936,6 +936,82 @@
     "manual.outputs": {
       "sourceHash": "9d02d7f9c42f272d",
       "text": "Restituisce un valore"
+    },
+    "translate.title": {
+      "sourceHash": "543fe4e0e896e081",
+      "text": "Traduci l'interfaccia"
+    },
+    "translate.search": {
+      "sourceHash": "7720e6b4baf346a8",
+      "text": "Cerca nei testi"
+    },
+    "translate.onlyToCheck": {
+      "sourceHash": "2eb3c727b0f6e9f3",
+      "text": "Solo testi da controllare"
+    },
+    "translate.export": {
+      "sourceHash": "ecb76a208dca7826",
+      "text": "Esporta correzioni…"
+    },
+    "translate.export.title": {
+      "sourceHash": "d3ef0a7c78f18be7",
+      "text": "Esporta correzioni"
+    },
+    "translate.export.done": {
+      "sourceHash": "f31536a5f88929e8",
+      "text": "Correzioni salvate in {name}."
+    },
+    "translate.export.failed": {
+      "sourceHash": "f26ee65ae4c66476",
+      "text": "Non è stato possibile salvare le correzioni."
+    },
+    "translate.close": {
+      "sourceHash": "7bcb38d15878aa29",
+      "text": "Chiudi l'editor di traduzione"
+    },
+    "translate.intro": {
+      "sourceHash": "4e2de06ab5abd542",
+      "text": "Le tue correzioni cambiano subito l'interfaccia e vengono salvate su questo computer. Esportale per inviarle al progetto XLogo-Next."
+    },
+    "translate.englishOnly": {
+      "sourceHash": "da24d789be021899",
+      "text": "L'inglese è la lingua da cui vengono tradotte le altre. Scegli un'altra lingua in Preferenze per correggerne l'interfaccia."
+    },
+    "translate.summary": {
+      "sourceHash": "87ac939a44b61ecf",
+      "text": "{toCheck, plural, one {# testo da controllare} many {# testi da controllare} other {# testi da controllare}} · {corrected, plural, one {# correzione} many {# correzioni} other {# correzioni}}"
+    },
+    "translate.missing": {
+      "sourceHash": "f13c5db5e697cd17",
+      "text": "Non tradotto"
+    },
+    "translate.flagged": {
+      "sourceHash": "67eb6a466c62b3cc",
+      "text": "Da controllare"
+    },
+    "translate.corrected": {
+      "sourceHash": "bd656c55d5e0e767",
+      "text": "Corretto"
+    },
+    "translate.save": {
+      "sourceHash": "38dd8e5c8f75a481",
+      "text": "Salva"
+    },
+    "translate.undo": {
+      "sourceHash": "44535423b4581c12",
+      "text": "Annulla la mia correzione"
+    },
+    "translate.limit": {
+      "sourceHash": "fc6b863c219703f9",
+      "text": "{max, plural, one {Al massimo # carattere} many {Al massimo # caratteri} other {Al massimo # caratteri}}"
+    },
+    "translate.problem": {
+      "sourceHash": "48923cdf7e838648",
+      "text": "Questo testo non può essere usato: {problem}"
+    },
+    "file.filter.corrections": {
+      "sourceHash": "37d607dad584ba9e",
+      "text": "Correzioni (JSON)"
     }
   }
 }
