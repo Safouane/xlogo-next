@@ -1,0 +1,125 @@
+{
+  "model": "gemini-3.5-flash-lite",
+  "promptVersion": 1,
+  "date": "2026-11-14",
+  "sections": {
+    "first-steps/": {
+      "sourceHash": "9d652e8577e9a70c",
+      "segments": [
+        "Premiers pas avec la tortue"
+      ]
+    },
+    "first-steps/drawing-a-square": {
+      "sourceHash": "e56612343830ddd1",
+      "segments": [
+        "Dessiner un carré",
+        "Un carré a quatre côtés et quatre quarts de tour. Tu peux grouper plusieurs ordres sur une seule ligne :"
+      ]
+    },
+    "first-steps/if-something-goes-wrong": {
+      "sourceHash": "78a0d8f705dc42de",
+      "segments": [
+        "Si quelque chose ne va pas",
+        "Si tu fais une erreur, un message rouge s'affiche dans l'historique. Lis-le : il t'indique le mot que la tortue n'a pas compris. Clique sur une ligne de l'historique pour la replacer sur la ligne de commande, corrige-la et appuie de nouveau sur Entrée."
+      ]
+    },
+    "first-steps/meet-the-turtle": {
+      "sourceHash": "0cd936507ea8b2ff",
+      "segments": [
+        "Fais connaissance avec la tortue",
+        "Au milieu de l'aire de dessin, il y a un petit triangle. C'est la **tortue**. Elle pointe vers le haut et possède un crayon. Quand elle bouge, elle trace une ligne.",
+        "Tu donnes des ordres à la tortue en les tapant sur la **ligne de commande**, la zone longue sous l'historique, puis en appuyant sur Entrée."
+      ]
+    },
+    "first-steps/moving-forward": {
+      "sourceHash": "0598eb37bc2058c8",
+      "segments": [
+        "Avancer",
+        "Tape ceci et appuie sur Entrée :",
+        "La tortue avance de 100 pas et trace un trait. {{prim:forward}} a besoin d'un nombre : la distance à parcourir. Essaie un nombre plus grand, puis un plus petit.",
+        "Pour aller dans l'autre sens, utilise {{prim:back}} :"
+      ]
+    },
+    "first-steps/starting-again": {
+      "sourceHash": "43a860c90baffc9c",
+      "segments": [
+        "Recommencer",
+        "{{prim:clearscreen}} efface le dessin et remet la tortue au milieu, pointée vers le haut.",
+        "**Astuce :** la plupart des commandes ont aussi un nom court, comme {{short:forward}} pour {{prim:forward}}. Le [répertoire des commandes](#reference) les liste toutes."
+      ]
+    },
+    "first-steps/turning": {
+      "sourceHash": "4af1f20cd0bc207d",
+      "segments": [
+        "Tourner",
+        "{{prim:right}} fait tourner la tortue vers la droite, d'un certain nombre de degrés. Un quart de tour fait 90 degrés.",
+        "{{prim:left}} tourne vers la gauche. Tourner ne dessine rien : la tortue change seulement de direction."
+      ]
+    },
+    "reference/6.1": {
+      "sourceHash": "dc867d5855b9369b",
+      "segments": [
+        "Déplacement",
+        "Avance de n pas.",
+        "Recule de n pas.",
+        "Tourne dans le sens des aiguilles d'une montre de n degrés.",
+        "Tourne dans le sens inverse des aiguilles d'une montre de n degrés.",
+        "Dessine un cercle de rayon r centré sur la tortue, qui reste sur place.",
+        "Dessine la portion de ce cercle dans le sens horaire depuis le cap a jusqu'au cap b. Les caps sont absolus et la tortue ne bouge ni ne tourne.",
+        "Revient à l'origine avec le cap 0.",
+        "Va à {{code:1}}, ou {{code:2}} en 3D.",
+        "Modifie uniquement x.",
+        "Modifie uniquement y.",
+        "Va au point indiqué comme deux entrées séparées.",
+        "S'oriente vers la direction n.",
+        "Écrit le texte au niveau de la tortue le long de son cap, dans la couleur du crayon.",
+        "Marque un point aux coordonnées indiquées dans la couleur du crayon.",
+        "Coordonnées actuelles sous forme de liste.",
+        "Abscisse x actuelle.",
+        "Ordonnée y actuelle.",
+        "Altitude z actuelle, uniquement en mode 3D.",
+        "Cap actuel.",
+        "Cap qui pointerait vers le point indiqué.",
+        "Nombre de pas entre la tortue et le point indiqué."
+      ]
+    },
+    "repeat/": {
+      "sourceHash": "237807faff1ecfa3",
+      "segments": [
+        "Répéter"
+      ]
+    },
+    "repeat/a-star": {
+      "sourceHash": "9b1cd11ebeaa17e5",
+      "segments": [
+        "Une étoile",
+        "Si la tortue tourne plus que nécessaire, les lignes se croisent et forment une étoile :"
+      ]
+    },
+    "repeat/other-shapes": {
+      "sourceHash": "fd8c9d5094586383",
+      "segments": [
+        "D'autres formes",
+        "Un triangle a 3 côtés. Pour revenir à son point de départ, la tortue doit tourner de 360 degrés en tout, donc chaque tour vaut 360 divisé par 3 :",
+        "La même idée fonctionne pour n'importe quel nombre de côtés. Essaie 5, 6, 8 ou 36 :",
+        "Avec beaucoup de petits côtés, la forme ressemble à un cercle :"
+      ]
+    },
+    "repeat/repeating-a-repeat": {
+      "sourceHash": "ba72312af8688991",
+      "segments": [
+        "Répéter une répétition",
+        "Tu peux placer un {{prim:repeat}} à l'intérieur d'un autre. Cela dessine 12 carrés en pivotant un peu après chacun :",
+        "**Astuce :** {{prim:repcount}} t'indique à quel tour se trouve la tortue : 1, puis 2, puis 3, et ainsi de suite."
+      ]
+    },
+    "repeat/saying-it-once": {
+      "sourceHash": "af536a23f087c314",
+      "segments": [
+        "Le dire une seule fois",
+        "Le carré de la leçon précédente demandait les deux mêmes ordres quatre fois. {{prim:repeat}} fait cela pour toi. Il prend un nombre et une liste d'ordres entre crochets :",
+        "La tortue exécute 4 fois ce qui se trouve à l'intérieur des crochets."
+      ]
+    }
+  }
+}
