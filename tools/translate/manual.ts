@@ -137,9 +137,39 @@ function fromLabels(section: Section, answer: unknown, language: LanguageCode): 
       return at < 0 ? whole : pending.splice(at, 1)[0]!.token;
     });
     if (/[⟦⟧]/.test(restored)) problems.push(`segment ${index + 1}: an interface label in ⟦ ⟧ was changed; copy each one exactly`);
-    return restored;
+    return boldLabels(restored, english.text);
   });
   return { segments, problems };
+}
+
+/** The interface tokens inside **bold** in a text, one entry per occurrence. */
+const boldTokens = (text: string): string[] => [...text.matchAll(/\*\*(.+?)\*\*/g)].flatMap(([, inside]) => inside!.match(UI_TOKEN) ?? []);
+
+/**
+ * Labels are bold in the guide, and models often drop the marks around
+ * ⟦label⟧ (most languages did in the full run). A label bold in the English
+ * but not in the translation is made bold again.
+ */
+function boldLabels(text: string, english: string): string {
+  const missing = boldTokens(english);
+  for (const token of boldTokens(text)) {
+    const at = missing.indexOf(token);
+    if (at >= 0) missing.splice(at, 1);
+  }
+  let result = text;
+  for (const token of missing) {
+    // The first occurrence of that token not already inside a bold span.
+    const spans = [...result.matchAll(/\*\*(.+?)\*\*/g)].map((match) => [match.index, match.index + match[0].length] as const);
+    let from = 0;
+    for (let at = result.indexOf(token, from); at >= 0; at = result.indexOf(token, from)) {
+      if (!spans.some(([start, end]) => at > start && at < end)) {
+        result = `${result.slice(0, at)}**${token}**${result.slice(at + token.length)}`;
+        break;
+      }
+      from = at + token.length;
+    }
+  }
+  return result;
 }
 
 /** The checks of a section's answer, after its labels are turned back into tokens. */

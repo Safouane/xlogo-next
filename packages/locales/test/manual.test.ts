@@ -177,10 +177,12 @@ describe('translating the manual by section (10.4)', () => {
     const section = pageSections(page)[1]!;
     expect(checkSection('fr', section, ['Première partie', 'Utilise {{prim:forward}} et [la suite](#demo).', '**un**', 'deux'])).toEqual([]);
     expect(checkSection('fr', section, ['Première partie'])).toEqual(['1 segments instead of 4']);
-    const problems = checkSection('fr', section, ['Première partie', 'Utilise avance et [la suite](#autre).', 'un', '`deux`']);
+    // Less emphasis is allowed; an unclosed mark is not.
+    expect(checkSection('fr', section, ['Première partie', 'Utilise {{prim:forward}} et [la suite](#demo).', 'un', 'deux'])).toEqual([]);
+    const problems = checkSection('fr', section, ['Première partie', 'Utilise avance et [la suite](#autre).', '**un', '`deux`']);
     expect(problems.join('\n')).toMatch(/segment 2: tokens none instead of \{\{prim:forward\}\}/);
     expect(problems.join('\n')).toMatch(/segment 2: links/);
-    expect(problems.join('\n')).toMatch(/segment 3: the \*\*bold\*\*/);
+    expect(problems.join('\n')).toMatch(/segment 3: a \*\*bold\*\* or \*italic\* mark is not closed/);
     expect(problems.join('\n')).toMatch(/segment 4: has a backtick/);
   });
 
