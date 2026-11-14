@@ -1017,6 +1017,100 @@
     "error.only3d": {
       "sourceHash": "92f77200dff2abb0",
       "text": "Το {detail} λειτουργεί μόνο σε 3D, μετά το {{prim:drawing.perspective}}."
+    },
+    "viewer.title": {
+      "sourceHash": "b25071b1b03ec2b6",
+      "text": "Τρισδιάστατη προβολή"
+    },
+    "viewer.light": {
+      "sourceHash": "14dc02f57b0b4bce",
+      "text": "Φως {number}"
+    },
+    "viewer.fog": {
+      "sourceHash": "c7c8c7510ba10cd0",
+      "text": "Ομίχλη"
+    },
+    "viewer.resetView": {
+      "sourceHash": "d0787cc79b2710b7",
+      "text": "Εμφάνιση ολόκληρης της σκηνής"
+    },
+    "viewer.help": {
+      "sourceHash": "155abe58d6b4758c",
+      "text": "Σύρσιμο για περιστροφή, τροχός για ζουμ",
+      "meaningCheck": "The translation is missing the instruction for right-drag to move ('right-drag to move')."
+    },
+    "viewer.empty": {
+      "sourceHash": "be873b11b8bfa0f6",
+      "text": "Δεν έχει καταγραφεί τίποτα ακόμα. Στο 3D, σχεδίασε ανάμεσα σε {{prim:3d.polystart}} και {{prim:3d.polyend}}, και μετά χρησιμοποίησε {{prim:3d.polyview}}."
+    },
+    "viewer.noWebgl": {
+      "sourceHash": "963f5079e58f051a",
+      "text": "Δεν είναι δυνατή η εμφάνιση 3D σε αυτόν τον υπολογιστή: {detail}"
+    },
+    "viewer.kind": {
+      "sourceHash": "137c4efd8df42d41",
+      "text": "Τύπος"
+    },
+    "viewer.light.off": {
+      "sourceHash": "4d4cc5d8f96882ca",
+      "text": "Κλειστό"
+    },
+    "viewer.light.ambient": {
+      "sourceHash": "941a4e1e07309c15",
+      "text": "Περιβάλλοντος"
+    },
+    "viewer.light.directional": {
+      "sourceHash": "41fd96e3b8c368cb",
+      "text": "Κατευθυντικό"
+    },
+    "viewer.light.point": {
+      "sourceHash": "5438ef8c674f093b",
+      "text": "Σημείου"
+    },
+    "viewer.light.spot": {
+      "sourceHash": "82f8871c86514529",
+      "text": "Σημειακός",
+      "meaningCheck": "The translation means 'Point' (as in point light), whereas the English is 'Spot' (spotlight), changing the meaning of the light type."
+    },
+    "viewer.light.color": {
+      "sourceHash": "eff10960bcb07a81",
+      "text": "Χρώμα"
+    },
+    "viewer.light.position": {
+      "sourceHash": "c529f077e8ee74bd",
+      "text": "Θέση"
+    },
+    "viewer.light.direction": {
+      "sourceHash": "0bc6345530852174",
+      "text": "Κατεύθυνση"
+    },
+    "viewer.light.angle": {
+      "sourceHash": "9ef076a15f6e370d",
+      "text": "Γωνία κώνου (μοίρες)"
+    },
+    "viewer.fog.off": {
+      "sourceHash": "0d68c8236bf07d49",
+      "text": "Χωρίς"
+    },
+    "viewer.fog.linear": {
+      "sourceHash": "3a88024127b853d9",
+      "text": "Γραμμική"
+    },
+    "viewer.fog.uniform": {
+      "sourceHash": "461a15ab36a6353e",
+      "text": "Ομοιόμορφη"
+    },
+    "viewer.fog.start": {
+      "sourceHash": "1e385710a758d929",
+      "text": "Αρχίζει σε"
+    },
+    "viewer.fog.end": {
+      "sourceHash": "1cd86b68d2968f98",
+      "text": "Πλήρης σε"
+    },
+    "viewer.fog.density": {
+      "sourceHash": "3dfb07a2e93d70a7",
+      "text": "Πυκνότητα"
     }
   }
 }

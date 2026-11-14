@@ -1016,6 +1016,99 @@
     "error.only3d": {
       "sourceHash": "92f77200dff2abb0",
       "text": "{detail} funktioniert nur in 3D, nach {{prim:drawing.perspective}}."
+    },
+    "viewer.title": {
+      "sourceHash": "b25071b1b03ec2b6",
+      "text": "3D-Ansicht"
+    },
+    "viewer.light": {
+      "sourceHash": "14dc02f57b0b4bce",
+      "text": "Licht {number}"
+    },
+    "viewer.fog": {
+      "sourceHash": "c7c8c7510ba10cd0",
+      "text": "Nebel"
+    },
+    "viewer.resetView": {
+      "sourceHash": "d0787cc79b2710b7",
+      "text": "Gesamte Szene anzeigen"
+    },
+    "viewer.help": {
+      "sourceHash": "155abe58d6b4758c",
+      "text": "Ziehen zum Drehen, Rechts-Ziehen zum Bewegen, Rad zum Zoomen",
+      "meaningCheck": "The literal back-translation of the German translation is \"Drag to rotate, right-drag to move, wheel to zoom\". Although the meaning is essentially the same and the change in wording is minor (\"Drehen\" instead of \"turn\"), the German translation uses somewhat unnatural compounding (\"Rechts-Ziehen\") and omits the article for the mouse wheel (\"Rad\" instead of \"mouse wheel\", though acceptable in UI context)."
+    },
+    "viewer.empty": {
+      "sourceHash": "be873b11b8bfa0f6",
+      "text": "Noch nichts aufgezeichnet. Zeichne in 3D zwischen {{prim:3d.polystart}} und {{prim:3d.polyend}} und verwende dann {{prim:3d.polyview}}."
+    },
+    "viewer.noWebgl": {
+      "sourceHash": "963f5079e58f051a",
+      "text": "3D kann auf diesem Computer nicht angezeigt werden: {detail}"
+    },
+    "viewer.kind": {
+      "sourceHash": "137c4efd8df42d41",
+      "text": "Typ"
+    },
+    "viewer.light.off": {
+      "sourceHash": "4d4cc5d8f96882ca",
+      "text": "Aus"
+    },
+    "viewer.light.ambient": {
+      "sourceHash": "941a4e1e07309c15",
+      "text": "Umgebungslicht"
+    },
+    "viewer.light.directional": {
+      "sourceHash": "41fd96e3b8c368cb",
+      "text": "Gerichtet"
+    },
+    "viewer.light.point": {
+      "sourceHash": "5438ef8c674f093b",
+      "text": "Punkt"
+    },
+    "viewer.light.spot": {
+      "sourceHash": "82f8871c86514529",
+      "text": "Scheinwerfer"
+    },
+    "viewer.light.color": {
+      "sourceHash": "eff10960bcb07a81",
+      "text": "Farbe"
+    },
+    "viewer.light.position": {
+      "sourceHash": "c529f077e8ee74bd",
+      "text": "Position"
+    },
+    "viewer.light.direction": {
+      "sourceHash": "0bc6345530852174",
+      "text": "Richtung"
+    },
+    "viewer.light.angle": {
+      "sourceHash": "9ef076a15f6e370d",
+      "text": "Kegelwinkel (Grad)"
+    },
+    "viewer.fog.off": {
+      "sourceHash": "0d68c8236bf07d49",
+      "text": "Aus"
+    },
+    "viewer.fog.linear": {
+      "sourceHash": "3a88024127b853d9",
+      "text": "Linear"
+    },
+    "viewer.fog.uniform": {
+      "sourceHash": "461a15ab36a6353e",
+      "text": "Gleichmäßig"
+    },
+    "viewer.fog.start": {
+      "sourceHash": "1e385710a758d929",
+      "text": "Beginnt bei"
+    },
+    "viewer.fog.end": {
+      "sourceHash": "1cd86b68d2968f98",
+      "text": "Vollständig bei"
+    },
+    "viewer.fog.density": {
+      "sourceHash": "3dfb07a2e93d70a7",
+      "text": "Dichte"
     }
   }
 }
