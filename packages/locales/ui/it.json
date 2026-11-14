@@ -252,6 +252,7 @@
   "viewer.light": "Luce {number}",
   "viewer.fog": "Nebbia",
   "viewer.resetView": "Mostra tutta la scena",
+  "viewer.help": "Trascina per girare, tasto destro per muovere, rotella per zoom",
   "viewer.empty": "Non è stato registrato ancora nulla. In 3D, disegna tra {{prim:3d.polystart}} e {{prim:3d.polyend}}, poi usa {{prim:3d.polyview}}.",
   "viewer.noWebgl": "Il 3D non può essere mostrato su questo computer: {detail}",
   "viewer.kind": "Tipo",

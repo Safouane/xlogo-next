@@ -1032,8 +1032,8 @@
       "text": "Ver toda la escena"
     },
     "viewer.help": {
-      "sourceHash": "155abe58d6b4758c",
-      "text": "Arrastra para girar, clic derecho para mover, rueda para zum"
+      "sourceHash": "34141f9089b07e98",
+      "text": "Arrastra para girar, clic derecho para mover, rueda para zoom"
     },
     "viewer.empty": {
       "sourceHash": "be873b11b8bfa0f6",
@@ -1064,7 +1064,7 @@
       "text": "Punto"
     },
     "viewer.light.spot": {
-      "sourceHash": "82f8871c86514529",
+      "sourceHash": "6e9a978cec545bf9",
       "text": "Foco"
     },
     "viewer.light.color": {

@@ -1032,9 +1032,8 @@
       "text": "Gesamte Szene anzeigen"
     },
     "viewer.help": {
-      "sourceHash": "155abe58d6b4758c",
-      "text": "Ziehen zum Drehen, Rechts-Ziehen zum Bewegen, Rad zum Zoomen",
-      "meaningCheck": "The literal back-translation of the German translation is \"Drag to rotate, right-drag to move, wheel to zoom\". Although the meaning is essentially the same and the change in wording is minor (\"Drehen\" instead of \"turn\"), the German translation uses somewhat unnatural compounding (\"Rechts-Ziehen\") and omits the article for the mouse wheel (\"Rad\" instead of \"mouse wheel\", though acceptable in UI context)."
+      "sourceHash": "34141f9089b07e98",
+      "text": "Ziehen zum Drehen, Rechtsklick-Ziehen zum Bewegen, Rad zum Zoomen"
     },
     "viewer.empty": {
       "sourceHash": "be873b11b8bfa0f6",
@@ -1065,8 +1064,8 @@
       "text": "Punkt"
     },
     "viewer.light.spot": {
-      "sourceHash": "82f8871c86514529",
-      "text": "Scheinwerfer"
+      "sourceHash": "6e9a978cec545bf9",
+      "text": "Spotlicht"
     },
     "viewer.light.color": {
       "sourceHash": "eff10960bcb07a81",

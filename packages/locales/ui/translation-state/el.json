@@ -1033,9 +1033,8 @@
       "text": "Εμφάνιση ολόκληρης της σκηνής"
     },
     "viewer.help": {
-      "sourceHash": "155abe58d6b4758c",
-      "text": "Σύρσιμο για περιστροφή, τροχός για ζουμ",
-      "meaningCheck": "The translation is missing the instruction for right-drag to move ('right-drag to move')."
+      "sourceHash": "34141f9089b07e98",
+      "text": "Σύρετε για περιστροφή, δεξί σύρσιμο για μετακίνηση, τροχός για ζουμ"
     },
     "viewer.empty": {
       "sourceHash": "be873b11b8bfa0f6",
@@ -1066,9 +1065,8 @@
       "text": "Σημείου"
     },
     "viewer.light.spot": {
-      "sourceHash": "82f8871c86514529",
-      "text": "Σημειακός",
-      "meaningCheck": "The translation means 'Point' (as in point light), whereas the English is 'Spot' (spotlight), changing the meaning of the light type."
+      "sourceHash": "6e9a978cec545bf9",
+      "text": "Προβολέας"
     },
     "viewer.light.color": {
       "sourceHash": "eff10960bcb07a81",

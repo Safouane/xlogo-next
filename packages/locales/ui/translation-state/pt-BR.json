@@ -1031,8 +1031,8 @@
       "text": "Mostrar toda a cena"
     },
     "viewer.help": {
-      "sourceHash": "155abe58d6b4758c",
-      "text": "Arraste para girar, botão direito para mover, roda para zoom"
+      "sourceHash": "34141f9089b07e98",
+      "text": "Arraste para girar, botão direito para mover, roda do mouse para zoom"
     },
     "viewer.empty": {
       "sourceHash": "be873b11b8bfa0f6",
@@ -1063,8 +1063,8 @@
       "text": "Pontual"
     },
     "viewer.light.spot": {
-      "sourceHash": "82f8871c86514529",
-      "text": "Holofote"
+      "sourceHash": "6e9a978cec545bf9",
+      "text": "Foco"
     },
     "viewer.light.color": {
       "sourceHash": "eff10960bcb07a81",
