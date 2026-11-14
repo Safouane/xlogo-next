@@ -109,10 +109,6 @@
       "sourceHash": "c079e09fb4cd34e5",
       "text": "Effaceur de procédure…"
     },
-    "menu.tools.scene3d": {
-      "sourceHash": "8fc6cbd9bc0d7d46",
-      "text": "Scène de test 3D"
-    },
     "menu.tools.preferences": {
       "sourceHash": "e983a1d7703f682c",
       "text": "Préférences…"
@@ -1023,6 +1019,99 @@
     "error.only3d": {
       "sourceHash": "92f77200dff2abb0",
       "text": "{detail} marche seulement en 3D, après {{prim:drawing.perspective}}."
+    },
+    "viewer.title": {
+      "sourceHash": "b25071b1b03ec2b6",
+      "text": "Vue 3D"
+    },
+    "viewer.light": {
+      "sourceHash": "14dc02f57b0b4bce",
+      "text": "Lumière {number}"
+    },
+    "viewer.fog": {
+      "sourceHash": "c7c8c7510ba10cd0",
+      "text": "Brouillard"
+    },
+    "viewer.resetView": {
+      "sourceHash": "d0787cc79b2710b7",
+      "text": "Afficher toute la scène"
+    },
+    "viewer.help": {
+      "sourceHash": "34141f9089b07e98",
+      "text": "Glisse pour tourner, clic droit pour déplacer, molette pour zoomer",
+      "meaningCheck": "The translation uses singular imperatives ('Glisse', 'clic droit', 'zoomer') which translate to 'Slide to turn, right click to move, wheel to zoom', omitting the continuous action implied by 'Drag' and 'right-drag'."
+    },
+    "viewer.empty": {
+      "sourceHash": "be873b11b8bfa0f6",
+      "text": "Rien n'a encore été enregistré. En 3D, dessine entre {{prim:3d.polystart}} et {{prim:3d.polyend}}, puis utilise {{prim:3d.polyview}}."
+    },
+    "viewer.noWebgl": {
+      "sourceHash": "963f5079e58f051a",
+      "text": "La 3D ne peut pas être affichée sur cet ordinateur : {detail}"
+    },
+    "viewer.kind": {
+      "sourceHash": "137c4efd8df42d41",
+      "text": "Type"
+    },
+    "viewer.light.off": {
+      "sourceHash": "4d4cc5d8f96882ca",
+      "text": "Éteinte"
+    },
+    "viewer.light.ambient": {
+      "sourceHash": "941a4e1e07309c15",
+      "text": "Ambiante"
+    },
+    "viewer.light.directional": {
+      "sourceHash": "41fd96e3b8c368cb",
+      "text": "Directionnelle"
+    },
+    "viewer.light.point": {
+      "sourceHash": "5438ef8c674f093b",
+      "text": "Ponctuelle"
+    },
+    "viewer.light.spot": {
+      "sourceHash": "6e9a978cec545bf9",
+      "text": "Projecteur"
+    },
+    "viewer.light.color": {
+      "sourceHash": "eff10960bcb07a81",
+      "text": "Couleur"
+    },
+    "viewer.light.position": {
+      "sourceHash": "c529f077e8ee74bd",
+      "text": "Position"
+    },
+    "viewer.light.direction": {
+      "sourceHash": "0bc6345530852174",
+      "text": "Direction"
+    },
+    "viewer.light.angle": {
+      "sourceHash": "9ef076a15f6e370d",
+      "text": "Angle du cône (degrés)"
+    },
+    "viewer.fog.off": {
+      "sourceHash": "0d68c8236bf07d49",
+      "text": "Désactivé"
+    },
+    "viewer.fog.linear": {
+      "sourceHash": "3a88024127b853d9",
+      "text": "Linéaire"
+    },
+    "viewer.fog.uniform": {
+      "sourceHash": "461a15ab36a6353e",
+      "text": "Uniforme"
+    },
+    "viewer.fog.start": {
+      "sourceHash": "1e385710a758d929",
+      "text": "Débute à"
+    },
+    "viewer.fog.end": {
+      "sourceHash": "1cd86b68d2968f98",
+      "text": "Total à"
+    },
+    "viewer.fog.density": {
+      "sourceHash": "3dfb07a2e93d70a7",
+      "text": "Densité"
     }
   }
 }

@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
+import type { Scene } from '@xlogo-next/core';
 import type { BenchmarkRequest, BenchmarkScenarios, FrameStats } from '@xlogo-next/host-api';
 import type { EngineClient } from './engine-client';
 import type { Stage } from './stage';
@@ -10,6 +11,12 @@ const ANIMATION_PROGRAM = 'animation repete 100000 [av 1 td 1] rafraichis stopan
 /** Clears and redraws every pixel each cycle: the worst case for repaint. */
 const FULL_REPAINT_PROGRAM = 'animation repetetoujours [nettoie repete 360 [av 3 td 1] td 7 rafraichis]';
 const LIVE_DRAWING_PROGRAM = 'videecran repetetoujours [av 3 td 1]';
+/**
+ * The 3D memory budget's scene (decision D6): 720 polygons of 36 sides,
+ * about 24,500 triangles, recorded in perspective mode and shown by `polyaf`
+ * (polyview), as a program would.
+ */
+const SCENE_3D_PROGRAM = 'perspective videecran cachetortue repete 720 [polydef repete 36 [av 15 td 10] polyfin rd 0.5 cabre 1] polyaf';
 const TYPICAL_2D_PROGRAM = `videecran fixecouleurcrayon [31 122 92]
 repete 120 [repete 90 [av 6 td 4] td 3]
 levecrayon origine baissecrayon fixecouleurcrayon [179 38 30]
@@ -18,6 +25,21 @@ repete 2000 [av compteur/20 td 91]`;
 function median(values: readonly number[]): number {
   const sorted = values.slice().sort((a, b) => a - b);
   return sorted[Math.floor(sorted.length / 2)] ?? 0;
+}
+
+/** Runs the 3D program and takes the scene its `polyaf` hands over, instead of opening the viewer for it. */
+async function recordScene(engine: EngineClient): Promise<Scene> {
+  const shown = engine.onScene;
+  try {
+    const recorded = new Promise<Scene>((resolve) => {
+      engine.onScene = resolve;
+    });
+    const result = await engine.run(SCENE_3D_PROGRAM);
+    if (result.outcome !== 'done') throw new Error(`3D program failed: ${result.errorKey} ${result.detail ?? ''}`);
+    return await recorded;
+  } finally {
+    engine.onScene = shown;
+  }
 }
 
 /** Runs a program that never ends, records frames for a while, then stops it. */
@@ -110,9 +132,11 @@ export async function runBenchmark(
   const memory2d = await host.memorySection('2d');
 
   say('3D scene');
-  const viewer = (await host.open3d({ benchmarkSeconds: request.quick ? 1 : 5 })) ?? { ok: false, error: 'No report from the viewer.' };
+  const scene = await recordScene(engine);
+  const viewer = (await host.open3d({ benchmarkSeconds: request.quick ? 1 : 5, scene })) ?? { ok: false, error: 'No report from the viewer.' };
   const memory3d = await host.memorySection('3d');
   await host.close3d();
+  await expectDone('fenetre videecran');
 
   return {
     environment: {

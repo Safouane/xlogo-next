@@ -109,10 +109,6 @@
       "sourceHash": "c079e09fb4cd34e5",
       "text": "Borrador de procedimientos..."
     },
-    "menu.tools.scene3d": {
-      "sourceHash": "8fc6cbd9bc0d7d46",
-      "text": "Escena de prueba 3D"
-    },
     "menu.tools.preferences": {
       "sourceHash": "e983a1d7703f682c",
       "text": "Preferencias..."
@@ -1020,6 +1016,98 @@
     "error.only3d": {
       "sourceHash": "92f77200dff2abb0",
       "text": "{detail} solo funciona en 3D, después de {{prim:drawing.perspective}}."
+    },
+    "viewer.title": {
+      "sourceHash": "b25071b1b03ec2b6",
+      "text": "Vista 3D"
+    },
+    "viewer.light": {
+      "sourceHash": "14dc02f57b0b4bce",
+      "text": "Luz {number}"
+    },
+    "viewer.fog": {
+      "sourceHash": "c7c8c7510ba10cd0",
+      "text": "Niebla"
+    },
+    "viewer.resetView": {
+      "sourceHash": "d0787cc79b2710b7",
+      "text": "Ver toda la escena"
+    },
+    "viewer.help": {
+      "sourceHash": "34141f9089b07e98",
+      "text": "Arrastra para girar, clic derecho para mover, rueda para zoom"
+    },
+    "viewer.empty": {
+      "sourceHash": "be873b11b8bfa0f6",
+      "text": "Aún no hay nada grabado. En 3D, dibuja entre {{prim:3d.polystart}} y {{prim:3d.polyend}}, y luego usa {{prim:3d.polyview}}."
+    },
+    "viewer.noWebgl": {
+      "sourceHash": "963f5079e58f051a",
+      "text": "No se puede mostrar 3D en este equipo: {detail}"
+    },
+    "viewer.kind": {
+      "sourceHash": "137c4efd8df42d41",
+      "text": "Tipo"
+    },
+    "viewer.light.off": {
+      "sourceHash": "4d4cc5d8f96882ca",
+      "text": "Desactivado"
+    },
+    "viewer.light.ambient": {
+      "sourceHash": "941a4e1e07309c15",
+      "text": "Ambiente"
+    },
+    "viewer.light.directional": {
+      "sourceHash": "41fd96e3b8c368cb",
+      "text": "Direccional"
+    },
+    "viewer.light.point": {
+      "sourceHash": "5438ef8c674f093b",
+      "text": "Punto"
+    },
+    "viewer.light.spot": {
+      "sourceHash": "6e9a978cec545bf9",
+      "text": "Foco"
+    },
+    "viewer.light.color": {
+      "sourceHash": "eff10960bcb07a81",
+      "text": "Color"
+    },
+    "viewer.light.position": {
+      "sourceHash": "c529f077e8ee74bd",
+      "text": "Posición"
+    },
+    "viewer.light.direction": {
+      "sourceHash": "0bc6345530852174",
+      "text": "Dirección"
+    },
+    "viewer.light.angle": {
+      "sourceHash": "9ef076a15f6e370d",
+      "text": "Ángulo del cono (grados)"
+    },
+    "viewer.fog.off": {
+      "sourceHash": "0d68c8236bf07d49",
+      "text": "Desactivado"
+    },
+    "viewer.fog.linear": {
+      "sourceHash": "3a88024127b853d9",
+      "text": "Lineal"
+    },
+    "viewer.fog.uniform": {
+      "sourceHash": "461a15ab36a6353e",
+      "text": "Uniforme"
+    },
+    "viewer.fog.start": {
+      "sourceHash": "1e385710a758d929",
+      "text": "Empieza en"
+    },
+    "viewer.fog.end": {
+      "sourceHash": "1cd86b68d2968f98",
+      "text": "Completa en"
+    },
+    "viewer.fog.density": {
+      "sourceHash": "3dfb07a2e93d70a7",
+      "text": "Densidad"
     }
   }
 }
