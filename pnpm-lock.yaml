@@ -253,6 +253,9 @@ importers:
 
   packages/core:
     dependencies:
+      '@xlogo-next/sound':
+        specifier: workspace:*
+        version: link:../sound
       decimal.js:
         specifier: 'catalog:'
         version: 10.6.0

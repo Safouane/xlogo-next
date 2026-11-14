@@ -4,6 +4,7 @@ import { controlCommands, timeCommands } from './control';
 import { fileCommands } from './file';
 import { listCommands } from './list';
 import { logicCommands } from './logic';
+import { soundCommands } from './sound';
 import { mathCommands } from './math';
 import { graphicsCommands } from './graphics';
 import { interfaceCommands } from './interface';
@@ -24,4 +25,5 @@ export const coreCommands: readonly Command[] = [
   ...timeCommands,
   ...fileCommands,
   ...graphicsCommands,
+  ...soundCommands,
 ];
