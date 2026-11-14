@@ -282,10 +282,10 @@
       ]
     },
     "procedures/a-new-word-for-the-turtle": {
-      "sourceHash": "921b6652f7c1c9b1",
+      "sourceHash": "83a501344a1e896f",
       "segments": [
         "Un nouveau mot pour la tortue",
-        "Une **procédure** est une commande que tu inventes. Tu lui donnes un nom et tu expliques à la tortue ce qu'elle doit faire. Ouvre l'éditeur avec le bouton ÉDITEUR, ou Alt+E, et tape :",
+        "Une **procédure** est une commande que tu fabriques toi-même. Tu lui donnes un nom et tu expliques à la tortue ce qu'elle doit faire. Ouvre l'éditeur avec le bouton **{{ui:button.editor}}**, ou Alt+E, puis tape :",
         "Une procédure commence par {{word:to}}, suivi de son nom, et se termine par {{word:end}}. Clique sur **{{ui:editor.save}}** (Alt+Q). Maintenant, la tortue connaît un nouveau mot :"
       ]
     },
@@ -861,11 +861,11 @@
       ]
     },
     "variables/variables": {
-      "sourceHash": "4b10de962c3f1037",
+      "sourceHash": "76817916f15467a3",
       "segments": [
-        "Variables",
-        "Une **variable** est un nom qui retient une valeur. {{prim:make}} lui attribue une valeur ; un deux-points placé devant son nom permet de la récupérer :",
-        "Le guillemet avant {{code:1}} indique qu'il s'agit du mot size lui-même, et non d'une commande à exécuter."
+        "Les variables",
+        "Une **variable** est un nom pour une valeur. {{prim:make}} lui attribue une valeur ; un deux-points devant le nom permet de la récupérer :",
+        "L'apostrophe avant {{code:1}} signifie « le mot {{code:2}} lui-même », et non quelque chose à exécuter."
       ]
     },
     "window/": {

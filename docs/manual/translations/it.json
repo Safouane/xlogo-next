@@ -860,12 +860,13 @@
       ]
     },
     "variables/variables": {
-      "sourceHash": "4b10de962c3f1037",
+      "sourceHash": "76817916f15467a3",
       "segments": [
         "Variabili",
-        "Una **variabile** è un nome per un valore. {{prim:make}} gli assegna un valore; i due punti davanti al nome lo restituiscono:",
-        "Il segno di apostrofo prima di {{code:1}} significa \"la parola size stessa\", non qualcosa da eseguire."
-      ]
+        "Una **variabile** è un nome per un valore. {{prim:make}} le assegna un valore; i due punti davanti al nome lo restituiscono:",
+        "Le virgolette prima di {{code:1}} dicono \"la parola {{code:2}} stessa\", non qualcosa da eseguire."
+      ],
+      "meaningCheck": "In segment 3, the translation uses {{code:1}} and {{code:2}} instead of a single code element, which does not match the English text."
     },
     "window/": {
       "sourceHash": "559ace64bcb4d443",

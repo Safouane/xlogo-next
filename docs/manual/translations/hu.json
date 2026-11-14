@@ -282,11 +282,11 @@
       ]
     },
     "procedures/a-new-word-for-the-turtle": {
-      "sourceHash": "921b6652f7c1c9b1",
+      "sourceHash": "83a501344a1e896f",
       "segments": [
         "Új szó a teknőcnek",
-        "Az **eljárás** egy olyan parancs, amit te magad hozol létre. Adsz neki egy nevet, és elmagyarázod a teknőcnek, hogy mit jelent. Nyisd meg a szerkesztőt az EDITOR gombbal vagy az Alt+E billentyűkombinációval, és írd be ezt:",
-        "Az eljárás a {{word:to}} szóval kezdődik, utána jön a neve, és a {{word:end}} szóval ér véget. Kattints a **{{ui:editor.save}}** (Alt+Q) gombra. Mostantól a teknőc ismer egy új szót:"
+        "Az **eljárás** egy olyan parancs, amit te magad hozol létre. Adsz neki egy nevet, és megmondod a teknőcnek, hogy mit jelent. Nyisd meg a szerkesztőt a **{{ui:button.editor}}** gombbal vagy az Alt+E billentyűkombinációval, és írd be:",
+        "Egy eljárás a {{word:to}} szóval kezdődik, utána jön a neve, és a {{word:end}} szóval ér véget. Kattints a **{{ui:editor.save}}** (Alt+Q) gombra. Most már a teknőc is ismer egy új szót:"
       ]
     },
     "procedures/changing-and-deleting": {
@@ -862,11 +862,11 @@
       ]
     },
     "variables/variables": {
-      "sourceHash": "4b10de962c3f1037",
+      "sourceHash": "76817916f15467a3",
       "segments": [
         "Változók",
-        "A **változó** egy név egy értékhez. A {{prim:make}} értéket ad neki; egy kettőspont a név előtt visszahozza azt:",
-        "A {{code:1}} előtti idézőjel azt jelenti, hogy „maga a méret szó”, nem pedig valami futtatható dolog."
+        "A **változó** egy név, amihez értéket rendelünk. A {{prim:make}} ad neki értéket, a név elé tett kettőspont pedig visszakéri azt:",
+        "A {{code:1}} előtti idézőjel azt jelenti, hogy „maga a {{code:2}} szó”, nem pedig egy futtatandó dolog."
       ]
     },
     "window/": {

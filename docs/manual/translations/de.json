@@ -282,10 +282,10 @@
       ]
     },
     "procedures/a-new-word-for-the-turtle": {
-      "sourceHash": "921b6652f7c1c9b1",
+      "sourceHash": "83a501344a1e896f",
       "segments": [
         "Ein neues Wort für die Schildkröte",
-        "Eine **Prozedur** ist ein Befehl, den du selbst erstellst. Du gibst ihr einen Namen und sagst der Schildkröte, was er bedeutet. Öffne den Editor mit dem EDITOR-Knopf oder mit Alt+E und tippe:",
+        "Eine **Prozedur** ist ein Befehl, den du selbst machst. Du gibst ihr einen Namen und sagst der Schildkröte, was er bedeutet. Öffne den Editor mit dem Knopf **{{ui:button.editor}}** oder Alt+E und tippe:",
         "Eine Prozedur beginnt mit {{word:to}}, gefolgt von ihrem Namen, und endet mit {{word:end}}. Klicke auf **{{ui:editor.save}}** (Alt+Q). Jetzt kennt die Schildkröte ein neues Wort:"
       ]
     },
@@ -861,11 +861,11 @@
       ]
     },
     "variables/variables": {
-      "sourceHash": "4b10de962c3f1037",
+      "sourceHash": "76817916f15467a3",
       "segments": [
         "Variablen",
-        "Eine **Variable** ist ein Name für einen Wert. Mit {{prim:make}} weist du ihr einen Wert zu; ein Doppelpunkt vor dem Namen gibt ihn wieder heraus:",
-        "Das Anführungszeichen vor {{code:1}} bedeutet „das Wort size selbst“ und soll nicht ausgeführt werden."
+        "Eine **Variable** ist der Name für einen Wert. {{prim:make}} weist ihr einen Wert zu; ein Doppelpunkt vor dem Namen holt ihn zurück:",
+        "Das Anführungszeichen vor {{code:1}} bedeutet „das Wort {{code:2}} selbst“ und nicht etwas, das ausgeführt werden soll."
       ]
     },
     "window/": {

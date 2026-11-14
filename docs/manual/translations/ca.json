@@ -861,11 +861,11 @@
       ]
     },
     "variables/variables": {
-      "sourceHash": "4b10de962c3f1037",
+      "sourceHash": "76817916f15467a3",
       "segments": [
         "Variables",
-        "Una **variable** és un nom per a un valor. {{prim:make}} li dóna un valor; si poses dos punts davant del nom, el recuperes:",
-        "El signe de cometes abans de {{code:1}} indica \"la paraula size mateixa\", no pas alguna cosa que s'hagi d'executar."
+        "Una **variable** és un nom per a un valor. {{prim:make}} li assigna un valor; uns dos punts davant del nom el recuperen:",
+        "El signe de cometes abans de {{code:1}} diu \"la paraula {{code:2}} en si mateixa\", no alguna cosa a executar."
       ]
     },
     "window/": {

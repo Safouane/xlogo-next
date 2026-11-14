@@ -860,11 +860,11 @@
       ]
     },
     "variables/variables": {
-      "sourceHash": "4b10de962c3f1037",
+      "sourceHash": "76817916f15467a3",
       "segments": [
         "Variables",
-        "Una **variable** es un nombre para un valor. {{prim:make}} le asigna un valor; si pones dos puntos delante del nombre, te devuelve ese valor:",
-        "Las comillas antes de {{code:1}} indican \"la palabra size en sí misma\", y no algo que deba ejecutarse."
+        "Una **variable** es un nombre para un valor. {{prim:make}} le da un valor; los dos puntos delante del nombre lo devuelven:",
+        "Las comillas antes de {{code:1}} indican «la palabra {{code:2}} en sí», no algo que deba ejecutarse."
       ]
     },
     "window/": {
