@@ -32,6 +32,7 @@ export const LAYOUT_STEPS = [
   'editor',
   'manual',
   'manual:reference',
+  'translate',
   'languages',
 ] as const;
 
@@ -39,6 +40,7 @@ export interface LayoutViews {
   openPreferences(tab: string): Promise<void>;
   openEditor(): Promise<void>;
   openManual(page?: string): Promise<void>;
+  openTranslate(): Promise<void>;
   openLanguages(): Promise<void>;
   closeAll(): void;
 }
@@ -109,6 +111,7 @@ export async function layoutStep(name: string, views: LayoutViews): Promise<Layo
   else if (name === 'editor') await views.openEditor();
   else if (name === 'manual') await views.openManual();
   else if (name === 'manual:reference') await views.openManual('reference');
+  else if (name === 'translate') await views.openTranslate();
   else if (name === 'languages') await views.openLanguages();
   await new Promise((resolve) => setTimeout(resolve, 300));
   return measureLayout(name);

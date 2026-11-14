@@ -1,5 +1,5 @@
 {
-  "date": "2026-11-12",
+  "date": "2026-11-14",
   "glossary": {
     "turtle": "tortuga",
     "procedure": "procediment",
@@ -938,6 +938,82 @@
     "manual.outputs": {
       "sourceHash": "9d02d7f9c42f272d",
       "text": "Retorna un valor"
+    },
+    "translate.title": {
+      "sourceHash": "543fe4e0e896e081",
+      "text": "Tradueix la interfície"
+    },
+    "translate.search": {
+      "sourceHash": "7720e6b4baf346a8",
+      "text": "Cerca els textos"
+    },
+    "translate.onlyToCheck": {
+      "sourceHash": "2eb3c727b0f6e9f3",
+      "text": "Només textos per revisar"
+    },
+    "translate.export": {
+      "sourceHash": "ecb76a208dca7826",
+      "text": "Exporta les correccions…"
+    },
+    "translate.export.title": {
+      "sourceHash": "d3ef0a7c78f18be7",
+      "text": "Exporta les correccions"
+    },
+    "translate.export.done": {
+      "sourceHash": "f31536a5f88929e8",
+      "text": "Correccions desades a {name}."
+    },
+    "translate.export.failed": {
+      "sourceHash": "f26ee65ae4c66476",
+      "text": "No s'han pogut desar les correccions."
+    },
+    "translate.close": {
+      "sourceHash": "7bcb38d15878aa29",
+      "text": "Tanca l'editor de traducció"
+    },
+    "translate.intro": {
+      "sourceHash": "4e2de06ab5abd542",
+      "text": "Les teves correccions canvien la interfície a l'instant i es guarden en aquest ordinador. Exporta-les per enviar-les al projecte XLogo-Next."
+    },
+    "translate.englishOnly": {
+      "sourceHash": "da24d789be021899",
+      "text": "L'anglès és la llengua d'origen per traduir les altres. Tria una altra llengua a Preferències per corregir-ne la interfície."
+    },
+    "translate.summary": {
+      "sourceHash": "87ac939a44b61ecf",
+      "text": "{toCheck, plural, one {# text per revisar} many {# textos per revisar} other {# textos per revisar}} · {corrected, plural, one {# correcció} many {# correccions} other {# correccions}}"
+    },
+    "translate.missing": {
+      "sourceHash": "f13c5db5e697cd17",
+      "text": "Sense traduir"
+    },
+    "translate.flagged": {
+      "sourceHash": "67eb6a466c62b3cc",
+      "text": "Per revisar"
+    },
+    "translate.corrected": {
+      "sourceHash": "bd656c55d5e0e767",
+      "text": "Corregit"
+    },
+    "translate.save": {
+      "sourceHash": "38dd8e5c8f75a481",
+      "text": "Desa"
+    },
+    "translate.undo": {
+      "sourceHash": "44535423b4581c12",
+      "text": "Desfés la meva correcció"
+    },
+    "translate.limit": {
+      "sourceHash": "fc6b863c219703f9",
+      "text": "{max, plural, one {Com a màxim # caràcter} many {Com a màxim # caràcters} other {Com a màxim # caràcters}}"
+    },
+    "translate.problem": {
+      "sourceHash": "48923cdf7e838648",
+      "text": "Aquest text no es pot utilitzar: {problem}"
+    },
+    "file.filter.corrections": {
+      "sourceHash": "37d607dad584ba9e",
+      "text": "Correccions (JSON)"
     }
   }
 }

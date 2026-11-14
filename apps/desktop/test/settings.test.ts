@@ -40,6 +40,14 @@ describe('settings', () => {
     expect(SettingsStore.inFolder(dir).settings.theme).toBe('dark');
   });
 
+  it('keeps well-formed translation corrections only', () => {
+    const store = SettingsStore.inFolder(newFolder());
+    const saved = store.update({
+      translationCorrections: { fr: { 'menu.file': 'Fichiers', 'not a key': 'x', 'menu.edit': 3 }, xx: { 'menu.file': 'y' }, de: {} } as never,
+    });
+    expect(saved.translationCorrections).toEqual({ fr: { 'menu.file': 'Fichiers' } });
+  });
+
   it('knows the same ten languages as the command tables', () => {
     expect([...SETTINGS_LANGUAGES].sort()).toEqual([...languageCodes].sort());
   });
