@@ -15,7 +15,7 @@ to square
 end
 ```
 
-A procedure starts with {{word:to}}, then its name, and finishes with {{word:end}}. Click **Save and close** (Alt+Q). Now the turtle knows a new word:
+A procedure starts with {{word:to}}, then its name, and finishes with {{word:end}}. Click **{{ui:editor.save}}** (Alt+Q). Now the turtle knows a new word:
 
 ```logo
 square
@@ -52,7 +52,7 @@ end
 
 To change a procedure, open the editor again: it shows all your procedures. Change the text and save.
 
-Removing a procedure's text in the editor does **not** delete the procedure. To delete it, use the **Procedure Eraser** in the Tools menu, or {{prim:workspace.eraseprocedure}}:
+Removing a procedure's text in the editor does **not** delete the procedure. To delete it, use the **{{ui:menu.tools.procedureEraser}}** in the Tools menu, or {{prim:workspace.eraseprocedure}}:
 
 ```logo
 eraseprocedure "flower
