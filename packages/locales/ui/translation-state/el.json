@@ -1,7 +1,7 @@
 {
   "model": "gemini-3.5-flash-lite",
   "promptVersion": 2,
-  "date": "2026-11-12",
+  "date": "2026-11-14",
   "glossary": {
     "turtle": "χελωνάκι",
     "procedure": "διαδικασία",
@@ -940,6 +940,83 @@
     "manual.outputs": {
       "sourceHash": "9d02d7f9c42f272d",
       "text": "Δίνει μια τιμή"
+    },
+    "translate.title": {
+      "sourceHash": "543fe4e0e896e081",
+      "text": "Μετάφραση διεπαφής"
+    },
+    "translate.search": {
+      "sourceHash": "7720e6b4baf346a8",
+      "text": "Αναζήτηση κειμένων"
+    },
+    "translate.onlyToCheck": {
+      "sourceHash": "2eb3c727b0f6e9f3",
+      "text": "Μόνο κείμενα προς έλεγχο"
+    },
+    "translate.export": {
+      "sourceHash": "ecb76a208dca7826",
+      "text": "Εξαγωγή διορθώσεων…"
+    },
+    "translate.export.title": {
+      "sourceHash": "d3ef0a7c78f18be7",
+      "text": "Εξαγωγή διορθώσεων"
+    },
+    "translate.export.done": {
+      "sourceHash": "f31536a5f88929e8",
+      "text": "Οι διορθώσεις αποθηκεύτηκαν στο {name}."
+    },
+    "translate.export.failed": {
+      "sourceHash": "f26ee65ae4c66476",
+      "text": "Δεν ήταν δυνατή η αποθήκευση των διορθώσεων."
+    },
+    "translate.close": {
+      "sourceHash": "7bcb38d15878aa29",
+      "text": "Κλείσιμο επεξεργαστή μετάφρασης"
+    },
+    "translate.intro": {
+      "sourceHash": "4e2de06ab5abd542",
+      "text": "Οι διορθώσεις σας αλλάζουν τη διεπαφή αμέσως και αποθηκεύονται σε αυτόν τον υπολογιστή. Εξάγετε τις για να τις στείλετε στο έργο XLogo-Next."
+    },
+    "translate.englishOnly": {
+      "sourceHash": "da24d789be021899",
+      "text": "Τα αγγλικά είναι η γλώσσα από την οποία μεταφράζονται οι υπόλοιπες. Επιλέξτε άλλη γλώσσα στις Προτιμήσεις για να διορθώσετε τη διεπαφή της."
+    },
+    "translate.summary": {
+      "sourceHash": "87ac939a44b61ecf",
+      "text": "{toCheck, plural, one {# κείμενο προς έλεγχο} other {# κείμενα προς έλεγχο}} · {corrected, plural, one {# διόρθωση} other {# διορθώσεις}}"
+    },
+    "translate.missing": {
+      "sourceHash": "f13c5db5e697cd17",
+      "text": "Δεν έχει μεταφραστεί"
+    },
+    "translate.flagged": {
+      "sourceHash": "67eb6a466c62b3cc",
+      "text": "Προς έλεγχο"
+    },
+    "translate.corrected": {
+      "sourceHash": "bd656c55d5e0e767",
+      "text": "Διορθωμένο"
+    },
+    "translate.save": {
+      "sourceHash": "38dd8e5c8f75a481",
+      "text": "Αποθήκευση"
+    },
+    "translate.undo": {
+      "sourceHash": "44535423b4581c12",
+      "text": "Αναίρεση της διόρθωσής μου",
+      "meaningCheck": "Undo my correction"
+    },
+    "translate.limit": {
+      "sourceHash": "fc6b863c219703f9",
+      "text": "{max, plural, one {Το πολύ # χαρακτήρας} other {Το πολύ # χαρακτήρες}}"
+    },
+    "translate.problem": {
+      "sourceHash": "48923cdf7e838648",
+      "text": "Αυτό το κείμενο δεν μπορεί να χρησιμοποιηθεί: {problem}"
+    },
+    "file.filter.corrections": {
+      "sourceHash": "37d607dad584ba9e",
+      "text": "Διορθώσεις (JSON)"
     }
   }
 }
