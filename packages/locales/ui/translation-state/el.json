@@ -1453,32 +1453,32 @@
       "text": "Ωκαρίνα"
     },
     "instrument.96": {
-      "sourceHash": "d6addce2699019d3",
-      "text": "FX 1 (βροχή)"
+      "sourceHash": "8975237cc13c2891",
+      "text": "Εφέ 1 (βροχή)"
     },
     "instrument.97": {
-      "sourceHash": "89e66b9ba8504166",
-      "text": "FX 2 (μουσική επένδυση)"
+      "sourceHash": "5b5565e443820d50",
+      "text": "Εφέ 2 (μουσική επένδυση)"
     },
     "instrument.98": {
-      "sourceHash": "0c33fcbe518a2d8c",
-      "text": "FX 3 (κρύσταλλο)"
+      "sourceHash": "453d7749e79a5131",
+      "text": "Εφέ 3 (κρύσταλλος)"
     },
     "instrument.99": {
-      "sourceHash": "6ae0a42ab7d4746a",
-      "text": "FX 4 (ατμόσφαιρα)"
+      "sourceHash": "743f75853f47552b",
+      "text": "Εφέ 4 (ατμόσφαιρα)"
     },
     "instrument.100": {
-      "sourceHash": "f82b63a21cd6429d",
-      "text": "FX 5 (φωτεινότητα)"
+      "sourceHash": "2f0760e87905ac4f",
+      "text": "Εφέ 5 (φωτεινότητα)"
     },
     "instrument.102": {
-      "sourceHash": "e64fd9b548202cd0",
-      "text": "FX 7 (ηχώ)"
+      "sourceHash": "7db1c88945bd088b",
+      "text": "Εφέ 7 (ηχώ)"
     },
     "instrument.103": {
-      "sourceHash": "6d8e1e1ca98b0e0f",
-      "text": "FX 8 (επιστημονική φαντασία)"
+      "sourceHash": "29caf071fce026eb",
+      "text": "Εφέ 8 (επιστημονική φαντασία)"
     },
     "instrument.104": {
       "sourceHash": "eb36128d0813f3a1",
@@ -1575,6 +1575,82 @@
     "instrument.127": {
       "sourceHash": "876bc2cfa7a2c064",
       "text": "Πυροβολισμός"
+    },
+    "instrument.52": {
+      "sourceHash": "7162ec5e50d4003c",
+      "text": "Χορωδία ααα"
+    },
+    "instrument.53": {
+      "sourceHash": "f79c2fe550f01e63",
+      "text": "Φωνές οοο"
+    },
+    "instrument.80": {
+      "sourceHash": "ada83450cca484a1",
+      "text": "Σόλο 1 (τετράγωνο)"
+    },
+    "instrument.81": {
+      "sourceHash": "8980276d09c19d7c",
+      "text": "Σόλο 2 (πριονωτό)"
+    },
+    "instrument.82": {
+      "sourceHash": "017e26f75c374511",
+      "text": "Σόλο 3 (καλλιόπη)"
+    },
+    "instrument.83": {
+      "sourceHash": "18dda36e275c68f5",
+      "text": "Σόλο 4 (τσίφ)"
+    },
+    "instrument.84": {
+      "sourceHash": "c2f01381092c98e0",
+      "text": "Σόλο 5 (τσαράνγκ)"
+    },
+    "instrument.85": {
+      "sourceHash": "569c1811f8b4645a",
+      "text": "Σόλο 6 (φωνή)"
+    },
+    "instrument.86": {
+      "sourceHash": "024111a9b00b438f",
+      "text": "Σόλο 7 (πέμπτες)"
+    },
+    "instrument.87": {
+      "sourceHash": "672a5a0b550a7eab",
+      "text": "Σόλο 8 (μπάσο και σόλο)"
+    },
+    "instrument.88": {
+      "sourceHash": "a3c2cdf1681590ae",
+      "text": "Χαλί 1 (νιου έιτζ)"
+    },
+    "instrument.89": {
+      "sourceHash": "249530c5769c2d27",
+      "text": "Χαλί 2 (ζεστό)"
+    },
+    "instrument.90": {
+      "sourceHash": "393e1db6001b00fc",
+      "text": "Χαλί 3 (πολυσυνθεσάιζερ)"
+    },
+    "instrument.91": {
+      "sourceHash": "0a38d8f67ae07ea1",
+      "text": "Χαλί 4 (χορωδία)"
+    },
+    "instrument.92": {
+      "sourceHash": "c4b511e382c5a8e6",
+      "text": "Χαλί 5 (έγχορδο με δοξάρι)"
+    },
+    "instrument.93": {
+      "sourceHash": "dc9eeeb4e6949f46",
+      "text": "Χαλί 6 (μεταλλικό)"
+    },
+    "instrument.94": {
+      "sourceHash": "2b3810a392fd0e96",
+      "text": "Χαλί 7 (φωτοστέφανο)"
+    },
+    "instrument.95": {
+      "sourceHash": "8ef723e1c48fd5a6",
+      "text": "Χαλί 8 (σαρώσεις)"
+    },
+    "instrument.101": {
+      "sourceHash": "d7c9e97ad58478cb",
+      "text": "Εφέ 6 (καρλιπότηδες)"
     }
   }
 }
