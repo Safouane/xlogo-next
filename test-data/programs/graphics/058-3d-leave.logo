@@ -1,0 +1,2 @@
+# Leaving perspective keeps x, y and heading: the 2D line continues
+perspective up 30 fd 200 rt 90 fd 100 window setpc red fd 200

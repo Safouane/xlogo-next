@@ -1,0 +1,2 @@
+# An arc from heading 0 to 180 after a pitch of 30
+perspective up 30 setpenwidth 3 arc 200 0 180

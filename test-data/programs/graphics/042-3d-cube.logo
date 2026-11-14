@@ -1,0 +1,2 @@
+# A wire cube 300 steps wide, seen straight on
+perspective pu setpos [-150 -150 -150] pd repeat 4 [fd 300 rt 90] up 90 fd 300 down 90 repeat 4 [fd 300 rt 90] pu setpos [150 -150 -150] pd setz 150 pu setpos [150 150 -150] pd setz 150 pu setpos [-150 150 -150] pd setz 150

@@ -21,6 +21,7 @@ export function createPreviewHost(): HostApi {
     close3d: () => Promise.resolve(),
     viewerOptions: () => Promise.resolve({}),
     viewerReport: () => {},
+    onViewerScene: () => {},
     onBenchmarkStart: () => {},
     memorySection: unavailable,
     benchmarkDone: () => {},

@@ -1,0 +1,2 @@
+# A label at a projected point, upright
+perspective setpc red pu setpos [100 100 200] pd rt 45 label "3D

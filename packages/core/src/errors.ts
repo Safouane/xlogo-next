@@ -25,7 +25,8 @@ export type ErrorKey =
   | 'error.isPrimitive'
   | 'error.ambiguousName'
   | 'error.notAvailable'
-  | 'error.screenTooLarge';
+  | 'error.screenTooLarge'
+  | 'error.only3d';
 
 /** Keys that the engine added beyond section 3.9, listed for the specifier. */
 export const engineAddedErrorKeys: readonly ErrorKey[] = [
@@ -35,6 +36,7 @@ export const engineAddedErrorKeys: readonly ErrorKey[] = [
   'error.ambiguousName',
   'error.notAvailable',
   'error.screenTooLarge',
+  'error.only3d',
 ];
 
 /** An error thrown by a host, such as the drawing, that the engine reports as a Logo error. */

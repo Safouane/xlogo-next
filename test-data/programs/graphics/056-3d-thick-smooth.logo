@@ -1,0 +1,2 @@
+# Thick smoothed lines in perspective
+perspective setdrawingquality 1 setpenwidth 6 rr 30 repeat 6 [fd 150 rt 60]

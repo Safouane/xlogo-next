@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 import { contextBridge, ipcRenderer } from 'electron';
-import type { BenchmarkRequest, HostApi, MenuDescription, Settings, ViewerOptions, ViewerReport } from '@xlogo-next/host-api';
+import type { BenchmarkRequest, HostApi, MenuDescription, Settings, ViewerOptions, ViewerReport, ViewerScene } from '@xlogo-next/host-api';
 
 const api: HostApi = {
   mark: (name, detail) => ipcRenderer.send('startup:mark', name, detail),
@@ -8,6 +8,9 @@ const api: HostApi = {
   close3d: () => ipcRenderer.invoke('viewer:close'),
   viewerOptions: () => ipcRenderer.invoke('viewer:options'),
   viewerReport: (report: ViewerReport) => ipcRenderer.send('viewer:report', report),
+  onViewerScene: (handler: (scene: ViewerScene) => void) => {
+    ipcRenderer.on('viewer:scene', (_event, scene: ViewerScene) => handler(scene));
+  },
   onBenchmarkStart: (handler: (request: BenchmarkRequest) => void) => {
     ipcRenderer.on('benchmark:start', (_event, request: BenchmarkRequest) => handler(request));
   },

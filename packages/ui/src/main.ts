@@ -452,6 +452,8 @@ async function start(): Promise<void> {
   };
 
   engine.onQuit = () => host.quit();
+  // `polyview` (5.4): the viewer window opens, or shows the new scene (decision D5).
+  engine.onScene = (scene) => void host.open3d({ scene });
   host.onOpenFiles((files, runMain) => {
     void programs.load(files).then((loaded) => {
       if (loaded && runMain) runMainCommand();

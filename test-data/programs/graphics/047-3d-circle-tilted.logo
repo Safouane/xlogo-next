@@ -1,0 +1,2 @@
+# Circles in the turtle plane after rolls of 0, 45 and 80
+perspective setpc red circle 200 rr 45 setpc green circle 200 rr 35 setpc blue circle 200

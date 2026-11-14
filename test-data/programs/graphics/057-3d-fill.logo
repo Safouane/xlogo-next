@@ -1,0 +1,2 @@
+# A square in perspective filled with fill
+perspective up 50 repeat 4 [fd 250 rt 90] pu rt 45 fd 50 pd setpc orange fill
