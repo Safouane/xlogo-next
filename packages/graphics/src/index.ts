@@ -6,3 +6,4 @@ export * from './drawing';
 export * from './memory-surface';
 export * from './surface';
 export * from './display';
+export * from './space';
