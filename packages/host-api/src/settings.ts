@@ -71,9 +71,10 @@ export interface Settings {
   readonly maxPenWidth: number;
   /** 0 square, 1 round. */
   readonly penShape: number;
-  /** 0 normal, 1 high, 2 low. */
+  /** 0 normal, 1 high, 2 low. High, smoothed, by default (decided 2026-11-14). */
   readonly drawingQuality: number;
   readonly maxTurtles: number;
+  /** 1600 by 1000 by default, to fill a laptop's drawing area (decided 2026-11-14). */
   readonly drawingWidth: number;
   readonly drawingHeight: number;
   /** For the network commands (6.19); `-tcp_port` overrides it for one launch. */
@@ -92,6 +93,28 @@ export interface Settings {
    * the shipped text, and are exported to be merged into the project.
    */
   readonly translationCorrections: TranslationCorrections;
+
+  /** Which set of defaults the file was saved with; see `upgradeDefaults`. */
+  readonly defaultsVersion: number;
+}
+
+/**
+ * 2: smoothed drawing and a 1600 by 1000 drawing by default, in place of
+ * section 4.3's normal quality and 1000 by 1000 (decided 2026-11-14).
+ */
+export const DEFAULTS_VERSION = 2;
+
+/**
+ * Brings saved settings to the current defaults, once: a setting still at an
+ * older default takes the new one, and a setting the user changed stays.
+ * Normal quality was the default before version 2, so it moves to high.
+ */
+export function upgradeDefaults(saved: Partial<Settings>): Partial<Settings> {
+  if ((saved.defaultsVersion ?? 1) >= DEFAULTS_VERSION) return saved;
+  const upgraded: { -readonly [K in keyof Settings]?: Settings[K] } = { ...saved, defaultsVersion: DEFAULTS_VERSION };
+  if (saved.drawingQuality === 0) upgraded.drawingQuality = 1;
+  if (saved.drawingWidth === 1000 && saved.drawingHeight === 1000) upgraded.drawingWidth = 1600;
+  return upgraded;
 }
 
 export type TranslationCorrections = Readonly<Partial<Record<SettingsLanguage, Readonly<Record<string, string>>>>>;
@@ -141,15 +164,16 @@ export const DEFAULT_SETTINGS: Settings = {
   borderImage: '',
   maxPenWidth: 100,
   penShape: 0,
-  drawingQuality: 0,
+  drawingQuality: 1,
   maxTurtles: 16,
-  drawingWidth: 1000,
+  drawingWidth: 1600,
   drawingHeight: 1000,
   tcpPort: 1948,
   codeFont: '',
   codeFontSize: 13,
   highlight: { command: { ...PLAIN, bold: true }, comment: { ...PLAIN, italic: true }, bracket: PLAIN, operand: PLAIN },
   translationCorrections: {},
+  defaultsVersion: DEFAULTS_VERSION,
 };
 
 const isColor = (value: unknown): value is string => typeof value === 'string' && /^#[0-9a-f]{6}$/i.test(value);
@@ -215,6 +239,7 @@ export function sanitizeSettings(input: unknown): Partial<Settings> {
   if (highlight) result.highlight = highlight;
   const corrections = sanitizeCorrections(source.translationCorrections);
   if (corrections) result.translationCorrections = corrections;
+  if (isIntegerIn(source.defaultsVersion, 1, 1000)) result.defaultsVersion = source.defaultsVersion;
   return result;
 }
 
