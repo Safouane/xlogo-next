@@ -110,10 +110,6 @@
       "text": "Elimina procedura…",
       "meaningCheck": "The translation 'Elimina procedura' literally means 'Delete procedure', whereas the English source is 'Procedure Eraser'. This changes the meaning from a tool/object (an eraser) to an action (to delete)."
     },
-    "menu.tools.scene3d": {
-      "sourceHash": "8fc6cbd9bc0d7d46",
-      "text": "Scena di prova 3D"
-    },
     "menu.tools.preferences": {
       "sourceHash": "e983a1d7703f682c",
       "text": "Preferenze…"
