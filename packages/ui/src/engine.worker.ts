@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 /// <reference lib="webworker" />
-import { coreCommands, type EngineHost, type InterfaceHost, lgoText, loadLgo, LogoError, type Rgb, type TextStyle, Vm } from '@xlogo-next/core';
+import { coreCommands, type EngineHost, type InterfaceHost, lgoText, loadLgo, LogoError, type Rgb, type Scene, type TextStyle, Vm } from '@xlogo-next/core';
 import {
   DisplayTable,
   Drawing,
@@ -296,6 +296,17 @@ class WorkerHost extends Drawing implements EngineHost {
   override setPosition(x: number, y: number): void {
     super.setPosition(x, y);
     this.step();
+  }
+
+  override setPosition3(x: number, y: number, z: number): void {
+    super.setPosition3(x, y, z);
+    this.step();
+  }
+
+  /** `polyview`: the interface opens the 3D viewer with the scene (5.4). */
+  showScene(scene: Scene): void {
+    flushPrinted();
+    post({ type: 'scene', scene });
   }
 
   override setHeading(heading: number): void {

@@ -1017,6 +1017,10 @@
     "file.filter.corrections": {
       "sourceHash": "37d607dad584ba9e",
       "text": "Javítások (JSON)"
+    },
+    "error.only3d": {
+      "sourceHash": "92f77200dff2abb0",
+      "text": "A {detail} csak 3D-ben működik, a {{prim:drawing.perspective}} után."
     }
   }
 }

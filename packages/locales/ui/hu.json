@@ -90,6 +90,7 @@
   "error.ambiguousName": "Ez a név több parancsot is jelent: {detail}",
   "error.notAvailable": "A(z) {detail} még nem érhető el.",
   "error.screenTooLarge": "Ez a rajzméret túl nagy: {detail}",
+  "error.only3d": "A {detail} csak 3D-ben működik, a {{prim:drawing.perspective}} után.",
   "error.internal": "Az XLogo-Next hibába ütközött: {detail}",
   "error.inProcedure": "({procedure} eljárásban)",
   "editor.undo": "Visszavonás",

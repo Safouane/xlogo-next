@@ -1,0 +1,2 @@
+# Two turtles in space, each with its own orientation
+perspective setturtle 1 st setpc red up 45 fd 250 setturtle 0 setpc blue rr 45 rt 90 fd 250

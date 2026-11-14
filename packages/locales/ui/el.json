@@ -90,6 +90,7 @@
   "error.ambiguousName": "Αυτό το όνομα αντιστοιχεί σε περισσότερες από μία εντολές: {detail}",
   "error.notAvailable": "Το {detail} δεν είναι διαθέσιμο ακόμα.",
   "error.screenTooLarge": "Αυτό το μέγεθος σχεδίασης είναι πολύ μεγάλο: {detail}",
+  "error.only3d": "Το {detail} λειτουργεί μόνο σε 3D, μετά το {{prim:drawing.perspective}}.",
   "error.internal": "Το XLogo-Next αντιμετώπισε ένα πρόβλημα: {detail}",
   "error.inProcedure": "(στη διαδικασία {procedure})",
   "editor.undo": "Αναίρεση",

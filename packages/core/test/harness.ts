@@ -9,6 +9,7 @@ import {
   type FileHost,
   formatValue,
   type InterfaceHost,
+  type Scene,
   LogoError,
   type PathKind,
   type RgbaImage,
@@ -113,6 +114,13 @@ export class TestHost extends Drawing implements EngineHost {
 
   get lines(): string[] {
     return this.history.split('\n').slice(0, -1);
+  }
+
+  /** The last scene `polyview` showed. */
+  shownScene: Scene | undefined;
+
+  showScene(scene: Scene): void {
+    this.shownScene = scene;
   }
 
   override forward(distance: number): void {

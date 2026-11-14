@@ -90,6 +90,7 @@
   "error.ambiguousName": "Aquest nom correspon a més d'una ordre: {detail}",
   "error.notAvailable": "{detail} encara no està disponible.",
   "error.screenTooLarge": "Aquesta mida de dibuix és massa gran: {detail}",
+  "error.only3d": "{detail} només funciona en 3D, després de {{prim:drawing.perspective}}.",
   "error.internal": "XLogo-Next ha tingut un problema: {detail}",
   "error.inProcedure": "(a {procedure})",
   "editor.undo": "Desfés",

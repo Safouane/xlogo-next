@@ -1,0 +1,2 @@
+# A line through the camera: only the part in front is drawn
+perspective setpc red pu setpos [50 0 -500] pd setz 2000 home

@@ -2,7 +2,20 @@
 
 export type Rgb = readonly [number, number, number];
 export type PenMode = 'paint' | 'erase' | 'reverse';
-export type AreaMode = 'window' | 'fence' | 'wrap';
+export type AreaMode = 'window' | 'fence' | 'wrap' | 'perspective';
+export type Point3 = readonly [number, number, number];
+
+/** A shape recorded for the 3D viewer (5.3): x, y, z, r, g, b for each vertex. */
+export interface SceneShape {
+  readonly kind: 'polygon' | 'line' | 'points';
+  readonly vertices: readonly number[];
+}
+
+/** Everything recorded for the 3D viewer, for `polyview`. */
+export interface Scene {
+  readonly shapes: readonly SceneShape[];
+  readonly labels: readonly { readonly text: string; readonly position: Point3; readonly color: Rgb; readonly size: number }[];
+}
 
 export interface RgbaImage {
   readonly width: number;
@@ -95,6 +108,23 @@ export interface GraphicsHost {
 
   drawImage(image: RgbaImage): void;
   capture(area?: readonly [number, number, number, number]): RgbaImage;
+
+  // 3D (sections 5 and 6.7): the commands check for perspective mode first.
+  isPerspective(): boolean;
+  position3(): Point3;
+  setPosition3(x: number, y: number, z: number): void;
+  towards3(x: number, y: number, z: number): number;
+  distance3(x: number, y: number, z: number): number;
+  dot3(x: number, y: number, z: number): void;
+  rollRight(degrees: number): void;
+  pitchUp(degrees: number): void;
+  /** `[roll pitch heading]` (5.1). */
+  orientation(): Point3;
+  setOrientation(orientation: Point3): void;
+  startShape(kind: SceneShape['kind']): void;
+  endShape(kind: SceneShape['kind']): void;
+  setTextRecording(on: boolean): void;
+  scene(): Scene;
 }
 
 export type PathKind = 'file' | 'directory' | 'missing';
@@ -176,6 +206,8 @@ export interface InterfaceHost {
 
 /** Everything the engine needs from outside. */
 export interface EngineHost extends GraphicsHost {
+  /** Opens the 3D viewer with the recorded scene, or refreshes it (`polyview`, 5.4, decision D5). */
+  showScene(scene: Scene): void;
   /** Shows a line in the history. */
   print(text: string): void;
   /** Shows text in the history without ending the line. */

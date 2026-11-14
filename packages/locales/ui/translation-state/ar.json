@@ -1015,6 +1015,11 @@
     "file.filter.corrections": {
       "sourceHash": "37d607dad584ba9e",
       "text": "التصحيحات (JSON)"
+    },
+    "error.only3d": {
+      "sourceHash": "92f77200dff2abb0",
+      "text": "{detail} يعمل فقط في ثلاثي الأبعاد، بعد {{prim:drawing.perspective}}.",
+      "meaningCheck": "The placeholder '{{prim:drawing.perspective}}' was completely omitted in the Arabic translation."
     }
   }
 }

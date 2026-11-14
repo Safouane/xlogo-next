@@ -21,6 +21,19 @@ export interface MemorySection {
 export interface ViewerOptions {
   /** When set, the viewer renders continuously for this long and reports back. */
   readonly benchmarkSeconds?: number;
+  /** What `polyview` recorded (5.3): the viewer shows it. */
+  readonly scene?: ViewerScene;
+}
+
+/** The recorded 3D scene (5.3): shapes with x, y, z, r, g, b per vertex, and labels. */
+export interface ViewerScene {
+  readonly shapes: readonly { readonly kind: 'polygon' | 'line' | 'points'; readonly vertices: readonly number[] }[];
+  readonly labels: readonly {
+    readonly text: string;
+    readonly position: readonly [number, number, number];
+    readonly color: readonly [number, number, number];
+    readonly size: number;
+  }[];
 }
 
 export interface ViewerReport {
@@ -97,6 +110,8 @@ export interface HostApi {
   close3d(): Promise<void>;
   viewerOptions(): Promise<ViewerOptions>;
   viewerReport(report: ViewerReport): void;
+  /** In the viewer window: a new `polyview` scene for the open viewer (decision D5). */
+  onViewerScene(handler: (scene: ViewerScene) => void): void;
   onBenchmarkStart(handler: (request: BenchmarkRequest) => void): void;
   /** Closes the current measuring section and returns its memory use. */
   memorySection(label: string): Promise<MemorySection>;
