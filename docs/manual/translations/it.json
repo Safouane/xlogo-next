@@ -280,12 +280,13 @@
       ]
     },
     "procedures/a-new-word-for-the-turtle": {
-      "sourceHash": "921b6652f7c1c9b1",
+      "sourceHash": "83a501344a1e896f",
       "segments": [
         "Una nuova parola per la tartaruga",
-        "Una **procedura** è un comando che crei tu. Le dai un nome e dici alla tartaruga cosa significa. Apri l'editor con il pulsante EDITOR, oppure con Alt+E, e scrivi:",
-        "Una procedura comincia con {{word:to}}, poi il suo nome, e finisce con {{word:end}}. Clicca su **{{ui:editor.save}}** (Alt+Q). Ora la tartaruga conosce una nuova parola:"
-      ]
+        "Una **procedura** è un comando che crei tu. Le dai un nome e dici alla tartaruga cosa significa. Apri l'editor con il pulsante **{{ui:button.editor}}**, oppure Alt+E, e digita:",
+        "Una procedura inizia con {{word:to}}, poi il suo nome, e finisce con {{word:end}}. Fai clic su **{{ui:editor.save}}** (Alt+Q). Ora la tartaruga conosce una nuova parola:"
+      ],
+      "meaningCheck": "The translation uses '{{word:to}}' and '{{word:end}}' literally, but the token definitions specify the Italian Logo words 'per' and 'fine' which should ideally be used in the Italian text or code block context."
     },
     "procedures/changing-and-deleting": {
       "sourceHash": "4557f7a1a9a3354a",
