@@ -90,6 +90,7 @@
   "error.ambiguousName": "Este nome significa mais de um comando: {detail}",
   "error.notAvailable": "{detail} ainda não está disponível.",
   "error.screenTooLarge": "Este tamanho de desenho é muito grande: {detail}",
+  "error.only3d": "{detail} funciona apenas em 3D, depois de {{prim:drawing.perspective}}.",
   "error.internal": "O XLogo-Next teve um problema: {detail}",
   "error.inProcedure": "(em {procedure})",
   "editor.undo": "Desfazer",
