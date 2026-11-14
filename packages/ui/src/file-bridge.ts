@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-import { type DirectoryEntry, type FileHost, LogoError, type PathKind, type RgbaImage } from '@xlogo-next/core';
+import { type DirectoryEntry, type FileHost, LogoError, type Note, type PathKind, type RgbaImage } from '@xlogo-next/core';
 import { type FileReply, type FileRequest, type HomeReply, pathRules, type PathRules } from '@xlogo-next/host-api';
 
 /**
@@ -30,6 +30,11 @@ export type BridgeRequest =
   /** `message` and `read` (6.6, 6.16): dialogs the interface shows; `read` replies with the text typed. */
   | { readonly op: 'showMessage'; readonly text: string }
   | { readonly op: 'askText'; readonly title: string }
+  /** Sound (6.15): `play` waits for the reply, which comes when the music ends (decision S2). */
+  | { readonly op: 'playNotes'; readonly notes: readonly Note[] }
+  | { readonly op: 'playMp3'; readonly source: string }
+  | { readonly op: 'stopMp3' }
+  | { readonly op: 'defaultInstrument' }
   | {
       readonly op: 'writeImage';
       readonly path: string;
@@ -124,6 +129,24 @@ export class WorkerFileHost implements FileHost {
     this.request({ op: 'writeImage', path, format, width: image.width, height: image.height, data: image.data });
   }
 
+  /** Plays the notes and waits until they end, or STOP. */
+  playNotes(notes: readonly Note[]): void {
+    this.request({ op: 'playNotes', notes });
+  }
+
+  /** Starts an MP3 from an absolute path or a URL. */
+  playMp3(source: string): void {
+    this.request({ op: 'playMp3', source });
+  }
+
+  stopMp3(): void {
+    this.request({ op: 'stopMp3' });
+  }
+
+  defaultInstrument(): number {
+    return Number(this.request({ op: 'defaultInstrument' }));
+  }
+
   private homeReply(): HomeReply {
     return (this.home ??= this.request({ op: 'home' }) as HomeReply);
   }
@@ -173,6 +196,14 @@ export class WorkerFileHost implements FileHost {
 
 const failure = (detail: string): ReplyHeader => ({ ok: false, key: 'error.fileAccess', detail });
 
+/** The interface's sound, for the sound requests (6.15). */
+export interface SoundBridge {
+  play(notes: readonly Note[]): Promise<void>;
+  playMp3(bytes: Uint8Array): Promise<void>;
+  stopMp3(): void;
+  defaultInstrument(): number;
+}
+
 /** The interface side: answers the worker's requests through the host, and handles images. */
 export class FileBridgeServer {
   private pending: Uint8Array | undefined;
@@ -183,6 +214,7 @@ export class FileBridgeServer {
     private readonly fonts: () => Promise<readonly string[]> = () => Promise.resolve([]),
     /** Shows the dialogs of `message` and `read`. */
     private readonly dialogs?: (request: Extract<BridgeRequest, { op: 'showMessage' | 'askText' }>) => Promise<string | undefined>,
+    private readonly sound?: SoundBridge,
   ) {}
 
   async handle(message: BridgeMessage): Promise<void> {
@@ -206,8 +238,26 @@ export class FileBridgeServer {
       const value = this.dialogs ? await this.dialogs(request) : undefined;
       return encodeReply({ ok: true, value: value ?? '' });
     }
+    if (request.op === 'playNotes' || request.op === 'stopMp3' || request.op === 'defaultInstrument') {
+      if (!this.sound) return encodeReply(failure('No sound in this window'));
+      if (request.op === 'playNotes') await this.sound.play(request.notes);
+      else if (request.op === 'stopMp3') this.sound.stopMp3();
+      return encodeReply({ ok: true, value: request.op === 'defaultInstrument' ? this.sound.defaultInstrument() : null });
+    }
     const perform = this.perform;
     if (!perform) return encodeReply(failure('No file access in this window'));
+    if (request.op === 'playMp3') {
+      if (!this.sound) return encodeReply(failure('No sound in this window'));
+      const isUrl = /^https?:\/\//i.test(request.source);
+      const reply = await perform(isUrl ? { op: 'fetchBytes', url: request.source } : { op: 'readBytes', path: request.source });
+      if (!reply.ok) return encodeReply(reply);
+      try {
+        await this.sound.playMp3(reply.value as Uint8Array);
+      } catch {
+        return encodeReply(failure(`Not a playable MP3: ${request.source}`));
+      }
+      return encodeReply({ ok: true, value: null });
+    }
     if (request.op === 'readImage') {
       const reply = await perform({ op: 'readBytes', path: request.path });
       if (!reply.ok) return encodeReply(reply);

@@ -18,7 +18,12 @@ const output = execFileSync('pnpm', ['--filter', '@xlogo-next/ui', 'list', '--pr
 const packages = new Map();
 function visit(dependencies) {
   for (const [name, info] of Object.entries(dependencies ?? {})) {
-    if (!info.path || name.startsWith('@xlogo-next/')) continue;
+    if (!info.path) continue;
+    // The project's own packages are not listed, but what they bundle is.
+    if (name.startsWith('@xlogo-next/')) {
+      visit(info.dependencies);
+      continue;
+    }
     packages.set(`${name}@${info.version}`, { name, version: info.version, path: info.path });
     visit(info.dependencies);
   }
@@ -32,6 +37,13 @@ const sections = [...packages.values()]
     if (!licenceFile) throw new Error(`No licence file found for ${name}@${version} in ${path}`);
     return `${name} ${version}\n${'-'.repeat(60)}\n${readFileSync(join(path, licenceFile), 'utf8').trim()}\n`;
   });
+
+// Bundled data that is not a package: the SoundFont of the sound commands (6.15).
+const soundFontLicence = readFileSync(join(repository, 'packages/sound/assets/MuseScore_General_License.md'), 'utf8').trim();
+sections.push(`MuseScore_General.sf3 (SoundFont, by S. Christian Collins)
+${'-'.repeat(60)}
+${soundFontLicence}
+`);
 
 mkdirSync(join(desktop, 'dist'), { recursive: true });
 writeFileSync(

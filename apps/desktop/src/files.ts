@@ -10,7 +10,7 @@ import type { FileReply, FileRequest, HomeReply } from '@xlogo-next/host-api';
  * the engine resolves relative paths against its current directory. Text is
  * read and written as UTF-8 (deliberate change 7).
  */
-export function performFileRequest(request: FileRequest): FileReply {
+export function performFileRequest(request: Exclude<FileRequest, { op: 'fetchBytes' }>): FileReply {
   if (request.op === 'home') {
     const reply: HomeReply = { home: os.homedir(), platform: process.platform === 'win32' ? 'win32' : 'posix' };
     return { ok: true, value: reply };
@@ -50,6 +50,24 @@ export function performFileRequest(request: FileRequest): FileReply {
     }
   } catch (error) {
     return { ok: false, key: isMissing(error) ? 'error.fileNotFound' : 'error.fileAccess', detail: target };
+  }
+}
+
+const MAX_FETCH_BYTES = 50 * 1024 * 1024;
+const FETCH_TIMEOUT_MS = 30_000;
+
+/** Fetches a web address's bytes for `mp3play` (6.15), with a size limit and a timeout. */
+export async function fetchBytes(url: string): Promise<FileReply> {
+  try {
+    const response = await fetch(url, { signal: AbortSignal.timeout(FETCH_TIMEOUT_MS), redirect: 'follow' });
+    if (!response.ok) return { ok: false, key: response.status === 404 ? 'error.fileNotFound' : 'error.fileAccess', detail: url };
+    const declared = Number(response.headers.get('content-length') ?? 0);
+    if (declared > MAX_FETCH_BYTES) return { ok: false, key: 'error.fileAccess', detail: url };
+    const bytes = new Uint8Array(await response.arrayBuffer());
+    if (bytes.length > MAX_FETCH_BYTES) return { ok: false, key: 'error.fileAccess', detail: url };
+    return { ok: true, value: bytes };
+  } catch {
+    return { ok: false, key: 'error.fileAccess', detail: url };
   }
 }
 
