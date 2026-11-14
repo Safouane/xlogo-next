@@ -1,12 +1,13 @@
 // SPDX-License-Identifier: Apache-2.0
 import { readFileSync, renameSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
-import { DEFAULT_SETTINGS, sanitizeSettings, type Settings } from '@xlogo-next/host-api';
+import { DEFAULT_SETTINGS, sanitizeSettings, type Settings, upgradeDefaults } from '@xlogo-next/host-api';
 
 /**
  * The settings file, `settings.json` in the per-user `XLogo-Next` folder
  * (section 8.2). A missing or damaged file gives the defaults; unknown or
- * invalid fields are dropped.
+ * invalid fields are dropped. A file saved with older defaults takes the new
+ * ones where it still had the old (`upgradeDefaults`).
  */
 export class SettingsStore {
   private current: Settings;
@@ -21,7 +22,7 @@ export class SettingsStore {
       saved = undefined;
     }
     this.existed = saved !== undefined;
-    this.current = { ...DEFAULT_SETTINGS, ...sanitizeSettings(saved) };
+    this.current = { ...DEFAULT_SETTINGS, ...(this.existed ? upgradeDefaults(sanitizeSettings(saved)) : {}) };
   }
 
   static inFolder(folder: string): SettingsStore {

@@ -286,7 +286,7 @@
           ],
           "inputs": "",
           "outputs": false,
-          "behaviour": "Clear the drawing and go back to the starting settings: black pen on a white screen, animation mode off, 12-point text, a square pen, normal quality, up to 16 turtles, no trace, and a drawing 1000 by 1000.",
+          "behaviour": "Clear the drawing and go back to the starting settings chosen in Preferences. Unless they were changed: a black pen on a white screen, animation mode off, 12-point text, a square pen, smooth lines, up to 16 turtles, no trace, and a drawing 1600 by 1000.",
           "example": "resetall"
         },
         {
