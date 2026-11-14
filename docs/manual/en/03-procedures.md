@@ -7,7 +7,7 @@ title: Making your own commands
 
 ## A new word for the turtle
 
-A **procedure** is a command you make yourself. You give it a name and you tell the turtle what it means. Open the editor with the EDITOR button, or Alt+E, and type:
+A **procedure** is a command you make yourself. You give it a name and you tell the turtle what it means. Open the editor with the **{{ui:button.editor}}** button, or Alt+E, and type:
 
 ```logo
 to square

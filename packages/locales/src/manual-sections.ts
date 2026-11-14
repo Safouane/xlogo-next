@@ -200,7 +200,10 @@ const count = (text: string, pattern: RegExp): number => (text.match(pattern) ??
 const same = (a: readonly string[], b: readonly string[]): boolean => a.length === b.length && a.every((value, index) => value === b[index]);
 
 /** Names that stay as they are in every language, in prose. */
-export const KEPT_NAMES = ['XLogo-Next', 'XLogo', 'Logo', 'Windows', 'Apache'];
+export const KEPT_NAMES = ['XLogo-Next', 'XLogo', 'Logo', 'Windows', 'Apache', 'General MIDI'];
+
+/** The words of the kept names, for the check of English left in Arabic or Greek. */
+const KEPT_WORDS = KEPT_NAMES.flatMap((name) => name.split(/[^A-Za-z]+/)).filter(Boolean);
 
 /**
  * The automated checks of section 10.4 for one translated section: one
@@ -227,7 +230,7 @@ export function checkSection(language: LanguageCode, section: Section, translate
     if (text.includes('`')) problems.push(`${where}: has a backtick; inline code must stay as {{code:N}}`);
     if (/\n/.test(text)) problems.push(`${where}: has a line break`);
     if (language === 'ar' || language === 'el') {
-      const latin = latinWordsIn(text.replace(/\]\(#[\w-]+\)/g, ']'), [...KEPT_NAMES, ...(english.inputs ?? [])]);
+      const latin = latinWordsIn(text.replace(/\]\(#[\w-]+\)/g, ']'), [...KEPT_WORDS, ...(english.inputs ?? [])]);
       if (latin.length > 0) problems.push(`${where}: English left: ${latin.join(', ')}`);
     }
     if (problems.length === 0) {
