@@ -38,8 +38,12 @@ import {
 } from '../../packages/locales/src/manual-sections';
 import { checkModel, generate, glossary, LANGUAGE_NAMES, model, options, readJson, root, uiFolder, writeJson } from './common';
 
-/** 1: the first manual prompt. 2: articles agree with labels. 3: labels sent as their words in ⟦ ⟧. */
-const PROMPT_VERSION = 3;
+/**
+ * 1: the first manual prompt. 2: articles agree with labels. 3: labels sent
+ * as their words in ⟦ ⟧. 4: the segment count per section, no English in
+ * brackets, labels kept whole in languages with cases, no added tokens.
+ */
+const PROMPT_VERSION = 4;
 /** About this many English words go in one request. */
 const BATCH_WORDS = 900;
 
@@ -158,9 +162,11 @@ const systemFor = (language: LanguageCode, terms: Record<string, string>): strin
     'Speak to the pupil directly, in the informal singular wherever the language has that choice, the same way in every section.',
     'The manual comes in sections. Each section is a list of segments: a title, a heading, a paragraph, a list item, a reference group title, or the description of one Logo command.',
     'Rules:',
-    '- Give exactly one translation per segment, in the same order. Never merge, split, drop or add segments.',
+    '- Give exactly one translation per segment, in the same order: as many strings as the section\'s segmentCount. Never merge, split, drop or add segments, even when two are short or follow on from each other.',
+    '- Translate every segment, titles and headings included. Never leave English words in, and never add the English in brackets or parentheses after a translation.',
     '- Keep every {{...}} token exactly as written, as many times as in the English, and never translate inside the braces. The tokens list says which command name each one shows; use the token in its place, without adding words that describe it.',
-    `- Text between ⟦ and ⟧ is the name of a menu, button or field of the interface, already in ${LANGUAGE_NAMES[language]}. Copy each one exactly, with its brackets, as many times as in the English, and build the sentence around it: articles, prepositions and agreement must fit those words (their gender and number), not the English.`,
+    `- Text between ⟦ and ⟧ is the name of a menu, button or field of the interface, already in ${LANGUAGE_NAMES[language]}. Copy each one exactly, with its brackets, as many times as in the English, and build the sentence around it: articles, prepositions and agreement must fit those words (their gender and number), not the English. Never change a letter inside the brackets, not even to inflect it; where the grammar would need another form, name it with a word such as "the menu", "the button" or "the setting" before it, so the label keeps its own form.`,
+    '- Use only the {{...}} tokens and ⟦labels⟧ of the English segment, never ones it does not have.',
     '- {{code:N}} is a piece of Logo code shown in a code font. It is not translated by you.',
     '- Keep Markdown as in the English: **bold** and *italic* around the same words, and links written [text](#page): translate the text, keep (#page) exactly.',
     '- A command description may name the command\'s inputs, such as n, list or word; those names stay exactly as they are.',
@@ -180,6 +186,7 @@ function requestFor(sections: readonly Section[], language: LanguageCode, proble
   const items = sections.map((section) => ({
     id: section.id,
     page: section.title,
+    segmentCount: section.segments.length,
     segments: section.segments.map((segment) => {
       const code = codeMeanings(segment.codes, language);
       return { kind: segment.kind, english: withLabels(segment.text, language), ...(code ? { code } : {}), ...(segment.inputs ? { inputNames: segment.inputs } : {}) };

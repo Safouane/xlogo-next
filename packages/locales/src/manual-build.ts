@@ -43,7 +43,8 @@ export function resolvePlaceholder(placeholder: Placeholder, target: Language): 
     return (uiStrings[target.code][placeholder.name] ?? englishLabel).replace(/…$/, '').trim();
   }
   if (placeholder.kind === 'word') {
-    const word = (target.words as unknown as Record<string, unknown>)[placeholder.name];
+    // A dotted name reaches into a group of words, as in {{word:styles.bold}}.
+    const word = placeholder.name.split('.').reduce<unknown>((group, part) => (group as Record<string, unknown> | undefined)?.[part], target.words);
     if (typeof word !== 'string') throw new ManualProblem(`Unknown language word {{word:${placeholder.name}}}`);
     return word;
   }
