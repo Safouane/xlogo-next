@@ -858,12 +858,13 @@
       ]
     },
     "variables/variables": {
-      "sourceHash": "4b10de962c3f1037",
+      "sourceHash": "76817916f15467a3",
       "segments": [
         "المتغيرات",
-        "**المتغير** هو اسم لقيمة ما. يمنحه {{prim:make}} قيمة، والنقطتان الرأسيتان قبل الاسم تعيدانها لك:",
-        "علامة التنصيص قبل {{code:1}} تعني \"كلمة الحجم ذاتها\" وليس شيئاً يجب تشغيله."
-      ]
+        "**المتغير** هو اسم لقيمة ما. يمنحها الأمر {{prim:make}} قيمة، بينما تعيدها نقطتان رأسيتان قبل الاسم:",
+        "تشير علامة الاقتباس قبل {{code:1}} إلى كلمة {{code:2}} نفسها، وليس إلى شيئ لتشغيله."
+      ],
+      "meaningCheck": "In the third segment, the translation refers to {{code:2}} inside the explanation for the quote mark, but the English original refers to {{code:1}}, causing a mismatch."
     },
     "window/": {
       "sourceHash": "559ace64bcb4d443",

@@ -858,11 +858,11 @@
       ]
     },
     "variables/variables": {
-      "sourceHash": "4b10de962c3f1037",
+      "sourceHash": "76817916f15467a3",
       "segments": [
         "Variáveis",
-        "Uma **variável** é um nome para um valor. O comando {{prim:make}} atribui um valor a ela; um dois-pontos na frente do nome devolve o valor:",
-        "A aspa antes de {{code:1}} diz \"a palavra tamanho em si\", e não algo para ser executado."
+        "Uma **variável** é um nome para um valor. O comando {{prim:make}} atribui um valor a ela; e dois-pontos antes do nome devolvem esse valor:",
+        "A aspa antes de {{code:1}} diz \"a palavra {{code:2}} em si\", e não algo para executar."
       ]
     },
     "window/": {
