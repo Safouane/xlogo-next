@@ -45,5 +45,6 @@ export async function loadTranslationNotes(language: LanguageCode): Promise<Tran
  * string it found correct.
  */
 export function isRealNote(note: unknown, english: string | undefined): note is string {
-  return typeof note === 'string' && note.trim().length > 0 && note.trim() !== english?.trim();
+  // Words, not only braces or punctuation: one note was the text "{}".
+  return typeof note === 'string' && /\p{L}{3}/u.test(note) && note.trim() !== english?.trim();
 }

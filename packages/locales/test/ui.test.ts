@@ -107,6 +107,7 @@ describe('the notes for the Translate editor (M6)', () => {
   it('keeps only back-translation notes that say something', () => {
     expect(isRealNote('The translation says click, not move.', 'Move them')).toBe(true);
     expect(isRealNote({}, 'Nothing matches')).toBe(false);
+    expect(isRealNote('{}', 'Nothing matches')).toBe(false);
     expect(isRealNote('Keep editing', 'Keep editing')).toBe(false);
     expect(isRealNote('  ', 'x')).toBe(false);
   });
