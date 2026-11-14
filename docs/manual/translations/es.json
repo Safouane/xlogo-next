@@ -282,12 +282,13 @@
       ]
     },
     "procedures/a-new-word-for-the-turtle": {
-      "sourceHash": "921b6652f7c1c9b1",
+      "sourceHash": "83a501344a1e896f",
       "segments": [
-        "Una palabra nueva para la tortuga",
-        "Un **procedimiento** es un comando que creas tú mismo. Le das un nombre y le dices a la tortuga qué significa. Abre el editor con el botón EDITOR, o pulsa Alt+E, y escribe:",
-        "Un procedimiento empieza con {{word:to}}, luego su nombre, y termina con {{word:end}}. Haz clic en **{{ui:editor.save}}** (Alt+Q). Ahora la tortuga conoce una palabra nueva:"
-      ]
+        "Un nuevo comando para la tortuga",
+        "Un **procedimiento** es una instrucción que creas tú mismo. Le das un nombre y le dices a la tortuga lo que significa. Abre el editor con el botón **{{ui:button.editor}}**, o Alt+E, y escribe:",
+        "Un procedimiento empieza con {{word:to}}, luego su nombre, y termina con {{word:end}}. Haz clic en el botón **{{ui:editor.save}}** (Alt+Q). Ahora la tortuga conoce una palabra nueva:"
+      ],
+      "meaningCheck": "In segment 3, the translation says 'Haz clic en el botón **⟦Guardar y cerrar⟧**' (Click on the **⟦Guardar y cerrar⟧** button), but the English original says 'Click **⟦Guardar y cerrar⟧**', adding an unrequested 'botón'."
     },
     "procedures/changing-and-deleting": {
       "sourceHash": "4557f7a1a9a3354a",

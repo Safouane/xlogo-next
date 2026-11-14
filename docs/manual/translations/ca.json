@@ -282,11 +282,11 @@
       ]
     },
     "procedures/a-new-word-for-the-turtle": {
-      "sourceHash": "921b6652f7c1c9b1",
+      "sourceHash": "83a501344a1e896f",
       "segments": [
-        "Una paraula nova per a la tortuga",
-        "Un **procediment** és una ordre que inventes tu. Li dones un nom i li expliques a la tortuga què significa. Obre l'editor amb el botó EDITOR o amb Alt+E, i escriu:",
-        "Un procediment comença amb {{word:to}}, després el seu nom, i acaba amb {{word:end}}. Fes clic a **{{ui:editor.save}}** (Alt+Q). Ara la tortuga coneix una paraula nova:"
+        "Un mot nou per a la tortuga",
+        "Un **procediment** és una ordre que fas tu mateix. Li dones un nom i li dius a la tortuga què significa. Obre l'editor amb el botó **{{ui:button.editor}}**, o Alt+E, i escriu:",
+        "Un procediment comença amb {{word:to}}, després el seu nom, i acaba amb {{word:end}}. Clica **{{ui:editor.save}}** (Alt+Q). Ara la tortuga coneix un mot nou:"
       ]
     },
     "procedures/changing-and-deleting": {

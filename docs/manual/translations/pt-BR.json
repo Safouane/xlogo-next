@@ -282,10 +282,10 @@
       ]
     },
     "procedures/a-new-word-for-the-turtle": {
-      "sourceHash": "921b6652f7c1c9b1",
+      "sourceHash": "83a501344a1e896f",
       "segments": [
         "Uma nova palavra para a tartaruga",
-        "Um **procedimento** é um comando que você mesmo cria. Você dá um nome a ele e diz à tartaruga o que ele significa. Abra o editor com o botão EDITOR ou Alt+E, e digite:",
+        "Um **procedimento** é um comando que você cria. Você dá um nome a ele e diz à tartaruga o que ele significa. Abra o editor com o botão **{{ui:button.editor}}**, ou Alt+E, e digite:",
         "Um procedimento começa com {{word:to}}, depois o seu nome, e termina com {{word:end}}. Clique em **{{ui:editor.save}}** (Alt+Q). Agora a tartaruga conhece uma palavra nova:"
       ]
     },
