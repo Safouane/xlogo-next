@@ -36,6 +36,7 @@ import {
   type Section,
   sectionHash,
 } from '../../packages/locales/src/manual-sections';
+import { isRealNote } from '../../packages/locales/src/translation-notes';
 import { checkModel, generate, glossary, LANGUAGE_NAMES, model, options, readJson, root, uiFolder, writeJson } from './common';
 
 /**
@@ -245,7 +246,9 @@ async function backTranslate(language: LanguageCode, sections: readonly Section[
     'Answer with a JSON object mapping the id of each section whose meaning changed to a short explanation in English, naming the segment. Answer {} if every meaning is kept.',
     JSON.stringify(items, null, 2),
   ].join('\n');
-  return (await generate('You check translations of a user manual. Answer with JSON only.', prompt)) as Record<string, string>;
+  const notes = (await generate('You check translations of a user manual. Answer with JSON only.', prompt)) as Record<string, unknown>;
+  // Only notes that say something: the model sometimes answers {} for a correct section.
+  return Object.fromEntries(Object.entries(notes).filter((entry): entry is [string, string] => isRealNote(entry[1], undefined)));
 }
 
 /** Translates one batch, with one retry for failed checks and one correction round for flagged meaning. */

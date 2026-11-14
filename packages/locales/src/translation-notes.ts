@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 import type { LanguageCode } from './build';
+import { englishStrings } from './ui';
 
 /**
  * What the translation pipeline recorded for a language (section 10.4): the
@@ -33,7 +34,16 @@ export async function loadTranslationNotes(language: LanguageCode): Promise<Tran
   const flagged: Record<string, string> = {};
   for (const [key, entry] of Object.entries(state.entries ?? {})) {
     machine[key] = entry.text;
-    if (entry.meaningCheck) flagged[key] = entry.meaningCheck;
+    if (isRealNote(entry.meaningCheck, (englishStrings as Record<string, string>)[key])) flagged[key] = entry.meaningCheck;
   }
   return { machine, flagged };
+}
+
+/**
+ * Whether a back-translation note says something: the model sometimes
+ * answered with an empty object, or with the English text itself, for a
+ * string it found correct.
+ */
+export function isRealNote(note: unknown, english: string | undefined): note is string {
+  return typeof note === 'string' && note.trim().length > 0 && note.trim() !== english?.trim();
 }

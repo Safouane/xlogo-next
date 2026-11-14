@@ -4,6 +4,7 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { languageCodes } from '../src/build';
 import { formatMessage, MessageSyntaxError, parseMessage } from '../src/message-format';
+import { isRealNote, loadTranslationNotes } from '../src/translation-notes';
 import { checkTranslation, keyContext } from '../src/ui-checks';
 import { createTranslator, englishStrings, loadUiStrings, nativeLanguageNames, type UiKey } from '../src/ui';
 
@@ -99,5 +100,20 @@ describe('interface text', () => {
     // Arabic "one" is only 1, but "few" is 3–10, 103–110 and more: =3 does not cover it.
     const exactThree = checkTranslation('ar', { 'manual.results': '{count, plural, zero {لا نتائج} =1 {نتيجة} two {نتيجتان} =3 {# نتائج} many {# نتيجة} other {# نتيجة}}' });
     expect(exactThree.map((entry) => entry.problem)).toEqual(['plural {count} lacks few']);
+  });
+});
+
+describe('the notes for the Translate editor (M6)', () => {
+  it('keeps only back-translation notes that say something', () => {
+    expect(isRealNote('The translation says click, not move.', 'Move them')).toBe(true);
+    expect(isRealNote({}, 'Nothing matches')).toBe(false);
+    expect(isRealNote('Keep editing', 'Keep editing')).toBe(false);
+    expect(isRealNote('  ', 'x')).toBe(false);
+  });
+
+  it.each(languageCodes.filter((language) => language !== 'en'))('loads the machine text and real flags in %s', async (language) => {
+    const notes = await loadTranslationNotes(language);
+    expect(Object.keys(notes.machine).length).toBeGreaterThan(200);
+    for (const [key, note] of Object.entries(notes.flagged)) expect(isRealNote(note, englishStrings[key as UiKey])).toBe(true);
   });
 });
