@@ -3,7 +3,7 @@ import { DisplayTable, type DrawingDefaults, SharedSurface } from '@xlogo-next/g
 import type { LanguageCode } from '@xlogo-next/locales';
 import type { Scene } from '@xlogo-next/core';
 import type { EngineRequest, RunResult, WorkerRequest, WorkerResponse } from './engine-protocol';
-import { type BridgeRequest, FileBridgeServer } from './file-bridge';
+import { type BridgeRequest, FileBridgeServer, type SoundBridge } from './file-bridge';
 import type { HistoryLine } from './history-text';
 import { InputState } from './input-state';
 
@@ -45,6 +45,10 @@ export class EngineClient {
   fontFamilies: () => Promise<readonly string[]> = () => Promise.resolve([]);
   /** Called when `setscreensize` gives the drawing a new pixel buffer. */
   onSurface: (surface: SharedSurface) => void = () => {};
+  /** Plays the sound commands' notes and MP3s (6.15); set before `start`. */
+  sound: SoundBridge | undefined;
+  /** STOP was pressed: the interface silences the sound at once. */
+  onStop: () => void = () => {};
 
   /** Starts the worker, which allocates the shared buffers. */
   start(options: EngineStartOptions): Promise<void> {
@@ -63,6 +67,7 @@ export class EngineClient {
               host ? (request) => host.files(request) : undefined,
               this.fontFamilies,
               (request) => this.dialogs(request),
+              this.sound,
             );
             resolve();
             break;
@@ -144,6 +149,7 @@ export class EngineClient {
 
   stop(): void {
     this.surface.requestStop();
+    this.onStop();
   }
 
   setLanguage(language: LanguageCode): void {

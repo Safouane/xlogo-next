@@ -98,6 +98,28 @@ async function start(): Promise<void> {
   engine.fontFamilies = systemFontFamilies;
   engine.onPrint = (lines) => history.append(lines);
   engine.onClearText = () => history.clear();
+  // Sound (6.15): the player, the synthesiser and the SoundFont load with the first note (12.2).
+  let player: import('@xlogo-next/sound').SoundPlayer | undefined;
+  const soundPlayer = async (): Promise<import('@xlogo-next/sound').SoundPlayer> => {
+    if (!player) {
+      const { SoundPlayer, PLAYER_URLS } = await import('@xlogo-next/sound');
+      player ??= new SoundPlayer(PLAYER_URLS);
+      player.setVolume(settings.soundVolume);
+    }
+    return player;
+  };
+  engine.sound = {
+    play: async (notes) => {
+      const playing = await soundPlayer();
+      await playing.play(notes);
+      // For the end-to-end tests: how many notes reached the synthesiser.
+      document.body.dataset.soundNotes = String(playing.scheduled);
+    },
+    playMp3: async (bytes) => (await soundPlayer()).playMp3(bytes),
+    stopMp3: () => player?.stopMp3(),
+    defaultInstrument: () => settings.soundInstrument,
+  };
+  engine.onStop = () => player?.stop();
 
   // Only the active language is loaded: its command table and its interface text.
   let languageCode: LanguageCode = startup.language;
@@ -413,6 +435,7 @@ async function start(): Promise<void> {
     applyTheme(settings);
     void showAppearance();
     engine.setPreferences(drawingDefaults(settings), settings.drawingSpeed);
+    player?.setVolume(settings.soundVolume);
     if (settings.separation !== splitter.value) {
       splitter.set(settings.separation);
       engine.setSeparation(settings.separation);

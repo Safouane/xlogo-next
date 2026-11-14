@@ -80,6 +80,14 @@ export interface Settings {
   /** For the network commands (6.19); `-tcp_port` overrides it for one launch. */
   readonly tcpPort: number;
 
+  // Sound (8.2)
+  /** The General MIDI instrument a session starts with, 0 to 127. */
+  readonly soundInstrument: number;
+  /** 0 to 100. */
+  readonly soundVolume: number;
+  /** The name of a MIDI output device, or '' for the built-in synthesiser. */
+  readonly midiOutput: string;
+
   // Font: the font of the history, command line and editor ('' for the default).
   readonly codeFont: string;
   readonly codeFontSize: number;
@@ -169,6 +177,9 @@ export const DEFAULT_SETTINGS: Settings = {
   drawingWidth: 1600,
   drawingHeight: 1000,
   tcpPort: 1948,
+  soundInstrument: 0,
+  soundVolume: 80,
+  midiOutput: '',
   codeFont: '',
   codeFontSize: 13,
   highlight: { command: { ...PLAIN, bold: true }, comment: { ...PLAIN, italic: true }, bracket: PLAIN, operand: PLAIN },
@@ -225,6 +236,8 @@ export function sanitizeSettings(input: unknown): Partial<Settings> {
     ['drawingWidth', 10, 4000],
     ['drawingHeight', 10, 4000],
     ['tcpPort', 1, 65_535],
+    ['soundInstrument', 0, 127],
+    ['soundVolume', 0, 100],
     ['codeFontSize', 8, 40],
   ];
   for (const [key, low, high] of integers) if (isIntegerIn(source[key], low, high)) (result as Record<string, unknown>)[key] = source[key];
@@ -235,6 +248,7 @@ export function sanitizeSettings(input: unknown): Partial<Settings> {
   if (isOneOf(BORDER_KINDS, source.borderKind)) result.borderKind = source.borderKind;
   if (typeof source.borderImage === 'string' && source.borderImage.length < 1000) result.borderImage = source.borderImage;
   if (typeof source.codeFont === 'string' && source.codeFont.length < 200) result.codeFont = source.codeFont;
+  if (typeof source.midiOutput === 'string' && source.midiOutput.length < 200) result.midiOutput = source.midiOutput;
   const highlight = sanitizeHighlight(source.highlight);
   if (highlight) result.highlight = highlight;
   const corrections = sanitizeCorrections(source.translationCorrections);

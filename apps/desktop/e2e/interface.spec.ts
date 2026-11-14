@@ -243,3 +243,34 @@ test('polyview opens the 3D viewer with the recorded scene, and its lights chang
   await expect(viewer.locator('body')).toHaveAttribute('data-triangles', '5');
   expect(xlogo.app.windows().length).toBe(2);
 });
+
+/** About a second of silent MP3: MPEG-1 layer III frames, 128 kbit/s, 44.1 kHz, mono, with empty audio data. */
+function silentMp3(): Buffer {
+  const frame = Buffer.alloc(417);
+  frame.set([0xff, 0xfb, 0x90, 0xc0]);
+  return Buffer.concat(Array.from({ length: 40 }, () => frame));
+}
+
+test('sequence and play reach the synthesiser and wait for the music; STOP silences it (6.15)', async () => {
+  xlogo = await launch();
+  const { page } = xlogo;
+  const started = Date.now();
+  await xlogo.run('seq [0.25 do re mi fa] joue ecris "fini');
+  await expect.poll(() => xlogo.history(), { timeout: 30_000 }).toContain('fini');
+  // Four notes of a quarter of a second: play waits for them (decision S2).
+  expect(Date.now() - started).toBeGreaterThan(900);
+  await expect(page.locator('body')).toHaveAttribute('data-sound-notes', '4');
+  // A thirty-second note: STOP ends play at once.
+  await page.locator('#command').fill('efseq seq [30 do] joue ecris "jamais');
+  await page.locator('#command').press('Enter');
+  await page.waitForTimeout(1500);
+  await page.locator('#stop').click();
+  await expect(page.locator('#status')).not.toHaveText(/…$/, { timeout: 3000 });
+  expect(await xlogo.history()).not.toContain('jamais');
+  // MP3 files play from the current directory; a missing one is an error.
+  writeFileSync(path.join(xlogo.folder, 'silence.mp3'), silentMp3());
+  await xlogo.run(`frep "${xlogo.folder.replace(/\\/g, '/')} jouemp3 "silence.mp3 stopmp3 ecris "mp3`);
+  await expect.poll(() => xlogo.history()).toContain('mp3');
+  await xlogo.run('jouemp3 "absent.mp3');
+  await expect.poll(async () => (await xlogo.history()).some((line) => line.includes('absent.mp3'))).toBe(true);
+});

@@ -35,7 +35,7 @@ import {
 import { APP_ORIGIN, handleAppScheme, registerAppScheme } from './app-protocol';
 import { BenchmarkRun, defaultReportPath } from './benchmark';
 import { parseCommandLine } from './cli';
-import { performFileRequest } from './files';
+import { fetchBytes, performFileRequest } from './files';
 import { collectDiagnostics, formatDiagnostics, saveDiagnostics } from './diagnostics';
 import type { StartupTimes } from './report';
 import { hasOldSettings, importOldSettings } from './old-settings';
@@ -473,8 +473,9 @@ function registerIpc(): void {
     else if (command === 'copy') event.sender.copy();
     else if (command === 'paste') event.sender.paste();
   });
-  ipcMain.handle('files:request', (event, request: unknown): FileReply => {
+  ipcMain.handle('files:request', (event, request: unknown): FileReply | Promise<FileReply> => {
     if (!isTrustedSender(event) || !isFileRequest(request)) return { ok: false, key: 'error.fileAccess', detail: 'refused' };
+    if (request.op === 'fetchBytes') return fetchBytes(request.url);
     return performFileRequest(request);
   });
 }

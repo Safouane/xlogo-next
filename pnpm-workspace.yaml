@@ -22,8 +22,14 @@ catalog:
   '@lezer/highlight': 1.2.5
   decimal.js: 10.6.0
   '@playwright/test': 1.64.1
+  spessasynth_lib: 4.3.14
+  spessasynth_core: 4.3.22
 
 allowBuilds:
   electron: true
   electron-winstaller: false
   esbuild: true
+
+# spessasynth_lib asks for the latest core; keep it on the release tested with it.
+overrides:
+  spessasynth_core: 4.3.22
