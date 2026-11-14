@@ -530,7 +530,7 @@
           ],
           "inputs": "",
           "outputs": false,
-          "behaviour": "Window mode.",
+          "behaviour": "Window mode, the usual one: the turtle may go past the edge of the drawing, and nothing is drawn out there.",
           "example": "window"
         },
         {
@@ -540,7 +540,7 @@
           ],
           "inputs": "",
           "outputs": false,
-          "behaviour": "Wrap mode.",
+          "behaviour": "Wrap mode: a line that goes off one edge comes back in from the opposite edge.",
           "example": "wrap forward 800"
         },
         {
@@ -550,7 +550,7 @@
           ],
           "inputs": "",
           "outputs": false,
-          "behaviour": "Fence mode.",
+          "behaviour": "Fence mode: the turtle cannot go past the edge; trying to is an error.",
           "example": "fence"
         },
         {
@@ -561,7 +561,7 @@
           ],
           "inputs": "",
           "outputs": false,
-          "behaviour": "Perspective mode."
+          "behaviour": "Perspective mode: the turtle moves in 3D space. {{prim:window}}, {{prim:wrap}} or {{prim:fence}} leave this mode."
         },
         {
           "key": "setscreensize",
@@ -698,7 +698,7 @@
           ],
           "inputs": "n",
           "outputs": false,
-          "behaviour": "Show the horizontal axis only."
+          "behaviour": "Show the horizontal axis only, with a division every n steps."
         },
         {
           "key": "yaxis",
@@ -707,7 +707,7 @@
           ],
           "inputs": "n",
           "outputs": false,
-          "behaviour": "Show the vertical axis only."
+          "behaviour": "Show the vertical axis only, with a division every n steps."
         },
         {
           "key": "stopaxis",
@@ -785,7 +785,7 @@
           ],
           "inputs": "",
           "outputs": false,
-          "behaviour": "Show the buffered drawing."
+          "behaviour": "In animation mode, show on the screen everything drawn so far."
         }
       ]
     },
@@ -1434,7 +1434,7 @@
           ],
           "inputs": "a b",
           "outputs": true,
-          "behaviour": "Remainder taking the sign of a.",
+          "behaviour": "The remainder of a divided by b, with the sign of a: `remainder 17 5` is 2.",
           "example": "print remainder 17 5"
         },
         {
@@ -1445,7 +1445,7 @@
           ],
           "inputs": "a b",
           "outputs": true,
-          "behaviour": "Result taking the sign of b. See the table below."
+          "behaviour": "The remainder of a divided by b, with the sign of b: `modulo -17 5` is 3, where `remainder -17 5` is -2."
         },
         {
           "key": "round",
@@ -2137,7 +2137,7 @@
           ],
           "inputs": "list list",
           "outputs": false,
-          "behaviour": "Run the first list, then repeat while the second is true. Runs at least once."
+          "behaviour": "Run the first list, then run it again and again as long as the second is true. Runs at least once."
         },
         {
           "key": "repeatuntil",
@@ -2147,7 +2147,7 @@
           ],
           "inputs": "list list",
           "outputs": false,
-          "behaviour": "Run the first list, then repeat until the second is true. Runs at least once."
+          "behaviour": "Run the first list, then run it again and again as long as the second is false; stop as soon as it is true. Runs at least once."
         },
         {
           "key": "stop",
@@ -2156,7 +2156,7 @@
           ],
           "inputs": "",
           "outputs": false,
-          "behaviour": "Inside a loop, leave that loop. Otherwise leave the current procedure. This differs from other Logo dialects and must be preserved."
+          "behaviour": "Inside a loop, leave that loop. Otherwise leave the current procedure."
         },
         {
           "key": "stopall",
@@ -2194,7 +2194,7 @@
           ],
           "inputs": "",
           "outputs": false,
-          "behaviour": "Turn on call tracing."
+          "behaviour": "Show each procedure call, with its inputs, and each value it gives back, in the history."
         },
         {
           "key": "stoptrace",
