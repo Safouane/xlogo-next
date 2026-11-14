@@ -39,11 +39,11 @@
       ]
     },
     "first-steps/starting-again": {
-      "sourceHash": "43a860c90baffc9c",
+      "sourceHash": "1c7be822e1c6f317",
       "segments": [
-        "Recommencer",
-        "{{prim:clearscreen}} efface le dessin et remet la tortue au milieu, pointée vers le haut.",
-        "**Astuce :** la plupart des commandes ont aussi un nom court, comme {{short:forward}} pour {{prim:forward}}. Le [répertoire des commandes](#reference) les liste toutes."
+        "Pour recommencer",
+        "{{prim:clearscreen}} efface le dessin et remet la tortue au milieu, vers le haut.",
+        "**Astuce :** La plupart des commandes ont aussi un nom court, comme {{short:forward}} pour {{prim:forward}}. Le [{{ui:manual.reference}}](#reference) les liste toutes."
       ]
     },
     "first-steps/turning": {
