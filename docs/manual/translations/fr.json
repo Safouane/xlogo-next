@@ -1,6 +1,6 @@
 {
   "model": "gemini-3.5-flash-lite",
-  "promptVersion": 1,
+  "promptVersion": 2,
   "date": "2026-11-14",
   "sections": {
     "first-steps/": {
@@ -44,8 +44,8 @@
       "sourceHash": "1c7be822e1c6f317",
       "segments": [
         "Pour recommencer",
-        "{{prim:clearscreen}} efface le dessin et remet la tortue au milieu, vers le haut.",
-        "**Astuce :** La plupart des commandes ont aussi un nom court, comme {{short:forward}} pour {{prim:forward}}. Le [{{ui:manual.reference}}](#reference) les liste toutes."
+        "La commande Logo {{prim:clearscreen}} efface le dessin et remet la tortue au milieu, la tête en haut.",
+        "**Astuce :** la plupart des commandes ont aussi un petit nom, par exemple la commande Logo {{short:forward}} pour la commande Logo {{prim:forward}}. Le [{{ui:manual.reference}}](#reference) les liste toutes."
       ]
     },
     "first-steps/turning": {
