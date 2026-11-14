@@ -1,14 +1,14 @@
 // SPDX-License-Identifier: Apache-2.0
 import { type Command, command, reporter } from '../command';
 import { LogoError } from '../errors';
-import type { GraphicsHost, Rgb } from '../host';
+import type { GraphicsHost, Point3, Rgb } from '../host';
 import { formatForPrint, isNumeric, LogoList, toNumber, type Value, wrongType } from '../values';
 import type { Vm } from '../vm';
 import { integerInput, listInput, numberInput } from './args';
 
 /**
- * 2D graphics: motion (6.1), pen and turtle appearance (6.2), the drawing
- * area (6.3), text on the drawing (6.4), colour names (6.5) and multiple
+ * Graphics: motion (6.1), pen and turtle appearance (6.2), the drawing area
+ * (6.3), text on the drawing (6.4), colour names (6.5), 3D (6.7) and multiple
  * turtles (6.13). The commands check and convert inputs; the drawing itself
  * is the host's.
  */
@@ -58,6 +58,36 @@ function numbersInput(args: readonly Value[], index: number, count: number, name
   return list.items.map((item) => toNumber(item, name));
 }
 
+/**
+ * A point: `[x y]`, or in perspective mode `[x y z]` (5.2). In perspective
+ * mode a point given as `[x y]` is at the turtle's own z.
+ */
+function pointInput(vm: Vm, args: readonly Value[], index: number, name: string): Point3 {
+  const list = listInput(args, index, name);
+  const perspective = vm.host.isPerspective();
+  if (list.items.length !== 2 && !(perspective && list.items.length === 3)) throw wrongType(name, list);
+  const [x, y, z] = list.items.map((item) => toNumber(item, name));
+  return [x!, y!, z ?? (perspective ? vm.host.position3()[2] : 0)];
+}
+
+/** The 3D commands work only in perspective mode (6.7). */
+function only3d(vm: Vm, name: string): void {
+  if (!vm.host.isPerspective()) throw new LogoError('error.only3d', name);
+}
+
+/** A 3D command that first checks for perspective mode. */
+const command3d = (key: string, arity: number, run: (vm: Vm, args: readonly Value[], name: string) => void): Command =>
+  command('3d', key, arity, (vm, a, n) => {
+    only3d(vm, n);
+    run(vm, a, n);
+  });
+
+const reporter3d = (key: string, run: (vm: Vm) => Value): Command =>
+  reporter('3d', key, 0, (vm, _a, n) => {
+    only3d(vm, n);
+    return run(vm);
+  });
+
 /** A whole number from a fixed set of choices. */
 function choiceInput(args: readonly Value[], index: number, choices: number, name: string): number {
   const value = numberInput(args, index, name);
@@ -83,8 +113,9 @@ export const graphicsCommands: readonly Command[] = [
   command('turtle', 'arc', 3, (vm, a, n) => graphics(vm).arc(numberInput(a, 0, n), numberInput(a, 1, n), numberInput(a, 2, n))),
   command('turtle', 'home', 0, (vm) => vm.host.home()),
   command('turtle', 'setposition', 1, (vm, a, n) => {
-    const [x, y] = numbersInput(a, 0, 2, n);
-    vm.host.setPosition(x!, y!);
+    const [x, y, z] = pointInput(vm, a, 0, n);
+    if (vm.host.isPerspective()) vm.host.setPosition3(x, y, z);
+    else vm.host.setPosition(x, y);
   }),
   command('turtle', 'setx', 1, (vm, a, n) => vm.host.setPosition(numberInput(a, 0, n), vm.host.position()[1])),
   command('turtle', 'sety', 1, (vm, a, n) => vm.host.setPosition(vm.host.position()[0], numberInput(a, 0, n))),
@@ -92,20 +123,25 @@ export const graphicsCommands: readonly Command[] = [
   command('turtle', 'setheading', 1, (vm, a, n) => vm.host.setHeading(numberInput(a, 0, n))),
   command('turtle', 'label', 1, (vm, a) => vm.host.label(formatForPrint(a[0]!))),
   command('turtle', 'dot', 1, (vm, a, n) => {
-    const [x, y] = numbersInput(a, 0, 2, n);
-    vm.host.dot(x!, y!);
+    const [x, y, z] = pointInput(vm, a, 0, n);
+    if (vm.host.isPerspective()) vm.host.dot3(x, y, z);
+    else vm.host.dot(x, y);
   }),
-  reporter('turtle', 'position', 0, (vm) => new LogoList([...vm.host.position()])),
+  reporter('turtle', 'position', 0, (vm) => new LogoList([...(vm.host.isPerspective() ? vm.host.position3() : vm.host.position())])),
+  reporter('turtle', 'z', 0, (vm, _a, n) => {
+    only3d(vm, n);
+    return vm.host.position3()[2];
+  }),
   reporter('turtle', 'x', 0, (vm) => vm.host.position()[0]),
   reporter('turtle', 'y', 0, (vm) => vm.host.position()[1]),
   reporter('turtle', 'heading', 0, (vm) => vm.host.heading()),
   reporter('turtle', 'towards', 1, (vm, a, n) => {
-    const [x, y] = numbersInput(a, 0, 2, n);
-    return vm.host.towards(x!, y!);
+    const [x, y, z] = pointInput(vm, a, 0, n);
+    return vm.host.isPerspective() ? vm.host.towards3(x, y, z) : vm.host.towards(x, y);
   }),
   reporter('turtle', 'distance', 1, (vm, a, n) => {
-    const [x, y] = numbersInput(a, 0, 2, n);
-    return vm.host.distance(x!, y!);
+    const [x, y, z] = pointInput(vm, a, 0, n);
+    return vm.host.isPerspective() ? vm.host.distance3(x, y, z) : vm.host.distance(x, y);
   }),
 
   // Pen, screen and turtle appearance (6.2)
@@ -159,6 +195,7 @@ export const graphicsCommands: readonly Command[] = [
   command('drawing', 'window', 0, (vm) => vm.host.setAreaMode('window')),
   command('drawing', 'wrap', 0, (vm) => vm.host.setAreaMode('wrap')),
   command('drawing', 'fence', 0, (vm) => vm.host.setAreaMode('fence')),
+  command('drawing', 'perspective', 0, (vm) => vm.host.setAreaMode('perspective')),
   command('drawing', 'setscreensize', 1, (vm, a, n) => {
     const [width, height] = numbersInput(a, 0, 2, n);
     if (!(width! >= 1 && height! >= 1)) throw wrongType(n, a[0]!);
@@ -200,6 +237,41 @@ export const graphicsCommands: readonly Command[] = [
   }),
   reporter('drawing', 'fontjustify', 0, (vm) => new LogoList([...vm.host.fontJustify()])),
   reporter('drawing', 'labellength', 1, (vm, a) => vm.host.labelLength(formatForPrint(a[0]!))),
+
+  // 3D (6.7): every command but polyview works only in perspective mode.
+  command3d('rightroll', 1, (vm, a, n) => vm.host.rollRight(numberInput(a, 0, n))),
+  command3d('leftroll', 1, (vm, a, n) => vm.host.rollRight(-numberInput(a, 0, n))),
+  command3d('uppitch', 1, (vm, a, n) => vm.host.pitchUp(numberInput(a, 0, n))),
+  command3d('downpitch', 1, (vm, a, n) => vm.host.pitchUp(-numberInput(a, 0, n))),
+  command3d('setxyz', 3, (vm, a, n) => vm.host.setPosition3(numberInput(a, 0, n), numberInput(a, 1, n), numberInput(a, 2, n))),
+  command3d('setz', 1, (vm, a, n) => {
+    const [x, y] = vm.host.position3();
+    vm.host.setPosition3(x, y, numberInput(a, 0, n));
+  }),
+  command3d('setorientation', 1, (vm, a, n) => {
+    const [roll, pitch, heading] = numbersInput(a, 0, 3, n);
+    vm.host.setOrientation([roll!, pitch!, heading!]);
+  }),
+  reporter3d('orientation', (vm) => new LogoList([...vm.host.orientation()])),
+  command3d('setroll', 1, (vm, a, n) => {
+    const [, pitch, heading] = vm.host.orientation();
+    vm.host.setOrientation([numberInput(a, 0, n), pitch, heading]);
+  }),
+  reporter3d('roll', (vm) => vm.host.orientation()[0]),
+  command3d('setpitch', 1, (vm, a, n) => {
+    const [roll, , heading] = vm.host.orientation();
+    vm.host.setOrientation([roll, numberInput(a, 0, n), heading]);
+  }),
+  reporter3d('pitch', (vm) => vm.host.orientation()[1]),
+  command3d('polystart', 0, (vm) => vm.host.startShape('polygon')),
+  command3d('polyend', 0, (vm) => vm.host.endShape('polygon')),
+  command3d('linestart', 0, (vm) => vm.host.startShape('line')),
+  command3d('lineend', 0, (vm) => vm.host.endShape('line')),
+  command3d('pointstart', 0, (vm) => vm.host.startShape('points')),
+  command3d('pointend', 0, (vm) => vm.host.endShape('points')),
+  command3d('textstart', 0, (vm) => vm.host.setTextRecording(true)),
+  command3d('textend', 0, (vm) => vm.host.setTextRecording(false)),
+  command('3d', 'polyview', 0, (vm) => vm.host.showScene(vm.host.scene())),
 
   // Colour names (6.5)
   ...COLORS.map(([name, rgb]) => reporter('color', name, 0, () => rgbList(rgb))),

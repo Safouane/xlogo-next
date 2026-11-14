@@ -228,9 +228,11 @@ function revealMainWindow(): void {
   splash?.close();
 }
 
+/** Opens the 3D viewer, or brings it forward with the new scene if it is open (`polyview`, decision D5). */
 function open3d(options: ViewerOptions = {}): Promise<ViewerReport | undefined> {
   viewerOptions = options;
   if (viewerWindow) {
+    if (options.scene) viewerWindow.webContents.send('viewer:scene', options.scene);
     viewerWindow.focus();
     return Promise.resolve(undefined);
   }

@@ -1,0 +1,2 @@
+# Twelve spokes, each after setorientation with a different roll
+perspective repeat 12 [pu home pd setorientation (list repcount * 30 20 0) fd 250]

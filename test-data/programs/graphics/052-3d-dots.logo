@@ -1,0 +1,2 @@
+# Dots at three depths along x
+perspective setpenwidth 8 setpc red dot [200 0 0] setpc green dot [200 100 400] setpc blue dot [200 -100 -400]

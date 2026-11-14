@@ -11,6 +11,7 @@ import {
   type Raster,
   strokeSegment,
 } from './raster';
+import { along, dot as dotProduct, type Frame, frameOf, type Orientation, orientationOf, pitchUp, plane, Projection, rollRight, START_FRAME, turnRight, type Vector } from './space';
 import { BoxTextRenderer, type Justify, type TextRenderer } from './text';
 
 /**
@@ -21,12 +22,13 @@ import { BoxTextRenderer, type Justify, type TextRenderer } from './text';
  */
 
 export type PenMode = 'paint' | 'erase' | 'reverse';
-export type AreaMode = 'window' | 'fence' | 'wrap';
+/** `perspective` is the 3D mode of section 5: the turtle moves in space and the camera projects its lines. */
+export type AreaMode = 'window' | 'fence' | 'wrap' | 'perspective';
 
 /** An error the engine reports as a Logo error with this key. */
 export class DrawingError extends Error {
   constructor(
-    readonly logoKey: 'error.fence' | 'error.screenTooLarge' | 'error.wrongType' | 'error.notAvailable',
+    readonly logoKey: 'error.fence' | 'error.screenTooLarge' | 'error.wrongType' | 'error.notAvailable' | 'error.only3d',
     readonly detail: string,
   ) {
     super(`${logoKey}: ${detail}`);
@@ -153,11 +155,37 @@ export const STANDARD_DEFAULTS: DrawingDefaults = {
 };
 const DEFAULT_FONT_SIZE = 12;
 const MAX_WRAP_PIECES = 10_000;
+/** The most numbers a 3D recording keeps, six per vertex: about 24 MB at most, inside the 3D memory budget. */
+const MAX_SCENE_NUMBERS = 3_000_000;
+
+/** A shape recorded for the 3D viewer (5.3): x, y, z and the pen colour's r, g, b for each vertex. */
+export interface SceneShape {
+  readonly kind: 'polygon' | 'line' | 'points';
+  readonly vertices: readonly number[];
+}
+
+/** A label recorded for the 3D viewer between `textstart` and `textend`. */
+export interface SceneLabel {
+  readonly text: string;
+  readonly position: Vector;
+  readonly color: Rgb;
+  readonly size: number;
+}
+
+/** Everything recorded for the 3D viewer. */
+export interface Scene {
+  readonly shapes: readonly SceneShape[];
+  readonly labels: readonly SceneLabel[];
+}
 
 class Turtle {
   x = 0;
   y = 0;
+  /** Only in perspective mode; 0 otherwise. */
+  z = 0;
   heading = 0;
+  /** The turtle's axes in perspective mode (5.1); unused in 2D, where `heading` says it all. */
+  frame: Frame = START_FRAME;
   penDown = true;
   penMode: PenMode = 'paint';
   color: Rgb = BLACK;
@@ -198,6 +226,12 @@ export class Drawing {
   private screen: Rgb = WHITE;
   private quality = 0;
   private area: AreaMode = 'window';
+  private readonly projection = new Projection();
+  /** Finished shapes and labels for the 3D viewer, and the shapes being recorded (5.3). */
+  private recorded: { shapes: SceneShape[]; labels: SceneLabel[] } = { shapes: [], labels: [] };
+  private recording: Partial<Record<SceneShape['kind'], number[]>> = {};
+  private recordingText = false;
+  private sceneNumbers = 0;
   private animation = false;
   private fontSizeValue = DEFAULT_FONT_SIZE;
   private fontIndex: number;
@@ -313,25 +347,43 @@ export class Drawing {
   // Motion (6.1)
 
   forward(distance: number): void {
+    if (this.area === 'perspective') {
+      this.moveTo3(along(this.position3(), this.turtle.frame.forward, distance));
+      return;
+    }
     const radians = (this.turtle.heading * Math.PI) / 180;
     this.moveTo(this.turtle.x + distance * Math.sin(radians), this.turtle.y + distance * Math.cos(radians));
   }
 
   right(degrees: number): void {
-    this.turtle.heading = normaliseHeading(this.turtle.heading + degrees);
+    if (this.area === 'perspective') this.turtle.frame = turnRight(this.turtle.frame, degrees);
+    else this.turtle.heading = normaliseHeading(this.turtle.heading + degrees);
   }
 
   home(): void {
+    if (this.area === 'perspective') {
+      this.moveTo3([0, 0, 0]);
+      this.turtle.frame = START_FRAME;
+      return;
+    }
     this.moveTo(0, 0);
     this.turtle.heading = 0;
   }
 
+  /** In perspective mode, z stays as it is. */
   setPosition(x: number, y: number): void {
-    this.moveTo(x, y);
+    if (this.area === 'perspective') this.moveTo3([x, y, this.turtle.z]);
+    else this.moveTo(x, y);
   }
 
+  /** In perspective mode, the heading in the turtle's own plane; roll and pitch stay (decision D3). */
   setHeading(heading: number): void {
-    this.turtle.heading = normaliseHeading(heading);
+    if (this.area === 'perspective') {
+      const [roll, pitch] = orientationOf(this.turtle.frame);
+      this.turtle.frame = frameOf([roll, pitch, heading]);
+    } else {
+      this.turtle.heading = normaliseHeading(heading);
+    }
   }
 
   position(): readonly [number, number] {
@@ -339,7 +391,132 @@ export class Drawing {
   }
 
   heading(): number {
-    return this.turtle.heading;
+    return this.area === 'perspective' ? orientationOf(this.turtle.frame)[2] : this.turtle.heading;
+  }
+
+  // 3D (sections 5 and 6.7). The commands check for perspective mode first.
+
+  isPerspective(): boolean {
+    return this.area === 'perspective';
+  }
+
+  position3(): Vector {
+    return [this.turtle.x + 0, this.turtle.y + 0, this.turtle.z + 0];
+  }
+
+  setPosition3(x: number, y: number, z: number): void {
+    this.moveTo3([x, y, z]);
+  }
+
+  rollRight(degrees: number): void {
+    this.turtle.frame = rollRight(this.turtle.frame, degrees);
+  }
+
+  pitchUp(degrees: number): void {
+    this.turtle.frame = pitchUp(this.turtle.frame, degrees);
+  }
+
+  orientation(): Orientation {
+    return orientationOf(this.turtle.frame);
+  }
+
+  setOrientation(orientation: Orientation): void {
+    this.turtle.frame = frameOf(orientation);
+  }
+
+  /** The heading in the turtle's own plane that points towards the point, as seen from above that plane (decision D3). */
+  towards3(x: number, y: number, z: number): number {
+    const offset: Vector = [x - this.turtle.x, y - this.turtle.y, z - this.turtle.z];
+    const [roll, pitch] = orientationOf(this.turtle.frame);
+    const { north, east } = plane([roll, pitch]);
+    return normaliseHeading((Math.atan2(dotProduct(offset, east), dotProduct(offset, north)) * 180) / Math.PI);
+  }
+
+  distance3(x: number, y: number, z: number): number {
+    return Math.hypot(x - this.turtle.x, y - this.turtle.y, z - this.turtle.z);
+  }
+
+  dot3(x: number, y: number, z: number): void {
+    const point = this.projection.project([x, y, z]);
+    if (point) this.dot(point[0], point[1]);
+    this.recordPoint([x, y, z]);
+  }
+
+  /** Moves the active turtle in space, drawing the projected line if its pen is down, and records the new vertex. */
+  private moveTo3(target: Vector): void {
+    const turtle = this.turtle;
+    if (turtle.penDown) {
+      const segment = this.projection.segment(this.position3(), target);
+      if (segment) this.line(segment[0][0], segment[0][1], segment[1][0], segment[1][1]);
+    }
+    [turtle.x, turtle.y, turtle.z] = target;
+    this.recordVertex(target);
+  }
+
+  /** Where the active turtle shows on the drawing, or undefined if it is behind the camera. */
+  private screenPosition(): readonly [number, number] | undefined {
+    return this.area === 'perspective' ? this.projection.project(this.position3()) : [this.turtle.x, this.turtle.y];
+  }
+
+  // Recording for the 3D viewer (5.3, decision D4)
+
+  /** Starts recording a polygon, a line strip or a point set from the turtle's position. */
+  startShape(kind: SceneShape['kind']): void {
+    const vertices: number[] = [];
+    this.recording[kind] = vertices;
+    this.addVertex(vertices, this.position3());
+  }
+
+  /** Stores the shape if it has enough vertices: three for a polygon, two for a line, one point. */
+  endShape(kind: SceneShape['kind']): void {
+    const vertices = this.recording[kind];
+    delete this.recording[kind];
+    const needed = kind === 'polygon' ? 3 : kind === 'line' ? 2 : 1;
+    if (vertices && vertices.length >= needed * 6) this.recorded.shapes.push({ kind, vertices });
+  }
+
+  setTextRecording(on: boolean): void {
+    this.recordingText = on;
+  }
+
+  /** A copy of everything recorded, for `polyview`. */
+  scene(): Scene {
+    return { shapes: this.recorded.shapes.map((shape) => ({ kind: shape.kind, vertices: [...shape.vertices] })), labels: [...this.recorded.labels] };
+  }
+
+  private addVertex(vertices: number[], [x, y, z]: Vector): void {
+    if (this.sceneNumbers + 6 > MAX_SCENE_NUMBERS) return;
+    const [r, g, b] = this.turtle.color;
+    vertices.push(x + 0, y + 0, z + 0, r, g, b);
+    this.sceneNumbers += 6;
+  }
+
+  private recordVertex(position: Vector): void {
+    for (const vertices of Object.values(this.recording)) this.addVertex(vertices, position);
+  }
+
+  /** A `dot` adds to a point set being recorded. */
+  private recordPoint(position: Vector): void {
+    if (this.recording.points) this.addVertex(this.recording.points, position);
+  }
+
+  /** Drops the recording and any unfinished shape (decision D4). */
+  private clearRecording(): void {
+    this.recorded = { shapes: [], labels: [] };
+    this.recording = {};
+    this.recordingText = false;
+    this.sceneNumbers = 0;
+  }
+
+  /** How a turtle shows on the drawing: in perspective mode, at its projected place, turned as its nose appears. */
+  private shown(turtle: Turtle): TurtleView {
+    if (this.area !== 'perspective') return turtle;
+    const position: Vector = [turtle.x, turtle.y, turtle.z];
+    const at = this.projection.project(position);
+    if (!at) return { id: turtle.id, x: 0, y: 0, heading: 0, visible: false, shape: turtle.shape };
+    const nose = this.projection.project(along(position, turtle.frame.forward, 10));
+    const heading = nose && (nose[0] !== at[0] || nose[1] !== at[1]) ? normaliseHeading((Math.atan2(nose[0] - at[0], nose[1] - at[1]) * 180) / Math.PI) : 0;
+    return { id: turtle.id, x: at[0], y: at[1], heading, visible: turtle.visible, shape: turtle.shape };
   }
 
   /** Moves the active turtle, drawing if its pen is down, by the rules of the area mode (4.2). */
@@ -443,14 +620,41 @@ export class Drawing {
   }
 
   circle(radius: number): void {
-    this.polyline(this.circlePoints(radius, 0, 360));
+    if (this.area === 'perspective') this.arc3(radius, 0, 360);
+    else this.polyline(this.circlePoints(radius, 0, 360));
   }
 
   /** The arc clockwise from compass heading `from` to compass heading `to`; the turtle neither moves nor turns. */
   arc(radius: number, from: number, to: number): void {
     const sweep = normaliseHeading(to - from);
     if (sweep === 0) return;
-    this.polyline(this.circlePoints(radius, normaliseHeading(from), sweep));
+    if (this.area === 'perspective') this.arc3(radius, normaliseHeading(from), sweep);
+    else this.polyline(this.circlePoints(radius, normaliseHeading(from), sweep));
+  }
+
+  /** A circle or arc in the turtle's own plane around it, projected; parts behind the camera are left out (decision D3). */
+  private arc3(radius: number, from: number, sweep: number): void {
+    if (!this.turtle.penDown) return;
+    const centre = this.position3();
+    const [roll, pitch] = orientationOf(this.turtle.frame);
+    const { north, east } = plane([roll, pitch]);
+    const sides = Math.max(12, Math.min(1440, Math.ceil((2 * Math.PI * Math.abs(radius) * this.ratio) / 3)));
+    const steps = Math.max(1, Math.ceil((sides * sweep) / 360));
+    const ink = this.currentInk();
+    let previous: Vector | undefined;
+    for (let i = 0; i <= steps; i++) {
+      const radians = ((from + (sweep * i) / steps) * Math.PI) / 180;
+      const point = along(along(centre, east, radius * Math.sin(radians)), north, radius * Math.cos(radians));
+      if (previous) {
+        const segment = this.projection.segment(previous, point);
+        if (segment) {
+          const [[ax, ay], [bx, by]] = segment;
+          strokeSegment(this.coverage, this.raster, this.deviceX(ax), this.deviceY(ay), this.deviceX(bx), this.deviceY(by), ink);
+        }
+      }
+      previous = point;
+    }
+    this.coverage.apply(ink, this.dirty);
   }
 
   /** One point in the pen colour, as wide as the pen. */
@@ -576,10 +780,13 @@ export class Drawing {
     for (const turtle of this.turtles.values()) {
       turtle.x = 0;
       turtle.y = 0;
+      turtle.z = 0;
       turtle.heading = 0;
+      turtle.frame = START_FRAME;
       turtle.penDown = true;
       turtle.penMode = 'paint';
     }
+    this.clearRecording();
     this.penChanged();
   }
 
@@ -617,6 +824,7 @@ export class Drawing {
     this.yAxis = defaults.axes;
     this.axisColorValue = defaults.axisColor;
     this.polygon = undefined;
+    this.clearRecording();
     this.penChanged();
     if (this.logicalWidth !== defaults.width || this.logicalHeight !== defaults.height) this.setScreenSize(defaults.width, defaults.height);
     else this.clearPixels();
@@ -628,14 +836,17 @@ export class Drawing {
     return this.turtle.penDown;
   }
 
-  private turtlePixel(): [number, number] {
-    return [Math.round(this.deviceX(this.turtle.x)), Math.round(this.deviceY(this.turtle.y))];
+  /** The pixel under the turtle, projected in perspective mode; undefined behind the camera. */
+  private turtlePixel(): [number, number] | undefined {
+    const at = this.screenPosition();
+    return at ? [Math.round(this.deviceX(at[0])), Math.round(this.deviceY(at[1]))] : undefined;
   }
 
   /** Recolours the connected region of the colour under the turtle. */
   fill(): void {
-    if (!this.canFill()) return;
-    const [x, y] = this.turtlePixel();
+    const pixel = this.canFill() ? this.turtlePixel() : undefined;
+    if (!pixel) return;
+    const [x, y] = pixel;
     const { pixels, width, height } = this.raster;
     if (x < 0 || y < 0 || x >= width || y >= height) return;
     const target = pixels[y * width + x]!;
@@ -646,15 +857,17 @@ export class Drawing {
 
   /** Recolours outward from the turtle until pixels of the pen colour. */
   fillZone(): void {
-    if (!this.canFill()) return;
-    const [x, y] = this.turtlePixel();
+    const pixel = this.canFill() ? this.turtlePixel() : undefined;
+    if (!pixel) return;
+    const [x, y] = pixel;
     const color = packRgb(this.turtle.color);
     floodFill(this.raster, x, y, (pixel) => pixel !== color, color, this.dirty);
   }
 
   /** Starts the triangle fan of `fillpolygon` at the turtle. */
   beginPolygon(): void {
-    this.polygon = [[this.deviceX(this.turtle.x), this.deviceY(this.turtle.y)]];
+    const [x, y] = this.screenPosition() ?? [this.turtle.x, this.turtle.y];
+    this.polygon = [[this.deviceX(x), this.deviceY(y)]];
   }
 
   endPolygon(): void {
@@ -663,7 +876,25 @@ export class Drawing {
 
   // Drawing area (6.3)
 
+  /**
+   * Entering perspective mode puts every turtle in the plane of the drawing,
+   * facing as it did. Leaving it (window, wrap or fence, 4.2) keeps x, y and
+   * the heading, and drops z, roll, pitch and the recording (decision D4).
+   */
   setAreaMode(mode: AreaMode): void {
+    if (mode === 'perspective' && this.area !== 'perspective') {
+      for (const turtle of this.turtles.values()) {
+        turtle.z = 0;
+        turtle.frame = frameOf([0, 0, turtle.heading]);
+      }
+    } else if (mode !== 'perspective' && this.area === 'perspective') {
+      for (const turtle of this.turtles.values()) {
+        turtle.heading = orientationOf(turtle.frame)[2];
+        turtle.z = 0;
+        turtle.frame = START_FRAME;
+      }
+      this.clearRecording();
+    }
     this.area = mode;
   }
 
@@ -784,7 +1015,7 @@ export class Drawing {
 
   /** The active turtle's live state, without copying. Read it before the drawing changes again. */
   activeTurtleView(): TurtleView {
-    return this.turtle;
+    return this.shown(this.turtle);
   }
 
   turtleCount(): number {
@@ -813,7 +1044,7 @@ export class Drawing {
 
   /** Visits every turtle's live state, without copying. */
   forEachTurtle(visit: (turtle: TurtleView) => void): void {
-    for (const turtle of this.turtles.values()) visit(turtle);
+    for (const turtle of this.turtles.values()) visit(this.shown(turtle));
   }
 
   view(): DrawingView {
@@ -821,14 +1052,10 @@ export class Drawing {
       logicalWidth: this.logicalWidth,
       logicalHeight: this.logicalHeight,
       active: this.turtle.id,
-      turtles: [...this.turtles.values()].map((turtle) => ({
-        id: turtle.id,
-        x: turtle.x,
-        y: turtle.y,
-        heading: turtle.heading,
-        visible: turtle.visible,
-        shape: turtle.shape,
-      })),
+      turtles: [...this.turtles.values()].map((turtle) => {
+        const view = this.shown(turtle);
+        return { id: view.id, x: view.x, y: view.y, heading: view.heading, visible: view.visible, shape: view.shape };
+      }),
       animation: this.animation,
       grid: this.grid,
       gridColor: this.gridColorValue,
@@ -846,9 +1073,15 @@ export class Drawing {
 
   /** Draws the text at the turtle, turned with its heading, in the pen colour. */
   label(text: string): void {
-    const mask = this.text.render(text, this.font(), this.turtle.heading, this.justify);
-    const left = Math.round(this.deviceX(this.turtle.x) - mask.anchorX);
-    const top = Math.round(this.deviceY(this.turtle.y) - mask.anchorY);
+    if (this.area === 'perspective' && this.recordingText) {
+      this.recorded.labels.push({ text, position: this.position3(), color: this.turtle.color, size: this.fontSizeValue });
+    }
+    const at = this.screenPosition();
+    if (!at) return;
+    // In perspective mode the text reads upright on the screen (decision D3).
+    const mask = this.text.render(text, this.font(), this.area === 'perspective' ? 0 : this.turtle.heading, this.justify);
+    const left = Math.round(this.deviceX(at[0]) - mask.anchorX);
+    const top = Math.round(this.deviceY(at[1]) - mask.anchorY);
     const ink = this.currentInk();
     const color = ink.color;
     const { pixels, width, height } = this.raster;
@@ -969,8 +1202,10 @@ export class Drawing {
 
   /** Draws an image with its upper-left corner at the turtle, one image pixel per step. */
   drawImage(image: RgbaImage): void {
-    const left = Math.round(this.deviceX(this.turtle.x));
-    const top = Math.round(this.deviceY(this.turtle.y));
+    const at = this.screenPosition();
+    if (!at) return;
+    const left = Math.round(this.deviceX(at[0]));
+    const top = Math.round(this.deviceY(at[1]));
     const scaledWidth = Math.round(image.width * this.ratio);
     const scaledHeight = Math.round(image.height * this.ratio);
     const { pixels, width, height } = this.raster;

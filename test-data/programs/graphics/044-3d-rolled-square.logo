@@ -1,0 +1,2 @@
+# A square drawn after a right roll of 60: it leans into depth
+perspective rr 60 repeat 4 [fd 250 rt 90]

@@ -1,0 +1,2 @@
+# A circle of radius 200 in the plane of the drawing
+perspective setpc blue circle 200
