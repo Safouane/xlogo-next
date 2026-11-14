@@ -38,8 +38,8 @@ import {
 } from '../../packages/locales/src/manual-sections';
 import { checkModel, generate, glossary, LANGUAGE_NAMES, model, options, readJson, root, uiFolder, writeJson } from './common';
 
-/** 1: the first manual prompt. 2: articles agree with the label a token shows, and the check sees the labels. */
-const PROMPT_VERSION = 2;
+/** 1: the first manual prompt. 2: articles agree with labels. 3: labels sent as their words in ⟦ ⟧. */
+const PROMPT_VERSION = 3;
 /** About this many English words go in one request. */
 const BATCH_WORDS = 900;
 
@@ -93,17 +93,55 @@ function termsFor(language: LanguageCode): Record<string, string> {
   return terms;
 }
 
-/** What each command, word or interface token of a section shows in the language, so the sentence around it can be grammatical. */
+/** The command name or Logo word each token of a section shows in the language. */
 function tokenMeanings(section: Section, language: LanguageCode): Record<string, string> {
   const target = languageFor(language);
   const meanings: Record<string, string> = {};
   for (const segment of section.segments) {
-    for (const [token, kind, name] of segment.text.matchAll(/\{\{(prim|short|word|ui):([^}]+)\}\}/g)) {
-      const shown = resolvePlaceholder({ kind: kind as Placeholder['kind'], name: name! }, target);
-      meanings[token] = kind === 'ui' ? `the interface label "${shown}"` : kind === 'word' ? `the Logo word ${shown}` : `the Logo command ${shown}`;
+    for (const [token, kind, name] of segment.text.matchAll(/\{\{(prim|short|word):([^}]+)\}\}/g)) {
+      meanings[token] = `${resolvePlaceholder({ kind: kind as Placeholder['kind'], name: name! }, target)} (${kind === 'word' ? 'a Logo word' : 'a command name'}, in a code font)`;
     }
   }
   return meanings;
+}
+
+const UI_TOKEN = /\{\{ui:([^}]+)\}\}/g;
+const labelOf = (key: string, language: LanguageCode): string => resolvePlaceholder({ kind: 'ui', name: key }, languageFor(language));
+
+/**
+ * A segment as the model sees it: each interface label as its own words in
+ * the language, between ⟦ ⟧, so the sentence around it can agree with it.
+ * A bare token hides the label's gender: "Le ⟦Référence des commandes⟧"
+ * came back twice in the French pilot.
+ */
+const withLabels = (text: string, language: LanguageCode): string => text.replace(UI_TOKEN, (_token, key: string) => `⟦${labelOf(key, language)}⟧`);
+
+/**
+ * An answer with each ⟦label⟧ turned back into the English segment's token
+ * that shows it, in order. A label that matches none stays, and the answer
+ * then fails its checks.
+ */
+function fromLabels(section: Section, answer: unknown, language: LanguageCode): { segments: unknown; problems: string[] } {
+  if (!Array.isArray(answer)) return { segments: answer, problems: [] };
+  const problems: string[] = [];
+  const segments = answer.map((text: unknown, index) => {
+    const english = section.segments[index];
+    if (typeof text !== 'string' || !english) return text;
+    const pending = [...english.text.matchAll(UI_TOKEN)].map(([token, key]) => ({ token, label: labelOf(key!, language) }));
+    const restored = text.replace(/⟦([^⟧]*)⟧/g, (whole, label: string) => {
+      const at = pending.findIndex((entry) => entry.label === label.trim());
+      return at < 0 ? whole : pending.splice(at, 1)[0]!.token;
+    });
+    if (/[⟦⟧]/.test(restored)) problems.push(`segment ${index + 1}: an interface label in ⟦ ⟧ was changed; copy each one exactly`);
+    return restored;
+  });
+  return { segments, problems };
+}
+
+/** The checks of a section's answer, after its labels are turned back into tokens. */
+function checkAnswer(language: LanguageCode, section: Section, answer: unknown): { segments: unknown; problems: string[] } {
+  const { segments, problems } = fromLabels(section, answer, language);
+  return { segments, problems: [...problems, ...checkSection(language, section, segments)] };
 }
 
 /** The Logo code each {{code:N}} of a segment stands for, in the language. */
@@ -121,7 +159,8 @@ const systemFor = (language: LanguageCode, terms: Record<string, string>): strin
     'The manual comes in sections. Each section is a list of segments: a title, a heading, a paragraph, a list item, a reference group title, or the description of one Logo command.',
     'Rules:',
     '- Give exactly one translation per segment, in the same order. Never merge, split, drop or add segments.',
-    '- Keep every {{...}} token exactly as written, as many times as in the English, and never translate inside the braces. The tokens list says what each one shows in this language; build the sentence around it so it reads correctly, with articles, prepositions and agreement that fit the word shown (its gender and number), not the English.',
+    '- Keep every {{...}} token exactly as written, as many times as in the English, and never translate inside the braces. The tokens list says which command name each one shows; use the token in its place, without adding words that describe it.',
+    `- Text between ⟦ and ⟧ is the name of a menu, button or field of the interface, already in ${LANGUAGE_NAMES[language]}. Copy each one exactly, with its brackets, as many times as in the English, and build the sentence around it: articles, prepositions and agreement must fit those words (their gender and number), not the English.`,
     '- {{code:N}} is a piece of Logo code shown in a code font. It is not translated by you.',
     '- Keep Markdown as in the English: **bold** and *italic* around the same words, and links written [text](#page): translate the text, keep (#page) exactly.',
     '- A command description may name the command\'s inputs, such as n, list or word; those names stay exactly as they are.',
@@ -143,7 +182,7 @@ function requestFor(sections: readonly Section[], language: LanguageCode, proble
     page: section.title,
     segments: section.segments.map((segment) => {
       const code = codeMeanings(segment.codes, language);
-      return { kind: segment.kind, english: segment.text, ...(code ? { code } : {}), ...(segment.inputs ? { inputNames: segment.inputs } : {}) };
+      return { kind: segment.kind, english: withLabels(segment.text, language), ...(code ? { code } : {}), ...(segment.inputs ? { inputNames: segment.inputs } : {}) };
     }),
     tokens: tokenMeanings(section, language),
     ...(problems?.get(section.id) ? { problemsWithPreviousAttempt: problems.get(section.id) } : {}),
@@ -154,12 +193,17 @@ function requestFor(sections: readonly Section[], language: LanguageCode, proble
 async function backTranslate(language: LanguageCode, sections: readonly Section[], results: Record<string, string[]>): Promise<Record<string, string>> {
   const items = sections
     .filter((section) => results[section.id])
-    .map((section) => ({ id: section.id, english: section.segments.map((segment) => segment.text), translation: results[section.id], tokens: tokenMeanings(section, language) }));
+    .map((section) => ({
+      id: section.id,
+      english: section.segments.map((segment) => withLabels(segment.text, language)),
+      translation: results[section.id]!.map((text) => withLabels(text, language)),
+      tokens: tokenMeanings(section, language),
+    }));
   if (items.length === 0) return {};
   const prompt = [
-    `Each item is a section of a user manual for school pupils: its English segments and their ${LANGUAGE_NAMES[language]} translation. Tokens in {{...}} braces are placeholders and stay as they are.`,
+    `Each item is a section of a user manual for school pupils: its English segments and their ${LANGUAGE_NAMES[language]} translation. Tokens in {{...}} braces are placeholders and stay as they are; the tokens list says which command name each shows. Text in ⟦ ⟧ is an interface label, in ${LANGUAGE_NAMES[language]} in both.`,
     'Translate the translation back into English, literally, and decide whether each section keeps the meaning of the English. Small changes of wording are fine, and so is simpler wording for children; a change of meaning, a missing part or an added part is not.',
-    'Report grammar mistakes too. Read each token as the word the tokens list says it shows: an article or agreement that does not fit that word (its gender or number) is a mistake.',
+    'Report grammar mistakes too, such as an article or agreement that does not fit a ⟦label⟧ (its gender or number).',
     'Answer with a JSON object mapping the id of each section whose meaning changed to a short explanation in English, naming the segment. Answer {} if every meaning is kept.',
     JSON.stringify(items, null, 2),
   ].join('\n');
@@ -173,20 +217,21 @@ async function translateBatch(
   sections: readonly Section[],
 ): Promise<{ results: Record<string, string[]>; meaning: Record<string, string>; failed: Map<string, string[]> }> {
   const byId = new Map(sections.map((section) => [section.id, section]));
-  const check = (results: Record<string, unknown>, ids: Iterable<string>): Map<string, string[]> => {
-    const problems = new Map<string, string[]>();
+  // Each answer is checked as it arrives, with its labels turned back into tokens.
+  const answer: Record<string, unknown> = {};
+  const problems = new Map<string, string[]>();
+  const take = (reply: Record<string, unknown>, ids: readonly string[]): void => {
     for (const id of ids) {
-      const found = checkSection(language, byId.get(id)!, results[id]);
+      const { segments, problems: found } = checkAnswer(language, byId.get(id)!, reply[id]);
+      answer[id] = segments;
       if (found.length > 0) problems.set(id, found);
+      else problems.delete(id);
     }
-    return problems;
   };
-  const answer = (await generate(system, requestFor(sections, language))) as Record<string, unknown>;
-  let problems = check(answer, byId.keys());
+  take((await generate(system, requestFor(sections, language))) as Record<string, unknown>, [...byId.keys()]);
   if (problems.size > 0) {
-    const again = (await generate(system, requestFor([...problems.keys()].map((id) => byId.get(id)!), language, problems))) as Record<string, unknown>;
-    for (const id of problems.keys()) if (id in again) answer[id] = again[id];
-    problems = check(answer, byId.keys());
+    const retry = [...problems.keys()];
+    take((await generate(system, requestFor(retry.map((id) => byId.get(id)!), language, problems))) as Record<string, unknown>, retry);
   }
   const results: Record<string, string[]> = {};
   for (const id of byId.keys()) if (!problems.has(id)) results[id] = answer[id] as string[];
@@ -194,9 +239,13 @@ async function translateBatch(
   const meaning = await backTranslate(language, sections, results);
   const flagged = Object.keys(meaning).filter((id) => id in results);
   if (flagged.length > 0) {
-    const review = new Map(flagged.map((id) => [id, [`Previous translation: ${JSON.stringify(results[id])}`, `Reviewer: ${meaning[id]}`]]));
+    const review = new Map(flagged.map((id) => [id, [`Previous translation: ${JSON.stringify(results[id]!.map((text) => withLabels(text, language)))}`, `Reviewer: ${meaning[id]}`]]));
     const corrected = (await generate(system, requestFor(flagged.map((id) => byId.get(id)!), language, review))) as Record<string, unknown>;
-    const passing = Object.fromEntries(flagged.filter((id) => checkSection(language, byId.get(id)!, corrected[id]).length === 0).map((id) => [id, corrected[id] as string[]]));
+    const passing: Record<string, string[]> = {};
+    for (const id of flagged) {
+      const { segments, problems: found } = checkAnswer(language, byId.get(id)!, corrected[id]);
+      if (found.length === 0) passing[id] = segments as string[];
+    }
     const recheck = await backTranslate(language, flagged.map((id) => byId.get(id)!), passing);
     for (const [id, segments] of Object.entries(passing)) {
       results[id] = segments;
