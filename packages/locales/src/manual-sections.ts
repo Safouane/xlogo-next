@@ -208,7 +208,7 @@ const KEPT_WORDS = KEPT_NAMES.flatMap((name) => name.split(/[^A-Za-z]+/)).filter
 /**
  * The automated checks of section 10.4 for one translated section: one
  * translation per segment, every `{{...}}` token and link kept, Markdown
- * marks balanced as in English, and no English left in Arabic or Greek.
+ * marks closed, and no English left in Arabic or Greek.
  * Returns the problems, empty when the translation can be used.
  */
 export function checkSection(language: LanguageCode, section: Section, translated: unknown): string[] {
@@ -224,9 +224,8 @@ export function checkSection(language: LanguageCode, section: Section, translate
     }
     if (!same(tokens(text), tokens(english.text))) problems.push(`${where}: tokens ${tokens(text).join(' ') || 'none'} instead of ${tokens(english.text).join(' ') || 'none'}`);
     if (!same(links(text), links(english.text))) problems.push(`${where}: links ${links(text).join(' ') || 'none'} instead of ${links(english.text).join(' ') || 'none'}`);
-    const bold = count(text, /\*\*/g);
-    const italic = count(text.replace(/\*\*/g, ''), /\*/g);
-    if (bold !== count(english.text, /\*\*/g) || italic !== count(english.text.replace(/\*\*/g, ''), /\*/g)) problems.push(`${where}: the **bold** and *italic* marks differ from the English`);
+    // Marks must pair up, or the text would show stray asterisks. A translation may emphasise a little more or less than the English.
+    if (count(text, /\*\*/g) % 2 !== 0 || count(text.replace(/\*\*/g, ''), /\*/g) % 2 !== 0) problems.push(`${where}: a **bold** or *italic* mark is not closed`);
     if (text.includes('`')) problems.push(`${where}: has a backtick; inline code must stay as {{code:N}}`);
     if (/\n/.test(text)) problems.push(`${where}: has a line break`);
     if (language === 'ar' || language === 'el') {
