@@ -85,6 +85,34 @@ export interface Settings {
 
   // Highlighter
   readonly highlight: Readonly<Record<HighlightKind, HighlightStyleSetting>>;
+
+  /**
+   * The user's own corrections to the interface text, by language and string
+   * key, made in Help > Translate (decision M5). They apply at once, on top of
+   * the shipped text, and are exported to be merged into the project.
+   */
+  readonly translationCorrections: TranslationCorrections;
+}
+
+export type TranslationCorrections = Readonly<Partial<Record<SettingsLanguage, Readonly<Record<string, string>>>>>;
+
+/** Limits on corrections, so a damaged settings file cannot grow without bound. */
+const MAX_CORRECTIONS = 1000;
+const MAX_CORRECTION_LENGTH = 2000;
+
+/** Keeps the well-formed corrections: known languages, key-like names, text of a sensible length. */
+function sanitizeCorrections(value: unknown): TranslationCorrections | undefined {
+  if (typeof value !== 'object' || value === null || Array.isArray(value)) return undefined;
+  const result: Partial<Record<SettingsLanguage, Record<string, string>>> = {};
+  for (const [language, entries] of Object.entries(value as Record<string, unknown>)) {
+    if (!isOneOf(SETTINGS_LANGUAGES, language) || typeof entries !== 'object' || entries === null || Array.isArray(entries)) continue;
+    const kept: Record<string, string> = {};
+    for (const [key, text] of Object.entries(entries as Record<string, unknown>).slice(0, MAX_CORRECTIONS)) {
+      if (/^[a-z][a-zA-Z0-9]*(\.[a-zA-Z0-9]+)*$/.test(key) && key.length <= 100 && typeof text === 'string' && text.length <= MAX_CORRECTION_LENGTH) kept[key] = text;
+    }
+    if (Object.keys(kept).length > 0) result[language] = kept;
+  }
+  return result;
 }
 
 const PLAIN: HighlightStyleSetting = { color: '', bold: false, italic: false, underline: false };
@@ -121,6 +149,7 @@ export const DEFAULT_SETTINGS: Settings = {
   codeFont: '',
   codeFontSize: 13,
   highlight: { command: { ...PLAIN, bold: true }, comment: { ...PLAIN, italic: true }, bracket: PLAIN, operand: PLAIN },
+  translationCorrections: {},
 };
 
 const isColor = (value: unknown): value is string => typeof value === 'string' && /^#[0-9a-f]{6}$/i.test(value);
@@ -184,6 +213,8 @@ export function sanitizeSettings(input: unknown): Partial<Settings> {
   if (typeof source.codeFont === 'string' && source.codeFont.length < 200) result.codeFont = source.codeFont;
   const highlight = sanitizeHighlight(source.highlight);
   if (highlight) result.highlight = highlight;
+  const corrections = sanitizeCorrections(source.translationCorrections);
+  if (corrections) result.translationCorrections = corrections;
   return result;
 }
 

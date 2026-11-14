@@ -21,6 +21,7 @@
     "laptop:serve": "node tools/acer-link/server.mjs",
     "translate": "node tools/translate/run.mjs",
     "translate:manual": "node tools/translate/run.mjs manual",
+    "translate:import": "node tools/translate/run.mjs import",
     "manual": "node tools/manual/run.mjs",
     "check:spdx": "node tools/check-spdx.mjs",
     "check": "pnpm run check:spdx && pnpm run typecheck && pnpm run test"

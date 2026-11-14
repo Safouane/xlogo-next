@@ -888,5 +888,76 @@
   "manual.outputs": {
     "note": "Marks, in the command reference, a command that reports a value.",
     "max": 24
+  },
+  "translate.title": {
+    "note": "Title of the translation editor, opened by Help > Translate, where a teacher corrects the interface text of their language.",
+    "max": 40
+  },
+  "translate.search": {
+    "note": "Hint inside the search field of the translation editor, and its screen-reader label.",
+    "max": 40
+  },
+  "translate.onlyToCheck": {
+    "note": "Check box in the translation editor: shows only the texts that are not translated yet or that an automatic check flagged.",
+    "max": 32
+  },
+  "translate.export": {
+    "note": "Button in the translation editor: saves the user's corrections in a file to send to the XLogo-Next project. Opens a save dialog.",
+    "max": 28
+  },
+  "translate.export.title": {
+    "note": "Title of the save dialog that exports the corrections.",
+    "max": 40
+  },
+  "translate.export.done": {
+    "note": "Shown after the corrections were exported. {name} is the file's path."
+  },
+  "translate.export.failed": {
+    "note": "Shown when exporting the corrections failed."
+  },
+  "translate.close": {
+    "note": "Tooltip of the translation editor's close button (an X).",
+    "max": 40
+  },
+  "translate.intro": {
+    "note": "Explanation at the top of the translation editor. XLogo-Next is a name."
+  },
+  "translate.englishOnly": {
+    "note": "Shown in the translation editor when the interface is in English. Preferences is the name of the settings window."
+  },
+  "translate.summary": {
+    "note": "Counts at the top of the translation editor. {toCheck} and {corrected} are numbers.",
+    "max": 60
+  },
+  "translate.missing": {
+    "note": "Badge on a text that has no translation yet, so the English shows.",
+    "max": 20
+  },
+  "translate.flagged": {
+    "note": "Badge on a translated text that an automatic check thinks may have a different meaning from the English.",
+    "max": 20
+  },
+  "translate.corrected": {
+    "note": "Badge on a text the user has corrected.",
+    "max": 20
+  },
+  "translate.save": {
+    "note": "Button under a text in the translation editor: saves the correction. Ctrl+Enter does the same.",
+    "max": 16
+  },
+  "translate.undo": {
+    "note": "Button under a corrected text: goes back to the text the project ships.",
+    "max": 28
+  },
+  "translate.limit": {
+    "note": "Under a text in the translation editor: the longest the translation may be, so that it fits on its button or menu. {max} is a number.",
+    "max": 30
+  },
+  "translate.problem": {
+    "note": "Shown under a correction that fails a check. {problem} is a short technical explanation in English, such as a placeholder that was removed."
+  },
+  "file.filter.corrections": {
+    "note": "File type in the save dialog for exported corrections. JSON is a file format name.",
+    "max": 40
   }
 }
