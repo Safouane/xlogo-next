@@ -178,12 +178,13 @@ test('the manual opens with F1, searches, and Try it fills the command line or t
   await manual.locator('.manual-search').fill('repète');
   await expect(manual.locator('.manual-results a').first()).toBeVisible();
   await manual.locator('.manual-search').fill('');
-  await manual.locator('.manual-nav a', { hasText: 'Arithmetic' }).click();
+  // By id, not by title: titles change as the manual is translated.
+  await manual.locator('.manual-nav a[data-anchor="group-6.8"]').click();
   await manual.locator('#command-sum [data-try]').click();
   await expect(manual).toBeHidden();
   await expect(page.locator('#command')).toHaveValue('ecris somme 3 4');
   await xlogo.menu('manual');
-  await manual.locator('.manual-nav a', { hasText: 'Making your own commands' }).click();
+  await manual.locator('.manual-nav a[data-to="procedures"]').click();
   await manual.locator('.manual-sample [data-try]').first().click();
   await expect(page.locator('.editor-panel .cm-content')).toContainText('pour square');
 });

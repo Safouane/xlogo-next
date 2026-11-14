@@ -17,8 +17,8 @@ If that procedure does not exist yet, the editor starts an empty one for you to 
 
 ## Saving or not
 
-- **Save and close** (Alt+Q) defines every procedure in the text. If one of them has a mistake, nothing changes: the editor stays open and tells you what is wrong.
-- **Discard and close** (Alt+C) forgets your changes.
+- **{{ui:editor.save}}** (Alt+Q) defines every procedure in the text. If one of them has a mistake, nothing changes: the editor stays open and tells you what is wrong.
+- **{{ui:editor.discard}}** (Alt+C) forgets your changes.
 - The **X** button asks first if you have changed something.
 
 ## Finding and replacing
@@ -27,13 +27,13 @@ The magnifier button opens a search bar at the top of the editor. Type a word to
 
 ## The main command
 
-At the bottom of the editor there is a field called **Main command**. Write one line of Logo there, often the name of your best procedure with its inputs:
+At the bottom of the editor there is a field called **{{ui:editor.mainCommand}}**. Write one line of Logo there, often the name of your best procedure with its inputs:
 
 ```logo
 square 100
 ```
 
-After you save, the **Play** button in the toolbar runs that line. When you save your program to a file, the main command goes with it, so whoever opens the file can press Play straight away.
+After you save, the **{{ui:toolbar.play}}** button in the toolbar runs that line. When you save your program to a file, the main command goes with it, so whoever opens the file can press Play straight away.
 
 ## Colours in your program
 

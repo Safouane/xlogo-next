@@ -31,6 +31,8 @@ export interface ManualPage {
   readonly order: number;
   readonly title: string;
   readonly blocks: readonly Block[];
+  /** True while some of the page's prose is still English; its Logo is converted already. */
+  readonly englishText: boolean;
 }
 
 export interface ManualCommand {
@@ -47,12 +49,12 @@ export interface ManualGroup {
   readonly section: string;
   readonly title: string;
   readonly commands: readonly ManualCommand[];
+  /** True while the group's descriptions are still English. */
+  readonly englishText: boolean;
 }
 
 export interface Manual {
   readonly language: LanguageCode;
-  /** True while the prose is still English and only the Logo has been converted. */
-  readonly englishText: boolean;
   readonly pages: readonly ManualPage[];
   readonly reference: readonly ManualGroup[];
 }
@@ -76,9 +78,14 @@ export async function loadManual(language: LanguageCode): Promise<Manual> {
 
 // Reading the English sources.
 
-/** The parts of a `{{...}}` placeholder: `prim` or `short` with an English command name, or `word` with a language word. */
+/**
+ * The parts of a `{{...}}` placeholder: `prim` or `short` with an English
+ * command name, `word` with a language word, or `ui` with an interface
+ * string's key, such as `{{ui:menu.file.save}}`, so that the manual names
+ * menus and buttons exactly as the interface does.
+ */
 export interface Placeholder {
-  readonly kind: 'prim' | 'short' | 'word';
+  readonly kind: 'prim' | 'short' | 'word' | 'ui';
   readonly name: string;
 }
 
@@ -101,7 +108,7 @@ export interface SourcePage {
   readonly blocks: readonly SourceBlock[];
 }
 
-const INLINE = /\{\{(prim|short|word):(?:[a-z0-9]+\.)?([^}]+)\}\}|`([^`]+)`|\*\*(.+?)\*\*|\*(.+?)\*|\[([^\]]+)\]\(#([\w-]+)\)/g;
+const INLINE = /\{\{(prim|short|word|ui):([^}]+)\}\}|`([^`]+)`|\*\*(.+?)\*\*|\*(.+?)\*|\[([^\]]+)\]\(#([\w-]+)\)/g;
 
 /**
  * The small Markdown subset of the manual: `{{prim:…}}` placeholders, inline
@@ -113,7 +120,8 @@ export function parseInline(text: string): SourceInline[] {
   for (const match of text.matchAll(INLINE)) {
     if (match.index > last) runs.push({ t: 'text', v: text.slice(last, match.index) });
     const [, kind, name, code, strong, em, linkText, target] = match;
-    if (kind) runs.push({ t: 'ph', v: { kind: kind as Placeholder['kind'], name: name! } });
+    // A command placeholder may name the command's group, as in {{prim:control.repeat}}.
+    if (kind) runs.push({ t: 'ph', v: { kind: kind as Placeholder['kind'], name: kind === 'prim' || kind === 'short' ? name!.replace(/^[a-z0-9]+\./, '') : name! } });
     else if (code !== undefined) runs.push({ t: 'code', v: code });
     else if (strong !== undefined) runs.push({ t: 'strong', v: parseInline(strong) });
     else if (em !== undefined) runs.push({ t: 'em', v: parseInline(em) });
