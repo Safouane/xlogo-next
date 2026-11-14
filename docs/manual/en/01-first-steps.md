@@ -54,7 +54,7 @@ forward 100 right 90 forward 100 right 90 forward 100 right 90 forward 100 right
 clearscreen
 ```
 
-**Tip:** most commands also have a short name, such as {{short:turtle.forward}} for {{prim:turtle.forward}}. The [command reference](#reference) lists them all.
+**Tip:** most commands also have a short name, such as {{short:turtle.forward}} for {{prim:turtle.forward}}. The [{{ui:manual.reference}}](#reference) lists them all.
 
 ## If something goes wrong
 
