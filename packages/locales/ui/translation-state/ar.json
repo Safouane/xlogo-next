@@ -1109,6 +1109,550 @@
     "viewer.fog.density": {
       "sourceHash": "3dfb07a2e93d70a7",
       "text": "الكثافة"
+    },
+    "preferences.sound": {
+      "sourceHash": "026cf26122ddc962",
+      "text": "الصوت"
+    },
+    "sound.instrument": {
+      "sourceHash": "24647cdbe6e2d236",
+      "text": "الآلة الموسيقية"
+    },
+    "sound.instrumentNote": {
+      "sourceHash": "289e87e32b9baeca",
+      "text": "تعزف البرامج بهذه الآلة الموسيقية حتى يتم اختيار غيرها باستخدام {{prim:sound.setinstrument}}."
+    },
+    "sound.output": {
+      "sourceHash": "cce7667de509891e",
+      "text": "التشغيل عبر"
+    },
+    "sound.output.builtIn": {
+      "sourceHash": "f457d283b9e7ac4a",
+      "text": "المولد الصوتي المدمج"
+    },
+    "sound.output.noDevices": {
+      "sourceHash": "94a78bbf76157f5b",
+      "text": "لا يوجد أي جهاز MIDI متصل."
+    },
+    "sound.volume": {
+      "sourceHash": "224b562f6c9b916a",
+      "text": "مستوى الصوت"
+    },
+    "sound.try": {
+      "sourceHash": "5fa47b16ed79e828",
+      "text": "تجربة"
+    },
+    "instrument.0": {
+      "sourceHash": "0bd5b1483d1550fa",
+      "text": "بيانو صوتي كبير"
+    },
+    "instrument.1": {
+      "sourceHash": "08d046b134410b65",
+      "text": "بيانو صوتي ساطع"
+    },
+    "instrument.2": {
+      "sourceHash": "e90573bab7e555ac",
+      "text": "بيانو كهربائي كبير"
+    },
+    "instrument.3": {
+      "sourceHash": "820d24af2e0aa630",
+      "text": "بيانو هونكي تونك"
+    },
+    "instrument.4": {
+      "sourceHash": "113e98c2a85041f4",
+      "text": "بيانو كهربائي 1"
+    },
+    "instrument.5": {
+      "sourceHash": "b8c1eaf399f749b5",
+      "text": "بيانو كهربائي 2"
+    },
+    "instrument.6": {
+      "sourceHash": "1bed18f888a9d9d2",
+      "text": "هاربسيكورد"
+    },
+    "instrument.7": {
+      "sourceHash": "cb82b7247ceb007a",
+      "text": "كلافينيت"
+    },
+    "instrument.8": {
+      "sourceHash": "f785bb594af6a377",
+      "text": "سيليستا"
+    },
+    "instrument.9": {
+      "sourceHash": "729b01e6dee8e65a",
+      "text": "غلوكنشتايل"
+    },
+    "instrument.10": {
+      "sourceHash": "e35e5a72f8478741",
+      "text": "صندوق الموسيقى"
+    },
+    "instrument.11": {
+      "sourceHash": "e56cc2910cf3e3b5",
+      "text": "فايبرافون"
+    },
+    "instrument.12": {
+      "sourceHash": "2bc031885b956590",
+      "text": "ماريمبا"
+    },
+    "instrument.13": {
+      "sourceHash": "930a4cafd51cfd12",
+      "text": "سايلوفون"
+    },
+    "instrument.14": {
+      "sourceHash": "10afe1568d53ec06",
+      "text": "أجراس أنبوبية"
+    },
+    "instrument.15": {
+      "sourceHash": "85ae706144699585",
+      "text": "دولسيمير"
+    },
+    "instrument.16": {
+      "sourceHash": "514fecd43c1d925e",
+      "text": "أرغن ذو أشرطة سحب"
+    },
+    "instrument.17": {
+      "sourceHash": "13eef3a48f565e4a",
+      "text": "أرغن إيقاعي"
+    },
+    "instrument.18": {
+      "sourceHash": "67d8ea09b8b9532f",
+      "text": "أرغن روك"
+    },
+    "instrument.19": {
+      "sourceHash": "e8c6c8b906c861e1",
+      "text": "أرغن كنيسة"
+    },
+    "instrument.20": {
+      "sourceHash": "df2f3e1a756580a9",
+      "text": "أرغن ذو قصبات"
+    },
+    "instrument.21": {
+      "sourceHash": "c9f0402c8824cb41",
+      "text": "أكورديون"
+    },
+    "instrument.22": {
+      "sourceHash": "1e5dd97011af6286",
+      "text": "هارمونيكا"
+    },
+    "instrument.23": {
+      "sourceHash": "78c67d9e03f1b770",
+      "text": "أكورديون تانغو"
+    },
+    "instrument.24": {
+      "sourceHash": "5bcc0b77772ba1d3",
+      "text": "جيتار صوتي (نايلون)"
+    },
+    "instrument.25": {
+      "sourceHash": "f0d1ca6de38b4565",
+      "text": "جيتار صوتي (فولاذي)"
+    },
+    "instrument.26": {
+      "sourceHash": "0678f7d6158f0844",
+      "text": "جيتار كهربائي (جاز)"
+    },
+    "instrument.27": {
+      "sourceHash": "dbc74af1a4ad28ba",
+      "text": "جيتار كهربائي (نقي)"
+    },
+    "instrument.28": {
+      "sourceHash": "f67d75a3e746c83b",
+      "text": "جيتار كهربائي (مكتوم)"
+    },
+    "instrument.29": {
+      "sourceHash": "f43f026842a3ef74",
+      "text": "جيتار مضخم بإفراط"
+    },
+    "instrument.30": {
+      "sourceHash": "6f5f8190590999ac",
+      "text": "جيتار مشوه الصوت"
+    },
+    "instrument.31": {
+      "sourceHash": "cfe9b387b561e0bb",
+      "text": "نغمات جيتار متوافقة"
+    },
+    "instrument.32": {
+      "sourceHash": "a86a6c6492a1eb98",
+      "text": "جيتار باس صوتي"
+    },
+    "instrument.33": {
+      "sourceHash": "14240b3d65020541",
+      "text": "جيتار باس كهربائي (بالأصابع)"
+    },
+    "instrument.34": {
+      "sourceHash": "af126d27cae69d1a",
+      "text": "جيتار باس كهربائي (بالريشة)"
+    },
+    "instrument.35": {
+      "sourceHash": "1ca065a2fcb18176",
+      "text": "جيتار باس بدون حنق"
+    },
+    "instrument.36": {
+      "sourceHash": "655e356fa36f39e1",
+      "text": "صوت الباص النابض 1"
+    },
+    "instrument.37": {
+      "sourceHash": "70e43ff33b2a7e46",
+      "text": "صوت الباص النابض 2"
+    },
+    "instrument.38": {
+      "sourceHash": "54a4700cbe8eea38",
+      "text": "باس اصطناعي 1"
+    },
+    "instrument.39": {
+      "sourceHash": "e92720e7ad0e9b3c",
+      "text": "باس اصطناعي 2"
+    },
+    "instrument.40": {
+      "sourceHash": "0b97eb8060de99a6",
+      "text": "كمان"
+    },
+    "instrument.41": {
+      "sourceHash": "5159e959e4c64741",
+      "text": "فيولا"
+    },
+    "instrument.42": {
+      "sourceHash": "87d4fd0060b4330c",
+      "text": "تشيلو"
+    },
+    "instrument.43": {
+      "sourceHash": "dd975a69256a1675",
+      "text": "كونتراباس"
+    },
+    "instrument.44": {
+      "sourceHash": "5bf7c38b90c96ef5",
+      "text": "أوتار تريمولو"
+    },
+    "instrument.45": {
+      "sourceHash": "dca7131739858979",
+      "text": "أوتار بيتسيكاتو"
+    },
+    "instrument.46": {
+      "sourceHash": "f5c604ad35f12fd1",
+      "text": "قيثارة أوركسترا"
+    },
+    "instrument.47": {
+      "sourceHash": "65bb2ab171cb869d",
+      "text": "طبول تيمباني"
+    },
+    "instrument.48": {
+      "sourceHash": "12d6393116f87b0d",
+      "text": "مجموعة أوتار 1"
+    },
+    "instrument.49": {
+      "sourceHash": "649a159f5da9d9ed",
+      "text": "مجموعة أوتار 2"
+    },
+    "instrument.50": {
+      "sourceHash": "65123e09001c2ac0",
+      "text": "أوتار اصطناعية 1"
+    },
+    "instrument.51": {
+      "sourceHash": "946457153b27f018",
+      "text": "أوتار اصطناعية 2"
+    },
+    "instrument.52": {
+      "sourceHash": "b8b9b1e665a62ad8",
+      "text": "كورال بشري (آه)"
+    },
+    "instrument.53": {
+      "sourceHash": "eb73042c6d53d69d",
+      "text": "أصوات بشرية (أوه)"
+    },
+    "instrument.54": {
+      "sourceHash": "5998027e739744db",
+      "text": "صوت بشري اصطناعي"
+    },
+    "instrument.55": {
+      "sourceHash": "4ccb71edc20fc510",
+      "text": "ضربة أوركسترا"
+    },
+    "instrument.56": {
+      "sourceHash": "46ddff8c5015113c",
+      "text": "ترومبيت"
+    },
+    "instrument.57": {
+      "sourceHash": "a27ae47b4abcda7a",
+      "text": "ترومبون"
+    },
+    "instrument.58": {
+      "sourceHash": "443a1d0af816ba62",
+      "text": "توبا"
+    },
+    "instrument.59": {
+      "sourceHash": "d8ad6cf1ba5fddd4",
+      "text": "ترومبيت مكتوم"
+    },
+    "instrument.60": {
+      "sourceHash": "a75842bc5d62e1fb",
+      "text": "هورن فرنسي"
+    },
+    "instrument.61": {
+      "sourceHash": "6c082ba160c39b94",
+      "text": "قسم النحاسيات"
+    },
+    "instrument.62": {
+      "sourceHash": "1195ebd36a1437b1",
+      "text": "نحاسيات اصطناعية 1"
+    },
+    "instrument.63": {
+      "sourceHash": "c4207cf067d96254",
+      "text": "نحاسيات اصطناعية 2"
+    },
+    "instrument.64": {
+      "sourceHash": "5e030e8b54a7b032",
+      "text": "ساكسفون سوبرانو"
+    },
+    "instrument.65": {
+      "sourceHash": "89f8f12da9702b23",
+      "text": "ساكسفون ألتو"
+    },
+    "instrument.66": {
+      "sourceHash": "6bc97d1b0d6fe96e",
+      "text": "ساكسفون تينور"
+    },
+    "instrument.67": {
+      "sourceHash": "bdb93ae42d7f0bef",
+      "text": "ساكسفون باريتون"
+    },
+    "instrument.68": {
+      "sourceHash": "3d41dea27a5121e3",
+      "text": "أوبوا"
+    },
+    "instrument.69": {
+      "sourceHash": "74f6a51129eb6c3d",
+      "text": "هورن إنجليزي"
+    },
+    "instrument.70": {
+      "sourceHash": "d2b6a4cf7cfaa392",
+      "text": "باسون"
+    },
+    "instrument.71": {
+      "sourceHash": "7ea9770c5dc55e7b",
+      "text": "كلارينيت"
+    },
+    "instrument.72": {
+      "sourceHash": "f7872ed6252b9dc8",
+      "text": "بيكولو"
+    },
+    "instrument.73": {
+      "sourceHash": "18fc54f86626d721",
+      "text": "فلوت"
+    },
+    "instrument.74": {
+      "sourceHash": "70f278e092c95cd0",
+      "text": "مزمار بلاستيكي"
+    },
+    "instrument.75": {
+      "sourceHash": "fd95bb00f00cad8d",
+      "text": "فلوت بان"
+    },
+    "instrument.76": {
+      "sourceHash": "dc45b6c47cf6f939",
+      "text": "نفخ في زجاجة"
+    },
+    "instrument.77": {
+      "sourceHash": "6db8e0cfad4172c0",
+      "text": "شاكوهاتشي"
+    },
+    "instrument.78": {
+      "sourceHash": "bfca063e293b5f2a",
+      "text": "صفارة"
+    },
+    "instrument.79": {
+      "sourceHash": "b4a90f23430f828b",
+      "text": "أوكارينا"
+    },
+    "instrument.80": {
+      "sourceHash": "b8501d4f11a668dd",
+      "text": "صوت رئيسي 1 (مربع)"
+    },
+    "instrument.81": {
+      "sourceHash": "a0e69f9c222872ba",
+      "text": "صوت رئيسي 2 (سن المنشار)"
+    },
+    "instrument.82": {
+      "sourceHash": "d1b99a5d6d64149a",
+      "text": "صوت رئيسي 3 (كاليوب)"
+    },
+    "instrument.83": {
+      "sourceHash": "29fe166489d769f8",
+      "text": "صوت رئيسي 4 (شيف)"
+    },
+    "instrument.84": {
+      "sourceHash": "985d3d6142af6238",
+      "text": "صوت رئيسي 5 (تشانغ)"
+    },
+    "instrument.85": {
+      "sourceHash": "fa5568209939ad90",
+      "text": "صوت رئيسي 6 (صوت بشري)"
+    },
+    "instrument.86": {
+      "sourceHash": "7f1210ccd8e4c918",
+      "text": "صوت رئيسي 7 (خوامس)"
+    },
+    "instrument.87": {
+      "sourceHash": "b165c6cb60648c57",
+      "text": "صوت رئيسي 8 (باص وصوت رئيسي)"
+    },
+    "instrument.88": {
+      "sourceHash": "848ab89dd1df8804",
+      "text": "وسادة صوتية 1 (عصر جديد)"
+    },
+    "instrument.89": {
+      "sourceHash": "70bcbf56fb0c431e",
+      "text": "وسادة صوتية 2 (دافئ)"
+    },
+    "instrument.90": {
+      "sourceHash": "e54934b942c938da",
+      "text": "وسادة صوتية 3 (مُركِّب متعدد)"
+    },
+    "instrument.91": {
+      "sourceHash": "f7b2d5c2a5fc8007",
+      "text": "وسادة صوتية 4 (كورال)"
+    },
+    "instrument.92": {
+      "sourceHash": "c01fee426c07a8a0",
+      "text": "وسادة صوتية 5 (مُقوَّس)"
+    },
+    "instrument.93": {
+      "sourceHash": "e81ebbf0f66ad75a",
+      "text": "وسادة صوتية 6 (معدني)"
+    },
+    "instrument.94": {
+      "sourceHash": "99e0e8061a826c3f",
+      "text": "وسادة صوتية 7 (هالة)"
+    },
+    "instrument.95": {
+      "sourceHash": "a5427ebfc05e9677",
+      "text": "وسادة صوتية 8 (اكتساح)"
+    },
+    "instrument.96": {
+      "sourceHash": "d6addce2699019d3",
+      "text": "FX 1 (مطر)"
+    },
+    "instrument.97": {
+      "sourceHash": "89e66b9ba8504166",
+      "text": "FX 2 (موسيقى تصويرية)"
+    },
+    "instrument.98": {
+      "sourceHash": "0c33fcbe518a2d8c",
+      "text": "FX 3 (كريستال)"
+    },
+    "instrument.99": {
+      "sourceHash": "6ae0a42ab7d4746a",
+      "text": "FX 4 (أجواء)"
+    },
+    "instrument.100": {
+      "sourceHash": "f82b63a21cd6429d",
+      "text": "FX 5 (سطوع)"
+    },
+    "instrument.101": {
+      "sourceHash": "e9c593244f477cc4",
+      "text": "FX 6 (عفاريت)"
+    },
+    "instrument.102": {
+      "sourceHash": "e64fd9b548202cd0",
+      "text": "FX 7 (صدى)"
+    },
+    "instrument.103": {
+      "sourceHash": "6d8e1e1ca98b0e0f",
+      "text": "FX 8 (خيال علمي)"
+    },
+    "instrument.104": {
+      "sourceHash": "eb36128d0813f3a1",
+      "text": "سيتار"
+    },
+    "instrument.105": {
+      "sourceHash": "06064acb25ad6bc5",
+      "text": "بانجو"
+    },
+    "instrument.106": {
+      "sourceHash": "fc01db31955f7df4",
+      "text": "شاميسين"
+    },
+    "instrument.107": {
+      "sourceHash": "0da532d4645c8a8c",
+      "text": "كوتو"
+    },
+    "instrument.108": {
+      "sourceHash": "6824de5e469f147e",
+      "text": "كاليمبا"
+    },
+    "instrument.109": {
+      "sourceHash": "46f01bc4d9148a08",
+      "text": "مزمار القربة"
+    },
+    "instrument.110": {
+      "sourceHash": "15952cff6e1dbc15",
+      "text": "كمان شعبي"
+    },
+    "instrument.111": {
+      "sourceHash": "0470c6e515e884ec",
+      "text": "شناي"
+    },
+    "instrument.112": {
+      "sourceHash": "edc6d906e5a5e99f",
+      "text": "جرس صغير"
+    },
+    "instrument.113": {
+      "sourceHash": "caadfa1057888188",
+      "text": "أغوغو"
+    },
+    "instrument.114": {
+      "sourceHash": "e76a293eedbc7982",
+      "text": "طبول فولاذية"
+    },
+    "instrument.115": {
+      "sourceHash": "1ed5508146ea9008",
+      "text": "قالب خشبي"
+    },
+    "instrument.116": {
+      "sourceHash": "a282de2c0924f905",
+      "text": "طبل تايكو"
+    },
+    "instrument.117": {
+      "sourceHash": "159781cb4408ac59",
+      "text": "توم لحني"
+    },
+    "instrument.118": {
+      "sourceHash": "641c28466dc590d9",
+      "text": "طبل اصطناعي"
+    },
+    "instrument.119": {
+      "sourceHash": "2b6f472fb8554f1a",
+      "text": "صنج عكسي"
+    },
+    "instrument.120": {
+      "sourceHash": "f9702e53ca538355",
+      "text": "ضجيج حنق الجيتار"
+    },
+    "instrument.121": {
+      "sourceHash": "f81f53b5fa2ab472",
+      "text": "صوت التنفس"
+    },
+    "instrument.122": {
+      "sourceHash": "84b414bef9e378d7",
+      "text": "شاطئ البحر"
+    },
+    "instrument.123": {
+      "sourceHash": "34b2547e75f22194",
+      "text": "زقزقة العصافير"
+    },
+    "instrument.124": {
+      "sourceHash": "2a5afbbcd59b76b4",
+      "text": "رنين الهاتف"
+    },
+    "instrument.125": {
+      "sourceHash": "9cc78f419fce1841",
+      "text": "طائرة هليكوبتر"
+    },
+    "instrument.126": {
+      "sourceHash": "2b2ad406a7a6b796",
+      "text": "تصفيق"
+    },
+    "instrument.127": {
+      "sourceHash": "876bc2cfa7a2c064",
+      "text": "طلقة نار"
     }
   }
 }

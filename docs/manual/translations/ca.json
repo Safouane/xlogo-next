@@ -452,19 +452,20 @@
       ]
     },
     "reference/6.15": {
-      "sourceHash": "d420569a98048897",
+      "sourceHash": "55226cf71038b518",
       "segments": [
         "So",
-        "Afegeix notes a la seqüència desada a la posició del cursor.",
-        "Reprodueix la seqüència desada.",
-        "Número de l'instrument actual.",
-        "Tria l'instrument General MIDI n.",
-        "Posició del cursor.",
-        "Mou el cursor, de manera que les notes posteriors sonin superposades a les anteriors.",
-        "Neteja la seqüència desada.",
-        "Reprodueix un MP3 des d'una ruta relativa o URL.",
-        "Atura el MP3."
-      ]
+        "Afegeix notes a la melodia, a partir del cursor. Les notes són {{word:notes.do}}, {{word:notes.re}}, {{word:notes.mi}}, {{word:notes.fa}}, {{word:notes.sol}}, {{word:notes.la}} i {{word:notes.si}}, a partir del do central. Posa + després d'una nota per apujar-la mig tò, o - per abaixar-la. {{code:1}} puja una octava les notes que van al darrere, i {{code:2}} les baixa. Un nombre indica quants segons dura cada nota següent; comença sent 1 a cada llista.",
+        "Reprodueix la melodia. El programa espera fins que s'acaba la música. {{ui:button.stop}} silences it at once.",
+        "El nombre de l'instrument que fan servir les notes noves, de 0 a 127. Comença amb l'instrument triat a les Preferències.",
+        "Tria l'instrument per a les notes que afegeixis a partir d'ara, de 0 a 127: per exemple, el 0 és un piano, el 40 un violí i el 73 una flauta. Les notes que ja són a la melodia mantenen el seu instrument.",
+        "On aniran les notes següents a la melodia, en segons des del començament.",
+        "Mou el cursor tants segons com calgui des del començament de la melodia. Les notes que s'afegeixen a continuació sonen alhora que les que ja hi eren, així que pots fer acords i harmonies.",
+        "Esborra la melodia i torna el cursor al començament.",
+        "Reprodueix un fitxer MP3, a partir d'un nom de fitxer relatiu a la carpeta actual o d'una adreça web. El programa continua mentre sona.",
+        "Atura el fitxer MP3 que s'està reproduint."
+      ],
+      "meaningCheck": "In segment 3, the English text 'silences it at once' was left untranslated ('silences it at once'). Also, segment 2 contains a typo in 'mig tò' (should be 'mig ton')."
     },
     "reference/6.16": {
       "sourceHash": "dbbbe6c8d4c22e7d",
