@@ -225,3 +225,21 @@ test('Help > Translate changes a text at once, refuses a broken one, and exports
   await expect(panel.locator('#translate-title')).not.toHaveText('Corriger la traduction');
   await expect(title.locator('.badge.corrected')).toBeHidden();
 });
+
+test('polyview opens the 3D viewer with the recorded scene, and its lights change (5.4)', async () => {
+  xlogo = await launch();
+  // Two squares, two triangles each, and a line.
+  await xlogo.run('perspective polydef repete 4 [av 100 td 90] polyfin cabre 90 polydef repete 4 [av 100 td 90] polyfin lignedef av 50 lignefin polyaf');
+  await expect.poll(() => xlogo.app.windows().length).toBe(2);
+  const viewer = xlogo.app.windows().find((window) => window.url().includes('viewer3d'))!;
+  await expect(viewer.locator('body')).toHaveAttribute('data-triangles', '4');
+  await expect(viewer.locator('body')).toHaveAttribute('data-lights', '2');
+  await viewer.locator('[data-light="3"]').click();
+  await viewer.locator('dialog[open] select').selectOption('ambient');
+  await expect(viewer.locator('body')).toHaveAttribute('data-lights', '3');
+  await viewer.keyboard.press('Escape');
+  // polyview again refreshes the same window (decision D5).
+  await xlogo.run('polydef repete 3 [av 100 td 120] polyfin polyaf');
+  await expect(viewer.locator('body')).toHaveAttribute('data-triangles', '5');
+  expect(xlogo.app.windows().length).toBe(2);
+});

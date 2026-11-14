@@ -92,10 +92,6 @@
     "note": "Tools menu: a tool to delete procedures. A product feature name; capitalise as a name.",
     "max": 34
   },
-  "menu.tools.scene3d": {
-    "note": "Tools menu: opens a 3D demonstration scene.",
-    "max": 34
-  },
   "menu.tools.preferences": {
     "note": "Tools menu: the settings dialog.",
     "max": 34
@@ -962,5 +958,95 @@
   "file.filter.corrections": {
     "note": "File type in the save dialog for exported corrections. JSON is a file format name.",
     "max": 40
+  },
+  "viewer.title": {
+    "note": "Title of the 3D viewer window, which shows the shapes a program recorded in 3D.",
+    "max": 30
+  },
+  "viewer.light": {
+    "note": "Tooltip of one of the four light buttons of the 3D viewer, and title of its dialog. {number} is 1 to 4.",
+    "max": 24
+  },
+  "viewer.fog": {
+    "note": "Tooltip of the fog button of the 3D viewer, and title of its dialog.",
+    "max": 24
+  },
+  "viewer.resetView": {
+    "note": "Tooltip of the 3D viewer button that brings the whole scene back into view.",
+    "max": 40
+  },
+  "viewer.help": {
+    "note": "Short help in the 3D viewer toolbar about the mouse. Keep all three parts: dragging with the left button turns the scene, dragging with the right mouse button moves it, and the mouse wheel zooms.",
+    "max": 80
+  },
+  "viewer.empty": {
+    "note": "Shown in the 3D viewer when the program recorded nothing. The {{prim:...}} parts become Logo command names."
+  },
+  "viewer.noWebgl": {
+    "note": "Shown when the computer cannot draw 3D. {detail} is a technical reason in English."
+  },
+  "viewer.kind": {
+    "note": "Label of the list that chooses the type of a light or of the fog, in the 3D viewer.",
+    "max": 20
+  },
+  "viewer.light.off": {
+    "note": "A type of light in the 3D viewer: the light is switched off.",
+    "max": 20
+  },
+  "viewer.light.ambient": {
+    "note": "A type of light in the 3D viewer: lights everything evenly, from no direction.",
+    "max": 20
+  },
+  "viewer.light.directional": {
+    "note": "A type of light in the 3D viewer: parallel rays from far away, like sunlight.",
+    "max": 20
+  },
+  "viewer.light.point": {
+    "note": "A type of light in the 3D viewer: shines in every direction from one point, like a bulb.",
+    "max": 20
+  },
+  "viewer.light.spot": {
+    "note": "A type of light in the 3D viewer: a spotlight, a cone of light from one point, like a torch. Different from the point light, which shines in every direction.",
+    "max": 20
+  },
+  "viewer.light.color": {
+    "note": "Label of a light's colour in the 3D viewer.",
+    "max": 20
+  },
+  "viewer.light.position": {
+    "note": "Label of a light's position, three numbers x, y and z, in the 3D viewer.",
+    "max": 24
+  },
+  "viewer.light.direction": {
+    "note": "Label of the direction a light shines in, three numbers x, y and z, in the 3D viewer.",
+    "max": 24
+  },
+  "viewer.light.angle": {
+    "note": "Label of the width of a spot light's cone, in degrees, in the 3D viewer.",
+    "max": 30
+  },
+  "viewer.fog.off": {
+    "note": "A type of fog in the 3D viewer: no fog.",
+    "max": 20
+  },
+  "viewer.fog.linear": {
+    "note": "A type of fog in the 3D viewer: it thickens evenly between two distances.",
+    "max": 20
+  },
+  "viewer.fog.uniform": {
+    "note": "A type of fog in the 3D viewer: it thickens gradually with distance, controlled by a density.",
+    "max": 20
+  },
+  "viewer.fog.start": {
+    "note": "Distance from the camera where linear fog starts, in steps, in the 3D viewer.",
+    "max": 24
+  },
+  "viewer.fog.end": {
+    "note": "Distance from the camera where linear fog hides everything, in steps, in the 3D viewer.",
+    "max": 24
+  },
+  "viewer.fog.density": {
+    "note": "How thick uniform fog is, in the 3D viewer.",
+    "max": 20
   }
 }

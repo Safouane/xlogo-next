@@ -30,6 +30,7 @@ import {
   type StartupState,
   type ViewerOptions,
   type ViewerReport,
+  type ViewerScene,
 } from '@xlogo-next/host-api';
 import { APP_ORIGIN, handleAppScheme, registerAppScheme } from './app-protocol';
 import { BenchmarkRun, defaultReportPath } from './benchmark';
@@ -303,9 +304,6 @@ function runMenuEntry(id: string): void {
     case 'quit':
       mainWindow?.close();
       return;
-    case 'scene3d':
-      void open3d();
-      return;
     case 'diagnostics':
       void showDiagnostics();
       return;
@@ -512,6 +510,7 @@ async function runLayoutCheck(folder: string): Promise<void> {
     }
   }
   await contents.executeJavaScript('window.xlogoLayoutStep("main")');
+  results.push(...(await layoutCheckViewer(folder)));
   const report = {
     version: app.getVersion(),
     language: launchLanguage,
@@ -522,6 +521,41 @@ async function runLayoutCheck(folder: string): Promise<void> {
   };
   await writeFile(path.join(folder, `layout-${launchLanguage}.json`), JSON.stringify(report, null, 2), 'utf8');
   app.exit(0);
+}
+
+/** A small recorded scene for the layout check: a square and a point. */
+const LAYOUT_SCENE: ViewerScene = {
+  shapes: [
+    { kind: 'polygon', vertices: [0, 0, 0, 255, 0, 0, 200, 0, 0, 255, 0, 0, 200, 200, 0, 255, 0, 0, 0, 200, 0, 255, 0, 0] },
+    { kind: 'points', vertices: [100, 100, 100, 0, 0, 255] },
+  ],
+  labels: [],
+};
+
+/** The layout check of the 3D viewer and its dialogs, at the viewer's first size and maximised. */
+async function layoutCheckViewer(folder: string): Promise<unknown[]> {
+  await open3d({ scene: LAYOUT_SCENE });
+  const viewer = viewerWindow;
+  if (!viewer) return [];
+  const contents = viewer.webContents;
+  for (let tries = 0; tries < 50 && !(await contents.executeJavaScript('Boolean(window.xlogoLayoutSteps)').catch(() => false)); tries++) await pause(200);
+  const steps = (await contents.executeJavaScript('window.xlogoLayoutSteps')) as string[];
+  const results: unknown[] = [];
+  for (const state of ['first-size', 'maximised'] as const) {
+    if (state === 'maximised') {
+      viewer.maximize();
+      await pause(800);
+    }
+    for (const step of steps) {
+      const measured = (await contents.executeJavaScript(`window.xlogoLayoutStep(${JSON.stringify(step)})`)) as Record<string, unknown>;
+      const image = await contents.capturePage();
+      const file = `${launchLanguage}-${state}-${step.replace(/[^a-z]+/gi, '-')}.png`;
+      await writeFile(path.join(folder, file), image.toPNG());
+      results.push({ state, ...measured, screenshot: file });
+    }
+  }
+  viewer.close();
+  return results;
 }
 
 async function writeDiagnosticsAndExit(file: string): Promise<void> {

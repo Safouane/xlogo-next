@@ -44,7 +44,6 @@ export function describeMenu(t: Translator, version: string): MenuDescription {
           item('startupFiles', 'menu.tools.startupFiles'),
           item('codeTranslator', 'menu.tools.codeTranslator'),
           item('procedureEraser', 'menu.tools.procedureEraser'),
-          item('scene3d', 'menu.tools.scene3d'),
           separator,
           item('preferences', 'menu.tools.preferences'),
         ],
