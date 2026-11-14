@@ -40,6 +40,22 @@ describe('settings', () => {
     expect(SettingsStore.inFolder(dir).settings.theme).toBe('dark');
   });
 
+  it('moves a file saved with the old defaults to smooth drawing at 1600 by 1000, once', () => {
+    const dir = newFolder();
+    writeFileSync(join(dir, 'settings.json'), JSON.stringify({ language: 'de', drawingQuality: 0, drawingWidth: 1000, drawingHeight: 1000 }));
+    expect(SettingsStore.inFolder(dir).settings).toMatchObject({ language: 'de', drawingQuality: 1, drawingWidth: 1600, drawingHeight: 1000, defaultsVersion: 2 });
+  });
+
+  it('keeps sizes and qualities the user chose', () => {
+    const dir = newFolder();
+    writeFileSync(join(dir, 'settings.json'), JSON.stringify({ drawingQuality: 2, drawingWidth: 800, drawingHeight: 600 }));
+    expect(SettingsStore.inFolder(dir).settings).toMatchObject({ drawingQuality: 2, drawingWidth: 800, drawingHeight: 600 });
+    // After the upgrade, normal quality is the user's own choice and stays.
+    const upgraded = newFolder();
+    writeFileSync(join(upgraded, 'settings.json'), JSON.stringify({ drawingQuality: 0, drawingWidth: 1000, drawingHeight: 1000, defaultsVersion: 2 }));
+    expect(SettingsStore.inFolder(upgraded).settings).toMatchObject({ drawingQuality: 0, drawingWidth: 1000 });
+  });
+
   it('keeps well-formed translation corrections only', () => {
     const store = SettingsStore.inFolder(newFolder());
     const saved = store.update({
