@@ -101,6 +101,8 @@ export interface BenchmarkScenarios {
   readonly memory2d: MemorySection;
   readonly memory3d: MemorySection;
   readonly viewer: ViewerReport;
+  /** A short tune with three instruments (6.15): memory once the synthesiser and SoundFont are loaded. No budget yet. */
+  readonly memorySound?: MemorySection;
 }
 
 export interface HostApi {

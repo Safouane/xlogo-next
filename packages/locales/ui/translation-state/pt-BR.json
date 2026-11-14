@@ -1107,6 +1107,551 @@
     "viewer.fog.density": {
       "sourceHash": "3dfb07a2e93d70a7",
       "text": "Densidade"
+    },
+    "preferences.sound": {
+      "sourceHash": "026cf26122ddc962",
+      "text": "Som"
+    },
+    "sound.instrument": {
+      "sourceHash": "24647cdbe6e2d236",
+      "text": "Instrumento"
+    },
+    "sound.instrumentNote": {
+      "sourceHash": "289e87e32b9baeca",
+      "text": "Os programas tocam com este instrumento até escolherem outro com {{prim:sound.setinstrument}}."
+    },
+    "sound.output": {
+      "sourceHash": "cce7667de509891e",
+      "text": "Tocar através de"
+    },
+    "sound.output.builtIn": {
+      "sourceHash": "f457d283b9e7ac4a",
+      "text": "Sintetizador integrado"
+    },
+    "sound.output.noDevices": {
+      "sourceHash": "94a78bbf76157f5b",
+      "text": "Nenhum dispositivo MIDI conectado."
+    },
+    "sound.volume": {
+      "sourceHash": "224b562f6c9b916a",
+      "text": "Volume"
+    },
+    "sound.try": {
+      "sourceHash": "5fa47b16ed79e828",
+      "text": "Testar"
+    },
+    "instrument.0": {
+      "sourceHash": "0bd5b1483d1550fa",
+      "text": "Piano acústico grand"
+    },
+    "instrument.1": {
+      "sourceHash": "08d046b134410b65",
+      "text": "Piano acústico brilhante"
+    },
+    "instrument.2": {
+      "sourceHash": "e90573bab7e555ac",
+      "text": "Piano elétrico grand"
+    },
+    "instrument.3": {
+      "sourceHash": "820d24af2e0aa630",
+      "text": "Piano honky-tonk"
+    },
+    "instrument.4": {
+      "sourceHash": "113e98c2a85041f4",
+      "text": "Piano elétrico 1"
+    },
+    "instrument.5": {
+      "sourceHash": "b8c1eaf399f749b5",
+      "text": "Piano elétrico 2"
+    },
+    "instrument.6": {
+      "sourceHash": "1bed18f888a9d9d2",
+      "text": "Cravo"
+    },
+    "instrument.7": {
+      "sourceHash": "cb82b7247ceb007a",
+      "text": "Clavinet"
+    },
+    "instrument.8": {
+      "sourceHash": "f785bb594af6a377",
+      "text": "Celesta"
+    },
+    "instrument.9": {
+      "sourceHash": "729b01e6dee8e65a",
+      "text": "Glockenspiel"
+    },
+    "instrument.10": {
+      "sourceHash": "e35e5a72f8478741",
+      "text": "Caixa de música"
+    },
+    "instrument.11": {
+      "sourceHash": "e56cc2910cf3e3b5",
+      "text": "Vibrafone"
+    },
+    "instrument.12": {
+      "sourceHash": "2bc031885b956590",
+      "text": "Marimba"
+    },
+    "instrument.13": {
+      "sourceHash": "930a4cafd51cfd12",
+      "text": "Xilofone"
+    },
+    "instrument.14": {
+      "sourceHash": "10afe1568d53ec06",
+      "text": "Sino tubular"
+    },
+    "instrument.15": {
+      "sourceHash": "85ae706144699585",
+      "text": "Dulcimer"
+    },
+    "instrument.16": {
+      "sourceHash": "514fecd43c1d925e",
+      "text": "Órgão de armação"
+    },
+    "instrument.17": {
+      "sourceHash": "13eef3a48f565e4a",
+      "text": "Órgão percussivo"
+    },
+    "instrument.18": {
+      "sourceHash": "67d8ea09b8b9532f",
+      "text": "Órgão de rock"
+    },
+    "instrument.19": {
+      "sourceHash": "e8c6c8b906c861e1",
+      "text": "Órgão de igreja"
+    },
+    "instrument.20": {
+      "sourceHash": "df2f3e1a756580a9",
+      "text": "Órgão de palheta"
+    },
+    "instrument.21": {
+      "sourceHash": "c9f0402c8824cb41",
+      "text": "Acordeão"
+    },
+    "instrument.22": {
+      "sourceHash": "1e5dd97011af6286",
+      "text": "Gaita de boca"
+    },
+    "instrument.23": {
+      "sourceHash": "78c67d9e03f1b770",
+      "text": "Acordeão de tango"
+    },
+    "instrument.24": {
+      "sourceHash": "5bcc0b77772ba1d3",
+      "text": "Violão acústico (nylon)"
+    },
+    "instrument.25": {
+      "sourceHash": "f0d1ca6de38b4565",
+      "text": "Violão acústico (aço)"
+    },
+    "instrument.26": {
+      "sourceHash": "0678f7d6158f0844",
+      "text": "Guitarra elétrica (jazz)"
+    },
+    "instrument.27": {
+      "sourceHash": "dbc74af1a4ad28ba",
+      "text": "Guitarra elétrica (limpa)"
+    },
+    "instrument.28": {
+      "sourceHash": "f67d75a3e746c83b",
+      "text": "Guitarra elétrica (abafada)"
+    },
+    "instrument.29": {
+      "sourceHash": "f43f026842a3ef74",
+      "text": "Guitarra com overdrive"
+    },
+    "instrument.30": {
+      "sourceHash": "6f5f8190590999ac",
+      "text": "Guitarra com distorção"
+    },
+    "instrument.31": {
+      "sourceHash": "cfe9b387b561e0bb",
+      "text": "Harmônicos de guitarra"
+    },
+    "instrument.32": {
+      "sourceHash": "a86a6c6492a1eb98",
+      "text": "Baixo acústico"
+    },
+    "instrument.33": {
+      "sourceHash": "14240b3d65020541",
+      "text": "Baixo elétrico (dedilhado)"
+    },
+    "instrument.34": {
+      "sourceHash": "af126d27cae69d1a",
+      "text": "Baixo elétrico (com palheta)"
+    },
+    "instrument.35": {
+      "sourceHash": "1ca065a2fcb18176",
+      "text": "Baixo sem trastes"
+    },
+    "instrument.36": {
+      "sourceHash": "655e356fa36f39e1",
+      "text": "Slap bass 1"
+    },
+    "instrument.37": {
+      "sourceHash": "70e43ff33b2a7e46",
+      "text": "Slap bass 2"
+    },
+    "instrument.38": {
+      "sourceHash": "54a4700cbe8eea38",
+      "text": "Synth bass 1"
+    },
+    "instrument.39": {
+      "sourceHash": "e92720e7ad0e9b3c",
+      "text": "Synth bass 2"
+    },
+    "instrument.40": {
+      "sourceHash": "0b97eb8060de99a6",
+      "text": "Violino"
+    },
+    "instrument.41": {
+      "sourceHash": "5159e959e4c64741",
+      "text": "Viola"
+    },
+    "instrument.42": {
+      "sourceHash": "87d4fd0060b4330c",
+      "text": "Violoncelo"
+    },
+    "instrument.43": {
+      "sourceHash": "dd975a69256a1675",
+      "text": "Contrabaixo"
+    },
+    "instrument.44": {
+      "sourceHash": "5bf7c38b90c96ef5",
+      "text": "Cordas com tremolo"
+    },
+    "instrument.45": {
+      "sourceHash": "dca7131739858979",
+      "text": "Cordas pizzicato"
+    },
+    "instrument.46": {
+      "sourceHash": "f5c604ad35f12fd1",
+      "text": "Harpa orquestral"
+    },
+    "instrument.47": {
+      "sourceHash": "65bb2ab171cb869d",
+      "text": "Tímpani"
+    },
+    "instrument.48": {
+      "sourceHash": "12d6393116f87b0d",
+      "text": "Conjunto de cordas 1"
+    },
+    "instrument.49": {
+      "sourceHash": "649a159f5da9d9ed",
+      "text": "Conjunto de cordas 2"
+    },
+    "instrument.50": {
+      "sourceHash": "65123e09001c2ac0",
+      "text": "Synth strings 1"
+    },
+    "instrument.51": {
+      "sourceHash": "946457153b27f018",
+      "text": "Synth strings 2"
+    },
+    "instrument.52": {
+      "sourceHash": "b8b9b1e665a62ad8",
+      "text": "Coro Aahs"
+    },
+    "instrument.53": {
+      "sourceHash": "eb73042c6d53d69d",
+      "text": "Voz Oohs"
+    },
+    "instrument.54": {
+      "sourceHash": "5998027e739744db",
+      "text": "Voz sintetizada"
+    },
+    "instrument.55": {
+      "sourceHash": "4ccb71edc20fc510",
+      "text": "Batida de orquestra"
+    },
+    "instrument.56": {
+      "sourceHash": "46ddff8c5015113c",
+      "text": "Trompete"
+    },
+    "instrument.57": {
+      "sourceHash": "a27ae47b4abcda7a",
+      "text": "Trombone"
+    },
+    "instrument.58": {
+      "sourceHash": "443a1d0af816ba62",
+      "text": "Tuba"
+    },
+    "instrument.59": {
+      "sourceHash": "d8ad6cf1ba5fddd4",
+      "text": "Trompete com surdina"
+    },
+    "instrument.60": {
+      "sourceHash": "a75842bc5d62e1fb",
+      "text": "Trompa"
+    },
+    "instrument.61": {
+      "sourceHash": "6c082ba160c39b94",
+      "text": "Seção de metais"
+    },
+    "instrument.62": {
+      "sourceHash": "1195ebd36a1437b1",
+      "text": "Synth brass 1"
+    },
+    "instrument.63": {
+      "sourceHash": "c4207cf067d96254",
+      "text": "Synth brass 2"
+    },
+    "instrument.64": {
+      "sourceHash": "5e030e8b54a7b032",
+      "text": "Sax soprano"
+    },
+    "instrument.65": {
+      "sourceHash": "89f8f12da9702b23",
+      "text": "Sax alto"
+    },
+    "instrument.66": {
+      "sourceHash": "6bc97d1b0d6fe96e",
+      "text": "Sax tenor"
+    },
+    "instrument.67": {
+      "sourceHash": "bdb93ae42d7f0bef",
+      "text": "Sax barítono"
+    },
+    "instrument.68": {
+      "sourceHash": "3d41dea27a5121e3",
+      "text": "Oboé"
+    },
+    "instrument.69": {
+      "sourceHash": "74f6a51129eb6c3d",
+      "text": "Corne inglês"
+    },
+    "instrument.70": {
+      "sourceHash": "d2b6a4cf7cfaa392",
+      "text": "Fagote"
+    },
+    "instrument.71": {
+      "sourceHash": "7ea9770c5dc55e7b",
+      "text": "Clarinete"
+    },
+    "instrument.72": {
+      "sourceHash": "f7872ed6252b9dc8",
+      "text": "Flautim"
+    },
+    "instrument.73": {
+      "sourceHash": "18fc54f86626d721",
+      "text": "Flauta"
+    },
+    "instrument.74": {
+      "sourceHash": "70f278e092c95cd0",
+      "text": "Flauta doce"
+    },
+    "instrument.75": {
+      "sourceHash": "fd95bb00f00cad8d",
+      "text": "Flauta de pã"
+    },
+    "instrument.76": {
+      "sourceHash": "dc45b6c47cf6f939",
+      "text": "Garrafa soprada"
+    },
+    "instrument.77": {
+      "sourceHash": "6db8e0cfad4172c0",
+      "text": "Shakuhachi"
+    },
+    "instrument.78": {
+      "sourceHash": "bfca063e293b5f2a",
+      "text": "Apito"
+    },
+    "instrument.79": {
+      "sourceHash": "b4a90f23430f828b",
+      "text": "Ocarina"
+    },
+    "instrument.80": {
+      "sourceHash": "b8501d4f11a668dd",
+      "text": "Lead 1 (onda quadrada)"
+    },
+    "instrument.81": {
+      "sourceHash": "a0e69f9c222872ba",
+      "text": "Lead 2 (onda dente de serra)"
+    },
+    "instrument.82": {
+      "sourceHash": "d1b99a5d6d64149a",
+      "text": "Lead 3 (calíope)"
+    },
+    "instrument.83": {
+      "sourceHash": "29fe166489d769f8",
+      "text": "Lead 4 (chiff)"
+    },
+    "instrument.84": {
+      "sourceHash": "985d3d6142af6238",
+      "text": "Lead 5 (charang)"
+    },
+    "instrument.85": {
+      "sourceHash": "fa5568209939ad90",
+      "text": "Lead 6 (voz)"
+    },
+    "instrument.86": {
+      "sourceHash": "7f1210ccd8e4c918",
+      "text": "Lead 7 (quintas)"
+    },
+    "instrument.87": {
+      "sourceHash": "b165c6cb60648c57",
+      "text": "Lead 8 (baixo e solo)"
+    },
+    "instrument.88": {
+      "sourceHash": "848ab89dd1df8804",
+      "text": "Pad 1 (new age)"
+    },
+    "instrument.89": {
+      "sourceHash": "70bcbf56fb0c431e",
+      "text": "Pad 2 (quente)"
+    },
+    "instrument.90": {
+      "sourceHash": "e54934b942c938da",
+      "text": "Pad 3 (polissintetizador)"
+    },
+    "instrument.91": {
+      "sourceHash": "f7b2d5c2a5fc8007",
+      "text": "Pad 4 (coro)"
+    },
+    "instrument.92": {
+      "sourceHash": "c01fee426c07a8a0",
+      "text": "Pad 5 (arco)"
+    },
+    "instrument.93": {
+      "sourceHash": "e81ebbf0f66ad75a",
+      "text": "Pad 6 (metálico)"
+    },
+    "instrument.94": {
+      "sourceHash": "99e0e8061a826c3f",
+      "text": "Pad 7 (halo)"
+    },
+    "instrument.95": {
+      "sourceHash": "a5427ebfc05e9677",
+      "text": "Pad 8 (varredura)"
+    },
+    "instrument.96": {
+      "sourceHash": "d6addce2699019d3",
+      "text": "FX 1 (chuva)"
+    },
+    "instrument.97": {
+      "sourceHash": "89e66b9ba8504166",
+      "text": "FX 2 (trilha sonora)"
+    },
+    "instrument.98": {
+      "sourceHash": "0c33fcbe518a2d8c",
+      "text": "FX 3 (cristal)"
+    },
+    "instrument.99": {
+      "sourceHash": "6ae0a42ab7d4746a",
+      "text": "FX 4 (atmosfera)"
+    },
+    "instrument.100": {
+      "sourceHash": "f82b63a21cd6429d",
+      "text": "FX 5 (brilho)"
+    },
+    "instrument.101": {
+      "sourceHash": "e9c593244f477cc4",
+      "text": "FX 6 (goblins)"
+    },
+    "instrument.102": {
+      "sourceHash": "e64fd9b548202cd0",
+      "text": "FX 7 (ecos)"
+    },
+    "instrument.103": {
+      "sourceHash": "6d8e1e1ca98b0e0f",
+      "text": "FX 8 (ficção científica)"
+    },
+    "instrument.104": {
+      "sourceHash": "eb36128d0813f3a1",
+      "text": "Sitar"
+    },
+    "instrument.105": {
+      "sourceHash": "06064acb25ad6bc5",
+      "text": "Banjo"
+    },
+    "instrument.106": {
+      "sourceHash": "fc01db31955f7df4",
+      "text": "Shamisen"
+    },
+    "instrument.107": {
+      "sourceHash": "0da532d4645c8a8c",
+      "text": "Koto"
+    },
+    "instrument.108": {
+      "sourceHash": "6824de5e469f147e",
+      "text": "Kalimba"
+    },
+    "instrument.109": {
+      "sourceHash": "46f01bc4d9148a08",
+      "text": "Gaita de foles"
+    },
+    "instrument.110": {
+      "sourceHash": "15952cff6e1dbc15",
+      "text": "Fiddle"
+    },
+    "instrument.111": {
+      "sourceHash": "0470c6e515e884ec",
+      "text": "Shanai"
+    },
+    "instrument.112": {
+      "sourceHash": "edc6d906e5a5e99f",
+      "text": "Sino de Vento",
+      "meaningCheck": "The translation means 'Wind Chime' instead of 'Tinkle Bell'."
+    },
+    "instrument.113": {
+      "sourceHash": "caadfa1057888188",
+      "text": "Agogô"
+    },
+    "instrument.114": {
+      "sourceHash": "e76a293eedbc7982",
+      "text": "Steel drum"
+    },
+    "instrument.115": {
+      "sourceHash": "1ed5508146ea9008",
+      "text": "Woodblock"
+    },
+    "instrument.116": {
+      "sourceHash": "a282de2c0924f905",
+      "text": "Tambor taiko"
+    },
+    "instrument.117": {
+      "sourceHash": "159781cb4408ac59",
+      "text": "Tom melódico"
+    },
+    "instrument.118": {
+      "sourceHash": "641c28466dc590d9",
+      "text": "Tambor sintetizado"
+    },
+    "instrument.119": {
+      "sourceHash": "2b6f472fb8554f1a",
+      "text": "Prato reverso"
+    },
+    "instrument.120": {
+      "sourceHash": "f9702e53ca538355",
+      "text": "Ruído de traste de guitarra"
+    },
+    "instrument.121": {
+      "sourceHash": "f81f53b5fa2ab472",
+      "text": "Ruído de respiração"
+    },
+    "instrument.122": {
+      "sourceHash": "84b414bef9e378d7",
+      "text": "Beira-mar"
+    },
+    "instrument.123": {
+      "sourceHash": "34b2547e75f22194",
+      "text": "Canto de pássaro"
+    },
+    "instrument.124": {
+      "sourceHash": "2a5afbbcd59b76b4",
+      "text": "Toque de telefone"
+    },
+    "instrument.125": {
+      "sourceHash": "9cc78f419fce1841",
+      "text": "Helicóptero"
+    },
+    "instrument.126": {
+      "sourceHash": "2b2ad406a7a6b796",
+      "text": "Aplausos"
+    },
+    "instrument.127": {
+      "sourceHash": "876bc2cfa7a2c064",
+      "text": "Tiro de arma"
     }
   }
 }

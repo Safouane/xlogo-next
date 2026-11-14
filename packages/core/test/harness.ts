@@ -13,6 +13,7 @@ import {
   LogoError,
   type PathKind,
   type RgbaImage,
+  type SoundHost,
   Vm,
 } from '../src/index';
 
@@ -96,6 +97,7 @@ export class TestHost extends Drawing implements EngineHost {
   readonly files = new MemoryFiles();
   /** No interface unless a test gives one, as on a host without a window. */
   ui: InterfaceHost | undefined = undefined;
+  sound: SoundHost | undefined = undefined;
   /** The pixels, for checking what was drawn. */
   readonly memory: MemorySurface;
 

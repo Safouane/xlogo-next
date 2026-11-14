@@ -35,7 +35,7 @@ import {
 import { APP_ORIGIN, handleAppScheme, registerAppScheme } from './app-protocol';
 import { BenchmarkRun, defaultReportPath } from './benchmark';
 import { parseCommandLine } from './cli';
-import { performFileRequest } from './files';
+import { fetchBytes, performFileRequest } from './files';
 import { collectDiagnostics, formatDiagnostics, saveDiagnostics } from './diagnostics';
 import type { StartupTimes } from './report';
 import { hasOldSettings, importOldSettings } from './old-settings';
@@ -128,8 +128,9 @@ function denyRemoteContent(): void {
     { urls: ['http://*/*', 'https://*/*', 'ws://*/*', 'wss://*/*'] },
     (_details, respond) => respond({ cancel: true }),
   );
-  // Only the system font list (setfontname, section 6.4) is allowed, and only for the app's own pages.
-  const fontsAllowed = (permission: string, origin: string): boolean => permission === 'local-fonts' && origin.startsWith(APP_ORIGIN);
+  // Only the system font list (setfontname, section 6.4) and MIDI output without system-exclusive
+  // messages (Preferences > Sound, 8.2) are allowed, and only for the app's own pages.
+  const fontsAllowed = (permission: string, origin: string): boolean => (permission === 'local-fonts' || permission === 'midi') && origin.startsWith(APP_ORIGIN);
   defaultSession.setPermissionRequestHandler((contents, permission, respond) => respond(fontsAllowed(permission, contents.getURL())));
   defaultSession.setPermissionCheckHandler((_contents, permission, origin) => fontsAllowed(permission, origin));
 }
@@ -473,8 +474,9 @@ function registerIpc(): void {
     else if (command === 'copy') event.sender.copy();
     else if (command === 'paste') event.sender.paste();
   });
-  ipcMain.handle('files:request', (event, request: unknown): FileReply => {
+  ipcMain.handle('files:request', (event, request: unknown): FileReply | Promise<FileReply> => {
     if (!isTrustedSender(event) || !isFileRequest(request)) return { ok: false, key: 'error.fileAccess', detail: 'refused' };
+    if (request.op === 'fetchBytes') return fetchBytes(request.url);
     return performFileRequest(request);
   });
 }

@@ -15,7 +15,9 @@ export type FileRequest =
   | { readonly op: 'list'; readonly path: string }
   /** For images: the file's bytes, and writing bytes. */
   | { readonly op: 'readBytes'; readonly path: string }
-  | { readonly op: 'writeBytes'; readonly path: string; readonly bytes: Uint8Array };
+  | { readonly op: 'writeBytes'; readonly path: string; readonly bytes: Uint8Array }
+  /** `mp3play` with a web address (6.15): the main process fetches it, as it does `.lgo` URLs (12.3). */
+  | { readonly op: 'fetchBytes'; readonly url: string };
 
 export interface HomeReply {
   readonly home: string;
@@ -68,6 +70,7 @@ export function isFileRequest(value: unknown): value is FileRequest {
   if (typeof value !== 'object' || value === null) return false;
   const request = value as Record<string, unknown>;
   if (request.op === 'home') return true;
+  if (request.op === 'fetchBytes') return typeof request.url === 'string' && /^https?:\/\/[^\s]+$/i.test(request.url) && request.url.length < 4000;
   if (typeof request.path !== 'string' || request.path === '' || request.path.includes('\0')) return false;
   if (request.op === 'write' || request.op === 'append') return typeof request.text === 'string';
   if (request.op === 'writeBytes') return request.bytes instanceof Uint8Array;

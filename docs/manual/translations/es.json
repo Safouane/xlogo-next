@@ -453,18 +453,18 @@
       ]
     },
     "reference/6.15": {
-      "sourceHash": "d420569a98048897",
+      "sourceHash": "55226cf71038b518",
       "segments": [
         "Sonido",
-        "Añade notas a la secuencia almacenada en el cursor.",
-        "Reproduce la secuencia almacenada.",
-        "Número de instrumento actual.",
-        "Elige el instrumento MIDI general n.",
-        "Posición del cursor.",
-        "Mueve el cursor para que las notas posteriores se reproduzcan superpuestas a las anteriores.",
-        "Borra la secuencia almacenada.",
-        "Reproduce un MP3 desde una ruta relativa o URL.",
-        "Detiene el MP3."
+        "Añade notas a la melodía, empezando en el cursor. Las notas son {{word:notes.do}}, {{word:notes.re}}, {{word:notes.mi}}, {{word:notes.fa}}, {{word:notes.sol}}, {{word:notes.la}} y {{word:notes.si}}, empezando desde el do central. Pon + después de una nota para subirla medio tono, o - para bajarla. {{code:1}} sube las notas que van después una octava, y {{code:2}} las baja. Un número fija cuántos segundos dura cada nota siguiente; empieza en 1 en cada lista.",
+        "Toca la melodía. El programa espera hasta que la música termina. {{ui:button.stop}} la silencia al instante.",
+        "El número del instrumento que usan las nuevas notas, de 0 a 127. Empieza con el instrumento elegido en Preferencias.",
+        "Elige el instrumento para las notas añadidas a partir de ahora, de 0 a 127: por ejemplo, el 0 es un piano, el 40 un violín y el 73 una flauta. Las notas que ya están en la melodía conservan su instrumento.",
+        "Dónde van las próximas notas en la melodía, en segundos desde su inicio.",
+        "Mueve el cursor a esa cantidad de segundos desde el principio de la melodía. Las notas que añadas después suenan al mismo tiempo que las que ya están, así que puedes crear acordes y armonías.",
+        "Borra la melodía y devuelve el cursor al principio.",
+        "Reproduce un archivo MP3, a partir de un nombre de archivo relativo al directorio actual o desde una dirección web. El programa sigue adelante mientras suena.",
+        "Detiene el MP3 que está sonando."
       ]
     },
     "reference/6.16": {

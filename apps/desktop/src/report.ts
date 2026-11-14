@@ -50,8 +50,8 @@ function frameLine(id: string, label: string, stats: BenchmarkScenarios['framesF
 
 /** Compares the measurements with the provisional budgets in specification section 12.4. */
 export function evaluateBudgets(startup: StartupTimes, scenarios: BenchmarkScenarios): BudgetLine[] {
-  const { animation100k, stopLatency, memory2d, memory3d } = scenarios;
-  return [
+  const { animation100k, stopLatency, memory2d, memory3d, memorySound } = scenarios;
+  const lines: BudgetLine[] = [
     {
       id: 'animation100k',
       label: '100,000 fd 1 rt 1 steps in animation mode',
@@ -98,6 +98,16 @@ export function evaluateBudgets(startup: StartupTimes, scenarios: BenchmarkScena
       withinBudget: memory3d.peakWorkingSetMb < 700,
     },
   ];
+  if (memorySound) {
+    lines.push({
+      id: 'memorySound',
+      label: 'Memory, sound program (SoundFont loaded)',
+      budget: 'none yet; reported for the record',
+      measured: `${memorySound.peakWorkingSetMb.toFixed(0)} MB working set peak, ${memorySound.peakPrivateMb.toFixed(0)} MB private peak`,
+      withinBudget: true,
+    });
+  }
+  return lines;
 }
 
 export function formatSummary(options: {

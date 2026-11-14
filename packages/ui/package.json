@@ -20,6 +20,7 @@
     "@xlogo-next/graphics": "workspace:*",
     "@xlogo-next/host-api": "workspace:*",
     "@xlogo-next/locales": "workspace:*",
+    "@xlogo-next/sound": "workspace:*",
     "three": "catalog:"
   },
   "devDependencies": {

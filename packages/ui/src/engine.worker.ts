@@ -1,6 +1,19 @@
 // SPDX-License-Identifier: Apache-2.0
 /// <reference lib="webworker" />
-import { coreCommands, type EngineHost, type InterfaceHost, lgoText, loadLgo, LogoError, type Rgb, type Scene, type TextStyle, Vm } from '@xlogo-next/core';
+import {
+  coreCommands,
+  type EngineHost,
+  type InterfaceHost,
+  lgoText,
+  loadLgo,
+  LogoError,
+  type Note,
+  type Rgb,
+  type Scene,
+  type SoundHost,
+  type TextStyle,
+  Vm,
+} from '@xlogo-next/core';
 import {
   DisplayTable,
   Drawing,
@@ -247,8 +260,28 @@ class SharedDrawingSurface implements DrawingSurface, Viewport {
   }
 }
 
-/** Everything the engine needs: the drawing, plus history, time, randomness and files. */
+/** Sound (6.15), played by the interface; `play` blocks until the music ends or STOP. */
+class WorkerSound implements SoundHost {
+  constructor(private readonly files: WorkerFileHost) {}
+  defaultInstrument(): number {
+    return this.files.defaultInstrument();
+  }
+  play(notes: readonly Note[]): void {
+    flushPrinted();
+    this.files.playNotes(notes);
+  }
+  playMp3(source: string): void {
+    this.files.playMp3(source);
+  }
+  stopMp3(): void {
+    this.files.stopMp3();
+  }
+}
+
+/** Everything the engine needs: the drawing, plus history, time, randomness, files and sound. */
 class WorkerHost extends Drawing implements EngineHost {
+  readonly sound: WorkerSound;
+
   constructor(
     readonly target: SharedDrawingSurface,
     pixelRatio: number,
@@ -271,6 +304,7 @@ class WorkerHost extends Drawing implements EngineHost {
         return { fonts: families, defaultFont: families.includes(defaultFont) ? defaultFont : (families[0] ?? defaultFont) };
       },
     });
+    this.sound = new WorkerSound(files);
   }
 
   /** The drawing speed (4.8), 0 to 10: below 10, each turtle step waits a little. */

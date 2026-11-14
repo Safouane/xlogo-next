@@ -98,6 +98,40 @@ async function start(): Promise<void> {
   engine.fontFamilies = systemFontFamilies;
   engine.onPrint = (lines) => history.append(lines);
   engine.onClearText = () => history.clear();
+  // Sound (6.15): the player, the synthesiser and the SoundFont load with the first note (12.2).
+  // With a MIDI output chosen in Preferences, the notes go to that device instead.
+  let player: import('@xlogo-next/sound').SoundPlayer | undefined;
+  let playerOutput = '';
+  const midiAccess = (): Promise<MIDIAccess> => navigator.requestMIDIAccess({ sysex: false });
+  const midiOutputs = async (): Promise<readonly string[]> => [...(await midiAccess()).outputs.values()].map((port) => port.name ?? port.id);
+  const soundPlayer = async (): Promise<import('@xlogo-next/sound').SoundPlayer> => {
+    if (player && playerOutput !== settings.midiOutput) {
+      player.stop();
+      player = undefined;
+    }
+    if (!player) {
+      const { SoundPlayer, PLAYER_URLS, midiEngine } = await import('@xlogo-next/sound');
+      const wanted = settings.midiOutput;
+      const port = wanted ? [...(await midiAccess().catch(() => undefined))?.outputs.values() ?? []].find((output) => (output.name ?? output.id) === wanted) : undefined;
+      // An absent device falls back to the built-in synthesiser.
+      player = port ? new SoundPlayer(PLAYER_URLS, async (_urls, volume) => midiEngine(port, volume)) : new SoundPlayer(PLAYER_URLS);
+      playerOutput = wanted;
+      player.setVolume(settings.soundVolume);
+    }
+    return player;
+  };
+  engine.sound = {
+    play: async (notes) => {
+      const playing = await soundPlayer();
+      await playing.play(notes);
+      // For the end-to-end tests: how many notes reached the synthesiser.
+      document.body.dataset.soundNotes = String(playing.scheduled);
+    },
+    playMp3: async (bytes) => (await soundPlayer()).playMp3(bytes),
+    stopMp3: () => player?.stopMp3(),
+    defaultInstrument: () => settings.soundInstrument,
+  };
+  engine.onStop = () => player?.stop();
 
   // Only the active language is loaded: its command table and its interface text.
   let languageCode: LanguageCode = startup.language;
@@ -210,7 +244,14 @@ async function start(): Promise<void> {
   const openPreferences = async (): Promise<void> => {
     if (!preferences) {
       const { PreferencesDialog } = await import('./preferences');
-      preferences = new PreferencesDialog(t, host, systemFontFamilies);
+      preferences = new PreferencesDialog(t, host, systemFontFamilies, {
+        midiOutputs,
+        tryInstrument: (instrument) => {
+          // Doh, me, soh and doh above, as `sequence [0.25 doh me soh :+ doh]` would play them.
+          const notes = [60, 64, 67, 72].map((pitch, index) => ({ start: index * 0.25, duration: index === 3 ? 0.75 : 0.25, pitch, instrument }));
+          void soundPlayer().then((playing) => playing.play(notes)).catch(() => {});
+        },
+      });
     }
     preferences.show(settings);
   };
@@ -413,6 +454,7 @@ async function start(): Promise<void> {
     applyTheme(settings);
     void showAppearance();
     engine.setPreferences(drawingDefaults(settings), settings.drawingSpeed);
+    player?.setVolume(settings.soundVolume);
     if (settings.separation !== splitter.value) {
       splitter.set(settings.separation);
       engine.setSeparation(settings.separation);

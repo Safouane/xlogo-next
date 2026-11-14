@@ -83,6 +83,7 @@ function summary(file) {
     usableMs: Math.round(report.startup.usableMs),
     mem2d: `${Math.round(memory.peakWorkingSetMb)} / ${Math.round(memory.peakPrivateMb)}`,
     mem3d: Math.round(report.scenarios.memory3d.peakWorkingSetMb),
+    memSound: report.scenarios.memorySound ? Math.round(report.scenarios.memorySound.peakWorkingSetMb) : '',
     stopMs: Math.round(report.scenarios.stopLatency.maxMs * 10) / 10,
     over: report.budgets.filter((budget) => !budget.withinBudget).map((budget) => budget.id).join(', '),
     warnings: report.warnings.length,

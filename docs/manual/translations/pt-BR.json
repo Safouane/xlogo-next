@@ -452,18 +452,18 @@
       ]
     },
     "reference/6.15": {
-      "sourceHash": "d420569a98048897",
+      "sourceHash": "55226cf71038b518",
       "segments": [
         "Som",
-        "Adiciona notas à sequência salva na posição do cursor.",
-        "Toca a sequência salva.",
-        "Número do instrumento atual.",
-        "Escolhe o instrumento n do General MIDI.",
-        "Posição do cursor.",
-        "Move o cursor para que as notas seguintes sejam tocadas junto com as anteriores.",
-        "Limpa a sequência salva.",
-        "Toca um arquivo MP3 a partir de um caminho relativo ou endereço da web.",
-        "Para o MP3."
+        "Adicione notas à melodia, começando no cursor. As notas são {{word:notes.do}}, {{word:notes.re}}, {{word:notes.mi}}, {{word:notes.fa}}, {{word:notes.sol}}, {{word:notes.la}} e {{word:notes.si}}, a partir do dó central. Coloque + após uma nota para torná-la um semitom mais alta, ou - para torná-la mais baixa. {{code:1}} move as notas seguintes uma oitava acima, e {{code:2}} as move para baixo. Um número define quantos segundos cada nota seguinte dura; ele começa em 1 em cada lista.",
+        "Toque a melodia. O programa espera até a música terminar. O botão {{ui:button.stop}} silencia tudo imediatamente.",
+        "O número do instrumento que as novas notas usam, de 0 a 127. Ele começa com o instrumento escolhido nas Preferências.",
+        "Escolha o instrumento para as notas adicionadas a partir de agora, de 0 a 127: por exemplo, 0 é um piano, 40 um violino e 73 uma flauta. As notas que já estão na melodia mantêm seu instrumento.",
+        "Onde as próximas notas entram na melodia, em segundos a partir do início.",
+        "Mova o cursor para esse número de segundos a partir do início da melodia. As notas adicionadas em seguida são tocadas ao mesmo tempo que as já existentes, para que você possa criar acordes e harmonias.",
+        "Apague a melodia e volte o cursor para o início.",
+        "Toque um arquivo MP3, a partir de um nome de arquivo relativo ao diretório atual ou de um endereço da web. O programa continua rodando enquanto a música toca.",
+        "Pare o MP3 que está tocando."
       ]
     },
     "reference/6.16": {
