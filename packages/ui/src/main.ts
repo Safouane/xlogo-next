@@ -1,7 +1,17 @@
 // SPDX-License-Identifier: Apache-2.0
 import './style.css';
 import type { Settings } from '@xlogo-next/host-api';
-import { commandNamesOf, createTranslator, type LanguageCode, loadLanguage, loadManual, loadUiStrings, type Translator } from '@xlogo-next/locales';
+import {
+  commandNamesOf,
+  createTranslator,
+  type LanguageCode,
+  loadLanguage,
+  loadManual,
+  loadTranslationNotes,
+  loadUiStrings,
+  type Translator,
+  type UiStrings,
+} from '@xlogo-next/locales';
 import { runBenchmark } from './benchmark';
 import { applyAppearance, drawingDefaults } from './appearance';
 import { CaptureSelection, captureImage, printImage } from './capture';
@@ -9,6 +19,7 @@ import { CommandLine } from './command-line';
 import { confirmDialog, ProgramDialogs } from './dialogs';
 import type { EditorPanel } from './editor-panel';
 import type { ManualPanel } from './manual-panel';
+import type { TranslatePanel } from './translate-panel';
 import { EngineClient } from './engine-client';
 import type { RunResult } from './engine-protocol';
 import { errorText } from './error-text';
@@ -60,9 +71,15 @@ function applyTheme(settings: Settings): void {
   document.documentElement.dataset.theme = settings.theme;
 }
 
-/** Loads a language's interface text and command names together. */
-async function loadTranslator(code: LanguageCode): Promise<{ t: Translator; commandNames: ReadonlySet<string>; toWord: string }> {
-  const [language, strings] = await Promise.all([loadLanguage(code), loadUiStrings(code)]);
+/** Loads a language's interface text, with the user's corrections on top (decision M5), and its command names. */
+async function loadTranslator(
+  code: LanguageCode,
+  corrections: Readonly<Record<string, string>> = {},
+): Promise<{ t: Translator; commandNames: ReadonlySet<string>; toWord: string }> {
+  const [language, shipped] = await Promise.all([loadLanguage(code), loadUiStrings(code)]);
+  // The checks load only when there are corrections to check.
+  const strings: UiStrings =
+    Object.keys(corrections).length > 0 ? { ...shipped, ...(await import('./corrections')).usableCorrections(code, corrections) } : shipped;
   // The words that open and close a procedure are coloured as commands too.
   const commandNames = new Set([...commandNamesOf(language.names), language.words.to.toLowerCase(), language.words.end.toLowerCase()]);
   return { t: createTranslator(code, strings, language.names), commandNames, toWord: language.words.to.toLowerCase() };
@@ -84,8 +101,10 @@ async function start(): Promise<void> {
 
   // Only the active language is loaded: its command table and its interface text.
   let languageCode: LanguageCode = startup.language;
+  /** The corrections the interface shows now, to notice when Help > Translate changes them. */
+  let shownCorrections = JSON.stringify(settings.translationCorrections[languageCode] ?? {});
   let [{ t, commandNames, toWord }] = await Promise.all([
-    loadTranslator(languageCode),
+    loadTranslator(languageCode, settings.translationCorrections[languageCode]),
     engine.start({
       pixelRatio: window.devicePixelRatio,
       defaultFont: defaultFontFamily(),
@@ -283,6 +302,39 @@ async function start(): Promise<void> {
     manual.open(page);
   };
 
+  // Help > Translate (8.1, decisions M5 and M6): loads when first opened.
+  let translate: TranslatePanel | undefined;
+  /** The language whose strings the panel shows. */
+  let translateLanguage: LanguageCode | undefined;
+  const exportCorrections = async (): Promise<string | false | undefined> => {
+    const chosen = await host.chooseSavePath(t('translate.export.title'), [{ name: t('file.filter.corrections'), extensions: ['json'] }], `xlogo-next-corrections-${languageCode}.json`);
+    if (!chosen) return undefined;
+    // The file `pnpm translate:import` reads, to merge the corrections into ui/overrides.
+    const file = { format: 'xlogo-next-corrections', version: 1, language: languageCode, app: startup.version, corrections: settings.translationCorrections[languageCode] ?? {} };
+    return (await host.writeFile(chosen, `${JSON.stringify(file, null, 2)}\n`)) ? chosen : false;
+  };
+  const showTranslateLanguage = async (): Promise<void> => {
+    const code = languageCode;
+    const [shipped, notes] = await Promise.all([loadUiStrings(code), loadTranslationNotes(code)]);
+    if (code !== languageCode) return;
+    translate?.setLanguage(t, code, shipped, notes);
+    translateLanguage = code;
+  };
+  const openTranslate = async (): Promise<void> => {
+    if (!translate) {
+      const { TranslatePanel: Panel } = await import('./translate-panel');
+      translate = new Panel(t, {
+        corrections: () => settings.translationCorrections[languageCode] ?? {},
+        save: async (corrections) => {
+          settings = await host.updateSettings({ translationCorrections: { ...settings.translationCorrections, [languageCode]: corrections } });
+        },
+        exportCorrections,
+      });
+    }
+    if (translateLanguage !== languageCode) await showTranslateLanguage();
+    translate.open();
+  };
+
   const tools = () => import('./tools');
   const actions: Readonly<Record<string, () => void>> = {
     new: () => void programs.newProgram(),
@@ -309,6 +361,7 @@ async function start(): Promise<void> {
     stop: () => engine.stop(),
     preferences: () => void openPreferences(),
     manual: () => void openManual(),
+    translate: () => void openTranslate(),
   };
   for (const button of document.querySelectorAll<HTMLButtonElement>('.toolbar [data-action]')) {
     // Clipboard buttons act on the field that had focus, so the button must not take it.
@@ -329,7 +382,7 @@ async function start(): Promise<void> {
   window.addEventListener(
     'keydown',
     (event) => {
-      if (!engine.busy || dialogs.isOpen || editor?.isOpen || manual?.isOpen || event.ctrlKey || event.altKey || event.metaKey) return;
+      if (!engine.busy || dialogs.isOpen || editor?.isOpen || manual?.isOpen || translate?.isOpen || event.ctrlKey || event.altKey || event.metaKey) return;
       const code = keyCode(event);
       if (code === undefined) return;
       engine.input.recordKey(code);
@@ -366,17 +419,27 @@ async function start(): Promise<void> {
     }
     preferences?.refresh(settings);
     editor?.update(editorState());
-    if (settings.language !== languageCode) {
+    // A new language, or new corrections from Help > Translate: the interface text loads again and shows at once.
+    const corrections = JSON.stringify(settings.translationCorrections[settings.language] ?? {});
+    if (settings.language !== languageCode || corrections !== shownCorrections) {
       const code = settings.language;
-      void loadTranslator(code).then((loaded) => {
-        if (settings.language !== code || code === languageCode) return;
+      void loadTranslator(code, settings.translationCorrections[code]).then((loaded) => {
+        // A later change has its own load.
+        if (settings.language !== code || JSON.stringify(settings.translationCorrections[code] ?? {}) !== corrections) return;
+        if (code === languageCode && corrections === shownCorrections) return;
+        const newLanguage = code !== languageCode;
         languageCode = code;
+        shownCorrections = corrections;
         ({ t, commandNames, toWord } = loaded);
         if (manual) void loadManual(code).then((loadedManual) => manual?.setManual(t, loadedManual));
-        engine.setLanguage(code);
+        if (newLanguage) engine.setLanguage(code);
         showLanguage();
         editor?.update(editorState());
         preferences?.setLanguage(t);
+        if (translate) {
+          if (newLanguage) void showTranslateLanguage();
+          else translate.setTranslator(t);
+        }
       });
     }
   });
@@ -420,6 +483,7 @@ async function start(): Promise<void> {
       },
       openEditor: () => openEditor(),
       openManual: (page?: string) => openManual(page),
+      openTranslate: () => openTranslate(),
       openLanguages: async () => {
         (await import('./first-run')).languageDialog(t, languageCode);
       },
@@ -427,6 +491,7 @@ async function start(): Promise<void> {
         preferences?.close();
         editor?.close();
         manual?.close();
+        translate?.close();
         for (const dialog of document.querySelectorAll('dialog')) if (dialog.open) dialog.close();
       },
     };

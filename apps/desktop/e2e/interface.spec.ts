@@ -188,3 +188,40 @@ test('the manual opens with F1, searches, and Try it fills the command line or t
   await manual.locator('.manual-sample [data-try]').first().click();
   await expect(page.locator('.editor-panel .cm-content')).toContainText('pour square');
 });
+
+test('Help > Translate changes a text at once, refuses a broken one, and exports the corrections', async () => {
+  xlogo = await launch();
+  const { page } = xlogo;
+  await xlogo.menu('translate');
+  const panel = page.locator('.translate-panel');
+  await expect(panel).toBeVisible();
+  const search = panel.locator('.manual-search');
+
+  await search.fill('translate.title');
+  const title = panel.locator('.translate-row[data-key="translate.title"]');
+  await title.locator('textarea').fill('Corriger la traduction');
+  await title.locator('[data-action="save"]').click();
+  await expect(panel.locator('#translate-title')).toHaveText('Corriger la traduction');
+  await expect(title.locator('.badge.corrected')).toBeVisible();
+
+  await search.fill('toolbar.play.command');
+  const play = panel.locator('.translate-row[data-key="toolbar.play.command"]');
+  await play.locator('textarea').fill('Lance');
+  await play.locator('[data-action="save"]').click();
+  await expect(play.locator('.translate-problem')).toContainText('{command}');
+
+  const file = path.join(xlogo.folder, 'corrections.json');
+  await answerSaveDialog(xlogo.app, file);
+  await panel.locator('[data-action="export"]').click();
+  await expect(panel.locator('.translate-status')).toContainText('corrections.json');
+  expect(JSON.parse(readFileSync(file, 'utf8'))).toMatchObject({
+    format: 'xlogo-next-corrections',
+    language: 'fr',
+    corrections: { 'translate.title': 'Corriger la traduction' },
+  });
+
+  await search.fill('translate.title');
+  await title.locator('[data-action="undo"]').click();
+  await expect(panel.locator('#translate-title')).not.toHaveText('Corriger la traduction');
+  await expect(title.locator('.badge.corrected')).toBeHidden();
+});

@@ -33,3 +33,6 @@ export * from './message-format';
 export * from './ui';
 export * from './code-translator';
 export * from './manual';
+// For the Translate editor, which loads them only when it opens.
+export { checkTranslation, keyContext, type TranslationProblem } from './ui-checks';
+export * from './translation-notes';

@@ -2,13 +2,9 @@
 import type { MenuDescription, MenuEntry } from '@xlogo-next/host-api';
 import type { Translator, UiKey } from '@xlogo-next/locales';
 
-/**
- * The native menus of section 8.1, in the active language. Entries whose
- * feature arrives in a later step of the interface phase are shown disabled.
- */
+/** The native menus of section 8.1, in the active language. */
 export function describeMenu(t: Translator, version: string): MenuDescription {
   const item = (id: string, key: UiKey, options: Partial<MenuEntry> = {}): MenuEntry => ({ id, label: t(key), ...options });
-  const later = { enabled: false } as const;
   const separator: MenuEntry = { separator: true };
   return {
     entries: [
@@ -58,7 +54,7 @@ export function describeMenu(t: Translator, version: string): MenuDescription {
         submenu: [
           item('manual', 'menu.help.manual', { accelerator: 'F1' }),
           item('licence', 'menu.help.licence'),
-          item('translate', 'menu.help.translate', later),
+          item('translate', 'menu.help.translate'),
           item('diagnostics', 'menu.help.diagnostics'),
           separator,
           item('about', 'menu.help.about'),

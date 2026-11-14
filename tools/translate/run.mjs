@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-// Bundles translate.ts, or manual.ts when the first argument is `manual`,
+// Bundles translate.ts, or manual.ts or import.ts when the first argument is `manual` or `import`,
 // with esbuild, so it can use the locales package's TypeScript and JSON as
 // they are, then runs it with the same arguments.
 import { mkdtempSync, rmSync } from 'node:fs';
@@ -9,7 +9,8 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { build } from 'esbuild';
 
 const here = dirname(fileURLToPath(import.meta.url));
-const entry = join(here, process.argv[2] === 'manual' ? 'manual.ts' : 'translate.ts');
+const tools = { manual: 'manual.ts', import: 'import.ts' };
+const entry = join(here, tools[process.argv[2]] ?? 'translate.ts');
 const folder = mkdtempSync(join(tmpdir(), 'xlogo-translate-'));
 const outfile = join(folder, 'translate.mjs');
 try {
