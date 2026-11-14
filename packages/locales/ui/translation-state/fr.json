@@ -1,7 +1,7 @@
 {
   "model": "gemini-3.5-flash-lite",
   "promptVersion": 2,
-  "date": "2026-11-12",
+  "date": "2026-11-14",
   "glossary": {
     "turtle": "tortue",
     "procedure": "procédure",
@@ -942,6 +942,83 @@
     "manual.outputs": {
       "sourceHash": "9d02d7f9c42f272d",
       "text": "Donne une valeur"
+    },
+    "translate.title": {
+      "sourceHash": "543fe4e0e896e081",
+      "text": "Traduire l'interface"
+    },
+    "translate.search": {
+      "sourceHash": "7720e6b4baf346a8",
+      "text": "Chercher dans les textes"
+    },
+    "translate.onlyToCheck": {
+      "sourceHash": "2eb3c727b0f6e9f3",
+      "text": "Seulement les textes à vérifier"
+    },
+    "translate.export": {
+      "sourceHash": "ecb76a208dca7826",
+      "text": "Exporter les corrections…"
+    },
+    "translate.export.title": {
+      "sourceHash": "d3ef0a7c78f18be7",
+      "text": "Exporter les corrections"
+    },
+    "translate.export.done": {
+      "sourceHash": "f31536a5f88929e8",
+      "text": "Corrections enregistrées dans {name}."
+    },
+    "translate.export.failed": {
+      "sourceHash": "f26ee65ae4c66476",
+      "text": "Impossible d'enregistrer les corrections."
+    },
+    "translate.close": {
+      "sourceHash": "7bcb38d15878aa29",
+      "text": "Fermer l'éditeur de traduction"
+    },
+    "translate.intro": {
+      "sourceHash": "4e2de06ab5abd542",
+      "text": "Tes corrections modifient l'interface tout de suite et sont gardées sur cet ordinateur. Exporte-les pour les envoyer au projet XLogo-Next."
+    },
+    "translate.englishOnly": {
+      "sourceHash": "da24d789be021899",
+      "text": "L'anglais est la langue à partir de laquelle les autres sont traduites. Choisis une autre langue dans Préférences pour corriger son interface.",
+      "meaningCheck": "The translation uses the informal 'choisis' instead of the polite/formal 'choisissez' which is standard for software interfaces."
+    },
+    "translate.summary": {
+      "sourceHash": "87ac939a44b61ecf",
+      "text": "{toCheck, plural, one {# texte à vérifier} many {# textes à vérifier} other {# textes à vérifier}} · {corrected, plural, one {# correction} many {# corrections} other {# corrections}}"
+    },
+    "translate.missing": {
+      "sourceHash": "f13c5db5e697cd17",
+      "text": "Non traduit"
+    },
+    "translate.flagged": {
+      "sourceHash": "67eb6a466c62b3cc",
+      "text": "À vérifier"
+    },
+    "translate.corrected": {
+      "sourceHash": "bd656c55d5e0e767",
+      "text": "Corrigé"
+    },
+    "translate.save": {
+      "sourceHash": "38dd8e5c8f75a481",
+      "text": "Enregistrer"
+    },
+    "translate.undo": {
+      "sourceHash": "44535423b4581c12",
+      "text": "Annuler ma correction"
+    },
+    "translate.limit": {
+      "sourceHash": "fc6b863c219703f9",
+      "text": "{max, plural, one {Au plus # caractère} many {Au plus # caractères} other {Au plus # caractères}}"
+    },
+    "translate.problem": {
+      "sourceHash": "48923cdf7e838648",
+      "text": "Ce texte ne peut pas être utilisé : {problem}"
+    },
+    "file.filter.corrections": {
+      "sourceHash": "37d607dad584ba9e",
+      "text": "Corrections (JSON)"
     }
   }
 }

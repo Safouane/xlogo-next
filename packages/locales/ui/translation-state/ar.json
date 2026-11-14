@@ -1,7 +1,7 @@
 {
   "model": "gemini-3.5-flash-lite",
   "promptVersion": 2,
-  "date": "2026-11-12",
+  "date": "2026-11-14",
   "glossary": {
     "turtle": "السلحفاة",
     "procedure": "إجراء",
@@ -939,6 +939,82 @@
     "manual.results": {
       "sourceHash": "d7c63c4d5a58b250",
       "text": "{count, plural, =0 {لا توجد نتائج} one {نتيجة واحدة} two {نتيجتان} few {# نتائج} many {# نتيجة} other {# نتيجة}}"
+    },
+    "translate.title": {
+      "sourceHash": "543fe4e0e896e081",
+      "text": "ترجمة الواجهة"
+    },
+    "translate.search": {
+      "sourceHash": "7720e6b4baf346a8",
+      "text": "البحث في النصوص"
+    },
+    "translate.onlyToCheck": {
+      "sourceHash": "2eb3c727b0f6e9f3",
+      "text": "النصوص المراد مراجعتها فقط"
+    },
+    "translate.export": {
+      "sourceHash": "ecb76a208dca7826",
+      "text": "تصدير التصحيحات..."
+    },
+    "translate.export.title": {
+      "sourceHash": "d3ef0a7c78f18be7",
+      "text": "تصدير التصحيحات"
+    },
+    "translate.export.done": {
+      "sourceHash": "f31536a5f88929e8",
+      "text": "تم حفظ التصحيحات في {name}."
+    },
+    "translate.export.failed": {
+      "sourceHash": "f26ee65ae4c66476",
+      "text": "تعذر حفظ التصحيحات."
+    },
+    "translate.close": {
+      "sourceHash": "7bcb38d15878aa29",
+      "text": "إغلاق محرر الترجمة"
+    },
+    "translate.intro": {
+      "sourceHash": "4e2de06ab5abd542",
+      "text": "تؤدي تصحيحاتك إلى تغيير الواجهة فوراً ويتم الاحتفاظ بها على هذا الكمبيوتر. قم بتصديرها لإرسالها إلى مشروع XLogo-Next."
+    },
+    "translate.englishOnly": {
+      "sourceHash": "da24d789be021899",
+      "text": "الإنجليزية هي اللغة التي تترجم منها اللغات الأخرى. اختر لغة أخرى في التفضيلات لتصحيح واجهتها."
+    },
+    "translate.summary": {
+      "sourceHash": "87ac939a44b61ecf",
+      "text": "{toCheck, plural, zero {٠ نص للمراجعة} one {# نص للمراجعة} two {نصان للمراجعة} few {# نصوص للمراجعة} many {# نصاً للمراجعة} other {# نص للمراجعة}} · {corrected, plural, zero {٠ تصحيح} one {# تصحيح} two {تصحيحان} few {# تصحيحات} many {# تصحيحاً} other {# تصحيح}}"
+    },
+    "translate.missing": {
+      "sourceHash": "f13c5db5e697cd17",
+      "text": "غير مترجم"
+    },
+    "translate.flagged": {
+      "sourceHash": "67eb6a466c62b3cc",
+      "text": "للمراجعة"
+    },
+    "translate.corrected": {
+      "sourceHash": "bd656c55d5e0e767",
+      "text": "تم التصحيح"
+    },
+    "translate.save": {
+      "sourceHash": "38dd8e5c8f75a481",
+      "text": "حفظ"
+    },
+    "translate.undo": {
+      "sourceHash": "44535423b4581c12",
+      "text": "التراجع عن تصحيحي"
+    },
+    "translate.limit": {
+      "sourceHash": "fc6b863c219703f9",
+      "text": "{max, plural, zero {٠ حرف كحد أقصى} one {حرف واحد كحد أقصى} two {حرفان كحد أقصى} few {# أحرف كحد أقصى} many {# حرفاً كحد أقصى} other {# حرف كحد أقصى}}"
+    },
+    "translate.problem": {
+      "sourceHash": "48923cdf7e838648",
+      "text": "لا يمكن استخدام هذا النص: {problem}"
+    },
+    "file.filter.corrections": {
+      "sourceHash": "37d607dad584ba9e",
+      "text": "التصحيحات (JSON)"
     }
   }
 }
