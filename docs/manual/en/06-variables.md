@@ -26,7 +26,7 @@ print :size
 repeat 4 [forward :size right 90]
 ```
 
-The quote mark before `size` says "the word size itself", not something to run.
+The quote mark before `size` says "the word `size` itself", not something to run.
 
 ## Changing a variable
 
