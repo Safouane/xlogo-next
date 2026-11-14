@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-import { readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { type InterfaceHost, LogoError, type Rgb, type TextStyle } from '../../core/src/index';
@@ -7,10 +7,15 @@ import { session } from '../../core/test/harness';
 import { languageCodes } from '../src/all';
 import { parseInline, parsePage } from '../src/manual';
 import { buildManual, checkLinks, ManualProblem, readPages, type ReferenceSource } from '../src/manual-build';
+import { checkSection, type ManualTranslation, pageSections, referenceSection, sectionHash, translatePage } from '../src/manual-sections';
 
 const docs = join(import.meta.dirname, '../../../docs/manual');
 const pages = readPages(readdirSync(join(docs, 'en')).filter((name) => name.endsWith('.md')).map((name) => readFileSync(join(docs, 'en', name), 'utf8')));
 const reference = JSON.parse(readFileSync(join(docs, 'reference.json'), 'utf8')) as ReferenceSource;
+const translationOf = (language: string): ManualTranslation | undefined => {
+  const file = join(docs, 'translations', `${language}.json`);
+  return existsSync(file) ? (JSON.parse(readFileSync(file, 'utf8')) as ManualTranslation) : undefined;
+};
 
 /**
  * Names that two commands share in a language (item C18, still to be settled
@@ -129,14 +134,85 @@ describe('the manual sources (8.1)', () => {
   });
 });
 
+describe('translating the manual by section (10.4)', () => {
+  const page = parsePage(
+    ['---', 'id: demo', 'title: Demo', '---', 'Start with `fd 10`.', '## First part', 'Use {{prim:turtle.forward}} and [the next](#demo).', '', '- **one**', '- two', '', '```logo', 'repeat 4 [fd 10]', '```', '## Second part', 'Open {{ui:menu.file.open}}.'].join('\n'),
+  );
+
+  it('cuts a page at its headings, with inline code as tokens and samples left out', () => {
+    const sections = pageSections(page);
+    expect(sections.map((section) => section.id)).toEqual(['demo/', 'demo/first-part', 'demo/second-part']);
+    expect(sections[0]!.segments).toEqual([
+      { kind: 'title', text: 'Demo', codes: [] },
+      { kind: 'paragraph', text: 'Start with {{code:1}}.', codes: ['fd 10'] },
+    ]);
+    expect(sections[1]!.segments.map((segment) => segment.text)).toEqual(['First part', 'Use {{prim:forward}} and [the next](#demo).', '**one**', 'two']);
+  });
+
+  it('puts a translation in place and keeps the English where there is none', () => {
+    const french: Record<string, string[]> = { 'demo/first-part': ['Première partie', 'Utilise {{prim:forward}} et [la suite](#demo).', '**un**', 'deux'] };
+    const { page: translated, english } = translatePage(page, (section) => french[section.id]);
+    expect(english).toBe(true);
+    expect(translated.title).toBe('Demo');
+    expect(translated.blocks[1]).toEqual({ t: 'h2', v: [{ t: 'text', v: 'Première partie' }] });
+    expect(translated.blocks[3]).toEqual({ t: 'ul', items: [[{ t: 'strong', v: [{ t: 'text', v: 'un' }] }], [{ t: 'text', v: 'deux' }]] });
+    expect(translated.blocks[4]).toEqual(page.blocks[4]);
+    expect(translatePage(page, () => undefined).page).toEqual(page);
+  });
+
+  it('names interface labels as the interface does', () => {
+    const manual = buildManual('fr', [page], { groups: [] }, {
+      model: 'm',
+      promptVersion: 1,
+      date: '',
+      sections: Object.fromEntries(pageSections(page).map((section) => [section.id, { sourceHash: sectionHash(section), segments: section.segments.map((segment) => segment.text) }])),
+    });
+    expect(manual.pages[0]!.englishText).toBe(false);
+    expect(manual.pages[0]!.blocks.at(-1)).toEqual({ t: 'p', v: [{ t: 'text', v: 'Open ' }, { t: 'text', v: 'Ouvrir' }, { t: 'text', v: '.' }] });
+    const bad = parsePage(['---', 'id: bad', '---', 'See {{ui:menu.nothing}}.'].join('\n'));
+    expect(() => buildManual('fr', [bad], { groups: [] })).toThrow(ManualProblem);
+  });
+
+  it('refuses translations that lose tokens, links or marks', () => {
+    const section = pageSections(page)[1]!;
+    expect(checkSection('fr', section, ['Première partie', 'Utilise {{prim:forward}} et [la suite](#demo).', '**un**', 'deux'])).toEqual([]);
+    expect(checkSection('fr', section, ['Première partie'])).toEqual(['1 segments instead of 4']);
+    // Less emphasis is allowed; an unclosed mark is not.
+    expect(checkSection('fr', section, ['Première partie', 'Utilise {{prim:forward}} et [la suite](#demo).', 'un', 'deux'])).toEqual([]);
+    const problems = checkSection('fr', section, ['Première partie', 'Utilise avance et [la suite](#autre).', '**un', '`deux`']);
+    expect(problems.join('\n')).toMatch(/segment 2: tokens none instead of \{\{prim:forward\}\}/);
+    expect(problems.join('\n')).toMatch(/segment 2: links/);
+    expect(problems.join('\n')).toMatch(/segment 3: a \*\*bold\*\* or \*italic\* mark is not closed/);
+    expect(problems.join('\n')).toMatch(/segment 4: has a backtick/);
+  });
+
+  it('finds English left in Arabic, but not input names or kept names', () => {
+    const group = referenceSection({ section: '9.9', title: 'Lists', commands: [{ key: 'first', inputs: 'list', outputs: true, behaviour: 'The first item of list.' }] });
+    expect(group.segments[1]!.inputs).toEqual(['list']);
+    expect(checkSection('ar', group, ['القوائم', 'العنصر الأول من list في XLogo-Next.'])).toEqual([]);
+    expect(checkSection('ar', group, ['القوائم', 'The first item من list.'])).toEqual(['segment 2: English left: The, first, item']);
+  });
+
+  it.each(languageCodes.filter((language) => language !== 'en'))('has only usable sections in its %s translation', (language) => {
+    const translation = translationOf(language);
+    if (!translation) return;
+    const sections = new Map([...pages.flatMap(pageSections), ...reference.groups.map(referenceSection)].map((section) => [section.id, section]));
+    for (const [id, entry] of Object.entries(translation.sections)) {
+      const section = sections.get(id);
+      expect(section, `${language} ${id} is not a section of the manual`).toBeDefined();
+      if (section && entry.sourceHash === sectionHash(section)) expect(checkSection(language, section, entry.segments), `${language} ${id}`).toEqual([]);
+    }
+  });
+});
+
 describe('the built manual', () => {
   it.each(languageCodes)('is up to date in %s', (language) => {
     const committed = JSON.parse(readFileSync(join(import.meta.dirname, `../manual/${language}.json`), 'utf8')) as unknown;
-    expect(committed).toEqual(JSON.parse(JSON.stringify(buildManual(language, pages, reference))));
+    expect(committed).toEqual(JSON.parse(JSON.stringify(buildManual(language, pages, reference, translationOf(language)))));
   });
 
   it.each(languageCodes)('has lesson samples that all run in %s', (language) => {
-    const manual = buildManual(language, pages, reference);
+    const manual = buildManual(language, pages, reference, translationOf(language));
     const s = session(language);
     s.host.ui = new QuietInterface();
     for (const page of manual.pages) {
@@ -152,7 +228,7 @@ describe('the built manual', () => {
   });
 
   it.each(languageCodes)('has reference examples that all run in %s', (language) => {
-    const manual = buildManual(language, pages, reference);
+    const manual = buildManual(language, pages, reference, translationOf(language));
     const s = session(language);
     s.host.ui = new QuietInterface();
     const skipped = clashingWithWords(language, s.vm.language.names, s.vm.language.words);

@@ -5,26 +5,26 @@ order: 2
 title: The menus
 ---
 
-## File
+## {{ui:menu.file}}
 
-- **New** deletes all procedures and variables, after asking.
-- **Open**, **Save** and **Save as** work with Logo program files, which end with `.lgo`.
-- **Capture image** saves, prints or copies a picture of the drawing, or of the part you dragged on it.
-- **Text, Save as** saves the history as formatted text (RTF), a web page (HTML) or plain text.
-- **Quit** closes XLogo-Next, after asking. Programs can quit with {{prim:workspace.bye}}.
+- **{{ui:menu.file.new}}** deletes all procedures and variables, after asking.
+- **{{ui:menu.file.open}}**, **{{ui:menu.file.save}}** and **{{ui:menu.file.saveAs}}** work with Logo program files, which end with `.lgo`.
+- **{{ui:menu.file.capture}}** saves, prints or copies a picture of the drawing, or of the part you dragged on it.
+- **{{ui:menu.file.text}}, {{ui:menu.file.text.saveAs}}** saves the history as formatted text (RTF), a web page (HTML) or plain text.
+- **{{ui:menu.file.quit}}** closes XLogo-Next, after asking. Programs can quit with {{prim:workspace.bye}}.
 
-## Edit
+## {{ui:menu.edit}}
 
 Cut, copy, paste and select all, on the command line or wherever you are typing.
 
-## Tools
+## {{ui:menu.tools}}
 
-- **Pen colour** and **Screen colour** open a colour chooser.
-- **Startup files** chooses programs that load each time XLogo-Next starts. Their procedures work like built-in commands and cannot be changed or erased.
-- **Code Translator** converts a program from one language to another.
-- **Procedure Eraser** deletes procedures, and changes the order the editor shows them in.
-- **Preferences** opens the settings.
+- **{{ui:menu.tools.penColor}}** and **{{ui:menu.tools.screenColor}}** open a colour chooser.
+- **{{ui:menu.tools.startupFiles}}** chooses programs that load each time XLogo-Next starts. Their procedures work like built-in commands and cannot be changed or erased.
+- **{{ui:menu.tools.codeTranslator}}** converts a program from one language to another.
+- **{{ui:menu.tools.procedureEraser}}** deletes procedures, and changes the order the editor shows them in.
+- **{{ui:menu.tools.preferences}}** opens the settings.
 
-## Help
+## {{ui:menu.help}}
 
-The manual you are reading, the licence, a **Diagnostics** report about the computer for support, and **About**.
+The manual you are reading, the licence, a **{{ui:menu.help.diagnostics}}** report about the computer for support, and **{{ui:menu.help.about}}**.

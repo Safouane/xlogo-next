@@ -1,0 +1,910 @@
+{
+  "date": "2026-11-14",
+  "sections": {
+    "colours/": {
+      "sourceHash": "3a38bbeb6cf458a6",
+      "segments": [
+        "Farben und der Stift"
+      ]
+    },
+    "colours/filling-a-shape": {
+      "sourceHash": "d3a75c09b87e7172",
+      "segments": [
+        "Eine Form füllen",
+        "{{prim:fill}} gießt die Stiftfarbe in die geschlossene Form um die Schildkröte herum, wie einen Farbtopf. Zeichne eine Form, bewege die Schildkröte bei gehobenem Stift hinein und fülle sie dann:"
+      ]
+    },
+    "colours/moving-without-drawing": {
+      "sourceHash": "6bd45dcc94af3feb",
+      "segments": [
+        "Ohne zu zeichnen bewegen",
+        "Hebe den Stift mit {{prim:penup}} an, um dich ohne zu zeichnen zu bewegen, und setze ihn mit {{prim:pendown}} wieder auf:",
+        "{{prim:hideturtle}} versteckt die Schildkröte, damit du deine Zeichnung besser sehen kannst, und {{prim:showturtle}} zeigt sie wieder."
+      ]
+    },
+    "colours/pen-colour": {
+      "sourceHash": "f0802add5f0808e6",
+      "segments": [
+        "Stiftfarbe",
+        "Mit {{prim:setpencolor}} bestimmst du die Farbe des Stifts der Schildkröte. Du kannst einfach einen Farbnamen angeben:",
+        "Es gibt 17 Farbnamen wie {{prim:blue}}, {{prim:green}}, {{prim:orange}} und {{prim:purple}}. Du kannst auch eine Liste mit drei Zahlen von 0 bis 255 für die Rot-, Grün- und Blauanteile der Farbe angeben:"
+      ]
+    },
+    "colours/pen-width": {
+      "sourceHash": "56d8c5708bac12b7",
+      "segments": [
+        "Stiftstärke",
+        "Mit {{prim:setpenwidth}} machst du die Linien dicker:"
+      ]
+    },
+    "colours/screen-colour": {
+      "sourceHash": "4e412381cd9c6e40",
+      "segments": [
+        "Hintergrundfarbe",
+        "Mit {{prim:setscreencolor}} färbst du den gesamten Hintergrund der Zeichnung ein:"
+      ]
+    },
+    "colours/writing-on-the-drawing": {
+      "sourceHash": "373c1452722ff1e7",
+      "segments": [
+        "Auf die Zeichnung schreiben",
+        "{{prim:label}} schreibt Text dorthin, wo die Schildkröte gerade steht:"
+      ]
+    },
+    "conditions/": {
+      "sourceHash": "92df26e165bcbdd2",
+      "segments": [
+        "Auswählen und Wiederholen mit Bedingungen"
+      ]
+    },
+    "conditions/a-procedure-that-calls-itself": {
+      "sourceHash": "d5296a315b7b552a",
+      "segments": [
+        "Eine Prozedur, die sich selbst aufruft",
+        "Eine Prozedur kann sich selbst verwenden. Jedes Mal zeichnet sie ein bisschen und ruft sich mit einem anderen Eingangswert erneut auf. Sie muss irgendwann anhalten: Mit {{prim:stop}} beendest du die Prozedur."
+      ]
+    },
+    "conditions/a-tree": {
+      "sourceHash": "3b8c6428b846bed9",
+      "segments": [
+        "Ein Baum",
+        "Mit derselben Idee lässt sich ein Baum zeichnen: Jeder Ast trägt zwei kleinere Äste."
+      ]
+    },
+    "conditions/if": {
+      "sourceHash": "eb0daeae882b0bc5",
+      "segments": [
+        "Wenn",
+        "{{prim:if}} führt eine Liste von Befehlen nur dann aus, wenn etwas wahr ist:",
+        "Mit einer zweiten Liste führt es diese aus, wenn die Bedingung falsch ist:",
+        "Du kannst mit {{code:1}}, {{code:2}} und {{code:3}} vergleichen."
+      ]
+    },
+    "conditions/stopping-a-program": {
+      "sourceHash": "dbd2258e23b74f5f",
+      "segments": [
+        "Ein Programm stoppen",
+        "Wenn ein Programm zu lange oder unendlich lange läuft, drücke den roten **{{ui:button.stop}}**-Knopf. Das Programm stoppt sofort und du kannst es verändern."
+      ]
+    },
+    "editor/": {
+      "sourceHash": "3c4ead1d3e3e15b6",
+      "segments": [
+        "Der Editor und der Start-Knopf"
+      ]
+    },
+    "editor/colours-in-your-program": {
+      "sourceHash": "3775db9630cdeb97",
+      "segments": [
+        "Farben in deinem Programm",
+        "Der Editor färbt das ein, was du eintippst: Befehle in einer Farbe, deine eigenen Prozeduren in einer anderen, Zahlen, Wörter und Variablen in weiteren und Kommentare in Grau. Ein **Kommentar** beginnt mit {{code:1}} und ist für Menschen gedacht, nicht für die Schildkröte:",
+        "Du kannst diese Farben in den Einstellungen ändern oder ganz ausschalten."
+      ]
+    },
+    "editor/finding-and-replacing": {
+      "sourceHash": "a9416abcaedc033d",
+      "segments": [
+        "Suchen und Ersetzen",
+        "Der Lupe-Knopf öffnet eine Suchleiste oben im Editor. Tippe ein Wort ein, um es zu finden; öffne das zweite Feld, um es zu ersetzen. Rückgängig und Wiederherstellen gibt es dort auch, und du kannst deine Prozeduren mit dem Drucker-Knopf ausdrucken."
+      ]
+    },
+    "editor/opening-the-editor": {
+      "sourceHash": "c4473433bd8b4ed8",
+      "segments": [
+        "Den Editor öffnen",
+        "Im **Editor** schreibst du Prozeduren. Öffne ihn mit dem EDITOR-Knopf oben rechts, mit Alt+E oder indem du {{prim:editall}} in die Befehlszeile tippst. Um ihn nur für eine einzige Prozedur zu öffnen, verwende {{prim:edit}}:",
+        "Wenn diese Prozedur noch nicht existiert, startet der Editor eine leere für dich zum Ausfüllen."
+      ]
+    },
+    "editor/saving-or-not": {
+      "sourceHash": "8dc9b7af7257ed44",
+      "segments": [
+        "Speichern oder nicht",
+        "**{{ui:editor.save}}** (Alt+Q) definiert jede Prozedur im Text. Wenn eine davon einen Fehler enthält, ändert sich nichts: Der Editor bleibt geöffnet und zeigt dir, was nicht stimmt.",
+        "**{{ui:editor.discard}}** (Alt+C) verwirft deine Änderungen.",
+        "Der **X**-Knopf fragt erst nach, wenn du etwas verändert hast."
+      ]
+    },
+    "editor/the-main-command": {
+      "sourceHash": "b8410f1abe6526cf",
+      "segments": [
+        "Der Hauptbefehl",
+        "Unten im Editor gibt es ein Feld namens **{{ui:editor.mainCommand}}**. Schreibe dort eine Zeile Logo hinein, oft den Namen deiner besten Prozedur samt ihrer Eingaben:",
+        "Nach dem Speichern führt der **{{ui:toolbar.play}}**-Knopf in der Werkzeugleiste diese Zeile aus. Wenn du dein Programm in einer Datei speicherst, wird der Hauptbefehl mitgespeichert, sodass jeder, der die Datei öffnet, sofort auf Start drücken kann."
+      ]
+    },
+    "first-steps/": {
+      "sourceHash": "9d652e8577e9a70c",
+      "segments": [
+        "Erste Schritte mit der Schildkröte"
+      ]
+    },
+    "first-steps/drawing-a-square": {
+      "sourceHash": "e56612343830ddd1",
+      "segments": [
+        "Ein Quadrat zeichnen",
+        "Ein Quadrat hat vier Seiten und vier Vierteldrehungen. Du kannst mehrere Befehle in eine Zeile schreiben:"
+      ]
+    },
+    "first-steps/if-something-goes-wrong": {
+      "sourceHash": "78a0d8f705dc42de",
+      "segments": [
+        "Wenn etwas schiefgeht",
+        "Wenn du einen Fehler machst, erscheint eine rote Nachricht im Verlauf. Lies sie: Sie sagt dir, welches Wort die Schildkröte nicht verstanden hat. Klicke auf eine Zeile im Verlauf, um sie wieder in die Befehlszeile zu übernehmen, korrigiere sie und drücke erneut die Eingabetaste."
+      ]
+    },
+    "first-steps/meet-the-turtle": {
+      "sourceHash": "0cd936507ea8b2ff",
+      "segments": [
+        "Die Schildkröte kennenlernen",
+        "In der Mitte der Zeichnung befindet sich ein kleines Dreieck. Das ist die **Schildkröte**. Sie zeigt nach oben und hat einen Stift. Wenn sie sich bewegt, zeichnet sie eine Linie.",
+        "Du gibst der Schildkröte Befehle, indem du sie in die **Befehlszeile** eingibst – das lange Feld unter dem Verlauf – und die Eingabetaste drückst."
+      ]
+    },
+    "first-steps/moving-forward": {
+      "sourceHash": "0598eb37bc2058c8",
+      "segments": [
+        "Vorwärts gehen",
+        "Gib das hier ein und drücke die Eingabetaste:",
+        "Die Schildkröte bewegt sich 100 Schritte vorwärts und zeichnet eine Linie. {{prim:forward}} braucht eine Zahl: wie weit sie gehen soll. Probier eine größere Zahl aus und danach eine kleinere.",
+        "Um in die andere Richtung zu gehen, benutze {{prim:back}}:"
+      ]
+    },
+    "first-steps/starting-again": {
+      "sourceHash": "1c7be822e1c6f317",
+      "segments": [
+        "Neu anfangen",
+        "{{prim:clearscreen}} löscht die Zeichnung und setzt die Schildkröte zurück in die Mitte, so dass sie nach oben zeigt.",
+        "**Tipp:** Die meisten Befehle haben auch einen kurzen Namen, wie zum Beispiel {{short:forward}} für {{prim:forward}}. Die [{{ui:manual.reference}}](#reference) listet sie alle auf."
+      ]
+    },
+    "first-steps/turning": {
+      "sourceHash": "4af1f20cd0bc207d",
+      "segments": [
+        "Sich drehen",
+        "{{prim:right}} dreht die Schildkröte nach rechts um eine Anzahl von Grad. Eine Vierteldrehung sind 90 Grad.",
+        "{{prim:left}} dreht nach links. Das Drehen zeichnet nichts: Die Schildkröte ändert nur ihre Richtung."
+      ]
+    },
+    "menus/": {
+      "sourceHash": "e05a5ae45f09e0fd",
+      "segments": [
+        "Die Menüs"
+      ]
+    },
+    "menus/menu-edit": {
+      "sourceHash": "75ae6e703a8d2d4f",
+      "segments": [
+        "{{ui:menu.edit}}",
+        "Ausschneiden, kopieren, einfügen und alles auswählen, auf der Befehlszeile oder wo immer du gerade tippst."
+      ]
+    },
+    "menus/menu-file": {
+      "sourceHash": "9f87164b4eaf57e4",
+      "segments": [
+        "{{ui:menu.file}}",
+        "**{{ui:menu.file.new}}** löscht alle Prozeduren und Variablen, nachdem du gefragt wurdest.",
+        "**{{ui:menu.file.open}}**, **{{ui:menu.file.save}}** und **{{ui:menu.file.saveAs}}** bearbeiten Logo-Programmdateien, die auf {{code:1}} enden.",
+        "**{{ui:menu.file.capture}}** speichert, druckt oder kopiert ein Bild der Zeichnung oder des Teils, den du darauf markiert hast.",
+        "**{{ui:menu.file.text}}, {{ui:menu.file.text.saveAs}}** speichert den Verlauf als formatierten Text (RTF), als Webseite (HTML) oder als einfachen Text.",
+        "**{{ui:menu.file.quit}}** schließt XLogo-Next, nachdem du gefragt wurdest. Programme können sich mit {{prim:bye}} beenden."
+      ]
+    },
+    "menus/menu-help": {
+      "sourceHash": "1af6a0dba7225f74",
+      "segments": [
+        "{{ui:menu.help}}",
+        "Das Handbuch, das du gerade liest, die Lizenz, einen **{{ui:menu.help.diagnostics}}**-Bericht über den Computer für den Support und **{{ui:menu.help.about}}**."
+      ]
+    },
+    "menus/menu-tools": {
+      "sourceHash": "86cb366022d832c7",
+      "segments": [
+        "{{ui:menu.tools}}",
+        "**{{ui:menu.tools.penColor}}** und **{{ui:menu.tools.screenColor}}** öffnen eine Farbauswahl.",
+        "**{{ui:menu.tools.startupFiles}}** wählt Programme aus, die bei jedem Start von XLogo-Next geladen werden. Ihre Prozeduren funktionieren wie eingebaute Befehle und können weder geändert noch gelöscht werden.",
+        "**{{ui:menu.tools.codeTranslator}}** wandelt ein Programm von einer Sprache in eine andere um.",
+        "**{{ui:menu.tools.procedureEraser}}** löscht Prozeduren und ändert die Reihenfolge, in der sie im Editor angezeigt werden.",
+        "**{{ui:menu.tools.preferences}}** öffnet die Einstellungen."
+      ]
+    },
+    "preferences/": {
+      "sourceHash": "45a9f1cbf7cdd678",
+      "segments": [
+        "Einstellungen",
+        "Öffne **{{ui:menu.tools}}, {{ui:menu.tools.preferences}}**. Jede Änderung wird sofort wirksam und für das nächste Mal gespeichert."
+      ]
+    },
+    "preferences/preferences-font": {
+      "sourceHash": "509e49c4fe5f7e93",
+      "segments": [
+        "{{ui:preferences.font}}",
+        "Die Schriftart und Größe für den Verlauf, die Befehlszeile und den Editor. Die Schriftarten sind so nummeriert wie von {{prim:setfontname}}."
+      ]
+    },
+    "preferences/preferences-general": {
+      "sourceHash": "c2416f8189916328",
+      "segments": [
+        "{{ui:preferences.general}}",
+        "**{{ui:preferences.language}}**: Die Sprache der Menüs, der Meldungen und der Befehle. Programme müssen die Befehlsnamen dieser Sprache verwenden.",
+        "**{{ui:preferences.theme}}**: Hell, dunkel, hoher Kontrast oder wie in Windows.",
+        "**{{ui:preferences.speed}}**: Mache sie langsamer, um der Schildkröte Schritt für Schritt beim Zeichnen zuzusehen."
+      ]
+    },
+    "preferences/preferences-highlighter": {
+      "sourceHash": "bdd3c5d5d6038c2e",
+      "segments": [
+        "{{ui:preferences.highlighter}}",
+        "Schalte die Farben für den Programmtext ein oder aus und wähle die Farbe und den Stil für Befehle, Kommentare, Klammern, Zahlen, Wörter und Variablen."
+      ]
+    },
+    "preferences/preferences-options": {
+      "sourceHash": "dc657ba184c75032",
+      "segments": [
+        "{{ui:preferences.options}}",
+        "Die Farben für Bildschirm und Stift, das Raster und die Achsen, die Umgebung der Zeichnung, die maximale Stiftbreite, die Stiftform, die Zeichenqualität, die Anzahl der Schildkröten, die Größe der Zeichnung und das Verhalten beim Schließen des Editors.",
+        "Diese Einstellungen gelten beim nächsten Start von XLogo-Next oder wenn ein Programm {{prim:resetall}} ausführt, sodass sie eine Zeichnung, an der du gerade arbeitest, niemals verändern."
+      ]
+    },
+    "preferences/preferences-turtle": {
+      "sourceHash": "9e9f52c3dcf1bed6",
+      "segments": [
+        "{{ui:preferences.turtle}}",
+        "Wähle eine der sieben Schildkrötenformen aus."
+      ]
+    },
+    "procedures/": {
+      "sourceHash": "7f513f2bae27fb14",
+      "segments": [
+        "Deine eigenen Befehle erstellen"
+      ]
+    },
+    "procedures/a-new-word-for-the-turtle": {
+      "sourceHash": "83a501344a1e896f",
+      "segments": [
+        "Ein neues Wort für die Schildkröte",
+        "Eine **Prozedur** ist ein Befehl, den du selbst machst. Du gibst ihr einen Namen und sagst der Schildkröte, was er bedeutet. Öffne den Editor mit dem Knopf **{{ui:button.editor}}** oder Alt+E und tippe:",
+        "Eine Prozedur beginnt mit {{word:to}}, gefolgt von ihrem Namen, und endet mit {{word:end}}. Klicke auf **{{ui:editor.save}}** (Alt+Q). Jetzt kennt die Schildkröte ein neues Wort:"
+      ]
+    },
+    "procedures/changing-and-deleting": {
+      "sourceHash": "4557f7a1a9a3354a",
+      "segments": [
+        "Ändern und Löschen",
+        "Um eine Prozedur zu ändern, öffne den Editor erneut: Er zeigt alle deine Prozeduren an. Ändere den Text und speichere ihn.",
+        "Den Text einer Prozedur im Editor zu entfernen, löscht die Prozedur **nicht**. Um sie zu löschen, benutze den **{{ui:menu.tools.procedureEraser}}** im Menü Werkzeuge oder {{prim:eraseprocedure}}:",
+        "**Tipp:** Eine Prozedur kann nicht den Namen eines eingebauten Befehls tragen. Wenn du das versuchst, bleibt der Editor geöffnet und erklärt dir den Grund dafür."
+      ]
+    },
+    "procedures/giving-it-an-input": {
+      "sourceHash": "f548c386371fa2ef",
+      "segments": [
+        "Ihr eine Eingabe geben",
+        "Ein Quadrat, das immer 100 Schritte groß ist, ist nicht sehr nützlich. Gib der Prozedur eine **Eingabe**: einen Namen, der mit einem Doppelpunkt beginnt.",
+        "Jetzt wählst du die Größe jedes Mal aufs Neue:"
+      ]
+    },
+    "procedures/procedures-that-use-procedures": {
+      "sourceHash": "a63047cb8316fa42",
+      "segments": [
+        "Prozeduren, die Prozeduren verwenden",
+        "Sobald square existiert, können andere Prozeduren es verwenden, genau wie sie {{prim:forward}} verwenden:"
+      ],
+      "meaningCheck": "The English text uses the literal word 'square', whereas the German translation uses 'square' as well, but in a manual context, it should ideally match the naming conventions. However, the meaning is preserved."
+    },
+    "reference/6.1": {
+      "sourceHash": "dc867d5855b9369b",
+      "segments": [
+        "Bewegung",
+        "Gehe n Schritte vorwärts.",
+        "Gehe n Schritte rückwärts.",
+        "Drehe dich um n Grad im Uhrzeigersinn.",
+        "Drehe dich um n Grad gegen den Uhrzeigersinn.",
+        "Zeichne einen Kreis mit dem Radius r um den Standort der Schildkröte, die dabei stehen bleibt.",
+        "Zeichne den Teil dieses Kreises im Uhrzeigersinn von der Kompassrichtung a bis zur Kompassrichtung b. Die Himmelsrichtungen sind absolut, und die Schildkröte bewegt oder dreht sich nicht.",
+        "Gehe zum Nullpunkt mit der Ausrichtung 0.",
+        "Gehe nach {{code:1}} oder nach {{code:2}} im 3D-Modus.",
+        "Ändere nur x.",
+        "Ändere nur y.",
+        "Gehe zu dem Punkt, der als zwei getrennte Eingaben angegeben wird.",
+        "Richte dich in die Kompassrichtung n aus.",
+        "Zeichne den Text an der Position der Schildkröte entlang ihrer Ausrichtung in der Stiftfarbe.",
+        "Markiere einen Punkt an den angegebenen Koordinaten in der Stiftfarbe.",
+        "Aktuelle Koordinaten als Liste.",
+        "Aktueller x-Wert.",
+        "Aktueller y-Wert.",
+        "Aktueller z-Wert, nur im 3D-Modus.",
+        "Aktuelle Ausrichtung.",
+        "Ausrichtung, die auf den angegebenen Punkt zeigen würde.",
+        "Schritte zwischen der Schildkröte und dem angegebenen Punkt."
+      ]
+    },
+    "reference/6.10": {
+      "sourceHash": "7a9aaa459962e676",
+      "segments": [
+        "Wörter und Listen",
+        "Zu einem Wort verbinden. Allgemeine Form erlaubt.",
+        "Neue Liste mit den Eingaben. Allgemeine Form erlaubt.",
+        "Neue Liste. Listeneingaben werden um eine Ebene abgeflacht. Allgemeine Form erlaubt.",
+        "Füge a vorne hinzu.",
+        "Füge a am Ende hinzu.",
+        "Elemente in umgekehrter Reihenfolge.",
+        "Ein zufälliger Buchstabe oder ein zufälliges Element.",
+        "Kopie ohne jedes Element, das gleich a ist.",
+        "Der n-te Buchstabe oder das n-te Element.",
+        "Erster Buchstabe oder erstes Element.",
+        "Letzter Buchstabe oder letztes Element.",
+        "Alles außer dem ersten.",
+        "Alles außer dem letzten.",
+        "Kopie mit der durch a ersetzten Position n.",
+        "Kopie mit an Position n eingefügtem a.",
+        "Anzahl der Buchstaben oder Elemente.",
+        "Der Rest ab dem ersten Treffer oder das Falschwort, wenn es keinen gibt.",
+        "Code des Zeichens.",
+        "Zeichen mit dem Code n."
+      ]
+    },
+    "reference/6.11": {
+      "sourceHash": "59c36fb4e41d327b",
+      "segments": [
+        "Steuerung",
+        "Führt die Liste aus, wenn der Test wahr ist. Eine zweite Liste, direkt hinter der ersten geschrieben, läuft, wenn der Test falsch ist. Wenn sich die Liste in Variablen befindet, verwende {{prim:ifelse}}.",
+        "Verwendet immer beide Listen.",
+        "Führt die Liste n-mal aus.",
+        "Aktueller Durchlauf der innersten {{code:1}}, gezählt ab 1.",
+        "Die erste Liste ist {{code:1}} oder {{code:2}}; der Standardschritt ist 1 und kann negativ oder gebrochen sein. Die Schleife läuft, solange der Wert das Ende noch nicht überschritten hat.",
+        "Wertet die erste Liste aus; solange sie wahr ist, wird die zweite ausgeführt. Die erste lässt einen Durchlauf vielleicht nie zu.",
+        "Setzt die Variable nacheinander auf jedes Element einer Liste oder jeden Buchstaben eines Wortes und führt die Liste aus.",
+        "Führt die Liste aus, bis sie gestoppt wird.",
+        "Führt die erste Liste aus und führt sie dann immer wieder aus, solange die zweite wahr ist. Läuft mindestens einmal.",
+        "Führt die erste Liste aus und führt sie dann immer wieder aus, solange die zweite falsch ist; stoppt, sobald sie wahr ist. Läuft mindestens einmal.",
+        "Verlasse diese Schleife von innen heraus. Verlasse ansonsten die aktuelle Prozedur.",
+        "Beendet das gesamte Programm.",
+        "Verlässt die Prozedur und gibt den Wert zurück.",
+        "Führt die Liste als Befehle aus.",
+        "Zeigt jeden Prozeduraufruf mit seinen Eingaben und jeden zurückgegebenen Wert im Verlauf an.",
+        "Schaltet es aus."
+      ]
+    },
+    "reference/6.12": {
+      "sourceHash": "7eb7a0faf509f0e9",
+      "segments": [
+        "Arbeitsbereich",
+        "Weise einer globalen Variable einen Wert zu, den jede Prozedur sehen kann.",
+        "Erstelle uninitialisierte lokale Variablen.",
+        "Erstelle und weise eine lokale Variable zu.",
+        "Wert der benannten Variable.",
+        "Erstelle eine Prozedur. Das erste Element der Liste enthält die Namen der Eingaben, einschließlich optionaler; jedes weitere Element ist eine Zeile des Rumpfs.",
+        "Die gleiche Struktur für eine bereits vorhandene Prozedur.",
+        "Lösche Prozeduren.",
+        "Lösche Variablen.",
+        "Lösche Eigenschaftslisten.",
+        "Lösche alle Prozeduren, Variablen und Eigenschaftslisten.",
+        "Namen aller Prozeduren.",
+        "Namen aller Variablen.",
+        "Namen aller Eigenschaftslisten.",
+        "Drei Listen: Namen der Prozeduren, Variablen und Eigenschaftslisten.",
+        "Eine Liste, die für jeden eingebauten Befehl der aktiven Sprache eine Liste von Aliasnamen enthält.",
+        "Setze einen Schlüssel in einer Eigenschaftsliste und erstelle die Liste bei Bedarf.",
+        "Der Wert oder eine leere Liste, falls er nicht vorhanden ist.",
+        "Lösche den Schlüssel.",
+        "Alle Schlüssel und Werte als eine einzige flache Liste, zuerst der Schlüssel, dann der Wert.",
+        "Öffne den Editor mit diesen Prozeduren.",
+        "Öffne den Editor mit allen Prozeduren.",
+        "Beende die Anwendung.",
+        "Starte ein Programm. Die Liste enthält pro Befehlszeilenwort eine Liste, sodass Leerzeichen in Pfaden erhalten bleiben: {{code:1}}. Für Befehle aus dem Netzwerk standardmäßig blockiert."
+      ]
+    },
+    "reference/6.13": {
+      "sourceHash": "29823d73b1d93542",
+      "segments": [
+        "Mehrere Schildkröten",
+        "Mache Schildkröte n zu derjenigen, die gehorcht. Eine neue Schildkröte beginnt versteckt in der Mitte. Es kann bis zu 16 Schildkröten geben, es sei denn, das Limit wird geändert.",
+        "Nummer der aktiven Schildkröte.",
+        "Nummern der vorhandenen Schildkröten.",
+        "Lösche diese Schildkröte.",
+        "Setze das Maximum.",
+        "Aktuelles Maximum."
+      ]
+    },
+    "reference/6.14": {
+      "sourceHash": "37b640f6c073c9b7",
+      "segments": [
+        "Dateien",
+        "Setze das aktuelle Verzeichnis anhand eines absoluten Pfads.",
+        "Ändere es relativ zum aktuellen; {{code:1}} bedeutet das übergeordnete Verzeichnis.",
+        "Aktuelles Verzeichnis.",
+        "Gib den Inhalt des aktuellen Verzeichnisses im Verlauf aus.",
+        "Schreibe die aufgelisteten Prozeduren in eine {{code:1}}-Datei. Nur relativer Pfad; Endung wird hinzugefügt, falls sie fehlt.",
+        "Schreibe alle Prozeduren. Dieselben Pfadregeln.",
+        "Lese eine {{code:1}}-Datei. Nur relativer Pfad.",
+        "Zeichne ein PNG oder JPEG mit der linken oberen Ecke an der Schildkröte. Relativer Pfad.",
+        "Speichere die Zeichnung als PNG oder JPEG; PNG, wenn keine Endung angegeben ist. Die Liste ist {{code:1}} oder leer für alles.",
+        "Öffne eine Datei unter der Kennung n.",
+        "Eine {{code:1}}-Liste pro offenem Datenstrom.",
+        "Nächste Zeile als Liste ihrer Wörter.",
+        "Code des nächsten Zeichens.",
+        "Schreibe eine Zeile. Die zwischen dem Öffnen und Schließen geschriebenen Zeilen ersetzen den gesamten Inhalt der Datei in der geschriebenen Reihenfolge. Wird beim Schließen wirksam.",
+        "Füge am Ende eine Zeile hinzu. Wird beim Schließen wirksam.",
+        "Wurde das Ende erreicht?",
+        "Schließe den Datenstrom."
+      ]
+    },
+    "reference/6.15": {
+      "sourceHash": "d420569a98048897",
+      "segments": [
+        "Ton",
+        "Füge Noten an der Cursorposition zur gespeicherten Sequenz hinzu.",
+        "Spiele die gespeicherte Sequenz ab.",
+        "Nummer des aktuellen Instruments.",
+        "Wähle das General-MIDI-Instrument n.",
+        "Cursorposition.",
+        "Verschiebe den Cursor, sodass spätere Noten über frühere gelegt werden.",
+        "Lösche die gespeicherte Sequenz.",
+        "Spiele eine MP3-Datei von einem relativen Pfad oder einer URL ab.",
+        "Stoppe die MP3-Datei."
+      ]
+    },
+    "reference/6.16": {
+      "sourceHash": "dbbbe6c8d4c22e7d",
+      "segments": [
+        "Tastatur und Maus",
+        "Wurde seit Programmbeginn eine Taste gedrückt?",
+        "Die letzte Taste, wenn {{code:1}} wahr ist; warte sonst auf eine.",
+        "Zeige einen Dialog mit dem Titel aus der Liste und speichere die Antwort in der benannten Variable als Wort oder als Liste, wenn sie mehrere Wörter enthält.",
+        "Warte auf ein Mauseignis: 0 bewegt, 1 linke Taste, 2 nächste Taste und so weiter.",
+        "Zeigerposition in Zeichenkoordinaten.",
+        "Wurde die Maus seit Programmbeginn verwendet?"
+      ]
+    },
+    "reference/6.17": {
+      "sourceHash": "4accfebe9dcefa1f",
+      "segments": [
+        "Bedienelemente auf dem Bildschirm",
+        "Erstelle eine Schaltfläche mit einer Kennung und einer Beschriftung.",
+        "Erstelle ein Aufklappmenü mit einer Kennung und Einträgen.",
+        "Platziere es an Zeichenkoordinaten. Der Standard ist die obere linke Ecke.",
+        "Für eine Schaltfläche die auszuführenden Anweisungen bei Klick. Für ein Menü eine Anweisungsliste pro Eintrag.",
+        "Zeige das Bedienelement auf der Zeichnung an.",
+        "Lösche das Bedienelement."
+      ]
+    },
+    "reference/6.18": {
+      "sourceHash": "4609c9ab92c48fc6",
+      "segments": [
+        "Zeit",
+        "Pausiere für n/60 einer Sekunde.",
+        "Starte einen Timer von n Sekunden, ohne zu pausieren.",
+        "Wahr, wenn kein Timer läuft.",
+        "{{code:1}}",
+        "{{code:1}}",
+        "Sekunden seit dem Start des Programms."
+      ]
+    },
+    "reference/6.19": {
+      "sourceHash": "da4540071663bec6",
+      "segments": [
+        "Netzwerk",
+        "Warte auf einen anderen Computer und verarbeite, was er sendet.",
+        "Führe die Anweisungen auf dem benannten Computer aus, der empfänglich sein muss.",
+        "Öffne Chat-Fenster auf beiden Computern und zeige die Nachricht an.",
+        "Sende Daten und gib die Antwort zurück. Ein anderes XLogo antwortet mit OK; ein Roboter antwortet möglicherweise anders."
+      ]
+    },
+    "reference/6.2": {
+      "sourceHash": "4edd378e547c09c5",
+      "segments": [
+        "Stift, Bildschirm und Aussehen der Schildkröte",
+        "Zeige die Schildkröte.",
+        "Verstecke die Schildkröte.",
+        "Gibt an, ob die Schildkröte angezeigt wird.",
+        "Lösche die Zeichnung und versetze die Schildkröte in ihren Startzustand zurück.",
+        "Lösche die Zeichnung und lasse die Schildkröte an Ort und Stelle.",
+        "Lösche die Zeichnung und kehre zu den Start Einstellungen zurück: schwarzer Stift auf weißem Bildschirm, Animationsmodus aus, 12-Punkt-Text, quadratischer Stift, normale Qualität, bis zu 16 Schildkröten, keine Spur und eine Zeichnung von 1000 mal 1000.",
+        "Senke den Stift ab.",
+        "Hebe den Stift hoch.",
+        "Gibt an, ob der Stift unten ist.",
+        "Verwende den Radiermodus.",
+        "Senke den Stift im umgekehrten Modus ab.",
+        "Senke den Stift im Malmodus ab.",
+        "Bestimme die Stiftfarbe.",
+        "Stiftfarbe als {{code:1}}.",
+        "Bestimme die Hintergrundfarbe.",
+        "Hintergrund als {{code:1}}.",
+        "Farbe des Pixels an dem angegebenen Punkt als {{code:1}}.",
+        "Bestimme die Linienstärke in Schritten; Standard ist 1. Begrenzt durch die Einstellung für die maximale Stiftbreite.",
+        "Aktuelle Stärke.",
+        "0 ist quadratisch, 1 ist rund.",
+        "Nummer der aktuellen Stiftform.",
+        "0 normal, 1 hoch, 2 niedrig. Hoch glättet Kanten.",
+        "Nummer der aktuellen Qualität.",
+        "Wähle eine der 7 Schildkrötenformen; 0 ist das Dreieck.",
+        "Nummer der aktuellen Form.",
+        "Fülle den Bereich um die Schildkröte, der dieselbe Farbe wie der Punkt darunter hat, mit der Stiftfarbe. Der Stift muss unten sein.",
+        "Fülle von der Schildkröte nach außen mit der Stiftfarbe, bis sie auf Linien in der Stiftfarbe trifft. Der Stift muss unten sein.",
+        "Führe die Liste aus und fülle die Form, die ihre Linien zeichnen, für jede neue Linie ein Dreieck."
+      ]
+    },
+    "reference/6.3": {
+      "sourceHash": "5d4d704442cf52f3",
+      "segments": [
+        "Zeichenfläche",
+        "Fenstermodus, der übliche Modus: Die Schildkröte darf über den Rand der Zeichnung hinausgehen, und draußen wird nichts gezeichnet.",
+        "Randsprungmodus: Eine Linie, die an einer Kante verschwindet, kommt an der gegenüberliegenden Kante wieder herein.",
+        "Zaunmodus: Die Schildkröte kann den Rand nicht überqueren; der Versuch dazu führt zu einem Fehler.",
+        "Perspektivenmodus: Die Schildkröte bewegt sich im dreidimensionalen Raum. Mit {{prim:window}}, {{prim:wrap}} oder {{prim:fence}} verlässt du diesen Modus.",
+        "Legt die logische Zeichengröße {{code:1}} fest. Löscht die Zeichnung.",
+        "Logische Zeichengröße.",
+        "Vier Zahlen: die obere linke und die untere rechte Ecke des sichtbaren Teils der Zeichnung in Zeichenkoordinaten.",
+        "Legt den Anzeigemaßstab relativ zur logischen Größe fest.",
+        "Aktueller Maßstab.",
+        "Anteil des Fensters für die Zeichnung; 1 bedeutet nur Zeichnung, 0 bedeutet nur Verlauf.",
+        "Aktueller Anteil.",
+        "Zeigt ein Hintergrundgitter mit Zellen der Größe a mal b an.",
+        "Entfernt das Gitter.",
+        "Legt die Gitterfarbe fest.",
+        "Gitterfarbe.",
+        "Gibt an, ob das Gitter angezeigt wird.",
+        "Zeigt beide Achsen mit einer Unterteilung alle n Schritte an.",
+        "Zeigt nur die waagerechte Achse mit einer Unterteilung alle n Schritte an.",
+        "Zeigt nur die senkrechte Achse mit einer Unterteilung alle n Schritte an.",
+        "Entfernt beide Achsen.",
+        "Legt die Achsenfarbe fest.",
+        "Achsenfarbe.",
+        "Gibt an, ob die waagerechte Achse angezeigt wird.",
+        "Gibt an, ob die senkrechte Achse angezeigt wird.",
+        "Startet den Animationsmodus: Die Zeichnung ändert sich auf dem Bildschirm erst, wenn {{prim:refresh}} es verlangt. Neben dem Verlauf erscheint ein Kamerasymbol; klicke darauf, um den Modus zu verlassen.",
+        "Verlässt den Animationsmodus.",
+        "Zeigt im Animationsmodus alles bisher Gezeichnete auf dem Bildschirm an."
+      ]
+    },
+    "reference/6.4": {
+      "sourceHash": "ac14f0c5d350f8ee",
+      "segments": [
+        "Text auf der Zeichnung",
+        "Größe des {{code:1}}-Textes; Standard ist 12.",
+        "Aktuelle Größe.",
+        "Verwende die Schriftartnummer n aus der Liste der Schriftarteinstellungen, nummeriert ab 0 in alphabetischer Reihenfolge der System-Schriftarten. Nummern sind nicht von einem Computer auf einen anderen übertragbar.",
+        "{{code:1}}.",
+        "{{code:1}}. h: 0 links, 1 zentriert, 2 rechts. v: 0 unten, 1 zentriert, 2 oben.",
+        "Aktuelles {{code:1}}.",
+        "Breite, die der Text mit der aktuellen Schriftart einnehmen würde."
+      ]
+    },
+    "reference/6.5": {
+      "sourceHash": "2e3efbc29295da5f",
+      "segments": [
+        "Farbnamen",
+        "Die Farbe {{code:1}}, Nummer 0, für jeden Farbeingabewert, wie in {{code:2}}.",
+        "Die Farbe {{code:1}}, Nummer 1, für jeden Farbeingabewert, wie in {{code:2}}.",
+        "Die Farbe {{code:1}}, Nummer 2, für jeden Farbeingabewert, wie in {{code:2}}.",
+        "Die Farbe {{code:1}}, Nummer 3, für jeden Farbeingabewert, wie in {{code:2}}.",
+        "Die Farbe {{code:1}}, Nummer 4, für jeden Farbeingabewert, wie in {{code:2}}.",
+        "Die Farbe {{code:1}}, Nummer 5, für jeden Farbeingabewert, wie in {{code:2}}.",
+        "Die Farbe {{code:1}}, Nummer 6, für jeden Farbeingabewert, wie in {{code:2}}.",
+        "Die Farbe {{code:1}}, Nummer 7, für jeden Farbeingabewert, wie in {{code:2}}.",
+        "Die Farbe {{code:1}}, Nummer 8, für jeden Farbeingabewert, wie in {{code:2}}.",
+        "Die Farbe {{code:1}}, Nummer 9, für jeden Farbeingabewert, wie in {{code:2}}.",
+        "Die Farbe {{code:1}}, Nummer 10, für jeden Farbeingabewert, wie in {{code:2}}.",
+        "Die Farbe {{code:1}}, Nummer 11, für jeden Farbeingabewert, wie in {{code:2}}.",
+        "Die Farbe {{code:1}}, Nummer 12, für jeden Farbeingabewert, wie in {{code:2}}.",
+        "Die Farbe {{code:1}}, Nummer 13, für jeden Farbeingabewert, wie in {{code:2}}.",
+        "Die Farbe {{code:1}}, Nummer 14, für jeden Farbeingabewert, wie in {{code:2}}.",
+        "Die Farbe {{code:1}}, Nummer 15, für jeden Farbeingabewert, wie in {{code:2}}.",
+        "Die Farbe {{code:1}}, Nummer 16, für jeden Farbeingabewert, wie in {{code:2}}."
+      ]
+    },
+    "reference/6.6": {
+      "sourceHash": "8adb30141869729d",
+      "segments": [
+        "Verlaufstext",
+        "Zeige den Wert im Verlauf an und beende die Zeile. Eine Liste wird ohne ihre äußeren Klammern gedruckt. Allgemeine Form erlaubt.",
+        "Ebenso, ohne die Zeile zu beenden.",
+        "Leere den Verlauf.",
+        "Größe des gedruckten Textes.",
+        "Aktuelle Größe.",
+        "Farbe des gedruckten Textes.",
+        "Aktuelle Farbe.",
+        "Schriftartnummer für den gedruckten Text.",
+        "{{code:1}}.",
+        "Bestimme den Stil des gedruckten Textes: {{word:styles.none}}, {{word:styles.bold}}, {{word:styles.italic}}, {{word:styles.underline}}, {{word:styles.strike}}, {{word:styles.exposant}} oder {{word:styles.subscript}}. Eine Liste legt mehrere auf einmal fest.",
+        "Aktuelle Stile als Liste.",
+        "Zeige den Text in einem Dialogfeld an und warte auf OK."
+      ]
+    },
+    "reference/6.7": {
+      "sourceHash": "8a0bb7fba56e35b4",
+      "segments": [
+        "3D",
+        "Rolle nach rechts um die Längsachse der Schildkröte.",
+        "Rolle nach links.",
+        "Neige nach oben um die Querachse.",
+        "Neige nach unten.",
+        "Gehe zu dem Punkt.",
+        "Ändere nur z.",
+        "Bestimme {{code:1}}.",
+        "Aktuelles {{code:1}}.",
+        "Bestimme den Rollwinkel.",
+        "Aktuelle Rolle.",
+        "Bestimme den Neigungswinkel.",
+        "Aktuelle Neigung.",
+        "Beginne mit der Aufzeichnung eines Polygons aus den Eckpunkten der Schildkröte.",
+        "Beende und speichere das Polygon.",
+        "Beginne mit der Aufzeichnung eines Linienzugs.",
+        "Beende und speichere ihn.",
+        "Beginne mit der Aufzeichnung einer Punktemenge.",
+        "Beende und speichere sie.",
+        "Zeichne jedes folgende {{code:1}} für den Betrachter auf.",
+        "Stoppe die Aufzeichnung von Beschriftungen.",
+        "Öffne den 3D-Betrachter mit allem, was in 3D gezeichnet wurde. Ziehe, um die Szene zu drehen, ziehe mit der rechten Taste, um sie zu bewegen, und drehe das Rad, um zu zoomen."
+      ]
+    },
+    "reference/6.8": {
+      "sourceHash": "83d2453cb3776c1d",
+      "segments": [
+        "Arithmetik",
+        "Addition. Die allgemeine Form ist erlaubt.",
+        "a minus b.",
+        "Vorzeichenumkehr.",
+        "Multiplikation. Die allgemeine Form ist erlaubt.",
+        "Genaue Division: {{code:1}} ist 0,5.",
+        "Ganzzahlige Division: {{code:1}} ist 2.",
+        "Der Rest von a geteilt durch b, mit dem Vorzeichen von a: {{code:1}} ist 2.",
+        "Der Rest von a geteilt durch b, mit dem Vorzeichen von b: {{code:1}} ist 3, wobei {{code:2}} -2 ist.",
+        "Nächste ganze Zahl.",
+        "Entfernt den Nachkommateil.",
+        "a hoch b.",
+        "Quadratwurzel.",
+        "Natürlicher Logarithmus.",
+        "Zehnerlogarithmus.",
+        "e hoch a.",
+        "Grad.",
+        "Grad.",
+        "Grad.",
+        "Winkel von 0 bis 180.",
+        "Winkel in Grad.",
+        "Winkel in Grad.",
+        "3,141592653589793",
+        "Ganze Zahl von 0 bis n-1.",
+        "Zufallszahl von 0 bis 1.",
+        "Absolutwert.",
+        "Legt fest, wie Ergebnisse gerundet werden: 0 behält nur ganze Zahlen, 1 bis 16 rundet auf so viele Dezimalstellen, mehr als 16 rechnet mit so vielen Stellen, und eine negative Zahl geht zum gewohnten Weg zurück.",
+        "Aktuelle Stelleneinstellung.",
+        "Benannte Form von {{code:1}}.",
+        "Benannte Form von {{code:1}}.",
+        "Benannte Form von {{code:1}}.",
+        "Benannte Form von {{code:1}}."
+      ]
+    },
+    "reference/6.9": {
+      "sourceHash": "cd4d7d86bd1ce1db",
+      "segments": [
+        "Logik und Tests",
+        "Das Wahrwort.",
+        "Das Falschwort.",
+        "Wahr, wenn alle Eingaben wahr sind. Allgemeine Form erlaubt.",
+        "Wahr, wenn eine Eingabe wahr ist. Allgemeine Form erlaubt.",
+        "Kehrt eine Bedingung um.",
+        "Ist es ein Wort?",
+        "Ist es eine Zahl?",
+        "Ist es eine ganze Zahl?",
+        "Ist sie eine Liste?",
+        "Ist es ein leeres Wort oder eine leere Liste?",
+        "Sind die Werte gleich?",
+        "Sortiert sich Wort a vor Wort b?",
+        "Ist a ein Element der Liste b oder ein Buchstabe des Wortes b?",
+        "Ist es ein eingebauter Befehl?",
+        "Ist es eine benutzerdefinierte Prozedur?",
+        "Ist es eine definierte Variable?"
+      ]
+    },
+    "repeat/": {
+      "sourceHash": "237807faff1ecfa3",
+      "segments": [
+        "Wiederholen"
+      ]
+    },
+    "repeat/a-star": {
+      "sourceHash": "9b1cd11ebeaa17e5",
+      "segments": [
+        "Ein Stern",
+        "Wenn sich die Schildkröte weiter dreht als nötig, kreuzen sich die Linien und bilden einen Stern:"
+      ]
+    },
+    "repeat/other-shapes": {
+      "sourceHash": "fd8c9d5094586383",
+      "segments": [
+        "Andere Formen",
+        "Ein Dreieck hat 3 Seiten. Um dorthin zurückzukehren, wo sie begonnen hat, muss die Schildkröte insgesamt 360 Grad drehen, also ist jede Drehung 360 geteilt durch 3:",
+        "Dieselbe Idee funktioniert für jede Anzahl von Seiten. Probier 5, 6, 8 oder 36 aus:",
+        "Mit vielen kurzen Seiten sieht die Form wie ein Kreis aus:"
+      ]
+    },
+    "repeat/repeating-a-repeat": {
+      "sourceHash": "ba72312af8688991",
+      "segments": [
+        "Eine Wiederholung wiederholen",
+        "Du kannst ein {{prim:repeat}} in ein anderes hineinlegen. Das zeichnet 12 Quadrate und dreht sich nach jedem ein wenig:",
+        "**Tipp:** {{prim:repcount}} sagt dir, beim wie vielten Mal sich die Schildkröte gerade befindet: 1, dann 2, dann 3 und so weiter."
+      ]
+    },
+    "repeat/saying-it-once": {
+      "sourceHash": "af536a23f087c314",
+      "segments": [
+        "Einmal sagen",
+        "Das Quadrat aus der letzten Lektion brauchte dieselben zwei Befehle viermal. {{prim:repeat}} erledigt das für dich. Es benötigt eine Zahl und eine Liste von Befehlen in eckigen Klammern:",
+        "Die Schildkröte führt das aus, was in den Klammern steht, viermal aus."
+      ]
+    },
+    "saving/": {
+      "sourceHash": "0c4a23dbe1c574bc",
+      "segments": [
+        "Deine Arbeit speichern"
+      ]
+    },
+    "saving/programs-in-other-languages": {
+      "sourceHash": "51231ccd0d12f9c6",
+      "segments": [
+        "Programme in anderen Sprachen",
+        "Ein in einer anderen Sprache geschriebenes Programm verwendet die Befehlsnamen dieser Sprache. **{{ui:menu.tools}}, {{ui:menu.tools.codeTranslator}}** wandelt es um: Füge das Programm ein, wähle die beiden Sprachen aus und drücke auf **{{ui:translator.translate}}**."
+      ]
+    },
+    "saving/saving-a-picture-of-the-drawing": {
+      "sourceHash": "8d1630de613ca6d7",
+      "segments": [
+        "Ein Bild der Zeichnung speichern",
+        "Mit **{{ui:menu.file}}, {{ui:menu.file.capture}}, {{ui:menu.file.capture.save}}** sicherst du die Zeichnung als PNG- oder JPEG-Bild. Wenn du nur einen Teil sichern möchtest, ziehe zuerst mit der Maus ein Rechteck über die Zeichnung und speichere dann. Ein Klick auf die Zeichnung wählt wieder alles aus.",
+        "Über dasselbe Menü kannst du das Bild auch drucken oder in die Zwischenablage kopieren, um es in ein anderes Programm einzufügen."
+      ]
+    },
+    "saving/saving-a-program": {
+      "sourceHash": "e475aac95cc982f0",
+      "segments": [
+        "Ein Programm speichern",
+        "Mit **{{ui:menu.file}}, {{ui:menu.file.saveAs}}** speicherst du alle deine Prozeduren und den Hauptbefehl in einer Datei, die auf {{code:1}} endet. Beim nächsten Mal holst du sie mit **{{ui:menu.file}}, {{ui:menu.file.open}}** zurück. **{{ui:menu.file}}, {{ui:menu.file.save}}** speichert erneut in derselben Datei.",
+        "**{{ui:menu.file}}, {{ui:menu.file.new}}** löscht alle Prozeduren und Variablen, um ein neues Programm zu beginnen. Vorher wirst du gefragt."
+      ]
+    },
+    "saving/saving-the-history": {
+      "sourceHash": "b373a93de628f216",
+      "segments": [
+        "Den Verlauf speichern",
+        "**{{ui:menu.file}}, {{ui:menu.file.text}}, {{ui:menu.file.text.saveAs}}** speichert alles aus dem Verlauf mitsamt den Farben als Dokument, das du in einem Textverarbeitungsprogramm öffnen kannst."
+      ]
+    },
+    "starting/": {
+      "sourceHash": "66365f3701a915b0",
+      "segments": [
+        "XLogo-Next mit einem Programm starten"
+      ]
+    },
+    "starting/opening-a-file-from-windows": {
+      "sourceHash": "1de410d684636eb3",
+      "segments": [
+        "Eine Datei aus Windows öffnen",
+        "Mache einen Doppelklick auf eine {{code:1}}-Datei, um sie in XLogo-Next zu öffnen. Wenn XLogo-Next bereits geöffnet ist, wird das Programm in das offene Fenster geladen."
+      ]
+    },
+    "starting/programs-as-built-in-commands": {
+      "sourceHash": "02fc351d81966676",
+      "segments": [
+        "Programme als eingebaute Befehle",
+        "**{{ui:menu.tools}}, {{ui:menu.tools.startupFiles}}** wählt Programme aus, die bei jedem Start geladen werden. Ihre Prozeduren funktionieren dann wie die eingebauten Befehle: Schülerinnen und Schüler können sie verwenden, aber nicht ändern oder löschen. Das ist praktisch, um einer Klasse neue Befehle bereitzustellen."
+      ]
+    },
+    "starting/shortcuts-for-teachers": {
+      "sourceHash": "a7728244cee86723",
+      "segments": [
+        "Verknüpfungen für Lehrkräfte",
+        "Eine Windows-Verknüpfung kann XLogo-Next mit Optionen starten:",
+        "eine Programmdatei oder eine Webadresse, um sie beim Start zu laden;",
+        "{{code:1}}, um den Hauptbefehl des Programms sofort auszuführen;",
+        "{{code:1}} gefolgt von einem Sprachcode wie {{code:2}} oder {{code:3}}, um diese Sprache nur für diesen Start zu verwenden.",
+        "Eine Verknüpfung, deren Ziel zum Beispiel auf {{code:1}} endet, öffnet die Lektion und führt sie aus."
+      ]
+    },
+    "variables/": {
+      "sourceHash": "3365f04e53023ead",
+      "segments": [
+        "Zahlen, Wörter und Variablen"
+      ]
+    },
+    "variables/asking-a-question": {
+      "sourceHash": "a82b9f4b41a91c76",
+      "segments": [
+        "Eine Frage stellen",
+        "{{prim:read}} öffnet ein Kästchen, in das du eine Antwort eintippen kannst. Die Antwort wird in einer Variablen gespeichert:"
+      ]
+    },
+    "variables/changing-a-variable": {
+      "sourceHash": "0235381c049270e7",
+      "segments": [
+        "Eine Variable verändern",
+        "Eine Variable kann sich während des Programmlaufs verändern. Diese Spirale wächst bei jedem Durchgang ein bisschen:"
+      ]
+    },
+    "variables/printing-in-the-history": {
+      "sourceHash": "0102fcec9bae51b3",
+      "segments": [
+        "Im Verlauf ausgeben",
+        "{{prim:print}} zeigt einen Wert im Verlauf an:",
+        "Die Schildkröte kann rechnen: Benutze {{code:1}} für Mal, {{code:2}} für Minus, {{code:3}} für Mal (Sternchen) und {{code:4}} für Geteilt."
+      ]
+    },
+    "variables/random-numbers": {
+      "sourceHash": "57153d0668689f69",
+      "segments": [
+        "Zufallszahlen",
+        "{{prim:random}} liefert jedes Mal eine andere Zahl: eine ganze Zahl von 0 bis zu der Zahl, die du angibst (diese selbst nicht mehr mitgerechnet)."
+      ]
+    },
+    "variables/variables": {
+      "sourceHash": "76817916f15467a3",
+      "segments": [
+        "Variablen",
+        "Eine **Variable** ist der Name für einen Wert. {{prim:make}} weist ihr einen Wert zu; ein Doppelpunkt vor dem Namen holt ihn zurück:",
+        "Das Anführungszeichen vor {{code:1}} bedeutet „das Wort {{code:2}} selbst“ und nicht etwas, das ausgeführt werden soll."
+      ]
+    },
+    "window/": {
+      "sourceHash": "559ace64bcb4d443",
+      "segments": [
+        "Das Fenster"
+      ]
+    },
+    "window/animation-mode": {
+      "sourceHash": "8656953a886ec7a3",
+      "segments": [
+        "Animationsmodus",
+        "Wenn ein Programm {{prim:animation}} verwendet, ändert sich die Zeichnung erst dann, wenn das Programm mit {{prim:refresh}} darum bittet. Solange dieser Modus aktiv ist, erscheint neben dem Verlauf ein Kamerasymbol; klicke darauf, um den Modus zu verlassen."
+      ]
+    },
+    "window/on-the-command-line": {
+      "sourceHash": "d743ecd329e7e582",
+      "segments": [
+        "Auf der Befehlszeile",
+        "Mit **Nach oben** und **Nach unten** holst du früher eingegebene Befehle zurück.",
+        "Mit der **Tab**-Taste wird der Name vervollständigt, den du gerade eintippst. Wenn mehrere Namen passen, erscheint eine Liste: Wähle einen mit den Pfeiltasten aus und drücke Enter.",
+        "Befehlsnamen, deine Prozeduren, Zahlen, Wörter und Variablen werden beim Tippen in verschiedenen Farben angezeigt."
+      ]
+    },
+    "window/the-parts-of-the-window": {
+      "sourceHash": "c946a812797c539b",
+      "segments": [
+        "Die Teile des Fensters",
+        "Die **Zeichenfläche** links ist der Ort, an dem die Schildkröte zeichnet. Ziehe mit der Maus darauf, um einen Teil der Zeichnung für **{{ui:menu.file.capture}}** auszuwählen.",
+        "Der **Verlauf** rechts zeigt jeden Befehl, den du eingetippt hast, was er ausgegeben hat, und eventuelle Fehler in Rot. Klicke auf eine Zeile, um sie wieder in die Befehlszeile zu übernehmen.",
+        "Die **Befehlszeile** unter dem Verlauf ist der Ort, an dem du Befehle eintippst. Drücke die Enter-Taste, um sie auszuführen.",
+        "Der Balken zwischen der Zeichnung und dem Verlauf lässt sich verschieben, damit das eine oder das andere mehr Platz bekommt. Programme können ihn mit {{prim:setseparation}} bewegen."
+      ]
+    },
+    "window/the-toolbar": {
+      "sourceHash": "9471d157e5d8452c",
+      "segments": [
+        "Die Werkzeugleiste",
+        "Von links nach rechts: hineinzoomen und herauszoomen, ausschneiden, kopieren und einfügen, dann **{{ui:toolbar.play}}**, womit der Hauptbefehl ausgeführt wird. Ganz rechts findest du den **{{ui:button.editor}}**-Knopf (Alt+E) und den roten **{{ui:button.stop}}**-Knopf, der ein laufendes Programm sofort anhält.",
+        "Um mit der Maus zu zoomen, halte die Strg-Taste gedrückt und drehe das Mausrad über der Zeichnung. Programme können mit {{prim:setzoom}} zoomen."
+      ]
+    }
+  }
+}
