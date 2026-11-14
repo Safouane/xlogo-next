@@ -16,21 +16,23 @@ import { relativePath } from './file';
 
 interface SoundState {
   readonly sequence: Sequence;
-  instrument: number;
+  /** Set by `setinstrument`; until then the instrument follows Preferences. */
+  instrument: number | undefined;
 }
 
 function sound(vm: Vm, name: string): { host: SoundHost; state: SoundState } {
   const host = vm.host.sound;
   if (!host) notAvailable(name);
-  vm.soundState ??= { sequence: new Sequence(), instrument: host.defaultInstrument() } satisfies SoundState;
-  return { host, state: vm.soundState as SoundState };
+  return { host, state: stored(vm) };
 }
 
 /** The sequence alone, which needs no sound host: `sequence` can be built and inspected anywhere. */
 function stored(vm: Vm): SoundState {
-  vm.soundState ??= { sequence: new Sequence(), instrument: vm.host.sound?.defaultInstrument() ?? 0 } satisfies SoundState;
+  vm.soundState ??= { sequence: new Sequence(), instrument: undefined } satisfies SoundState;
   return vm.soundState as SoundState;
 }
+
+const instrumentOf = (vm: Vm): number => stored(vm).instrument ?? vm.host.sound?.defaultInstrument() ?? 0;
 
 const URL_PATTERN = /^https?:\/\//i;
 
@@ -40,7 +42,7 @@ export const soundCommands: readonly Command[] = [
     const words = list.items.map((item) => wordText(item, n));
     const state = stored(vm);
     try {
-      state.sequence.add(words, noteNameReader(vm.language.words.notes), state.instrument);
+      state.sequence.add(words, noteNameReader(vm.language.words.notes), instrumentOf(vm));
     } catch (error) {
       if (error instanceof SequenceError) throw wrongType(n, error.token);
       if (error instanceof SequenceFullError) throw new LogoError('error.outOfMemory', n);
@@ -51,7 +53,7 @@ export const soundCommands: readonly Command[] = [
     const { host, state } = sound(vm, n);
     if (state.sequence.notes.length > 0) host.play(state.sequence.notes);
   }),
-  reporter('sound', 'instrument', 0, (vm) => stored(vm).instrument),
+  reporter('sound', 'instrument', 0, (vm) => instrumentOf(vm)),
   command('sound', 'setinstrument', 1, (vm, a, n) => {
     const instrument = integerInput(a, 0, n);
     if (instrument < 0 || instrument >= INSTRUMENT_COUNT) throw wrongType(n, a[0]!);

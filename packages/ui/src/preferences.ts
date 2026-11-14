@@ -33,17 +33,25 @@ const TABS: readonly { id: string; text: UiKey }[] = [
   { id: 'general', text: 'preferences.general' },
   { id: 'turtle', text: 'preferences.turtle' },
   { id: 'options', text: 'preferences.options' },
+  { id: 'sound', text: 'preferences.sound' },
   { id: 'font', text: 'preferences.font' },
   { id: 'highlighter', text: 'preferences.highlighter' },
 ];
 
 const SVG = 'http://www.w3.org/2000/svg';
 
+/** What the Sound tab needs from the main window. */
+export interface SoundPreferences {
+  /** The names of the connected MIDI output devices. */
+  midiOutputs(): Promise<readonly string[]>;
+  /** Plays a few notes with this instrument. */
+  tryInstrument(instrument: number): void;
+}
+
 /**
- * Preferences (section 8.2): General, Turtle, Options, Font and Highlighter.
- * The Sound tab arrives with the sound phase. Every change applies at once
- * and is saved; the drawing defaults apply at the next start or `resetall`.
- * Loaded on first use.
+ * Preferences (section 8.2): General, Turtle, Options, Sound, Font and
+ * Highlighter. Every change applies at once and is saved; the drawing
+ * defaults apply at the next start or `resetall`. Loaded on first use.
  *
  * Controls name their setting in `data-key`; `data-key="highlight.comment.bold"`
  * reaches inside the highlight settings.
@@ -57,6 +65,7 @@ export class PreferencesDialog {
     private t: Translator,
     private readonly host: HostApi,
     private readonly fonts: () => Promise<readonly string[]>,
+    private readonly sound: SoundPreferences,
   ) {
     this.dialog = document.createElement('dialog');
     this.dialog.className = 'sheet-dialog preferences';
@@ -66,6 +75,7 @@ export class PreferencesDialog {
     document.body.append(this.dialog);
     this.drawTurtles();
     applyTexts(this.dialog, t);
+    this.showInstruments();
   }
 
   private markup(): string {
@@ -87,6 +97,7 @@ export class PreferencesDialog {
     const patterns = Array.from({ length: BORDER_PATTERNS }, (_unused, pattern) =>
       `<label class="pattern-choice"><input type="radio" name="borderPattern" data-key="borderPattern" data-type="number" value="${pattern}" /><span class="pattern-swatch" style='background-image:${borderTileUrl(pattern)}'></span></label>`,
     ).join('');
+    const instruments = Array.from({ length: 128 }, (_unused, number) => `<option value="${number}" data-instrument="${number}"></option>`).join('');
     const highlightRows = HIGHLIGHT_KINDS.map(
       (kind) => `<tr><th scope="row" data-text="${HIGHLIGHT_TEXT[kind]}"></th>
         <td><input type="color" data-highlight-color="${kind}" /></td>
@@ -132,6 +143,16 @@ export class PreferencesDialog {
         <div class="option-row">${check('clearVariablesOnEditorClose', 'options.clearVariables')}</div>
         <div class="option-row">${number('tcpPort', 'options.tcpPort', 1, 65535)}</div>
         <p class="empty-note" data-text="preferences.defaultsNote"></p>
+      </section>
+      <section class="dialog-body tab-panel" role="tabpanel" id="panel-sound" aria-labelledby="tab-sound" hidden>
+        <div class="option-row">
+          <label class="field inline"><span data-text="sound.instrument"></span><select data-key="soundInstrument" data-type="number" class="instrument-list">${instruments}</select></label>
+          <button type="button" class="button" data-try-sound data-text="sound.try"></button>
+        </div>
+        <p class="empty-note" data-text="sound.instrumentNote"></p>
+        <label class="field"><span data-text="sound.output"></span><select data-key="midiOutput" class="midi-list"><option value="" data-text="sound.output.builtIn"></option></select></label>
+        <p class="empty-note midi-none" data-text="sound.output.noDevices" hidden></p>
+        <label class="field"><span data-text="sound.volume"></span><input type="range" min="0" max="100" step="5" data-key="soundVolume" /></label>
       </section>
       <section class="dialog-body tab-panel" role="tabpanel" id="panel-font" aria-labelledby="tab-font" hidden>
         <p class="dialog-text" data-text="font.intro"></p>
@@ -180,6 +201,7 @@ export class PreferencesDialog {
       }
       tab.focus();
       if (tab.id === 'tab-font') void this.loadFonts();
+      if (tab.id === 'tab-sound') void this.loadMidiOutputs();
     };
     for (const tab of tabs) {
       tab.addEventListener('click', () => select(tab));
@@ -231,7 +253,26 @@ export class PreferencesDialog {
     const unlimited = dialog.querySelector<HTMLInputElement>('[data-pen-unlimited]')!;
     const width = dialog.querySelector<HTMLInputElement>('[data-key="maxPenWidth"]')!;
     unlimited.addEventListener('change', () => this.update({ maxPenWidth: unlimited.checked ? -1 : Math.max(1, Number(width.value) || 100) }));
+    dialog.querySelector('[data-try-sound]')!.addEventListener('click', () => this.sound.tryInstrument(this.settings.soundInstrument));
     dialog.querySelector('[data-close]')!.addEventListener('click', () => dialog.close());
+  }
+
+  /** The instrument names, numbered as `setinstrument` numbers them (6.15). */
+  private showInstruments(): void {
+    for (const option of this.dialog.querySelectorAll<HTMLOptionElement>('[data-instrument]')) {
+      const number = Number(option.dataset.instrument);
+      option.text = `${number}  ${this.t(`instrument.${number}` as UiKey)}`;
+    }
+  }
+
+  /** Lists the connected MIDI outputs each time the Sound tab opens; a saved one that is absent stays listed. */
+  private async loadMidiOutputs(): Promise<void> {
+    const list = this.dialog.querySelector<HTMLSelectElement>('.midi-list')!;
+    const names = await this.sound.midiOutputs().catch(() => [] as readonly string[]);
+    const shown = [...new Set([...names, ...(this.settings.midiOutput ? [this.settings.midiOutput] : [])])];
+    list.replaceChildren(list.options[0]!, ...shown.map((name) => new Option(name, name)));
+    list.value = this.settings.midiOutput;
+    this.dialog.querySelector<HTMLElement>('.midi-none')!.hidden = names.length > 0;
   }
 
   /** Shows one tab, as when its name is clicked. */
@@ -256,6 +297,7 @@ export class PreferencesDialog {
   setLanguage(t: Translator): void {
     this.t = t;
     applyTexts(this.dialog, t);
+    this.showInstruments();
     const first = this.dialog.querySelector<HTMLSelectElement>('.font-list')?.options[0];
     if (first && first.value === '') first.text = t('font.default');
   }
