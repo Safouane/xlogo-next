@@ -7,6 +7,8 @@ import type { Language, LanguageWords } from './build';
  * procedure names, variables, numbers and comments stay as they are. The
  * words of `language-words.json` are translated too: `to` and `end`, true
  * and false, quoted style names, and the main-command label of a `.lgo` file.
+ * Note names are translated only in a list written right after `sequence`
+ * (6.15), so that `print [la mer]` keeps its words.
  *
  * A full name becomes the target's full name and an abbreviation its
  * shortest name, so `forward` and `fd` stay recognisably long or short.
@@ -19,6 +21,10 @@ interface Mapping {
   readonly names: Map<string, string>;
   /** Lower-case source word to target word, for quoted words and bare true and false. */
   readonly quoted: Map<string, string>;
+  /** Lower-case source note name to target note name. */
+  readonly notes: Map<string, string>;
+  /** The source language's names for `sequence`, in lower case. */
+  readonly sequenceNames: ReadonlySet<string>;
   readonly from: LanguageWords;
   readonly to: LanguageWords;
 }
@@ -56,7 +62,13 @@ function buildMapping(from: Language, to: Language): Mapping {
     const target = to.words.styles[key];
     if (target) quoted.set(styleName.toLowerCase(), target);
   }
-  return { names, quoted, from: from.words, to: to.words };
+  const notes = new Map<string, string>();
+  for (const [key, noteName] of Object.entries(from.words.notes)) {
+    const target = to.words.notes[key];
+    if (target) notes.set(noteName.toLowerCase(), target);
+  }
+  const sequenceNames = new Set((from.names.sequence ?? []).map((name) => name.toLowerCase()));
+  return { names, quoted, notes, sequenceNames, from: from.words, to: to.words };
 }
 
 /** The names a program defines with `to`, which keep their spelling. */
@@ -77,8 +89,33 @@ function translateComment(comment: string, mapping: Mapping): string {
 function translateCode(text: string, mapping: Mapping, procedures: ReadonlySet<string>): string {
   let out = '';
   let index = 0;
+  /** Just after a `sequence` name, waiting for its list; then inside that list. */
+  let afterSequence = false;
+  let inNotes = false;
   while (index < text.length) {
     const char = text[index]!;
+    if (inNotes) {
+      if (char === ']') inNotes = false;
+      if (DELIMITER.test(char)) {
+        out += char;
+        index++;
+        continue;
+      }
+      let end = index + 1;
+      while (end < text.length && !DELIMITER.test(text[end]!)) end++;
+      const word = text.slice(index, end);
+      out += mapping.notes.get(word.toLowerCase()) ?? word;
+      index = end;
+      continue;
+    }
+    if (afterSequence && char === '[') {
+      afterSequence = false;
+      inNotes = true;
+      out += char;
+      index++;
+      continue;
+    }
+    if (!/\s/.test(char)) afterSequence = false;
     if (char === '#') {
       const end = text.indexOf('\n', index);
       const comment = text.slice(index, end < 0 ? text.length : end);
@@ -95,6 +132,7 @@ function translateCode(text: string, mapping: Mapping, procedures: ReadonlySet<s
     while (end < text.length && !DELIMITER.test(text[end]!)) end++;
     const word = text.slice(index, end);
     out += translateWord(word, mapping, procedures);
+    afterSequence = mapping.sequenceNames.has(word.toLowerCase()) && !procedures.has(word.toLowerCase());
     index = end;
   }
   return out;

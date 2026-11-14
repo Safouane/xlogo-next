@@ -1,4 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
+import type { Note } from '@xlogo-next/sound/sequence';
+
+export type { Note } from '@xlogo-next/sound/sequence';
 
 export type Rgb = readonly [number, number, number];
 export type PenMode = 'paint' | 'erase' | 'reverse';
@@ -204,6 +207,20 @@ export interface InterfaceHost {
   separation(): number;
 }
 
+/**
+ * Sound (6.15). The engine keeps the sequence and the instrument; the host
+ * plays notes and MP3 files.
+ */
+export interface SoundHost {
+  /** The instrument a session starts with, from Preferences > Sound. */
+  defaultInstrument(): number;
+  /** Plays the notes and blocks until the last one ends, or throws `error.stopped` (decision S2). */
+  play(notes: readonly Note[]): void;
+  /** Starts an MP3, from a resolved path or a URL, and returns at once. */
+  playMp3(source: string): void;
+  stopMp3(): void;
+}
+
 /** Everything the engine needs from outside. */
 export interface EngineHost extends GraphicsHost {
   /** Opens the 3D viewer with the recorded scene, or refreshes it (`polyview`, 5.4, decision D5). */
@@ -221,6 +238,8 @@ export interface EngineHost extends GraphicsHost {
   /** Milliseconds since the application started, for `pasttime`. */
   uptime(): number;
   readonly files?: FileHost;
+  /** Absent where there is no sound, as in most tests; the commands then report `error.notAvailable`. */
+  readonly sound?: SoundHost;
   /** Absent where there is no interface, as in tests; the commands then report `error.notAvailable`. */
   readonly ui?: InterfaceHost;
 }
