@@ -516,35 +516,35 @@
     "reference/6.2": {
       "sourceHash": "4edd378e547c09c5",
       "segments": [
-        "Pen, screen and turtle appearance",
+        "Lápiz, pantalla y aspecto de la tortuga",
         "Muestra la tortuga.",
         "Oculta la tortuga.",
         "Indica si la tortuga está visible.",
-        "Borra el dibujo y devuelve la tortuga a su estado inicial.",
+        "Borra el dibujo y devuelve la tortuga a su posición inicial.",
         "Borra el dibujo y deja la tortuga en su sitio.",
-        "Borra el dibujo y vuelve a los ajustes iniciales: lápiz negro sobre pantalla blanca, modo animación desactivado, texto de 12 puntos, lápiz cuadrado, calidad normal, hasta 16 tortugas, sin rastro y un dibujo de 1000 por 1000.",
+        "Borra el dibujo y vuelve a la configuración inicial: lápiz negro sobre pantalla blanca, modo animación desactivado, texto de 12 puntos, lápiz cuadrado, calidad normal, hasta 16 tortugas, sin rastro y un área de dibujo de 1000 por 1000.",
         "Baja el lápiz.",
         "Sube el lápiz.",
-        "Indica si el lápiz está abajo.",
-        "Usa el modo borrador.",
+        "Indica si el lápiz está bajado.",
+        "Usa el modo de borrado.",
         "Baja el lápiz en modo inverso.",
         "Baja el lápiz en modo pintura.",
-        "Establece el color del lápiz.",
+        "Elige el color del lápiz.",
         "Color del lápiz como {{code:1}}.",
-        "Establece el color de fondo.",
+        "Elige el color de fondo.",
         "Fondo como {{code:1}}.",
         "Color del píxel en el punto indicado como {{code:1}}.",
-        "Establece el grosor de la línea en pasos; por defecto 1. Limitado por la preferencia del ancho máximo del lápiz.",
+        "Establece el grosor de la línea en pasos; por defecto es 1. Está limitado por la preferencia de anchura máxima del lápiz.",
         "Grosor actual.",
         "0 es cuadrado, 1 es redondo.",
-        "Número actual de la forma del lápiz.",
-        "0 normal, 1 alta, 2 baja. Alta suaviza los bordes.",
+        "Número de la forma actual del lápiz.",
+        "0 normal, 1 alta, 2 baja. La opción alta suaviza los bordes.",
         "Número de calidad actual.",
         "Elige una de las 7 formas de tortuga; 0 es el triángulo.",
         "Número de forma actual.",
-        "Pinta, con el color del lápiz, el área alrededor de la tortuga que tenga el mismo color que el punto bajo ella. El lápiz debe estar abajo.",
-        "Pinta hacia afuera desde la tortuga, con el color del lápiz, hasta encontrar líneas del color del lápiz. El lápiz debe estar abajo.",
-        "Ejecuta la lista y rellena la forma que dibujan sus líneas, un triángulo por cada línea nueva."
+        "Pinta, con el color del lápiz, la zona alrededor de la tortuga que tenga el mismo color que el punto situado debajo. El lápiz debe estar bajado.",
+        "Pinta hacia afuera desde la tortuga, con el color del lápiz, hasta encontrar líneas del color del lápiz. El lápiz debe estar bajado.",
+        "Ejecuta la lista y rellena la forma que dibujan sus líneas, con un triángulo por cada línea nueva."
       ]
     },
     "reference/6.3": {
@@ -619,9 +619,9 @@
     "reference/6.6": {
       "sourceHash": "8adb30141869729d",
       "segments": [
-        "History text",
-        "Muestra el valor en el historial y termina la línea. Una lista se imprime sin sus corchetes exteriores. Se permite la forma general.",
-        "Igual, sin terminar la línea.",
+        "Texto del historial",
+        "Muestra el valor en el historial y salta a la línea siguiente. Una lista se imprime sin sus corchetes exteriores. Se permite la forma general.",
+        "Igual, pero sin saltar a la línea siguiente.",
         "Vacía el historial.",
         "Tamaño del texto impreso.",
         "Tamaño actual.",
@@ -629,9 +629,9 @@
         "Color actual.",
         "Número de fuente para el texto impreso.",
         "{{code:1}}.",
-        "Establece el estilo del texto impreso: {{word:styles.none}}, {{word:styles.bold}}, {{word:styles.italic}}, {{word:styles.underline}}, {{word:styles.strike}}, {{word:styles.exposant}} o {{word:styles.subscript}}. Una lista establece varios a la vez.",
-        "Estilos actuales como lista.",
-        "Muestra el texto en un diálogo y espera a que hagas clic en Aceptar."
+        "Establece el estilo del texto impreso: {{word:styles.none}}, {{word:styles.bold}}, {{word:styles.italic}}, {{word:styles.underline}}, {{word:styles.strike}}, {{word:styles.exposant}} o {{word:styles.subscript}}. Una lista permite activar varios a la vez.",
+        "Estilos actuales en forma de lista.",
+        "Muestra el texto en una ventana y espera a que pulses Aceptar."
       ]
     },
     "reference/6.7": {
