@@ -1,0 +1,911 @@
+{
+  "model": "gemini-3.5-flash-lite",
+  "promptVersion": 3,
+  "date": "2026-11-14",
+  "sections": {
+    "colours/": {
+      "sourceHash": "3a38bbeb6cf458a6",
+      "segments": [
+        "Cores e a caneta"
+      ]
+    },
+    "colours/filling-a-shape": {
+      "sourceHash": "d3a75c09b87e7172",
+      "segments": [
+        "Preenchendo uma forma",
+        "O comando {{prim:fill}} despeja a cor da caneta na forma fechada ao redor da tartaruga, como um pote de tinta. Desenhe uma forma, mova a tartaruga para dentro dela com a caneta levantada e, em seguida, preencha:"
+      ]
+    },
+    "colours/moving-without-drawing": {
+      "sourceHash": "6bd45dcc94af3feb",
+      "segments": [
+        "Movendo-se sem desenhar",
+        "Levante a caneta com {{prim:penup}} para se mover sem desenhar e abaixe-a novamente com {{prim:pendown}}:",
+        "O comando {{prim:hideturtle}} esconde a tartaruga para você ver melhor o seu desenho, e {{prim:showturtle}} a mostra de novo."
+      ]
+    },
+    "colours/pen-colour": {
+      "sourceHash": "f0802add5f0808e6",
+      "segments": [
+        "Cor do lápis",
+        "O comando {{prim:setpencolor}} escolhe a cor da caneta da tartaruga. Você pode dar um nome de cor:",
+        "Há 17 nomes de cores, como {{prim:blue}}, {{prim:green}}, {{prim:orange}} e {{prim:purple}}. Você também pode dar uma lista de três números de 0 a 255 para a luz vermelha, verde e azul na cor:"
+      ]
+    },
+    "colours/pen-width": {
+      "sourceHash": "56d8c5708bac12b7",
+      "segments": [
+        "Espessura do lápis",
+        "O comando {{prim:setpenwidth}} deixa as linhas mais grossas:"
+      ]
+    },
+    "colours/screen-colour": {
+      "sourceHash": "4e412381cd9c6e40",
+      "segments": [
+        "Cor da tela",
+        "O comando {{prim:setscreencolor}} colore todo o fundo do desenho:"
+      ]
+    },
+    "colours/writing-on-the-drawing": {
+      "sourceHash": "373c1452722ff1e7",
+      "segments": [
+        "Escrevendo no desenho",
+        "O comando {{prim:label}} escreve texto onde a tartaruga está:"
+      ]
+    },
+    "conditions/": {
+      "sourceHash": "92df26e165bcbdd2",
+      "segments": [
+        "Escolhendo e repetindo com condições"
+      ]
+    },
+    "conditions/a-procedure-that-calls-itself": {
+      "sourceHash": "d5296a315b7b552a",
+      "segments": [
+        "Um procedimento que chama a si mesmo",
+        "Um procedimento pode usar a si mesmo. A cada vez, ele desenha um pouco e chama a si mesmo novamente com uma entrada diferente. Ele precisa parar em algum momento: o comando {{prim:stop}} encerra o procedimento."
+      ]
+    },
+    "conditions/a-tree": {
+      "sourceHash": "3b8c6428b846bed9",
+      "segments": [
+        "Uma árvore",
+        "A mesma ideia desenha uma árvore: cada galho carrega dois galhos menores."
+      ]
+    },
+    "conditions/if": {
+      "sourceHash": "eb0daeae882b0bc5",
+      "segments": [
+        "Se",
+        "O comando {{prim:if}} executa uma lista de ordens apenas quando algo é verdadeiro:",
+        "Com uma segunda lista, ele executa essa outra quando a condição é falsa:",
+        "Você pode comparar com {{code:1}}, {{code:2}} e {{code:3}}."
+      ]
+    },
+    "conditions/stopping-a-program": {
+      "sourceHash": "dbd2258e23b74f5f",
+      "segments": [
+        "Parando um programa",
+        "Se um programa rodar por muito tempo, ou para sempre, aperte o botão vermelho **{{ui:button.stop}}**. O programa para na mesma hora e você pode modificá-lo."
+      ]
+    },
+    "editor/": {
+      "sourceHash": "3c4ead1d3e3e15b6",
+      "segments": [
+        "O editor e o botão Executar"
+      ]
+    },
+    "editor/colours-in-your-program": {
+      "sourceHash": "3775db9630cdeb97",
+      "segments": [
+        "Cores no seu programa",
+        "O editor colore o que você digita: comandos em uma cor, seus próprios procedimentos em outra, números, palavras e variáveis em outras, e comentários em cinza. Um **comentário** começa com {{code:1}} e serve para as pessoas, não para a tartaruga:",
+        "Você pode alterar essas cores, ou desativá-las, em Preferências."
+      ]
+    },
+    "editor/finding-and-replacing": {
+      "sourceHash": "a9416abcaedc033d",
+      "segments": [
+        "Localizando e substituindo",
+        "O botão da lupa abre uma barra de pesquisa na parte superior do editor. Digite uma palavra para encontrá-la; abra o segundo campo para substituí-la. Desfazer e refazer também estão lá, e você pode imprimir seus procedimentos com o botão da impressora."
+      ]
+    },
+    "editor/opening-the-editor": {
+      "sourceHash": "c4473433bd8b4ed8",
+      "segments": [
+        "Abrindo o editor",
+        "O **editor** é onde você escreve procedimentos. Abra-o com o botão EDITOR no canto superior direito, com Alt+E, ou digitando {{prim:editall}} na linha de comando. Para abrir apenas um procedimento, use {{prim:edit}}:",
+        "Se esse procedimento ainda não existir, o editor iniciará um vazio para você preencher."
+      ]
+    },
+    "editor/saving-or-not": {
+      "sourceHash": "8dc9b7af7257ed44",
+      "segments": [
+        "Salvando ou não",
+        "**{{ui:editor.save}}** (Alt+Q) define todos os procedimentos no texto. Se algum deles tiver um erro, nada muda: o editor permanece aberto e avisa o que está errado.",
+        "**{{ui:editor.discard}}** (Alt+C) descarta suas alterações.",
+        "O botão **X** pergunta primeiro se você alterou alguma coisa."
+      ]
+    },
+    "editor/the-main-command": {
+      "sourceHash": "b8410f1abe6526cf",
+      "segments": [
+        "O comando principal",
+        "Na parte inferior do editor, há um campo chamado **{{ui:editor.mainCommand}}**. Escreva uma linha de Logo ali, geralmente o nome do seu melhor procedimento com suas entradas:",
+        "Depois de salvar, o botão **{{ui:toolbar.play}}** na barra de ferramentas executa essa linha. Quando você salva seu programa em um arquivo, o comando principal vai junto, para que quem abrir o arquivo possa pressionar Executar imediatamente."
+      ]
+    },
+    "first-steps/": {
+      "sourceHash": "9d652e8577e9a70c",
+      "segments": [
+        "Primeiros passos com a tartaruga"
+      ]
+    },
+    "first-steps/drawing-a-square": {
+      "sourceHash": "e56612343830ddd1",
+      "segments": [
+        "Desenhando um quadrado",
+        "Um quadrado tem quatro lados e quatro quartos de volta. Você pode colocar várias ordens em uma única linha:"
+      ]
+    },
+    "first-steps/if-something-goes-wrong": {
+      "sourceHash": "78a0d8f705dc42de",
+      "segments": [
+        "Se algo der errado",
+        "Se você cometer um erro, uma mensagem em vermelho aparecerá no histórico. Leia-a: ela indica qual palavra a tartaruga não entendeu. Clique em uma linha do histórico para colocá-la de volta na linha de comando, corrija-a e pressione Enter novamente."
+      ]
+    },
+    "first-steps/meet-the-turtle": {
+      "sourceHash": "0cd936507ea8b2ff",
+      "segments": [
+        "Conheça a tartaruga",
+        "No meio do desenho, há um pequeno triângulo. Essa é a **tartaruga**. Ela aponta para cima e tem uma caneta. Quando ela se move, desenha uma linha.",
+        "Você dá ordens à tartaruga digitando-as na **linha de comando**, o campo longo abaixo do histórico, e pressionando Enter."
+      ]
+    },
+    "first-steps/moving-forward": {
+      "sourceHash": "0598eb37bc2058c8",
+      "segments": [
+        "Movendo-se para frente",
+        "Digite isto e pressione Enter:",
+        "A tartaruga avança 100 passos e desenha uma linha. {{prim:forward}} precisa de um número: a distância que deve percorrer. Experimente um número maior e depois um menor.",
+        "Para ir para o outro lado, use {{prim:back}}:"
+      ]
+    },
+    "first-steps/starting-again": {
+      "sourceHash": "1c7be822e1c6f317",
+      "segments": [
+        "Recomeçando",
+        "{{prim:clearscreen}} apaga o desenho e coloca a tartaruga de volta no meio, apontando para cima.",
+        "**Dica:** a maioria dos comandos também tem um nome curto, como {{short:forward}} para {{prim:forward}}. A [{{ui:manual.reference}}](#reference) lista todos eles."
+      ]
+    },
+    "first-steps/turning": {
+      "sourceHash": "4af1f20cd0bc207d",
+      "segments": [
+        "Girando",
+        "{{prim:right}} vira a tartaruga para a direita, de acordo com um número de graus. Um quarto de volta são 90 graus.",
+        "{{prim:left}} vira para a esquerda. Girar não desenha nada: a tartaruga apenas muda de direção."
+      ]
+    },
+    "menus/": {
+      "sourceHash": "e05a5ae45f09e0fd",
+      "segments": [
+        "Os menus"
+      ]
+    },
+    "menus/menu-edit": {
+      "sourceHash": "75ae6e703a8d2d4f",
+      "segments": [
+        "{{ui:menu.edit}}",
+        "Recortar, copiar, colar e selecionar tudo, na linha de comando ou onde quer que você esteja digitando."
+      ]
+    },
+    "menus/menu-file": {
+      "sourceHash": "9f87164b4eaf57e4",
+      "segments": [
+        "{{ui:menu.file}}",
+        "**{{ui:menu.file.new}}** apaga todos os procedimentos e variáveis, após perguntar.",
+        "**{{ui:menu.file.open}}**, **{{ui:menu.file.save}}** e **{{ui:menu.file.saveAs}}** funcionam com arquivos de programas Logo, que terminam com {{code:1}}.",
+        "**{{ui:menu.file.capture}}** salva, imprime ou copia uma imagem do desenho, ou da parte que você selecionou nele.",
+        "**{{ui:menu.file.text}}, {{ui:menu.file.text.saveAs}}** salva o histórico como texto formatado (RTF), página da web (HTML) ou texto simples.",
+        "**{{ui:menu.file.quit}}** fecha o XLogo-Next, após perguntar. Os programas podem sair com {{prim:bye}}."
+      ]
+    },
+    "menus/menu-help": {
+      "sourceHash": "1af6a0dba7225f74",
+      "segments": [
+        "{{ui:menu.help}}",
+        "O manual que você está lendo, a licença, um relatório de **{{ui:menu.help.diagnostics}}** sobre o computador para suporte e **{{ui:menu.help.about}}**."
+      ]
+    },
+    "menus/menu-tools": {
+      "sourceHash": "86cb366022d832c7",
+      "segments": [
+        "{{ui:menu.tools}}",
+        "**{{ui:menu.tools.penColor}}** e **{{ui:menu.tools.screenColor}}** abrem um seletor de cores.",
+        "**{{ui:menu.tools.startupFiles}}** escolhe programas que são carregados toda vez que o XLogo-Next é iniciado. Os procedimentos deles funcionam como comandos embutidos e não podem ser alterados ou apagados.",
+        "**{{ui:menu.tools.codeTranslator}}** converte um programa de uma linguagem para outra.",
+        "**{{ui:menu.tools.procedureEraser}}** exclui procedimentos e altera a ordem em que o editor os exibe.",
+        "**{{ui:menu.tools.preferences}}** abre as configurações."
+      ]
+    },
+    "preferences/": {
+      "sourceHash": "45a9f1cbf7cdd678",
+      "segments": [
+        "Preferências",
+        "Abra **{{ui:menu.tools}}, {{ui:menu.tools.preferences}}**. Cada alteração tem efeito imediato e é salva para a próxima vez."
+      ]
+    },
+    "preferences/preferences-font": {
+      "sourceHash": "509e49c4fe5f7e93",
+      "segments": [
+        "{{ui:preferences.font}}",
+        "A fonte e o tamanho do histórico, da linha de comando e do editor. As fontes são numeradas como {{prim:setfontname}} as numera."
+      ]
+    },
+    "preferences/preferences-general": {
+      "sourceHash": "c2416f8189916328",
+      "segments": [
+        "{{ui:preferences.general}}",
+        "**{{ui:preferences.language}}**: o idioma dos menus, das mensagens e dos comandos. Os programas devem usar os nomes de comando deste idioma.",
+        "**{{ui:preferences.theme}}**: claro, escuro, alto contraste ou o mesmo do Windows.",
+        "**{{ui:preferences.speed}}**: deixe mais devagar para ver a tartaruga desenhar passo a passo."
+      ]
+    },
+    "preferences/preferences-highlighter": {
+      "sourceHash": "bdd3c5d5d6038c2e",
+      "segments": [
+        "{{ui:preferences.highlighter}}",
+        "Ative ou desative as cores do texto do programa e escolha a cor e o estilo dos comandos, comentários, colchetes, números, palavras e variáveis."
+      ]
+    },
+    "preferences/preferences-options": {
+      "sourceHash": "dc657ba184c75032",
+      "segments": [
+        "{{ui:preferences.options}}",
+        "As cores da tela e da caneta, a grade e os eixos, o que fica em volta do desenho, a largura máxima da caneta, o formato da caneta, a qualidade do desenho, o número de tartarugas, o tamanho do desenho e o que acontece quando o editor fecha.",
+        "Estas configurações são aplicadas na próxima vez que o XLogo-Next iniciar, ou quando um programa executar {{prim:resetall}}, então elas nunca mudam um desenho que você está fazendo."
+      ]
+    },
+    "preferences/preferences-turtle": {
+      "sourceHash": "9e9f52c3dcf1bed6",
+      "segments": [
+        "{{ui:preferences.turtle}}",
+        "Escolha um dos sete formatos de tartaruga."
+      ]
+    },
+    "procedures/": {
+      "sourceHash": "7f513f2bae27fb14",
+      "segments": [
+        "Criando seus próprios comandos"
+      ]
+    },
+    "procedures/a-new-word-for-the-turtle": {
+      "sourceHash": "921b6652f7c1c9b1",
+      "segments": [
+        "Uma nova palavra para a tartaruga",
+        "Um **procedimento** é um comando que você mesmo cria. Você dá um nome a ele e diz à tartaruga o que ele significa. Abra o editor com o botão EDITOR ou Alt+E, e digite:",
+        "Um procedimento começa com {{word:to}}, depois o seu nome, e termina com {{word:end}}. Clique em **{{ui:editor.save}}** (Alt+Q). Agora a tartaruga conhece uma palavra nova:"
+      ]
+    },
+    "procedures/changing-and-deleting": {
+      "sourceHash": "4557f7a1a9a3354a",
+      "segments": [
+        "Alterando e apagando",
+        "Para alterar um procedimento, abra o editor novamente: ele mostra todos os seus procedimentos. Altere o texto e salve.",
+        "Remover o texto de um procedimento no editor **não** apaga o procedimento. Para apagá-lo, use o **{{ui:menu.tools.procedureEraser}}** no menu Ferramentas, ou {{prim:eraseprocedure}}:",
+        "**Dica:** um procedimento não pode ter o nome de um comando embutido. Se você tentar, o editor continuará aberto e explicará o motivo."
+      ]
+    },
+    "procedures/giving-it-an-input": {
+      "sourceHash": "f548c386371fa2ef",
+      "segments": [
+        "Dando uma entrada a ele",
+        "Um quadrado que tem sempre 100 passos não é muito útil. Dê uma **entrada** ao procedimento: um nome que começa com dois-pontos.",
+        "Agora você escolhe o tamanho a cada vez:"
+      ]
+    },
+    "procedures/procedures-that-use-procedures": {
+      "sourceHash": "a63047cb8316fa42",
+      "segments": [
+        "Procedimentos que usam procedimentos",
+        "Assim que o quadrado existir, outros procedimentos poderão usá-lo, exatamente como usam {{prim:forward}}:"
+      ]
+    },
+    "reference/6.1": {
+      "sourceHash": "dc867d5855b9369b",
+      "segments": [
+        "Movimento",
+        "Avance n passos.",
+        "Recue n passos.",
+        "Gire para a direita n graus.",
+        "Gire para a esquerda n graus.",
+        "Desenhe um círculo de raio r com centro na tartaruga, que permanece onde está.",
+        "Desenhe a parte daquele círculo no sentido horário a partir da direção da bússola a até a direção da bússola b. As direções são absolutas, e a tartaruga não se move nem gira.",
+        "Vá para a origem com direção 0.",
+        "Vá para {{code:1}}, ou {{code:2}} em 3D.",
+        "Altere apenas x.",
+        "Altere apenas y.",
+        "Vá para o ponto fornecido como duas entradas separadas.",
+        "Aponte na direção da bússola n.",
+        "Desenhe o texto na tartaruga ao longo da sua direção, na cor da caneta.",
+        "Marque um ponto nas coordenadas fornecidas na cor da caneta.",
+        "Coordenadas atuais como uma lista.",
+        "X atual.",
+        "Y atual.",
+        "Z atual, apenas no modo 3D.",
+        "Direção atual.",
+        "Direção que apontaria para o ponto fornecido.",
+        "Passos entre a tartaruga e o ponto fornecido."
+      ]
+    },
+    "reference/6.10": {
+      "sourceHash": "7a9aaa459962e676",
+      "segments": [
+        "Palavras e listas",
+        "Junta em uma só palavra. Forma geral permitida.",
+        "Nova lista contendo as entradas. Forma geral permitida.",
+        "Nova lista. Entradas de lista são achatadas em um nível. Forma geral permitida.",
+        "Adiciona a no início.",
+        "Adiciona a no fim.",
+        "Elementos em ordem inversa.",
+        "Uma letra ou elemento aleatório.",
+        "Cópia sem nenhum elemento igual a a.",
+        "A n-ésima letra ou elemento.",
+        "Primeira letra ou elemento.",
+        "Última letra ou elemento.",
+        "Tudo menos o primeiro.",
+        "Tudo menos o último.",
+        "Cópia com a posição n substituída por a.",
+        "Cópia com a inserido na posição n.",
+        "Número de letras ou elementos.",
+        "A cauda começando na primeira correspondência, ou a palavra falsa se não houver nenhuma.",
+        "Código do caractere.",
+        "Caractere com o código n."
+      ]
+    },
+    "reference/6.11": {
+      "sourceHash": "2ad19c52229543d5",
+      "segments": [
+        "Controle",
+        "Veja 3.4.",
+        "Sempre pega ambas as listas.",
+        "Executa a lista n vezes.",
+        "Iteração atual do {{code:1}} mais interno, contando a partir de 1.",
+        "A primeira lista é {{code:1}} ou {{code:2}}; o passo padrão é 1, e ele pode ser negativo ou fracionário. O loop roda enquanto o valor não tiver passado do fim.",
+        "Avalia a primeira lista; enquanto for verdadeira, executa a segunda. A primeira pode nunca permitir uma execução.",
+        "Define a variável para cada elemento de uma lista ou letra de uma palavra, um de cada vez, e executa a lista.",
+        "Executa a lista até que seja interrompida.",
+        "Executa a primeira lista, depois repete enquanto a segunda for verdadeira. Roda pelo menos uma vez.",
+        "Executa a primeira lista, depois repete até que a segunda seja verdadeira. Roda pelo menos uma vez.",
+        "Dentro de um loop, sai desse loop. Caso contrário, sai do procedimento atual. Isso difere de outros dialetos Logo e deve ser preservado.",
+        "Encerra o programa inteiro.",
+        "Sai do procedimento, retornando o valor.",
+        "Executa a lista como instruções.",
+        "Liga o rastreamento de chamadas.",
+        "Desliga-o."
+      ]
+    },
+    "reference/6.12": {
+      "sourceHash": "eca7bafc27be9061",
+      "segments": [
+        "Área de Trabalho",
+        "Atribua como em 3.7.",
+        "Crie variáveis locais sem valor inicial.",
+        "Crie e atribua um valor a uma variável local.",
+        "Valor da variável com esse nome.",
+        "Crie um procedimento. O primeiro elemento da lista lista os nomes dos entradas, incluindo as opcionais; cada elemento seguinte é uma linha do corpo.",
+        "A mesma estrutura para um procedimento existente.",
+        "Exclua procedimentos.",
+        "Exclua variáveis.",
+        "Exclua listas de propriedades.",
+        "Exclua todos os procedimentos, variáveis e listas de propriedades.",
+        "Nomes de todos os procedimentos.",
+        "Nomes de todas as variáveis.",
+        "Nomes de todas as listas de propriedades.",
+        "Três listas: nomes de procedimentos, de variáveis e de listas de propriedades.",
+        "Uma lista contendo uma lista de apelidos por comando integrado do idioma ativo.",
+        "Defina uma chave em uma lista de propriedades, criando a lista se necessário.",
+        "O valor, ou uma lista vazia se não existir.",
+        "Exclua a chave.",
+        "Todas as chaves e valores como uma lista linear, primeiro a chave e depois o valor.",
+        "Abra o editor com esses procedimentos.",
+        "Abra o editor com todos os procedimentos.",
+        "Feche o aplicativo.",
+        "Inicie um programa. A lista contém uma lista por palavra de linha de comando, para que os espaços em caminhos funcionem: {{code:1}}. Bloqueado para comandos originados na rede por padrão."
+      ]
+    },
+    "reference/6.13": {
+      "sourceHash": "e1e8233372561b22",
+      "segments": [
+        "Múltiplas tartarugas",
+        "Veja o item 4.7.",
+        "Número da tartaruga ativa.",
+        "Números das tartarugas existentes.",
+        "Apaga essa tartaruga.",
+        "Define o limite máximo.",
+        "O limite máximo atual."
+      ]
+    },
+    "reference/6.14": {
+      "sourceHash": "37b640f6c073c9b7",
+      "segments": [
+        "Arquivos",
+        "Defina a pasta atual a partir de um caminho absoluto.",
+        "Mude a pasta em relação à atual; {{code:1}} significa a pasta pai.",
+        "Pasta atual.",
+        "Mostre o conteúdo da pasta atual no histórico.",
+        "Salve os procedimentos listados em um arquivo {{code:1}}. Apenas caminho relativo; extensão adicionada se faltar.",
+        "Salve todos os procedimentos. As mesmas regras de caminho.",
+        "Leia um arquivo {{code:1}}. Apenas caminho relativo.",
+        "Desenhe um PNG ou JPEG com o canto superior esquerdo na tartaruga. Caminho relativo.",
+        "Salve o desenho como PNG ou JPEG; PNG se não houver extensão. A lista é {{code:1}} ou vazia para tudo.",
+        "Abra um arquivo com o identificador n.",
+        "Uma lista {{code:1}} por fluxo aberto.",
+        "Próxima linha, como uma lista de suas palavras.",
+        "Código do próximo caractere.",
+        "Escreva uma linha. As linhas escritas entre a abertura e o fechamento substituem todo o conteúdo do arquivo, na ordem em que foram escritas. Entra em vigor ao fechar.",
+        "Adicione uma linha no final. Entra em vigor ao fechar.",
+        "O fim foi alcançado?",
+        "Feche o fluxo."
+      ]
+    },
+    "reference/6.15": {
+      "sourceHash": "d420569a98048897",
+      "segments": [
+        "Som",
+        "Adiciona notas à sequência salva na posição do cursor.",
+        "Toca a sequência salva.",
+        "Número do instrumento atual.",
+        "Escolhe o instrumento n do General MIDI.",
+        "Posição do cursor.",
+        "Move o cursor para que as notas seguintes sejam tocadas junto com as anteriores.",
+        "Limpa a sequência salva.",
+        "Toca um arquivo MP3 a partir de um caminho relativo ou endereço da web.",
+        "Para o MP3."
+      ]
+    },
+    "reference/6.16": {
+      "sourceHash": "dbbbe6c8d4c22e7d",
+      "segments": [
+        "Teclado e mouse",
+        "Uma tecla foi pressionada desde o início do programa?",
+        "A última tecla se {{code:1}} for verdadeiro; caso contrário, espere por uma.",
+        "Mostre uma caixa de diálogo com o título da lista e guarde a resposta na variável informada como uma palavra, ou uma lista se tiver várias palavras.",
+        "Espere por um evento do mouse: 0 para movimento, 1 para botão esquerdo, 2 para próximo botão e assim por diante.",
+        "Posição do cursor nas coordenadas de desenho.",
+        "O mouse foi usado desde o início do programa?"
+      ]
+    },
+    "reference/6.17": {
+      "sourceHash": "4accfebe9dcefa1f",
+      "segments": [
+        "Controles na tela",
+        "Cria um botão com um identificador e um texto.",
+        "Cria uma lista suspensa com um identificador e itens.",
+        "Posiciona o controle nas coordenadas de desenho. O padrão é o canto superior esquerdo.",
+        "Para um botão, as instruções que rodam ao clicar. Para um menu, uma lista de instruções por item.",
+        "Mostra o controle no desenho.",
+        "Apaga o controle."
+      ]
+    },
+    "reference/6.18": {
+      "sourceHash": "4609c9ab92c48fc6",
+      "segments": [
+        "Tempo",
+        "Faça uma pausa de n/60 de segundo.",
+        "Inicie um cronômetro de n segundos sem pausar.",
+        "Verdadeiro quando nenhum cronômetro estiver rodando.",
+        "{{code:1}}",
+        "{{code:1}}",
+        "Segundos desde que o aplicativo foi iniciado."
+      ]
+    },
+    "reference/6.19": {
+      "sourceHash": "da4540071663bec6",
+      "segments": [
+        "Rede",
+        "Espera por outro computador e lida com o que ele enviar.",
+        "Executa as instruções no computador chamado, que precisa estar escutando.",
+        "Abre janelas de bate-papo em ambos os computadores, mostrando a mensagem.",
+        "Envia dados e recebe a resposta de volta. Outro XLogo responde OK; um robô pode responder de outro jeito."
+      ]
+    },
+    "reference/6.2": {
+      "sourceHash": "3b58c0dda89b2682",
+      "segments": [
+        "Aparência da caneta, da tela e da tartaruga",
+        "Mostre a tartaruga.",
+        "Oculte a tartaruga.",
+        "Se a tartaruga está visível.",
+        "Limpe o desenho e retorne a tartaruga ao seu estado inicial.",
+        "Limpe o desenho e deixe a tartaruga no lugar.",
+        "Restaure os padrões em 4.3 e limpe o desenho.",
+        "Abaixe a caneta.",
+        "Levante a caneta.",
+        "Se a caneta está abaixada.",
+        "Use o modo de apagar.",
+        "Abaixe a caneta no modo reverso.",
+        "Abaixe a caneta no modo de pintura.",
+        "Defina a cor da caneta.",
+        "Cor da caneta como {{code:1}}.",
+        "Defina a cor de fundo.",
+        "Fundo como {{code:1}}.",
+        "Cor do pixel no ponto fornecido como {{code:1}}.",
+        "Defina a espessura da linha em passos; padrão 1. Limitado pela preferência de largura máxima da caneta.",
+        "Espessura atual.",
+        "0 é quadrado, 1 é redondo.",
+        "Número atual do formato da caneta.",
+        "0 normal, 1 alto, 2 baixo. O alto suaviza as bordas.",
+        "Número atual de qualidade.",
+        "Escolha um dos 7 formatos de tartaruga; 0 é o triângulo.",
+        "Número atual do formato.",
+        "Veja 4.6.",
+        "Veja 4.6.",
+        "Veja 4.6."
+      ]
+    },
+    "reference/6.3": {
+      "sourceHash": "c3c295bcd0f7e505",
+      "segments": [
+        "Área de desenho",
+        "Modo janela.",
+        "Modo toro.",
+        "Modo cerca.",
+        "Modo perspectiva.",
+        "Defina o tamanho lógico do desenho {{code:1}}. Limpa o desenho.",
+        "Tamanho lógico do desenho.",
+        "Quatro números: cantos superior esquerdo e inferior direito da parte visível do desenho, em coordenadas de desenho.",
+        "Defina a escala de exibição em relação ao tamanho lógico.",
+        "Escala atual.",
+        "Fração da janela dada ao desenho; 1 é todo desenho, 0 é todo histórico.",
+        "Fração atual.",
+        "Mostre uma grade de fundo com células a por b.",
+        "Remova a grade.",
+        "Defina a cor da grade.",
+        "Cor da grade.",
+        "Se a grade está visível.",
+        "Mostre ambos os eixos com uma divisão a cada n passos.",
+        "Mostre apenas o eixo horizontal.",
+        "Mostre apenas o eixo vertical.",
+        "Remova ambos os eixos.",
+        "Defina a cor do eixo.",
+        "Cor do eixo.",
+        "Se o eixo horizontal está visível.",
+        "Se o eixo vertical está visível.",
+        "Entre no modo de animação (4.8).",
+        "Saia do modo de animação.",
+        "Mostre o desenho em buffer."
+      ]
+    },
+    "reference/6.4": {
+      "sourceHash": "ac14f0c5d350f8ee",
+      "segments": [
+        "Texto no desenho",
+        "Tamanho do texto de {{code:1}}; padrão 12.",
+        "Tamanho atual.",
+        "Use o número de fonte n da lista de preferências de Fonte, numeradas a partir de 0 em ordem alfabética das fontes do sistema. Os números não funcionam em computadores diferentes.",
+        "{{code:1}}.",
+        "{{code:1}}. h: 0 esquerda, 1 centro, 2 direita. v: 0 baixo, 1 centro, 2 cima.",
+        "{{code:1}} atual.",
+        "Largura que o texto ocuparia com a fonte atual."
+      ]
+    },
+    "reference/6.5": {
+      "sourceHash": "2e3efbc29295da5f",
+      "segments": [
+        "Nomes de cores",
+        "A cor {{code:1}}, número 0, para qualquer entrada de cor, como em {{code:2}}.",
+        "A cor {{code:1}}, número 1, para qualquer entrada de cor, como em {{code:2}}.",
+        "A cor {{code:1}}, número 2, para qualquer entrada de cor, como em {{code:2}}.",
+        "A cor {{code:1}}, número 3, para qualquer entrada de cor, como em {{code:2}}.",
+        "A cor {{code:1}}, número 4, para qualquer entrada de cor, como em {{code:2}}.",
+        "A cor {{code:1}}, número 5, para qualquer entrada de cor, como em {{code:2}}.",
+        "A cor {{code:1}}, número 6, para qualquer entrada de cor, como em {{code:2}}.",
+        "A cor {{code:1}}, número 7, para qualquer entrada de cor, como em {{code:2}}.",
+        "A cor {{code:1}}, número 8, para qualquer entrada de cor, como em {{code:2}}.",
+        "A cor {{code:1}}, número 9, para qualquer entrada de cor, como em {{code:2}}.",
+        "A cor {{code:1}}, número 10, para qualquer entrada de cor, como em {{code:2}}.",
+        "A cor {{code:1}}, número 11, para qualquer entrada de cor, como em {{code:2}}.",
+        "A cor {{code:1}}, número 12, para qualquer entrada de cor, como em {{code:2}}.",
+        "A cor {{code:1}}, número 13, para qualquer entrada de cor, como em {{code:2}}.",
+        "A cor {{code:1}}, número 14, para qualquer entrada de cor, como em {{code:2}}.",
+        "A cor {{code:1}}, número 15, para qualquer entrada de cor, como em {{code:2}}.",
+        "A cor {{code:1}}, número 16, para qualquer entrada de cor, como em {{code:2}}."
+      ]
+    },
+    "reference/6.6": {
+      "sourceHash": "5b7f9bff7bcadfa4",
+      "segments": [
+        "Texto do histórico",
+        "Mostra o valor no histórico e termina a linha. Uma lista é impressa sem os colchetes externos. Forma geral permitida.",
+        "O mesmo, sem terminar a linha.",
+        "Esvazia o histórico.",
+        "Tamanho do texto impresso.",
+        "Tamanho atual.",
+        "Cor do texto impresso.",
+        "Cor atual.",
+        "Número da fonte para o texto impresso.",
+        "{{code:1}}.",
+        "Um nome de estilo de {{code:1}}; em inglês none, bold, italic, strike, underline, superscript, subscript. Uma lista combina vários. Nomes em outros idiomas não foram verificados {{code:2}}.",
+        "Estilos atuais como uma lista.",
+        "Mostra o texto em uma caixa de diálogo e espera pelo OK."
+      ]
+    },
+    "reference/6.7": {
+      "sourceHash": "1a75e959e8e8bb24",
+      "segments": [
+        "3D",
+        "Inclina para a direita ao redor do eixo longo da tartaruga.",
+        "Inclina para a esquerda.",
+        "Inclina para cima ao redor do eixo lateral.",
+        "Inclina para baixo.",
+        "Vai para o ponto.",
+        "Altera apenas z.",
+        "Define {{code:1}}.",
+        "{{code:1}} atual.",
+        "Define o ângulo de rolagem.",
+        "Rolagem atual.",
+        "Define o ângulo de inclinação.",
+        "Inclinação atual.",
+        "Começa a gravar um polígono a partir dos vértices da tartaruga.",
+        "Termina e armazena o polígono.",
+        "Começa a gravar uma sequência de linhas.",
+        "Termina e armazena-a.",
+        "Começa a gravar um conjunto de pontos.",
+        "Termina e armazena-o.",
+        "Grava cada {{code:1}} seguinte para o visualizador.",
+        "Para de gravar rótulos.",
+        "Abre o visualizador 3D (5.4)."
+      ]
+    },
+    "reference/6.8": {
+      "sourceHash": "4fcc3a4213f222c7",
+      "segments": [
+        "Aritmética",
+        "Adição. Forma geral permitida.",
+        "a menos b.",
+        "Negação.",
+        "Multiplicação. Forma geral permitida.",
+        "Divisão exata: {{code:1}} é 0.5.",
+        "Divisão de números inteiros: {{code:1}} é 2.",
+        "Resto com o sinal de a.",
+        "Resultado com o sinal de b. Veja a tabela abaixo.",
+        "Número inteiro mais próximo.",
+        "Remove a parte fracionária.",
+        "a elevado à potência b.",
+        "Raiz quadrada.",
+        "Logaritmo natural.",
+        "Logaritmo na base 10.",
+        "e elevado à potência a.",
+        "Graus.",
+        "Graus.",
+        "Graus.",
+        "Ângulo de 0 a 180.",
+        "Ângulo em graus.",
+        "Ângulo em graus.",
+        "3.141592653589793",
+        "Número inteiro de 0 a n-1.",
+        "Número aleatório de 0 a 1.",
+        "Valor absoluto.",
+        "Veja 3.8.",
+        "Configuração de dígitos atual.",
+        "Forma nomeada de {{code:1}}.",
+        "Forma nomeada de {{code:1}}.",
+        "Forma nomeada de {{code:1}}.",
+        "Forma nomeada de {{code:1}}."
+      ]
+    },
+    "reference/6.9": {
+      "sourceHash": "cd4d7d86bd1ce1db",
+      "segments": [
+        "Lógica e testes",
+        "A palavra verdadeira.",
+        "A palavra falsa.",
+        "Verdadeiro quando todas as entradas são verdadeiras. Forma geral permitida.",
+        "Verdadeiro quando qualquer entrada é verdadeira. Forma geral permitida.",
+        "Inverte uma condição.",
+        "É uma palavra?",
+        "É um número?",
+        "É um número inteiro?",
+        "É uma lista?",
+        "É uma palavra ou lista vazia?",
+        "Os valores são iguais?",
+        "A palavra a vem antes da palavra b na ordem alfabética?",
+        "a é um elemento da lista b, ou uma letra da palavra b?",
+        "É um comando embutido?",
+        "É um procedimento do usuário?",
+        "É uma variável definida?"
+      ]
+    },
+    "repeat/": {
+      "sourceHash": "237807faff1ecfa3",
+      "segments": [
+        "Repetindo"
+      ]
+    },
+    "repeat/a-star": {
+      "sourceHash": "9b1cd11ebeaa17e5",
+      "segments": [
+        "Uma estrela",
+        "Se a tartaruga girar mais do que o necessário, as linhas se cruzam e formam uma estrela:"
+      ]
+    },
+    "repeat/other-shapes": {
+      "sourceHash": "fd8c9d5094586383",
+      "segments": [
+        "Outras formas",
+        "Um triângulo tem 3 lados. Para voltar ao ponto de partida, a tartaruga precisa girar 360 graus no total, então cada giro é 360 dividido por 3:",
+        "A mesma ideia funciona para qualquer número de lados. Experimente 5, 6, 8 ou 36:",
+        "Com muitos lados curtos, a forma se parece com um círculo:"
+      ]
+    },
+    "repeat/repeating-a-repeat": {
+      "sourceHash": "ba72312af8688991",
+      "segments": [
+        "Repetindo uma repetição",
+        "Você pode colocar um {{prim:repeat}} dentro de outro. Isso desenha 12 quadrados, virando um pouco após cada um:",
+        "**Dica:** {{prim:repcount}} informa em qual repetição a tartaruga está: 1, depois 2, depois 3, e assim por diante."
+      ]
+    },
+    "repeat/saying-it-once": {
+      "sourceHash": "af536a23f087c314",
+      "segments": [
+        "Dizendo isso uma vez",
+        "O quadrado da última lição precisava das mesmas duas ordens quatro vezes. {{prim:repeat}} faz isso por você. Ele aceita um número e uma lista de ordens entre colchetes:",
+        "A tartaruga executa o que está dentro dos colchetes 4 vezes."
+      ]
+    },
+    "saving/": {
+      "sourceHash": "0c4a23dbe1c574bc",
+      "segments": [
+        "Salvando o seu trabalho"
+      ]
+    },
+    "saving/programs-in-other-languages": {
+      "sourceHash": "51231ccd0d12f9c6",
+      "segments": [
+        "Programas em outros idiomas",
+        "Um programa escrito em outro idioma usa os nomes de comandos daquele idioma. **{{ui:menu.tools}}, {{ui:menu.tools.codeTranslator}}** faz a conversão: cole o programa, escolha os dois idiomas e aperte **{{ui:translator.translate}}**."
+      ]
+    },
+    "saving/saving-a-picture-of-the-drawing": {
+      "sourceHash": "8d1630de613ca6d7",
+      "segments": [
+        "Salvando uma imagem do desenho",
+        "**{{ui:menu.file}}, {{ui:menu.file.capture}}, {{ui:menu.file.capture.save}}** salva o desenho como uma figura PNG ou JPEG. Para salvar só uma parte, primeiro arraste um retângulo no desenho com o mouse e depois salve. Um clique no desenho seleciona tudo de novo.",
+        "O mesmo menu pode imprimir a imagem ou copiá-la para você colar em outro programa."
+      ]
+    },
+    "saving/saving-a-program": {
+      "sourceHash": "e475aac95cc982f0",
+      "segments": [
+        "Salvando um programa",
+        "**{{ui:menu.file}}, {{ui:menu.file.saveAs}}** guarda todos os seus procedimentos e o comando principal em um arquivo que termina com {{code:1}}. Na próxima vez, **{{ui:menu.file}}, {{ui:menu.file.open}}** os traz de volta. **{{ui:menu.file}}, {{ui:menu.file.save}}** salva novamente no mesmo arquivo.",
+        "**{{ui:menu.file}}, {{ui:menu.file.new}}** apaga todos os procedimentos e variáveis para começar um programa novo. Ele pergunta primeiro."
+      ]
+    },
+    "saving/saving-the-history": {
+      "sourceHash": "b373a93de628f216",
+      "segments": [
+        "Salvando o histórico",
+        "**{{ui:menu.file}}, {{ui:menu.file.text}}, {{ui:menu.file.text.saveAs}}** salva tudo o que está no histórico, com suas cores, como um documento que você pode abrir em um editor de texto."
+      ]
+    },
+    "starting/": {
+      "sourceHash": "66365f3701a915b0",
+      "segments": [
+        "Iniciando o XLogo-Next com um programa"
+      ]
+    },
+    "starting/opening-a-file-from-windows": {
+      "sourceHash": "1de410d684636eb3",
+      "segments": [
+        "Abrindo um arquivo do Windows",
+        "Dê um clique duplo em um arquivo {{code:1}} para abri-lo no XLogo-Next. Se o XLogo-Next já estiver aberto, o programa vai para a janela aberta."
+      ]
+    },
+    "starting/programs-as-built-in-commands": {
+      "sourceHash": "02fc351d81966676",
+      "segments": [
+        "Programas como comandos embutidos",
+        "**{{ui:menu.tools}}, {{ui:menu.tools.startupFiles}}** escolhe programas que são carregados em toda inicialização. Os procedimentos deles funcionam então como os comandos embutidos: os alunos podem usá-los, mas não alterá-los ou apagá-los. Isso é útil para dar novos comandos a uma turma."
+      ]
+    },
+    "starting/shortcuts-for-teachers": {
+      "sourceHash": "a7728244cee86723",
+      "segments": [
+        "Atalhos para professores",
+        "Um atalho do Windows pode iniciar o XLogo-Next com opções:",
+        "um arquivo de programa ou endereço web, para carregá-lo ao iniciar;",
+        "{{code:1}}, para executar o comando principal do programa imediatamente;",
+        "{{code:1}} seguido por um código de idioma como {{code:2}} ou {{code:3}}, para usar esse idioma apenas nesta inicialização.",
+        "Por exemplo, um atalho cujo destino termina com {{code:1}} abre a lição e a executa."
+      ]
+    },
+    "variables/": {
+      "sourceHash": "3365f04e53023ead",
+      "segments": [
+        "Números, palavras e variáveis"
+      ]
+    },
+    "variables/asking-a-question": {
+      "sourceHash": "a82b9f4b41a91c76",
+      "segments": [
+        "Fazendo uma pergunta",
+        "O comando {{prim:read}} abre uma caixa onde você pode digitar uma resposta. Ele guarda a resposta em uma variável:"
+      ]
+    },
+    "variables/changing-a-variable": {
+      "sourceHash": "0235381c049270e7",
+      "segments": [
+        "Alterando uma variável",
+        "Uma variável pode mudar enquanto um programa roda. Esta espiral cresce um pouco a cada volta:"
+      ]
+    },
+    "variables/printing-in-the-history": {
+      "sourceHash": "0102fcec9bae51b3",
+      "segments": [
+        "Imprimindo no histórico",
+        "O comando {{prim:print}} mostra um valor no histórico:",
+        "A tartaruga pode fazer contas usando {{code:1}}, {{code:2}}, {{code:3}} para multiplicação e {{code:4}} para divisão."
+      ]
+    },
+    "variables/random-numbers": {
+      "sourceHash": "57153d0668689f69",
+      "segments": [
+        "Números aleatórios",
+        "O comando {{prim:random}} dá um número diferente a cada vez: um número inteiro de 0 até, mas sem incluir, o número que você der."
+      ]
+    },
+    "variables/variables": {
+      "sourceHash": "4b10de962c3f1037",
+      "segments": [
+        "Variáveis",
+        "Uma **variável** é um nome para um valor. O comando {{prim:make}} atribui um valor a ela; um dois-pontos na frente do nome devolve o valor:",
+        "A aspa antes de {{code:1}} diz \"a palavra tamanho em si\", e não algo para ser executado."
+      ]
+    },
+    "window/": {
+      "sourceHash": "559ace64bcb4d443",
+      "segments": [
+        "A janela"
+      ]
+    },
+    "window/animation-mode": {
+      "sourceHash": "8656953a886ec7a3",
+      "segments": [
+        "Modo de animação",
+        "Quando um programa usa {{prim:animation}}, o desenho só muda quando o programa pede com {{prim:refresh}}. Um ícone de câmera aparece ao lado do histórico enquanto este modo está ligado; clique nele para sair do modo."
+      ]
+    },
+    "window/on-the-command-line": {
+      "sourceHash": "d743ecd329e7e582",
+      "segments": [
+        "Na linha de comando",
+        "**Para cima** e **Para baixo** trazem de volta os comandos que você digitou antes.",
+        "**Tab** completa o nome que você está digitando. Se vários nomes servirem, uma lista aparece: escolha um com as setas e aperte Enter.",
+        "Nomes de comandos, seus procedimentos, números, palavras e variáveis aparecem em cores diferentes conforme você digita."
+      ]
+    },
+    "window/the-parts-of-the-window": {
+      "sourceHash": "c946a812797c539b",
+      "segments": [
+        "As partes da janela",
+        "A **área de desenho** à esquerda é onde a tartaruga desenha. Arraste sobre ela para escolher uma parte do desenho para **{{ui:menu.file.capture}}**.",
+        "O **histórico** à direita mostra cada comando que você digitou, o que ele imprimiu e quaisquer erros em vermelho. Clique em uma linha para colocá-la de volta na linha de comando.",
+        "A **linha de comando** abaixo do histórico é onde você digita os comandos. Aperte Enter para executá-los.",
+        "A barra entre o desenho e o histórico pode ser arrastada para dar mais espaço a um ou ao outro. Os programas podem movê-la com {{prim:setseparation}}."
+      ]
+    },
+    "window/the-toolbar": {
+      "sourceHash": "9471d157e5d8452c",
+      "segments": [
+        "A barra de ferramentas",
+        "Da esquerda para a direita: aproximar e afastar o zoom, recortar, copiar e colar, e depois **{{ui:toolbar.play}}**, que roda o comando principal. À direita estão o botão **{{ui:button.editor}}** (Alt+E) e o botão vermelho **{{ui:button.stop}}**, que para um programa em execução na mesma hora.",
+        "Para usar o zoom com o mouse, segure Ctrl e gire a rodinha sobre o desenho. Os programas podem usar o zoom com {{prim:setzoom}}."
+      ]
+    }
+  }
+}
