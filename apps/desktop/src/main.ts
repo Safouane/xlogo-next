@@ -348,7 +348,16 @@ function registerIpc(): void {
     usableAt = Date.now();
     revealMainWindow();
     if (benchmark) event.sender.send('benchmark:start', { quick: commandLine.benchmarkQuick });
-    if (commandLine.layoutOut) void runLayoutCheck(commandLine.layoutOut);
+    if (commandLine.layoutOut) {
+      const folder = commandLine.layoutOut;
+      // A failure still ends the check, with its reason, so the laptop's agent is not left waiting.
+      runLayoutCheck(folder).catch(async (error: unknown) => {
+        await mkdir(folder, { recursive: true }).catch(() => {});
+        const detail = error instanceof Error ? (error.stack ?? error.message) : String(error);
+        await writeFile(path.join(folder, `layout-${launchLanguage}-error.txt`), detail, 'utf8').catch(() => {});
+        app.exit(1);
+      });
+    }
   });
   ipcMain.handle('viewer:open', (event, options?: ViewerOptions) => (isTrustedSender(event) ? open3d(options) : undefined));
   ipcMain.handle('viewer:close', (event) => {
@@ -505,10 +514,8 @@ async function runLayoutCheck(folder: string): Promise<void> {
     }
     for (const step of steps) {
       const measured = (await contents.executeJavaScript(`window.xlogoLayoutStep(${JSON.stringify(step)})`)) as Record<string, unknown>;
-      const image = await contents.capturePage();
-      const file = `${launchLanguage}-${state}-${step.replace(/[^a-z]+/gi, '-')}.png`;
-      await writeFile(path.join(folder, file), image.toPNG());
-      results.push({ state, ...measured, screenshot: file });
+      const shot = await saveScreenshot(contents, folder, `${launchLanguage}-${state}-${step.replace(/[^a-z]+/gi, '-')}.png`);
+      results.push({ state, ...measured, screenshot: shot.screenshot, problems: [...((measured.problems as unknown[] | undefined) ?? []), ...(shot.problems ?? [])] });
     }
   }
   await contents.executeJavaScript('window.xlogoLayoutStep("main")');
@@ -523,6 +530,25 @@ async function runLayoutCheck(folder: string): Promise<void> {
   };
   await writeFile(path.join(folder, `layout-${launchLanguage}.json`), JSON.stringify(report, null, 2), 'utf8');
   app.exit(0);
+}
+
+/**
+ * Saves a screenshot of a window for the layout check. Capturing a window
+ * that has just opened can wait without end, so each try is limited to five
+ * seconds and the window is asked to repaint first. A screenshot that still
+ * fails becomes a layout problem rather than a check that never finishes.
+ */
+async function saveScreenshot(contents: Electron.WebContents, folder: string, file: string): Promise<{ screenshot?: string; problems?: unknown[] }> {
+  for (let attempt = 0; attempt < 3; attempt++) {
+    contents.invalidate();
+    // A capture can fail outright, or never answer: both count as a failed try.
+    const image = await Promise.race([contents.capturePage().catch(() => undefined), pause(5000).then(() => undefined)]);
+    if (image && !image.isEmpty()) {
+      await writeFile(path.join(folder, file), image.toPNG());
+      return { screenshot: file };
+    }
+  }
+  return { problems: [{ element: 'window', problem: `no screenshot after three tries: ${file}` }] };
 }
 
 /** A small recorded scene for the layout check: a square and a point. */
@@ -540,6 +566,11 @@ async function layoutCheckViewer(folder: string): Promise<unknown[]> {
   const viewer = viewerWindow;
   if (!viewer) return [];
   const contents = viewer.webContents;
+  if (contents.isLoading()) {
+    await new Promise<void>((resolve) => {
+      contents.once('did-finish-load', () => resolve());
+    });
+  }
   for (let tries = 0; tries < 50 && !(await contents.executeJavaScript('Boolean(window.xlogoLayoutSteps)').catch(() => false)); tries++) await pause(200);
   const steps = (await contents.executeJavaScript('window.xlogoLayoutSteps')) as string[];
   const results: unknown[] = [];
@@ -550,10 +581,8 @@ async function layoutCheckViewer(folder: string): Promise<unknown[]> {
     }
     for (const step of steps) {
       const measured = (await contents.executeJavaScript(`window.xlogoLayoutStep(${JSON.stringify(step)})`)) as Record<string, unknown>;
-      const image = await contents.capturePage();
-      const file = `${launchLanguage}-${state}-${step.replace(/[^a-z]+/gi, '-')}.png`;
-      await writeFile(path.join(folder, file), image.toPNG());
-      results.push({ state, ...measured, screenshot: file });
+      const shot = await saveScreenshot(contents, folder, `${launchLanguage}-${state}-${step.replace(/[^a-z]+/gi, '-')}.png`);
+      results.push({ state, ...measured, screenshot: shot.screenshot, problems: [...((measured.problems as unknown[] | undefined) ?? []), ...(shot.problems ?? [])] });
     }
   }
   viewer.close();
