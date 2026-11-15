@@ -159,6 +159,19 @@ export interface FileHost {
   writeImage(path: string, image: RgbaImage, format: 'png' | 'jpeg'): void;
 }
 
+/** An on-screen control as the interface shows it (6.17). */
+export interface ControlView {
+  /** The identifier, in lower case. */
+  readonly id: string;
+  readonly kind: 'button' | 'menu';
+  /** A button's caption. */
+  readonly caption: string;
+  /** A menu's items. */
+  readonly items: readonly string[];
+  /** The upper-left corner in drawing coordinates; the drawing's upper-left corner when absent. */
+  readonly position?: readonly [number, number];
+}
+
 /** The text styles of section 6.6, by their English names. */
 export const TEXT_STYLES = ['none', 'bold', 'italic', 'strike', 'underline', 'superscript', 'subscript'] as const;
 export type TextStyle = (typeof TEXT_STYLES)[number];
@@ -201,6 +214,9 @@ export interface InterfaceHost {
   quit(): void;
   /** Opens the procedure editor on these procedures, or on all of them (7.2). The program goes on. */
   edit(names: readonly string[] | undefined): void;
+
+  /** Shows these on-screen controls on the drawing, and only these (6.17). */
+  showControls(controls: readonly ControlView[]): void;
 
   /** The drawing's share of the window, 0 to 1. */
   setSeparation(share: number): void;

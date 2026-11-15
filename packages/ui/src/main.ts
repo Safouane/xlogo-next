@@ -214,6 +214,31 @@ async function start(): Promise<void> {
     showResult(result);
   };
 
+  // On-screen controls (6.17). A click runs its action at once when nothing runs; during a
+  // program it waits, in order, until the program ends (decision G1).
+  const clicks: { id: string; index: number }[] = [];
+  const runClicks = async (): Promise<void> => {
+    while (clicks.length > 0 && !engine.busy) {
+      const { id, index } = clicks.shift()!;
+      status.textContent = t('status.running');
+      const result = await engine.runControl(id, index);
+      dialogs.closeAll();
+      showResult(result);
+    }
+  };
+  engine.onControls = (controls) => stage.setControls(controls);
+  stage.onControl = (id, index) => {
+    clicks.push({ id, index });
+    void runClicks();
+  };
+  engine.onIdle = () => void runClicks();
+  // STOP also drops clicks still waiting.
+  const stopSound = engine.onStop;
+  engine.onStop = () => {
+    stopSound();
+    clicks.length = 0;
+  };
+
   // The editor and Preferences load on first use.
   let editor: EditorPanel | undefined;
   const editorState = () => ({ t, commands: commandNames, procedures: new Set(procedures.map((name) => name.toLowerCase())), highlighting: settings.syntaxHighlighting });
@@ -531,7 +556,13 @@ async function start(): Promise<void> {
       openLanguages: async () => {
         (await import('./first-run')).languageDialog(t, languageCode);
       },
+      showControls: () =>
+        stage.setControls([
+          { id: 'button', kind: 'button', caption: t('sound.try'), items: [], position: [-300, 200] },
+          { id: 'menu', kind: 'menu', caption: '', items: [t('theme.light'), t('theme.dark'), t('theme.highContrast')], position: [0, 200] },
+        ]),
       closeAll: () => {
+        stage.setControls([]);
         preferences?.close();
         editor?.close();
         manual?.close();

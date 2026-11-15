@@ -5,6 +5,7 @@ import type { GraphicsHost, Point3, Rgb } from '../host';
 import { formatForPrint, isNumeric, LogoList, toNumber, type Value, wrongType } from '../values';
 import type { Vm } from '../vm';
 import { integerInput, listInput, numberInput } from './args';
+import { removeAllControls } from './controls';
 
 /**
  * Graphics: motion (6.1), pen and turtle appearance (6.2), the drawing area
@@ -152,6 +153,7 @@ export const graphicsCommands: readonly Command[] = [
   command('drawing', 'wash', 0, (vm) => vm.host.wash()),
   command('drawing', 'resetall', 0, (vm) => {
     vm.host.resetAll();
+    removeAllControls(vm);
     vm.tracing = false;
   }),
   command('drawing', 'pendown', 0, (vm) => vm.host.setPenDown(true)),
