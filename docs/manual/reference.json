@@ -2982,7 +2982,8 @@
           ],
           "inputs": "",
           "outputs": false,
-          "behaviour": "Wait for another computer, and handle what it sends."
+          "behaviour": "Wait for another computer to send something, and show it or run it. The toolbar shows that the program is waiting; {{ui:button.stop}} ends the wait. After one message, the computer stops listening. The first time, Windows may ask whether XLogo-Next may use the network.",
+          "example": "listentcp"
         },
         {
           "key": "executetcp",
@@ -2991,7 +2992,8 @@
           ],
           "inputs": "word list",
           "outputs": false,
-          "behaviour": "Run the instructions on the named computer, which must be listening."
+          "behaviour": "Run instructions on another computer, which must be waiting with {{prim:net.listentcp}}. Your procedures go with them, and work there only while the instructions run. Give the other computer's name or address first.",
+          "example": "executetcp \"192.168.1.20 [repeat 4 [forward 100 right 90]]"
         },
         {
           "key": "chattcp",
@@ -3000,7 +3002,8 @@
           ],
           "inputs": "word list",
           "outputs": false,
-          "behaviour": "Open chat windows on both computers, showing the message."
+          "behaviour": "Send a message to another computer, which must be waiting with {{prim:net.listentcp}}. A chat window shows it on both computers.",
+          "example": "chattcp \"192.168.1.20 [Hello from my computer!]"
         },
         {
           "key": "sendtcp",
@@ -3009,7 +3012,8 @@
           ],
           "inputs": "word list",
           "outputs": true,
-          "behaviour": "Send data and return the reply. Another XLogo replies OK; a robot may reply differently."
+          "behaviour": "Send words to another computer, which must be waiting with {{prim:net.listentcp}}, and give back its reply as a list. Another XLogo-Next answers OK; a robot may answer something else.",
+          "example": "print sendtcp \"192.168.1.20 [hello]"
         }
       ]
     }

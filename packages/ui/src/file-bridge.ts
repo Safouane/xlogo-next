@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 import { type DirectoryEntry, type FileHost, LogoError, type Note, type PathKind, type RgbaImage } from '@xlogo-next/core';
-import { type FileReply, type FileRequest, type HomeReply, pathRules, type PathRules } from '@xlogo-next/host-api';
+import { type FileReply, type FileRequest, type HomeReply, type NetReply, type NetRequest, pathRules, type PathRules } from '@xlogo-next/host-api';
 
 /**
  * Synchronous file access for the engine worker. Logo programs expect file
@@ -35,6 +35,8 @@ export type BridgeRequest =
   | { readonly op: 'playMp3'; readonly source: string }
   | { readonly op: 'stopMp3' }
   | { readonly op: 'defaultInstrument' }
+  /** The network commands (6.19): the main process speaks TCP. */
+  | { readonly op: 'net'; readonly request: NetRequest }
   | {
       readonly op: 'writeImage';
       readonly path: string;
@@ -51,7 +53,7 @@ export type BridgeMessage =
 /** The JSON part of a reply. `binary` says what the binary part holds. */
 type ReplyHeader =
   | { readonly ok: true; readonly value: unknown; readonly binary?: 'bytes' | 'image' }
-  | { readonly ok: false; readonly key: 'error.fileNotFound' | 'error.fileAccess'; readonly detail: string };
+  | { readonly ok: false; readonly key: 'error.fileNotFound' | 'error.fileAccess' | 'error.network' | 'error.networkPort' | 'error.stopped'; readonly detail: string };
 
 function encodeReply(header: ReplyHeader, binary?: Uint8Array | Uint8ClampedArray): Uint8Array {
   const json = new TextEncoder().encode(JSON.stringify(header));
@@ -147,6 +149,11 @@ export class WorkerFileHost implements FileHost {
     return Number(this.request({ op: 'defaultInstrument' }));
   }
 
+  /** One network operation; waits for its reply, or STOP. */
+  net(request: NetRequest): unknown {
+    return this.request({ op: 'net', request });
+  }
+
   private homeReply(): HomeReply {
     return (this.home ??= this.request({ op: 'home' }) as HomeReply);
   }
@@ -215,6 +222,8 @@ export class FileBridgeServer {
     /** Shows the dialogs of `message` and `read`. */
     private readonly dialogs?: (request: Extract<BridgeRequest, { op: 'showMessage' | 'askText' }>) => Promise<string | undefined>,
     private readonly sound?: SoundBridge,
+    /** The network commands' requests, to the main process. */
+    private readonly net?: (request: NetRequest) => Promise<NetReply>,
   ) {}
 
   async handle(message: BridgeMessage): Promise<void> {
@@ -237,6 +246,10 @@ export class FileBridgeServer {
     if (request.op === 'showMessage' || request.op === 'askText') {
       const value = this.dialogs ? await this.dialogs(request) : undefined;
       return encodeReply({ ok: true, value: value ?? '' });
+    }
+    if (request.op === 'net') {
+      if (!this.net) return encodeReply({ ok: false, key: 'error.network', detail: 'No network in this window' });
+      return encodeReply(await this.net(request.request));
     }
     if (request.op === 'playNotes' || request.op === 'stopMp3' || request.op === 'defaultInstrument') {
       if (!this.sound) return encodeReply(failure('No sound in this window'));

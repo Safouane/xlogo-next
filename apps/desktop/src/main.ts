@@ -23,6 +23,9 @@ import {
   type BenchmarkScenarios,
   type FileReply,
   isFileRequest,
+  isNetRequest,
+  type ChatLine,
+  type NetReply,
   type MAIN_MENU_IDS,
   type MenuDescription,
   type MenuEntry,
@@ -36,6 +39,7 @@ import { APP_ORIGIN, handleAppScheme, registerAppScheme } from './app-protocol';
 import { BenchmarkRun, defaultReportPath } from './benchmark';
 import { parseCommandLine } from './cli';
 import { fetchBytes, performFileRequest } from './files';
+import { chatTcp, executeTcp, Listener, sendTcp } from './net';
 import { collectDiagnostics, formatDiagnostics, saveDiagnostics } from './diagnostics';
 import type { StartupTimes } from './report';
 import { hasOldSettings, importOldSettings } from './old-settings';
@@ -60,6 +64,10 @@ const ENGINE_HEAP_LIMIT_MB = 512;
 
 let mainWindow: BrowserWindow | undefined;
 let viewerWindow: BrowserWindow | undefined;
+/** The chat window (6.19), opened on demand, and its conversation. */
+let chatWindow: BrowserWindow | undefined;
+const chatLines: ChatLine[] = [];
+const listener = new Listener();
 let viewerOptions: ViewerOptions = {};
 let viewerReportResolver: ((report: ViewerReport | undefined) => void) | undefined;
 let benchmark: BenchmarkRun | undefined;
@@ -260,6 +268,61 @@ function open3d(options: ViewerOptions = {}): Promise<ViewerReport | undefined> 
   });
 }
 
+/** Shows a chat line, opening the chat window if it is closed (6.19, 12.3). */
+function showChat(line: ChatLine): void {
+  chatLines.push(line);
+  if (chatWindow) {
+    chatWindow.webContents.send('chat:line', line);
+    chatWindow.showInactive();
+    return;
+  }
+  const window = new BrowserWindow({
+    width: 440,
+    height: 480,
+    minWidth: 320,
+    minHeight: 240,
+    title: 'XLogo-Next',
+    backgroundColor: windowBackground(),
+    webPreferences: secureWebPreferences(),
+  });
+  lockDownNavigation(window);
+  window.setMenuBarVisibility(false);
+  window.on('closed', () => {
+    chatWindow = undefined;
+  });
+  chatWindow = window;
+  void window.loadURL(`${APP_ORIGIN}/chat.html`);
+}
+
+/** The TCP port of the network commands: `-tcp_port` for this launch, or Preferences (9.2). */
+const tcpPort = (): number => commandLine.tcpPort ?? settingsStore.settings.tcpPort;
+
+/** One network operation of the engine's network commands (6.19, 9.3). */
+async function performNetRequest(request: unknown): Promise<NetReply> {
+  if (!isNetRequest(request)) return { ok: false, key: 'error.network', detail: 'refused' };
+  switch (request.op) {
+    case 'send':
+      return sendTcp(request.computer, tcpPort(), request.data);
+    case 'execute':
+      return executeTcp(request.computer, tcpPort(), request.procedures, request.instructions);
+    case 'chat': {
+      const reply = await chatTcp(request.computer, tcpPort(), request.message);
+      if (reply.ok) showChat({ direction: 'sent', computer: request.computer, message: request.message });
+      return reply;
+    }
+    case 'listen': {
+      // The end-to-end tests listen on loopback only, so that no firewall prompt appears.
+      const reply = await listener.listen(tcpPort(), process.env.XLOGO_NET_LOOPBACK === '1' ? '127.0.0.1' : undefined);
+      const exchange = reply.ok ? (reply.value as { kind: string; from: string; message?: string }) : undefined;
+      if (exchange?.kind === 'chat') showChat({ direction: 'received', computer: exchange.from, message: exchange.message ?? '' });
+      return reply;
+    }
+    case 'cancel':
+      listener.cancel();
+      return { ok: true, value: null };
+  }
+}
+
 /** Native parts of the window follow the theme; high contrast is dark (section 11). */
 function applyTheme(settings: Settings): void {
   nativeTheme.themeSource = settings.theme === 'system' ? 'system' : settings.theme === 'light' ? 'light' : 'dark';
@@ -364,6 +427,8 @@ function registerIpc(): void {
     if (isTrustedSender(event)) viewerWindow?.close();
   });
   ipcMain.handle('viewer:options', () => viewerOptions);
+  ipcMain.handle('net:request', (event, request: unknown) => (isTrustedSender(event) ? performNetRequest(request) : { ok: false, key: 'error.network', detail: 'refused' }));
+  ipcMain.handle('chat:lines', (event) => (isTrustedSender(event) ? chatLines : []));
   ipcMain.on('viewer:report', (event, report: ViewerReport) => {
     if (!isTrustedSender(event)) return;
     viewerReportResolver?.(report);
@@ -520,6 +585,7 @@ async function runLayoutCheck(folder: string): Promise<void> {
   }
   await contents.executeJavaScript('window.xlogoLayoutStep("main")');
   results.push(...(await layoutCheckViewer(folder)));
+  results.push(...(await layoutCheckChat(folder)));
   const report = {
     version: app.getVersion(),
     language: launchLanguage,
@@ -559,6 +625,33 @@ const LAYOUT_SCENE: ViewerScene = {
   ],
   labels: [],
 };
+
+/** The layout check of the chat window (6.19), with a message each way, at its first size and maximised. */
+async function layoutCheckChat(folder: string): Promise<unknown[]> {
+  showChat({ direction: 'received', computer: '192.168.1.20', message: 'Bonjour ! Voici mon dessin : un carré de 100 pas.' });
+  showChat({ direction: 'sent', computer: '192.168.1.20', message: 'مرحبا! Danke schön. Ευχαριστώ.' });
+  const chat = chatWindow;
+  if (!chat) return [];
+  const contents = chat.webContents;
+  if (contents.isLoading()) {
+    await new Promise<void>((resolve) => {
+      contents.once('did-finish-load', () => resolve());
+    });
+  }
+  for (let tries = 0; tries < 50 && !(await contents.executeJavaScript('Boolean(window.xlogoLayoutSteps)').catch(() => false)); tries++) await pause(200);
+  const results: unknown[] = [];
+  for (const state of ['first-size', 'maximised'] as const) {
+    if (state === 'maximised') {
+      chat.maximize();
+      await pause(800);
+    }
+    const measured = (await contents.executeJavaScript('window.xlogoLayoutStep("chat")')) as Record<string, unknown>;
+    const shot = await saveScreenshot(contents, folder, `${launchLanguage}-${state}-chat.png`);
+    results.push({ state, ...measured, screenshot: shot.screenshot, problems: [...((measured.problems as unknown[] | undefined) ?? []), ...(shot.problems ?? [])] });
+  }
+  chat.close();
+  return results;
+}
 
 /** The layout check of the 3D viewer and its dialogs, at the viewer's first size and maximised. */
 async function layoutCheckViewer(folder: string): Promise<unknown[]> {
@@ -621,3 +714,4 @@ void app.whenReady().then(() => {
 });
 
 app.on('window-all-closed', () => app.quit());
+app.on('before-quit', () => listener.cancel());

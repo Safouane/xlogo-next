@@ -333,3 +333,54 @@ test('on-screen controls sit on the drawing, run their actions, and wait while a
   await xlogo.run('init');
   await expect(page.locator('.logo-control')).toHaveCount(0);
 });
+
+test('two XLogo-Next windows talk over the network: send, execute, chat and STOP (6.19, 9.3)', async () => {
+  // Both on this computer, on loopback, so that no firewall prompt appears.
+  const port = 42_000 + Math.floor(Math.random() * 2000);
+  const settings = { language: 'fr', theme: 'light', tcpPort: port };
+  const env = { XLOGO_NET_LOOPBACK: '1' };
+  const listener = await launch({ settings, env });
+  const sender = await launch({ settings, env });
+  try {
+    const listen = async (): Promise<void> => {
+      await listener.page.locator('#command').fill('ecoutetcp');
+      await listener.page.locator('#command').press('Enter');
+      await expect(listener.page.locator('#network')).toBeVisible();
+    };
+    // sendtcp: the listener shows the data, the sender gets [OK].
+    await listen();
+    await sender.run('ecris envoietcp "127.0.0.1 [bonjour le monde]');
+    await expect.poll(() => listener.history()).toContain('bonjour le monde');
+    await expect(listener.page.locator('#network')).toBeHidden();
+    await expect.poll(async () => (await sender.history()).at(-1)).toBe('OK');
+    // executetcp: the procedures apply only while the instructions run (decision N1).
+    await listen();
+    await sender.page.keyboard.press('Alt+E');
+    await sender.page.locator('.editor-panel .cm-content').click();
+    await sender.page.keyboard.type('pour salut' + String.fromCharCode(10) + 'ecris "salut' + String.fromCharCode(10) + 'fin');
+    await sender.page.keyboard.press('Alt+Q');
+    await sender.run('executetcp "127.0.0.1 [salut salut]');
+    await expect.poll(async () => (await listener.history()).filter((line) => line === 'salut').length).toBe(2);
+    await listener.run('salut');
+    await expect.poll(async () => (await listener.history()).at(-1)).toContain('salut.');
+    // chattcp: both computers show the message in a chat window.
+    await listen();
+    await sender.run('chattcp "127.0.0.1 [Coucou !]');
+    for (const app of [listener, sender]) {
+      await expect.poll(() => app.app.windows().length).toBe(2);
+      const chat = app.app.windows().find((window) => window.url().includes('chat'))!;
+      await expect(chat.locator('.chat-message')).toHaveText('Coucou !');
+    }
+    // STOP ends the wait.
+    await listen();
+    await listener.page.locator('#stop').click();
+    await expect(listener.page.locator('#network')).toBeHidden();
+    await expect(listener.page.locator('#status')).not.toHaveText(/…$/);
+    // Nobody listening: an error in the sender's language.
+    await sender.run('ecris envoietcp "127.0.0.1 [personne]');
+    await expect.poll(async () => (await sender.history()).at(-1)).toContain('127.0.0.1');
+  } finally {
+    await listener.close();
+    await sender.close();
+  }
+});
