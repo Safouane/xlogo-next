@@ -27,6 +27,9 @@ export function createPreviewHost(): HostApi {
     benchmarkDone: () => {},
     benchmarkFailed: (message) => console.error(message),
     files: () => Promise.resolve({ ok: false, key: 'error.fileAccess', detail: 'browser preview' }),
+    net: () => Promise.resolve({ ok: false, key: 'error.network', detail: 'browser preview' }),
+    chatLines: () => Promise.resolve([]),
+    onChatLine: () => {},
     startup: () =>
       Promise.resolve({ settings, language: settings.language, version: 'preview', files: [], runMain: false, firstRun: query.has('firstRun'), oldSettings: false, layoutCheck: false }),
     updateSettings: (change) => {

@@ -2,7 +2,7 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { type InterfaceHost, LogoError, type Rgb, type SoundHost, type TextStyle } from '../../core/src/index';
+import { type InterfaceHost, LogoError, type NetHost, type Rgb, type SoundHost, type TextStyle } from '../../core/src/index';
 import { session } from '../../core/test/harness';
 import { languageCodes } from '../src/all';
 import { parseInline, parsePage } from '../src/manual';
@@ -111,6 +111,14 @@ const quietSound: SoundHost = {
   play: () => {},
   playMp3: () => {},
   stopMp3: () => {},
+};
+
+/** A network where the other computer answers OK and sends a greeting. */
+const quietNet: NetHost = {
+  send: () => 'OK',
+  execute: () => {},
+  chat: () => {},
+  listen: () => ({ kind: 'send', from: '192.168.1.20', data: 'hello' }),
 };
 
 describe('the manual sources (8.1)', () => {
@@ -225,6 +233,7 @@ describe('the built manual', () => {
     const s = session(language);
     s.host.ui = new QuietInterface();
     s.host.sound = quietSound;
+    s.host.net = quietNet;
     for (const page of manual.pages) {
       let ambiguity = false;
       for (const block of page.blocks) {
@@ -242,6 +251,7 @@ describe('the built manual', () => {
     const s = session(language);
     s.host.ui = new QuietInterface();
     s.host.sound = quietSound;
+    s.host.net = quietNet;
     const skipped = clashingWithWords(language, s.vm.language.names, s.vm.language.words);
     for (const group of manual.reference) {
       for (const command of group.commands) {

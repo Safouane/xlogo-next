@@ -24,13 +24,19 @@ export interface LaunchOptions {
   /** Saved settings; without them the app starts as on a first run. */
   readonly settings?: Record<string, unknown>;
   readonly args?: readonly string[];
+  /** Extra environment variables for the app. */
+  readonly env?: Readonly<Record<string, string>>;
 }
 
 /** Starts XLogo-Next from the build, with its own settings folder. */
 export async function launch(options: LaunchOptions = { settings: { language: 'fr', theme: 'light' } }): Promise<RunningApp> {
   const folder = mkdtempSync(path.join(tmpdir(), 'xlogo-e2e-'));
   if (options.settings) writeFileSync(path.join(folder, 'settings.json'), JSON.stringify(options.settings));
-  const app = await electron.launch({ args: [appFolder, `--user-data-dir=${folder}`, ...(options.args ?? [])], cwd: appFolder });
+  const app = await electron.launch({
+    args: [appFolder, `--user-data-dir=${folder}`, ...(options.args ?? [])],
+    cwd: appFolder,
+    ...(options.env ? { env: { ...(process.env as Record<string, string>), ...options.env } } : {}),
+  });
   const page = await app.firstWindow();
   await expect(page.locator('#splash')).toHaveCount(0, { timeout: 30_000 });
   const running: RunningApp = {

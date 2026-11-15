@@ -25,6 +25,7 @@ export interface LayoutStep {
 export const LAYOUT_STEPS = [
   'main',
   'controls',
+  'network',
   'preferences:general',
   'preferences:turtle',
   'preferences:options',
@@ -46,6 +47,8 @@ export interface LayoutViews {
   openLanguages(): Promise<void>;
   /** A button and a drop-down list on the drawing (6.17). */
   showControls(): void;
+  /** The network indicator in the toolbar, as while listentcp waits (7.1). */
+  showNetwork(): void;
   closeAll(): void;
 }
 
@@ -118,6 +121,7 @@ export async function layoutStep(name: string, views: LayoutViews): Promise<Layo
   else if (name === 'translate') await views.openTranslate();
   else if (name === 'languages') await views.openLanguages();
   else if (name === 'controls') views.showControls();
+  else if (name === 'network') views.showNetwork();
   await new Promise((resolve) => setTimeout(resolve, 300));
   return measureLayout(name);
 }

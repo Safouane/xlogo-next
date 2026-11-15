@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 import { contextBridge, ipcRenderer } from 'electron';
-import type { BenchmarkRequest, HostApi, MenuDescription, Settings, ViewerOptions, ViewerReport, ViewerScene } from '@xlogo-next/host-api';
+import type { BenchmarkRequest, ChatLine, HostApi, MenuDescription, Settings, ViewerOptions, ViewerReport, ViewerScene } from '@xlogo-next/host-api';
 
 const api: HostApi = {
   mark: (name, detail) => ipcRenderer.send('startup:mark', name, detail),
@@ -18,6 +18,11 @@ const api: HostApi = {
   benchmarkDone: (scenarios) => ipcRenderer.send('benchmark:done', scenarios),
   benchmarkFailed: (message) => ipcRenderer.send('benchmark:failed', message),
   files: (request) => ipcRenderer.invoke('files:request', request),
+  net: (request) => ipcRenderer.invoke('net:request', request),
+  chatLines: () => ipcRenderer.invoke('chat:lines'),
+  onChatLine: (handler: (line: ChatLine) => void) => {
+    ipcRenderer.on('chat:line', (_event, line: ChatLine) => handler(line));
+  },
   startup: () => ipcRenderer.invoke('settings:startup'),
   updateSettings: (change: Partial<Settings>) => ipcRenderer.invoke('settings:update', change),
   onSettingsChanged: (handler: (settings: Settings) => void) => {
