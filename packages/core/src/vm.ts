@@ -216,8 +216,36 @@ export class Vm implements Resolver {
     return procedure;
   }
 
+  /** Work to finish when a list run by `runListThen` ends or is abandoned. */
+  private readonly pendingEnds = new Set<() => void>();
+
+  /**
+   * Runs a list in place, then `done` when it ends. If the program is
+   * abandoned first, by STOP or an error, `done` runs when the engine is
+   * next reset, at the latest when the next program starts.
+   */
+  runListThen(list: LogoList, done: () => void): void {
+    let ended = false;
+    const end = (): void => {
+      if (ended) return;
+      ended = true;
+      this.pendingEnds.delete(end);
+      done();
+    };
+    this.pendingEnds.add(end);
+    this.pushLoop(this.codeFor(list, 'statements'), {
+      countsRepeats: false,
+      iteration: 0,
+      advance: () => {
+        end();
+        return false;
+      },
+    });
+  }
+
   /** Abandons whatever is running. */
   reset(): void {
+    for (const end of [...this.pendingEnds]) end();
     this.frames.length = 0;
     this.stack.length = 0;
     this.procedureFrame = undefined;

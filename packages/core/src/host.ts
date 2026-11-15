@@ -237,6 +237,28 @@ export interface SoundHost {
   stopMp3(): void;
 }
 
+/** One exchange a listening computer received (9.3). */
+export type Received =
+  | { readonly kind: 'execute'; readonly from: string; readonly procedures: string; readonly instructions: string }
+  | { readonly kind: 'chat'; readonly from: string; readonly message: string }
+  | { readonly kind: 'send'; readonly from: string; readonly data: string };
+
+/**
+ * The network (6.19, 9.3): the host speaks the protocol of old XLogo over TCP.
+ * Each call blocks until it is done, or throws `error.network`,
+ * `error.networkPort` or `error.stopped`.
+ */
+export interface NetHost {
+  /** `sendtcp`: sends a line and returns the reply line. */
+  send(computer: string, data: string): string;
+  /** `executetcp`: sends the procedures, waits for OK, then sends the instructions. */
+  execute(computer: string, procedures: string, instructions: string): void;
+  /** `chattcp`: sends a message; the chat window shows it. */
+  chat(computer: string, message: string): void;
+  /** `listentcp`: waits for one exchange and returns it (C15, provisional). */
+  listen(): Received;
+}
+
 /** Everything the engine needs from outside. */
 export interface EngineHost extends GraphicsHost {
   /** Opens the 3D viewer with the recorded scene, or refreshes it (`polyview`, 5.4, decision D5). */
@@ -256,6 +278,8 @@ export interface EngineHost extends GraphicsHost {
   readonly files?: FileHost;
   /** Absent where there is no sound, as in most tests; the commands then report `error.notAvailable`. */
   readonly sound?: SoundHost;
+  /** Absent where there is no network, as in most tests. */
+  readonly net?: NetHost;
   /** Absent where there is no interface, as in tests; the commands then report `error.notAvailable`. */
   readonly ui?: InterfaceHost;
 }

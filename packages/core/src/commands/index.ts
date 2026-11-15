@@ -5,6 +5,7 @@ import { fileCommands } from './file';
 import { listCommands } from './list';
 import { controlCommands as onScreenControlCommands } from './controls';
 import { logicCommands } from './logic';
+import { netCommands } from './net';
 import { soundCommands } from './sound';
 import { mathCommands } from './math';
 import { graphicsCommands } from './graphics';
@@ -29,4 +30,5 @@ export const coreCommands: readonly Command[] = [
   ...graphicsCommands,
   ...soundCommands,
   ...onScreenControlCommands,
+  ...netCommands,
 ];
