@@ -503,13 +503,13 @@
       ]
     },
     "reference/6.19": {
-      "sourceHash": "da4540071663bec6",
+      "sourceHash": "0c730c49f116a410",
       "segments": [
         "Xarxa",
-        "Espera un altre ordinador i gestiona el que envia.",
-        "Executa les instruccions a l'ordinador indicat, que ha d'estar a l'escolta.",
-        "Obre finestres de xat a tots dos ordinadors, mostrant el missatge.",
-        "Envia dades i retorna la resposta. Un altre XLogo respon OK; un robot pot respondre d'una altra manera."
+        "Espera que un altre ordinador enviï alguna cosa i mostra-la o executa-la. La barra d'eines mostra que el programa està esperant; {{ui:button.stop}} posa fi a l'espera. Després d'un missatge, l'ordinador deixa d'escoltar. La primera vegada, Windows pot preguntar si XLogo-Next pot utilitzar la xarxa.",
+        "Executa instruccions en un altre ordinador, que ha d'estar esperant amb {{prim:listentcp}}. Els teus procediments van amb elles, i funcionen allà només mentre s'executen les instruccions. Dona primer el nom o l'adreça de l'altre ordinador.",
+        "Envia un missatge a un altre ordinador, que ha d'estar esperant amb {{prim:listentcp}}. Una finestra de xat el mostra en tots dos ordinadors.",
+        "Envia paraules a un altre ordinador, que ha d'estar esperant amb {{prim:listentcp}}, i torna la seva resposta com a llista. Un altre XLogo-Next respon OK; un robot pot respondre una altra cosa."
       ]
     },
     "reference/6.2": {

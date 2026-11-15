@@ -504,13 +504,13 @@
       ]
     },
     "reference/6.19": {
-      "sourceHash": "da4540071663bec6",
+      "sourceHash": "0c730c49f116a410",
       "segments": [
         "Red",
-        "Espera a otro ordenador y procesa lo que envíe.",
-        "Ejecuta las instrucciones en el ordenador nombrado, que debe estar a la escucha.",
-        "Abre ventanas de chat en ambos ordenadores mostrando el mensaje.",
-        "Envía datos y devuelve la respuesta. Otro XLogo responde OK; un robot puede responder de otra manera."
+        "Espera a que otro ordenador envíe algo, muéstralo o ejecútalo. La barra de herramientas muestra que el programa está esperando; {{ui:button.stop}} finaliza la espera. Después de un mensaje, el ordenador deja de escuchar. La primera vez, Windows puede preguntar si XLogo-Next puede usar la red.",
+        "Ejecuta instrucciones en otro ordenador, que debe estar esperando con {{prim:listentcp}}. Tus procedimientos van con ellos y funcionan allí solo mientras se ejecutan las instrucciones. Indica primero el nombre o la dirección del otro ordenador.",
+        "Envía un mensaje a otro ordenador, que debe estar esperando con {{prim:listentcp}}. Una ventana de chat lo muestra en ambos ordenadores.",
+        "Envía palabras a otro ordenador, que debe estar esperando con {{prim:listentcp}}, y devuelve su respuesta como una lista. Otro XLogo-Next responde OK; un robot puede responder otra cosa."
       ]
     },
     "reference/6.2": {

@@ -504,13 +504,13 @@
       ]
     },
     "reference/6.19": {
-      "sourceHash": "da4540071663bec6",
+      "sourceHash": "0c730c49f116a410",
       "segments": [
         "Netzwerk",
-        "Warte auf einen anderen Computer und verarbeite, was er sendet.",
-        "Führe die Anweisungen auf dem benannten Computer aus, der empfänglich sein muss.",
-        "Öffne Chat-Fenster auf beiden Computern und zeige die Nachricht an.",
-        "Sende Daten und gib die Antwort zurück. Ein anderes XLogo antwortet mit OK; ein Roboter antwortet möglicherweise anders."
+        "Warte darauf, dass ein anderer Computer etwas sendet, und zeige es an oder führe es aus. Die Werkzeugleiste zeigt, dass das Programm wartet; {{ui:button.stop}} beendet das Warten. Nach einer Nachricht hört der Computer auf zu lauschen. Beim ersten Mal fragt Windows möglicherweise, ob XLogo-Next das Netzwerk verwenden darf.",
+        "Führe Anweisungen auf einem anderen Computer aus, der mit {{prim:listentcp}} warten muss. Deine Prozeduren werden mitgeschickt und funktionieren dort nur, während die Anweisungen laufen. Gib zuerst den Namen oder die Adresse des anderen Computers an.",
+        "Sende eine Nachricht an einen anderen Computer, der mit {{prim:listentcp}} warten muss. Ein Chat-Fenster zeigt sie auf beiden Computern an.",
+        "Sende Wörter an einen anderen Computer, der mit {{prim:listentcp}} warten muss, und gib seine Antwort als Liste zurück. Ein anderes XLogo-Next antwortet mit OK; ein Roboter antwortet vielleicht etwas anderes."
       ]
     },
     "reference/6.2": {

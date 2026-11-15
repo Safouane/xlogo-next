@@ -90,6 +90,8 @@
   "error.notAvailable": "Το {detail} δεν είναι διαθέσιμο ακόμα.",
   "error.screenTooLarge": "Αυτό το μέγεθος σχεδίασης είναι πολύ μεγάλο: {detail}",
   "error.only3d": "Το {detail} λειτουργεί μόνο σε 3D, μετά το {{prim:drawing.perspective}}.",
+  "error.network": "Δεν ήταν δυνατή η επικοινωνία με τον υπολογιστή {detail} μέσω του δικτύου.",
+  "error.networkPort": "Ένα άλλο πρόγραμμα χρησιμοποιεί ήδη τη θύρα δικτύου {detail}.",
   "error.internal": "Το XLogo-Next αντιμετώπισε ένα πρόβλημα: {detail}",
   "error.inProcedure": "(στη διαδικασία {procedure})",
   "editor.undo": "Αναίρεση",
@@ -406,5 +408,11 @@
   "viewer.fog.uniform": "Ομοιόμορφη",
   "viewer.fog.start": "Αρχίζει σε",
   "viewer.fog.end": "Πλήρης σε",
-  "viewer.fog.density": "Πυκνότητα"
+  "viewer.fog.density": "Πυκνότητα",
+  "net.listening": "Αναμονή για άλλο υπολογιστή…",
+  "net.listening.tooltip": "Αναμονή σύνδεσης άλλου υπολογιστή. Το STOP τερματίζει την αναμονή.",
+  "chat.title": "Συνομιλία",
+  "chat.empty": "Δεν υπάρχουν μηνύματα ακόμα.",
+  "chat.sent": "Προς {computer}",
+  "chat.received": "Από {computer}"
 }

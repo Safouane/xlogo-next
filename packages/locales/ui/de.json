@@ -90,6 +90,8 @@
   "error.notAvailable": "{detail} ist noch nicht verfügbar.",
   "error.screenTooLarge": "Diese Zeichenfläche ist zu groß: {detail}",
   "error.only3d": "{detail} funktioniert nur in 3D, nach {{prim:drawing.perspective}}.",
+  "error.network": "Keine Verbindung zum Computer {detail} über das Netzwerk möglich.",
+  "error.networkPort": "Ein anderes Programm verwendet bereits den Netzwerkport {detail}.",
   "error.internal": "XLogo-Next hatte ein Problem: {detail}",
   "error.inProcedure": "(in {procedure})",
   "editor.undo": "Rückgängig",
@@ -221,8 +223,8 @@
   "instrument.49": "Streichersatz 2",
   "instrument.50": "Synth-Streicher 1",
   "instrument.51": "Synth-Streicher 2",
-  "instrument.52": "Chor (Ah)",
-  "instrument.53": "Gesang (Oo)",
+  "instrument.52": "Chor (Aahs)",
+  "instrument.53": "Gesang (Oohs)",
   "instrument.54": "Synth-Gesang",
   "instrument.55": "Orchester-Hit",
   "instrument.56": "Trompete",
@@ -406,5 +408,11 @@
   "viewer.fog.uniform": "Gleichmäßig",
   "viewer.fog.start": "Beginnt bei",
   "viewer.fog.end": "Vollständig bei",
-  "viewer.fog.density": "Dichte"
+  "viewer.fog.density": "Dichte",
+  "net.listening": "Warte auf anderen Computer…",
+  "net.listening.tooltip": "Wartet auf die Verbindung eines anderen Computers. STOP beendet das Warten.",
+  "chat.title": "Chat",
+  "chat.empty": "Noch keine Nachrichten.",
+  "chat.sent": "An {computer}",
+  "chat.received": "Von {computer}"
 }
