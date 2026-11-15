@@ -1,7 +1,7 @@
 {
   "model": "gemini-3.5-flash-lite",
   "promptVersion": 4,
-  "date": "2026-11-14",
+  "date": "2026-11-15",
   "sections": {
     "colours/": {
       "sourceHash": "3a38bbeb6cf458a6",
@@ -480,15 +480,15 @@
       ]
     },
     "reference/6.17": {
-      "sourceHash": "4accfebe9dcefa1f",
+      "sourceHash": "5d5ed3e7b9d77b46",
       "segments": [
-        "Bedienelemente auf dem Bildschirm",
-        "Erstelle eine Schaltfläche mit einer Kennung und einer Beschriftung.",
-        "Erstelle ein Aufklappmenü mit einer Kennung und Einträgen.",
-        "Platziere es an Zeichenkoordinaten. Der Standard ist die obere linke Ecke.",
-        "Für eine Schaltfläche die auszuführenden Anweisungen bei Klick. Für ein Menü eine Anweisungsliste pro Eintrag.",
-        "Zeige das Bedienelement auf der Zeichnung an.",
-        "Lösche das Bedienelement."
+        "Steuerelemente auf dem Bildschirm",
+        "Erstelle einen Knopf mit einem Namen für die anderen Befehle und dem Text, den er anzeigt. Er erscheint nach {{prim:guidraw}} auf der Zeichnung.",
+        "Erstelle eine Auswahlliste mit einem Namen und ihren Elementen. Sie erscheint nach {{prim:guidraw}} auf der Zeichnung.",
+        "Platziere einen Knopf oder eine Liste auf der Zeichnung: Die Liste gibt den Punkt in Schritten an, an dem die obere linke Ecke landet. Ohne sie wandert das Steuerelement in die obere linke Ecke der Zeichenfläche.",
+        "Wähle aus, was passiert, wenn ein Knopf angeklickt wird: die auszuführenden Anweisungen. Gib für eine Auswahlliste für jedes Element der Reihe nach eine Anweisungsliste an. Läuft gerade ein Programm, wartet der Klick, bis es zu Ende ist.",
+        "Zeige einen Knopf oder eine Liste auf der Zeichenfläche an. Sie bleiben beim Löschen des Bildschirms erhalten, bis {{prim:guiremove}} oder {{prim:resetall}} aufgerufen wird.",
+        "Entferne einen Knopf oder eine Liste."
       ]
     },
     "reference/6.18": {

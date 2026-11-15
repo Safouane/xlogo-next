@@ -1,7 +1,7 @@
 {
   "model": "gemini-3.5-flash-lite",
   "promptVersion": 4,
-  "date": "2026-11-14",
+  "date": "2026-11-15",
   "sections": {
     "colours/": {
       "sourceHash": "3a38bbeb6cf458a6",
@@ -479,15 +479,15 @@
       ]
     },
     "reference/6.17": {
-      "sourceHash": "4accfebe9dcefa1f",
+      "sourceHash": "5d5ed3e7b9d77b46",
       "segments": [
-        "Controls en pantalla",
-        "Crea un botó amb un identificador i un títol.",
-        "Crea una llista desplegable amb un identificador i elements.",
-        "Col·loca'l a les coordenades de dibuix. Per defecte és el cantó superior esquerre.",
-        "Per a un botó, les instruccions a executar en fer clic. Per a un menú, una llista d'instruccions per element.",
-        "Mostra el control al dibuix.",
-        "Esborra el control."
+        "Controls a la pantalla",
+        "Crea un botó amb un nom, per utilitzar-lo en les altres ordres, i el text que mostra. Apareix a l'àrea de dibuix després de {{prim:guidraw}}.",
+        "Crea una llista desplegable amb un nom i els seus elements. Apareix a l'àrea de dibuix després de {{prim:guidraw}}.",
+        "Col·loca un botó o una llista a l'àrea de dibuix: la llista indica el punt, en passos, on va el seu cantó superior esquerre. Sense això, el control va al cantó superior esquerre de l'àrea de dibuix.",
+        "Tria què passa quan es fa clic en un botó: les instruccions per executar. Per a una llista desplegable, dóna una llista d'instruccions per a cada element, en ordre. Si hi ha un programa en execució, el clic espera fins que s'acabi.",
+        "Mostra un botó o una llista a l'àrea de dibuix. Es queda quan s'esborra la pantalla, fins a {{prim:guiremove}} o {{prim:resetall}}.",
+        "Elimina un botó o una llista."
       ]
     },
     "reference/6.18": {
