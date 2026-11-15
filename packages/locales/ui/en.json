@@ -413,6 +413,6 @@
   "net.listening.tooltip": "Waiting for another computer to connect. STOP ends the wait.",
   "chat.title": "Chat",
   "chat.empty": "No messages yet.",
-  "chat.sent": "To {computer}",
-  "chat.received": "From {computer}"
+  "chat.sent": "Sent to {computer}",
+  "chat.received": "Received from {computer}"
 }
