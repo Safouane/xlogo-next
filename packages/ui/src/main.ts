@@ -132,6 +132,21 @@ async function start(): Promise<void> {
     defaultInstrument: () => settings.soundInstrument,
   };
   engine.onStop = () => player?.stop();
+  // The network (6.19): the indicator shows while listentcp waits (7.1); STOP ends the wait.
+  const networkIndicator = $('network');
+  engine.net = async (request) => {
+    if (request.op === 'listen') networkIndicator.hidden = false;
+    try {
+      return await host.net(request);
+    } finally {
+      if (request.op === 'listen') networkIndicator.hidden = true;
+    }
+  };
+  const stopSoundOnly = engine.onStop;
+  engine.onStop = () => {
+    stopSoundOnly();
+    if (!networkIndicator.hidden) void host.net({ op: 'cancel' });
+  };
 
   // Only the active language is loaded: its command table and its interface text.
   let languageCode: LanguageCode = startup.language;
@@ -561,8 +576,12 @@ async function start(): Promise<void> {
           { id: 'button', kind: 'button', caption: t('sound.try'), items: [], position: [-300, 200] },
           { id: 'menu', kind: 'menu', caption: '', items: [t('theme.light'), t('theme.dark'), t('theme.highContrast')], position: [0, 200] },
         ]),
+      showNetwork: () => {
+        networkIndicator.hidden = false;
+      },
       closeAll: () => {
         stage.setControls([]);
+        networkIndicator.hidden = true;
         preferences?.close();
         editor?.close();
         manual?.close();

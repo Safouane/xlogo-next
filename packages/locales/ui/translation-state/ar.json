@@ -1,7 +1,7 @@
 {
   "model": "gemini-3.5-flash-lite",
   "promptVersion": 2,
-  "date": "2026-11-14",
+  "date": "2026-11-15",
   "glossary": {
     "turtle": "السلحفاة",
     "procedure": "إجراء",
@@ -1351,11 +1351,11 @@
       "text": "أوتار اصطناعية 2"
     },
     "instrument.52": {
-      "sourceHash": "b8b9b1e665a62ad8",
-      "text": "كورال بشري (آه)"
+      "sourceHash": "7162ec5e50d4003c",
+      "text": "جوقة بشرية (آه)"
     },
     "instrument.53": {
-      "sourceHash": "eb73042c6d53d69d",
+      "sourceHash": "f79c2fe550f01e63",
       "text": "أصوات بشرية (أوه)"
     },
     "instrument.54": {
@@ -1463,100 +1463,100 @@
       "text": "أوكارينا"
     },
     "instrument.80": {
-      "sourceHash": "b8501d4f11a668dd",
-      "text": "صوت رئيسي 1 (مربع)"
+      "sourceHash": "ada83450cca484a1",
+      "text": "صوت منفرد 1 (مربع)"
     },
     "instrument.81": {
-      "sourceHash": "a0e69f9c222872ba",
-      "text": "صوت رئيسي 2 (سن المنشار)"
+      "sourceHash": "8980276d09c19d7c",
+      "text": "صوت منفرد 2 (منشاري)"
     },
     "instrument.82": {
-      "sourceHash": "d1b99a5d6d64149a",
-      "text": "صوت رئيسي 3 (كاليوب)"
+      "sourceHash": "017e26f75c374511",
+      "text": "صوت منفرد 3 (كاليوب)"
     },
     "instrument.83": {
-      "sourceHash": "29fe166489d769f8",
-      "text": "صوت رئيسي 4 (شيف)"
+      "sourceHash": "18dda36e275c68f5",
+      "text": "صوت منفرد 4 (حاد)"
     },
     "instrument.84": {
-      "sourceHash": "985d3d6142af6238",
-      "text": "صوت رئيسي 5 (تشانغ)"
+      "sourceHash": "c2f01381092c98e0",
+      "text": "صوت منفرد 5 (تشارانج)"
     },
     "instrument.85": {
-      "sourceHash": "fa5568209939ad90",
-      "text": "صوت رئيسي 6 (صوت بشري)"
+      "sourceHash": "569c1811f8b4645a",
+      "text": "صوت منفرد 6 (صوت بشري)"
     },
     "instrument.86": {
-      "sourceHash": "7f1210ccd8e4c918",
-      "text": "صوت رئيسي 7 (خوامس)"
+      "sourceHash": "024111a9b00b438f",
+      "text": "صوت منفرد 7 (خوامس)"
     },
     "instrument.87": {
-      "sourceHash": "b165c6cb60648c57",
-      "text": "صوت رئيسي 8 (باص وصوت رئيسي)"
+      "sourceHash": "672a5a0b550a7eab",
+      "text": "صوت منفرد 8 (باص وصوت منفرد)"
     },
     "instrument.88": {
-      "sourceHash": "848ab89dd1df8804",
-      "text": "وسادة صوتية 1 (عصر جديد)"
+      "sourceHash": "a3c2cdf1681590ae",
+      "text": "صوت خفيف 1 (عصر جديد)"
     },
     "instrument.89": {
-      "sourceHash": "70bcbf56fb0c431e",
-      "text": "وسادة صوتية 2 (دافئ)"
+      "sourceHash": "249530c5769c2d27",
+      "text": "صوت خفيف 2 (دافئ)"
     },
     "instrument.90": {
-      "sourceHash": "e54934b942c938da",
-      "text": "وسادة صوتية 3 (مُركِّب متعدد)"
+      "sourceHash": "393e1db6001b00fc",
+      "text": "صوت خفيف 3 (مركب متعدد)"
     },
     "instrument.91": {
-      "sourceHash": "f7b2d5c2a5fc8007",
-      "text": "وسادة صوتية 4 (كورال)"
+      "sourceHash": "0a38d8f67ae07ea1",
+      "text": "صوت خفيف 4 (جوقة)"
     },
     "instrument.92": {
-      "sourceHash": "c01fee426c07a8a0",
-      "text": "وسادة صوتية 5 (مُقوَّس)"
+      "sourceHash": "c4b511e382c5a8e6",
+      "text": "صوت خفيف 5 (معزوف بقوس)"
     },
     "instrument.93": {
-      "sourceHash": "e81ebbf0f66ad75a",
-      "text": "وسادة صوتية 6 (معدني)"
+      "sourceHash": "dc9eeeb4e6949f46",
+      "text": "صوت خفيف 6 (معدني)"
     },
     "instrument.94": {
-      "sourceHash": "99e0e8061a826c3f",
-      "text": "وسادة صوتية 7 (هالة)"
+      "sourceHash": "2b3810a392fd0e96",
+      "text": "صوت خفيف 7 (هالة)"
     },
     "instrument.95": {
-      "sourceHash": "a5427ebfc05e9677",
-      "text": "وسادة صوتية 8 (اكتساح)"
+      "sourceHash": "8ef723e1c48fd5a6",
+      "text": "صوت خفيف 8 (مكتسح)"
     },
     "instrument.96": {
-      "sourceHash": "d6addce2699019d3",
-      "text": "FX 1 (مطر)"
+      "sourceHash": "8975237cc13c2891",
+      "text": "مؤثر 1 (مطر)"
     },
     "instrument.97": {
-      "sourceHash": "89e66b9ba8504166",
-      "text": "FX 2 (موسيقى تصويرية)"
+      "sourceHash": "5b5565e443820d50",
+      "text": "مؤثر 2 (موسيقى تصويرية)"
     },
     "instrument.98": {
-      "sourceHash": "0c33fcbe518a2d8c",
-      "text": "FX 3 (كريستال)"
+      "sourceHash": "453d7749e79a5131",
+      "text": "مؤثر 3 (كريستال)"
     },
     "instrument.99": {
-      "sourceHash": "6ae0a42ab7d4746a",
-      "text": "FX 4 (أجواء)"
+      "sourceHash": "743f75853f47552b",
+      "text": "مؤثر 4 (أجواء)"
     },
     "instrument.100": {
-      "sourceHash": "f82b63a21cd6429d",
-      "text": "FX 5 (سطوع)"
+      "sourceHash": "2f0760e87905ac4f",
+      "text": "مؤثر 5 (سطوع)"
     },
     "instrument.101": {
-      "sourceHash": "e9c593244f477cc4",
-      "text": "FX 6 (عفاريت)"
+      "sourceHash": "d7c9e97ad58478cb",
+      "text": "مؤثر 6 (عفاريت)"
     },
     "instrument.102": {
-      "sourceHash": "e64fd9b548202cd0",
-      "text": "FX 7 (صدى)"
+      "sourceHash": "7db1c88945bd088b",
+      "text": "مؤثر 7 (صدى)"
     },
     "instrument.103": {
-      "sourceHash": "6d8e1e1ca98b0e0f",
-      "text": "FX 8 (خيال علمي)"
+      "sourceHash": "29caf071fce026eb",
+      "text": "مؤثر 8 (خيال علمي)"
     },
     "instrument.104": {
       "sourceHash": "eb36128d0813f3a1",
@@ -1653,6 +1653,38 @@
     "instrument.127": {
       "sourceHash": "876bc2cfa7a2c064",
       "text": "طلقة نار"
+    },
+    "error.network": {
+      "sourceHash": "c84d1c0f25a2e097",
+      "text": "تعذر الاتصال بالكمبيوتر {detail} عبر الشبكة."
+    },
+    "error.networkPort": {
+      "sourceHash": "f09ce88a8a3f29c3",
+      "text": "يوجد برنامج آخر يستخدم منفذ الشبكة {detail} بالفعل."
+    },
+    "net.listening": {
+      "sourceHash": "13d2f9ed7a03e9cd",
+      "text": "جاري الانتظار لحاسوب آخر..."
+    },
+    "net.listening.tooltip": {
+      "sourceHash": "175636368eb97f1a",
+      "text": "في انتظار اتصال حاسوب آخر. توقف ينهي الانتظار."
+    },
+    "chat.title": {
+      "sourceHash": "65387c26418e071b",
+      "text": "الدردشة"
+    },
+    "chat.empty": {
+      "sourceHash": "1c78e1325a203dee",
+      "text": "لا توجد رسائل بعد."
+    },
+    "chat.sent": {
+      "sourceHash": "2eacdfb91ea70179",
+      "text": "تم الإرسال إلى {computer}"
+    },
+    "chat.received": {
+      "sourceHash": "b24c1eaedea9ffaa",
+      "text": "تم الاستلام من {computer}"
     }
   }
 }

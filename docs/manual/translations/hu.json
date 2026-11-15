@@ -503,13 +503,13 @@
       ]
     },
     "reference/6.19": {
-      "sourceHash": "da4540071663bec6",
+      "sourceHash": "0c730c49f116a410",
       "segments": [
         "Hálózat",
-        "Várj egy másik számítógépre, és kezeld le azt, amit küld.",
-        "Futtasd az utasításokat a megadott nevű számítógépen, amelynek figyelnie kell.",
-        "Nyiss meg csevegőablakokat mindkét számítógépen, megjelenítve az üzenetet.",
-        "Küldj adatokat, és add vissza a választ. Egy másik XLogo OK-val válaszol; egy robot másképp is válaszolhat."
+        "Várj meg, amíg egy másik számítógép küld valamit, majd mutasd meg vagy futtasd. Az eszköztár mutatja, hogy a program várakozik; a {{ui:button.stop}} leállítja a várakozást. Egy üzenet után a számítógép abbahagyja a figyelést. Első alkalommal a Windows megkérdezheti, hogy az XLogo-Next használhatja-e a hálózatot.",
+        "Futtass utasításokat egy másik számítógépen, amelynek a {{prim:listentcp}} paranccsal kell várakoznia. Az eljárásaid velük tartanak, és ott csak addig működnek, amíg az utasítások futnak. Először add meg a másik számítógép nevét vagy címét.",
+        "Küldj üzenetet egy másik számítógépnek, amelynek a {{prim:listentcp}} paranccsal kell várakoznia. Egy csevegőablak mutatja mindkét számítógépen.",
+        "Küldj szavakat egy másik számítógépnek, amelynek a {{prim:listentcp}} paranccsal kell várakoznia, és add vissza a válaszát listaként. Egy másik XLogo-Next OK-val válaszol; egy robot válaszolhat mást is."
       ]
     },
     "reference/6.2": {

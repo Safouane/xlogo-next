@@ -503,14 +503,15 @@
       ]
     },
     "reference/6.19": {
-      "sourceHash": "da4540071663bec6",
+      "sourceHash": "0c730c49f116a410",
       "segments": [
         "Rede",
-        "Espera por outro computador e lida com o que ele enviar.",
-        "Executa as instruções no computador chamado, que precisa estar escutando.",
-        "Abre janelas de bate-papo em ambos os computadores, mostrando a mensagem.",
-        "Envia dados e recebe a resposta de volta. Outro XLogo responde OK; um robô pode responder de outro jeito."
-      ]
+        "Espere outro computador enviar algo e mostre ou execute isso. A barra de ferramentas mostra que o programa está esperando; {{ui:button.stop}} encerra a espera. Após uma mensagem, o computador para de escutar. Na primeira vez, o Windows pode perguntar se o XLogo-Next pode usar a rede.",
+        "Execute instruções em outro computador, que deve estar esperando com {{prim:listentcp}}. Seus procedimentos vão junto e funcionam lá apenas enquanto as instruções rodam. Dê o nome ou endereço do outro computador primeiro.",
+        "Envie uma mensagem para outro computador, que deve estar esperando com {{prim:listentcp}}. Uma janela de bate-papo a mostra em ambos os computadores.",
+        "Envie palavras para outro computador, que deve estar esperando com {{prim:listentcp}}, e devolve a resposta dele como uma lista. Outro XLogo-Next responde OK; um robô pode responder outra coisa."
+      ],
+      "meaningCheck": "In segment 5, the translation uses 'devolve' (returns) instead of an imperative form like 'devolva' (give back), breaking the parallelism with the previous imperative verbs ('Envie')."
     },
     "reference/6.2": {
       "sourceHash": "e2099b8e8e6b1e51",

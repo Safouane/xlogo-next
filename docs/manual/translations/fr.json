@@ -504,13 +504,13 @@
       ]
     },
     "reference/6.19": {
-      "sourceHash": "da4540071663bec6",
+      "sourceHash": "0c730c49f116a410",
       "segments": [
         "Réseau",
-        "Attends un autre ordinateur et traite ce qu'il envoie.",
-        "Exécute les instructions sur l'ordinateur nommé, qui doit être à l'écoute.",
-        "Ouvre des fenêtres de discussion sur les deux ordinateurs en affichant le message.",
-        "Envoie des données et renvoie la réponse. Un autre XLogo répond OK ; un robot peut répondre différemment."
+        "Attends qu'un autre ordinateur t'envoie quelque chose, puis affiche-le ou exécute-le. La barre d'outils indique que le programme attend, et {{ui:button.stop}} met fin à l'attente. Après un message, l'ordinateur arrête d'écouter. La première fois, Windows peut te demander si XLogo-Next a le droit d'utiliser le réseau.",
+        "Exécute des instructions sur un autre ordinateur, qui doit être en train d'attendre avec {{prim:listentcp}}. Tes procédures l'accompagnent et n'y fonctionnent que le temps de l'exécution des instructions. Donne d'abord le nom ou l'adresse de l'autre ordinateur.",
+        "Envoie un message à un autre ordinateur, qui doit être en train d'attendre avec {{prim:listentcp}}. Une fenêtre de discussion l'affiche sur les deux ordinateurs.",
+        "Envoie des mots à un autre ordinateur, qui doit être en train d'attendre avec {{prim:listentcp}}, et renvoie sa réponse sous forme de liste. Un autre XLogo-Next répond OK, et un robot peut répondre autre chose."
       ]
     },
     "reference/6.2": {

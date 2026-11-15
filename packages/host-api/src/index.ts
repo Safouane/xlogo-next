@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
+import type { ChatLine, NetReply, NetRequest } from './net';
 
 import type { FileReply, FileRequest } from './files';
 import type { FileFilter, ImportReport, MenuDescription, ProgramFile, Settings, StartupState } from './settings';
@@ -121,6 +122,11 @@ export interface HostApi {
   benchmarkFailed(message: string): void;
   /** Performs one file operation for the engine's file commands. */
   files(request: FileRequest): Promise<FileReply>;
+  /** One network operation for the engine's network commands (6.19). */
+  net(request: NetRequest): Promise<NetReply>;
+  /** In the chat window: the conversation so far, and each new line. */
+  chatLines(): Promise<readonly ChatLine[]>;
+  onChatLine(handler: (line: ChatLine) => void): void;
   /** The saved settings and this launch's language. */
   startup(): Promise<StartupState>;
   /** Saves some settings; every window then hears of the change. */
@@ -158,3 +164,4 @@ export interface HostApi {
 
 export * from './files';
 export * from './settings';
+export * from './net';

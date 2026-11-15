@@ -90,6 +90,8 @@
   "error.notAvailable": "{detail} is not available yet.",
   "error.screenTooLarge": "This drawing size is too large: {detail}",
   "error.only3d": "{detail} works only in 3D, after {{prim:drawing.perspective}}.",
+  "error.network": "Could not talk to the computer {detail} over the network.",
+  "error.networkPort": "Another program already uses network port {detail}.",
   "error.internal": "XLogo-Next had a problem: {detail}",
   "error.inProcedure": "(in {procedure})",
   "editor.undo": "Undo",
@@ -406,5 +408,11 @@
   "viewer.fog.uniform": "Uniform",
   "viewer.fog.start": "Starts at",
   "viewer.fog.end": "Full at",
-  "viewer.fog.density": "Density"
+  "viewer.fog.density": "Density",
+  "net.listening": "Waiting for another computer…",
+  "net.listening.tooltip": "Waiting for another computer to connect. STOP ends the wait.",
+  "chat.title": "Chat",
+  "chat.empty": "No messages yet.",
+  "chat.sent": "Sent to {computer}",
+  "chat.received": "Received from {computer}"
 }

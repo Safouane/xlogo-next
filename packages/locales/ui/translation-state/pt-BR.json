@@ -1,7 +1,7 @@
 {
   "model": "gemini-3.5-flash-lite",
   "promptVersion": 2,
-  "date": "2026-11-14",
+  "date": "2026-11-15",
   "glossary": {
     "turtle": "tartaruga",
     "procedure": "procedimento",
@@ -1349,11 +1349,11 @@
       "text": "Synth strings 2"
     },
     "instrument.52": {
-      "sourceHash": "b8b9b1e665a62ad8",
+      "sourceHash": "7162ec5e50d4003c",
       "text": "Coro Aahs"
     },
     "instrument.53": {
-      "sourceHash": "eb73042c6d53d69d",
+      "sourceHash": "f79c2fe550f01e63",
       "text": "Voz Oohs"
     },
     "instrument.54": {
@@ -1461,100 +1461,100 @@
       "text": "Ocarina"
     },
     "instrument.80": {
-      "sourceHash": "b8501d4f11a668dd",
-      "text": "Lead 1 (onda quadrada)"
+      "sourceHash": "ada83450cca484a1",
+      "text": "Solo 1 (quadrada)"
     },
     "instrument.81": {
-      "sourceHash": "a0e69f9c222872ba",
-      "text": "Lead 2 (onda dente de serra)"
+      "sourceHash": "8980276d09c19d7c",
+      "text": "Solo 2 (dente de serra)"
     },
     "instrument.82": {
-      "sourceHash": "d1b99a5d6d64149a",
-      "text": "Lead 3 (calíope)"
+      "sourceHash": "017e26f75c374511",
+      "text": "Solo 3 (calíope)"
     },
     "instrument.83": {
-      "sourceHash": "29fe166489d769f8",
-      "text": "Lead 4 (chiff)"
+      "sourceHash": "18dda36e275c68f5",
+      "text": "Solo 4 (chiff)"
     },
     "instrument.84": {
-      "sourceHash": "985d3d6142af6238",
-      "text": "Lead 5 (charang)"
+      "sourceHash": "c2f01381092c98e0",
+      "text": "Solo 5 (charang)"
     },
     "instrument.85": {
-      "sourceHash": "fa5568209939ad90",
-      "text": "Lead 6 (voz)"
+      "sourceHash": "569c1811f8b4645a",
+      "text": "Solo 6 (voz)"
     },
     "instrument.86": {
-      "sourceHash": "7f1210ccd8e4c918",
-      "text": "Lead 7 (quintas)"
+      "sourceHash": "024111a9b00b438f",
+      "text": "Solo 7 (quintas)"
     },
     "instrument.87": {
-      "sourceHash": "b165c6cb60648c57",
-      "text": "Lead 8 (baixo e solo)"
+      "sourceHash": "672a5a0b550a7eab",
+      "text": "Solo 8 (baixo e solo)"
     },
     "instrument.88": {
-      "sourceHash": "848ab89dd1df8804",
-      "text": "Pad 1 (new age)"
+      "sourceHash": "a3c2cdf1681590ae",
+      "text": "Base 1 (new age)"
     },
     "instrument.89": {
-      "sourceHash": "70bcbf56fb0c431e",
-      "text": "Pad 2 (quente)"
+      "sourceHash": "249530c5769c2d27",
+      "text": "Base 2 (quente)"
     },
     "instrument.90": {
-      "sourceHash": "e54934b942c938da",
-      "text": "Pad 3 (polissintetizador)"
+      "sourceHash": "393e1db6001b00fc",
+      "text": "Base 3 (polissintetizador)"
     },
     "instrument.91": {
-      "sourceHash": "f7b2d5c2a5fc8007",
-      "text": "Pad 4 (coro)"
+      "sourceHash": "0a38d8f67ae07ea1",
+      "text": "Base 4 (coro)"
     },
     "instrument.92": {
-      "sourceHash": "c01fee426c07a8a0",
-      "text": "Pad 5 (arco)"
+      "sourceHash": "c4b511e382c5a8e6",
+      "text": "Base 5 (arco)"
     },
     "instrument.93": {
-      "sourceHash": "e81ebbf0f66ad75a",
-      "text": "Pad 6 (metálico)"
+      "sourceHash": "dc9eeeb4e6949f46",
+      "text": "Base 6 (metálico)"
     },
     "instrument.94": {
-      "sourceHash": "99e0e8061a826c3f",
-      "text": "Pad 7 (halo)"
+      "sourceHash": "2b3810a392fd0e96",
+      "text": "Base 7 (halo)"
     },
     "instrument.95": {
-      "sourceHash": "a5427ebfc05e9677",
-      "text": "Pad 8 (varredura)"
+      "sourceHash": "8ef723e1c48fd5a6",
+      "text": "Base 8 (varredura)"
     },
     "instrument.96": {
-      "sourceHash": "d6addce2699019d3",
-      "text": "FX 1 (chuva)"
+      "sourceHash": "8975237cc13c2891",
+      "text": "EFEITO 1 (chuva)"
     },
     "instrument.97": {
-      "sourceHash": "89e66b9ba8504166",
-      "text": "FX 2 (trilha sonora)"
+      "sourceHash": "5b5565e443820d50",
+      "text": "EFEITO 2 (trilha sonora)"
     },
     "instrument.98": {
-      "sourceHash": "0c33fcbe518a2d8c",
-      "text": "FX 3 (cristal)"
+      "sourceHash": "453d7749e79a5131",
+      "text": "EFEITO 3 (cristal)"
     },
     "instrument.99": {
-      "sourceHash": "6ae0a42ab7d4746a",
-      "text": "FX 4 (atmosfera)"
+      "sourceHash": "743f75853f47552b",
+      "text": "EFEITO 4 (atmosfera)"
     },
     "instrument.100": {
-      "sourceHash": "f82b63a21cd6429d",
-      "text": "FX 5 (brilho)"
+      "sourceHash": "2f0760e87905ac4f",
+      "text": "EFEITO 5 (brilho)"
     },
     "instrument.101": {
-      "sourceHash": "e9c593244f477cc4",
-      "text": "FX 6 (goblins)"
+      "sourceHash": "d7c9e97ad58478cb",
+      "text": "EFEITO 6 (goblins)"
     },
     "instrument.102": {
-      "sourceHash": "e64fd9b548202cd0",
-      "text": "FX 7 (ecos)"
+      "sourceHash": "7db1c88945bd088b",
+      "text": "EFEITO 7 (ecos)"
     },
     "instrument.103": {
-      "sourceHash": "6d8e1e1ca98b0e0f",
-      "text": "FX 8 (ficção científica)"
+      "sourceHash": "29caf071fce026eb",
+      "text": "EFEITO 8 (ficção científica)"
     },
     "instrument.104": {
       "sourceHash": "eb36128d0813f3a1",
@@ -1652,6 +1652,38 @@
     "instrument.127": {
       "sourceHash": "876bc2cfa7a2c064",
       "text": "Tiro de arma"
+    },
+    "error.network": {
+      "sourceHash": "c84d1c0f25a2e097",
+      "text": "Não foi possível falar com o computador {detail} pela rede."
+    },
+    "error.networkPort": {
+      "sourceHash": "f09ce88a8a3f29c3",
+      "text": "Outro programa já está usando a porta de rede {detail}."
+    },
+    "net.listening": {
+      "sourceHash": "13d2f9ed7a03e9cd",
+      "text": "Aguardando outro computador…"
+    },
+    "net.listening.tooltip": {
+      "sourceHash": "175636368eb97f1a",
+      "text": "Aguardando outro computador se conectar. PARAR encerra a espera."
+    },
+    "chat.title": {
+      "sourceHash": "65387c26418e071b",
+      "text": "Bate-papo"
+    },
+    "chat.empty": {
+      "sourceHash": "1c78e1325a203dee",
+      "text": "Nenhuma mensagem ainda."
+    },
+    "chat.sent": {
+      "sourceHash": "2eacdfb91ea70179",
+      "text": "Enviado para {computer}"
+    },
+    "chat.received": {
+      "sourceHash": "b24c1eaedea9ffaa",
+      "text": "Recebido de {computer}"
     }
   }
 }

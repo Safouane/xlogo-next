@@ -342,6 +342,14 @@
   "error.only3d": {
     "note": "Error when a 3D command, such as a roll or a pitch, is used outside 3D mode. {detail} is the command as the user typed it; {{prim:drawing.perspective}} becomes the name of the command that starts 3D mode."
   },
+  "error.network": {
+    "note": "Error in the history when a network command cannot reach the other computer, or it does not answer. {detail} is the computer's name or address.",
+    "max": 120
+  },
+  "error.networkPort": {
+    "note": "Error in the history when listentcp cannot listen because the port is taken. {detail} is the port number.",
+    "max": 120
+  },
   "error.internal": {
     "note": "Error from a fault in XLogo-Next itself, not in the program. {detail} is technical text."
   },
@@ -1592,5 +1600,29 @@
   "viewer.fog.density": {
     "note": "How thick uniform fog is, in the 3D viewer.",
     "max": 20
+  },
+  "net.listening": {
+    "note": "Short label in the toolbar, shown while the program waits for another computer to connect over the network (listentcp).",
+    "max": 32
+  },
+  "net.listening.tooltip": {
+    "note": "Tooltip of the network indicator in the toolbar. STOP is the name of the stop button; translate it as that button is named.",
+    "max": 100
+  },
+  "chat.title": {
+    "note": "Title of the chat window, which shows the messages sent to and received from other computers.",
+    "max": 24
+  },
+  "chat.empty": {
+    "note": "Shown in the chat window before any message.",
+    "max": 60
+  },
+  "chat.sent": {
+    "note": "Chat window, above a message that this computer sent to another computer. {computer} is the other computer's name or address. Use the natural phrase of a messaging program for a sent message.",
+    "max": 40
+  },
+  "chat.received": {
+    "note": "Chat window, above a message that this computer received from another computer. {computer} is the other computer's name or address. Use the natural phrase of a messaging program for a received message.",
+    "max": 40
   }
 }

@@ -214,6 +214,11 @@ select.logo-control { font: inherit; padding: 2px var(--space-2); border: 1px so
 }
 .camera:hover { border-color: var(--accent); color: var(--accent); }
 .camera[hidden] { display: none; }
+/* Shown while listentcp waits for another computer (7.1, deliberate change 3). */
+.network-indicator { display: inline-flex; align-items: center; gap: var(--space-1); padding: 2px var(--space-2); color: var(--accent); border: 1px solid var(--accent); border-radius: var(--radius-2); white-space: nowrap; animation: network-pulse 1.6s ease-in-out infinite; }
+.network-indicator[hidden] { display: none; }
+@keyframes network-pulse { 50% { opacity: 0.55; } }
+@media (prefers-reduced-motion: reduce) { .network-indicator { animation: none; } }
 
 /* The command line: a transparent input over a layer that shows the coloured text. */
 .command-line { position: relative; border-top: 1px solid var(--border); background: var(--panel); }
@@ -467,3 +472,14 @@ body.viewer { display: flex; flex-direction: column; height: 100vh; margin: 0; o
 .viewer-triple > legend { padding: 0; margin-bottom: var(--space-1); }
 .viewer-triple input { width: 6em; }
 .viewer-triple[hidden], .viewer-dialog .field[hidden] { display: none; }
+
+/* The chat window of chattcp (6.19). */
+body.chat { display: flex; flex-direction: column; height: 100vh; margin: 0; background: var(--panel); color: var(--ink); }
+body.chat .panel-header { display: flex; align-items: center; gap: var(--space-2); padding: var(--space-3) var(--space-4); border-bottom: 1px solid var(--border); }
+body.chat h1 { margin: 0; font-size: var(--text-3); }
+body.chat .chat-empty { padding: var(--space-4); }
+.chat-lines { flex: 1; min-height: 0; overflow-y: auto; margin: 0; padding: var(--space-3) var(--space-4); list-style: none; display: grid; align-content: start; gap: var(--space-3); }
+.chat-line { display: grid; gap: 2px; max-width: 85%; padding: var(--space-2) var(--space-3); border-radius: var(--radius-2); background: var(--panel-2); border: 1px solid var(--border); }
+.chat-line.sent { justify-self: end; border-color: var(--accent); }
+.chat-who { font-size: var(--text-1); color: var(--muted); }
+.chat-message { white-space: pre-wrap; overflow-wrap: anywhere; unicode-bidi: plaintext; }
