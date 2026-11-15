@@ -1618,11 +1618,11 @@
     "max": 60
   },
   "chat.sent": {
-    "note": "Chat window, above a message this computer sent. {computer} is the other computer's name or address.",
+    "note": "Chat window, above a message that this computer sent to another computer. {computer} is the other computer's name or address. Use the natural phrase of a messaging program for a sent message.",
     "max": 40
   },
   "chat.received": {
-    "note": "Chat window, above a message received from another computer. {computer} is its name or address.",
+    "note": "Chat window, above a message that this computer received from another computer. {computer} is the other computer's name or address. Use the natural phrase of a messaging program for a received message.",
     "max": 40
   }
 }
