@@ -1,7 +1,7 @@
 {
   "model": "gemini-3.5-flash-lite",
   "promptVersion": 4,
-  "date": "2026-11-14",
+  "date": "2026-11-15",
   "sections": {
     "colours/": {
       "sourceHash": "3a38bbeb6cf458a6",
@@ -479,15 +479,15 @@
       ]
     },
     "reference/6.17": {
-      "sourceHash": "4accfebe9dcefa1f",
+      "sourceHash": "5d5ed3e7b9d77b46",
       "segments": [
-        "Képernyővezérlők",
-        "Hozz létre egy gombot azonosítóval és felirattal.",
-        "Hozz létre egy legördülő listát azonosítóval és elemekkel.",
-        "Helyezd el a rajz koordinátáin. Alapértelmezésben a bal felső sarok.",
-        "Gomb esetén a kattintásra lefuttató utasítások. Menü esetén elemenként egy utasításlista.",
-        "Mutasd a vezérlőt a rajzon.",
-        "Töröld a vezérlőt."
+        "Képernyős elemek",
+        "Készíts egy gombot egy névvel, amelyet a többi parancsban használhatsz, és a feliratával együtt! A rajzterületen a {{prim:guidraw}} után jelenik meg.",
+        "Készíts egy legördülő listát egy névvel és az elemeivel! A rajzterületen a {{prim:guidraw}} után jelenik meg.",
+        "Helyezz el egy gombot vagy listát a rajzterületen: a lista megadja a lépésekben mért pontot, ahová a bal felső sarka kerül. Ennek hiányában az elem a rajz bal felső sarkába kerül.",
+        "Válaszd ki, hogy mi történjen egy gomb kattintásakor: a futtatandó utasításokat. A legördülő listához adj meg egy-egy utasítássort minden egyes elemhez a sorrendjükben. Ha egy program fut, a kattintás megvárja, amíg az véget ér.",
+        "Mutass egy gombot vagy listát a rajzterületen! Ott marad a képernyő törlése után is, egészen a {{prim:guiremove}} vagy a {{prim:resetall}} parancsig.",
+        "Távolíts el egy gombot vagy listát!"
       ]
     },
     "reference/6.18": {

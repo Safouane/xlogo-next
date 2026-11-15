@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 import { DisplayTable, type DrawingDefaults, SharedSurface } from '@xlogo-next/graphics';
 import type { LanguageCode } from '@xlogo-next/locales';
-import type { Scene } from '@xlogo-next/core';
+import type { ControlView, Scene } from '@xlogo-next/core';
 import type { EngineRequest, RunResult, WorkerRequest, WorkerResponse } from './engine-protocol';
 import { type BridgeRequest, FileBridgeServer, type SoundBridge } from './file-bridge';
 import type { HistoryLine } from './history-text';
@@ -32,6 +32,10 @@ export class EngineClient {
   onClearText: () => void = () => {};
   /** `setseparation` from a program. */
   onSeparation: (share: number) => void = () => {};
+  /** The on-screen controls to show (6.17). */
+  onControls: (controls: readonly ControlView[]) => void = () => {};
+  /** A program finished and the engine is free, as for queued control clicks (decision G1). */
+  onIdle: () => void = () => {};
   /** `polyview` asks to show the recorded 3D scene. */
   onScene: (scene: Scene) => void = () => {};
   /** `edit` or `editall` from a program: open the editor on these procedures, or all. */
@@ -99,6 +103,9 @@ export class EngineClient {
           case 'scene':
             this.onScene(message.scene);
             break;
+          case 'controls':
+            this.onControls(message.controls);
+            break;
           case 'edit':
             this.onEdit(message.names);
             break;
@@ -116,6 +123,10 @@ export class EngineClient {
               const { resolve: settle } = this.pending;
               this.pending = undefined;
               settle(message);
+              // After whoever awaited the run has seen its result.
+              setTimeout(() => {
+                if (!this.pending) this.onIdle();
+              }, 0);
             }
             break;
         }
@@ -144,6 +155,17 @@ export class EngineClient {
     return new Promise((resolve) => {
       this.pending = { id, resolve };
       this.send({ type: 'run', id, source });
+    });
+  }
+
+  /** Runs the action of a clicked control: a button's, or the chosen item's of a menu. */
+  runControl(control: string, index: number): Promise<RunResult> {
+    if (this.pending) throw new Error('The engine is already running a program.');
+    this.surface.clearStop();
+    const id = this.nextId++;
+    return new Promise((resolve) => {
+      this.pending = { id, resolve };
+      this.send({ type: 'run', id, source: '', control: { id: control, index } });
     });
   }
 

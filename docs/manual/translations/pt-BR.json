@@ -1,7 +1,7 @@
 {
   "model": "gemini-3.5-flash-lite",
   "promptVersion": 4,
-  "date": "2026-11-14",
+  "date": "2026-11-15",
   "sections": {
     "colours/": {
       "sourceHash": "3a38bbeb6cf458a6",
@@ -479,15 +479,15 @@
       ]
     },
     "reference/6.17": {
-      "sourceHash": "4accfebe9dcefa1f",
+      "sourceHash": "5d5ed3e7b9d77b46",
       "segments": [
         "Controles na tela",
-        "Cria um botão com um identificador e um texto.",
-        "Cria uma lista suspensa com um identificador e itens.",
-        "Posiciona o controle nas coordenadas de desenho. O padrão é o canto superior esquerdo.",
-        "Para um botão, as instruções que rodam ao clicar. Para um menu, uma lista de instruções por item.",
-        "Mostra o controle no desenho.",
-        "Apaga o controle."
+        "Crie um botão com um nome, para usar nos outros comandos, e o texto que ele exibe. Ele aparece no desenho após {{prim:guidraw}}.",
+        "Crie uma lista suspensa com um nome e seus itens. Ela aparece no desenho após {{prim:guidraw}}.",
+        "Posicione um botão ou lista no desenho: a lista fornece o ponto, em passos, para onde vai seu canto superior esquerdo. Sem ela, o controle vai para o canto superior esquerdo do desenho.",
+        "Escolha o que acontece quando um botão é clicado: as instruções para rodar. Para uma lista suspensa, forneça uma lista de instruções para cada item, em ordem. Se um programa estiver rodando, o clique espera até que ele termine.",
+        "Mostre um botão ou lista no desenho. Ela permanece quando a tela é limpa, até {{prim:guiremove}} ou {{prim:resetall}}.",
+        "Remova um botão ou lista."
       ]
     },
     "reference/6.18": {

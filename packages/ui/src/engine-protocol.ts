@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-import type { Rgb, Scene } from '@xlogo-next/core';
+import type { ControlView, Rgb, Scene } from '@xlogo-next/core';
 import type { DrawingDefaults } from '@xlogo-next/graphics';
 import type { LanguageCode } from '@xlogo-next/locales';
 import type { BridgeMessage } from './file-bridge';
@@ -38,7 +38,8 @@ export type WorkerRequest =
     }
   /** Preferences changed: new defaults for the next `resetall`, and the drawing speed. */
   | { type: 'preferences'; defaults: DrawingDefaults; speed: number }
-  | { type: 'run'; id: number; source: string }
+  /** A program, or the action of a clicked on-screen control (6.17): a button's, or a menu item's. */
+  | { type: 'run'; id: number; source: string; control?: { id: string; index: number } }
   /** The command language changed (section 10.1); programs use it from their next run. */
   | { type: 'language'; language: LanguageCode }
   /** The user moved the splitter. */
@@ -70,6 +71,8 @@ export type WorkerResponse =
   | { type: 'cleartext' }
   /** `setseparation`. */
   | { type: 'separation'; share: number }
+  /** The on-screen controls to show (6.17). */
+  | { type: 'controls'; controls: readonly ControlView[] }
   /** `polyview`: the recorded 3D scene (5.4). */
   | { type: 'scene'; scene: Scene }
   /** `edit` or `editall` from a program. */
