@@ -24,6 +24,7 @@ export interface LayoutStep {
 /** The views the check opens, in order. */
 export const LAYOUT_STEPS = [
   'main',
+  'controls',
   'preferences:general',
   'preferences:turtle',
   'preferences:options',
@@ -43,6 +44,8 @@ export interface LayoutViews {
   openManual(page?: string): Promise<void>;
   openTranslate(): Promise<void>;
   openLanguages(): Promise<void>;
+  /** A button and a drop-down list on the drawing (6.17). */
+  showControls(): void;
   closeAll(): void;
 }
 
@@ -114,6 +117,7 @@ export async function layoutStep(name: string, views: LayoutViews): Promise<Layo
   else if (name === 'manual:reference') await views.openManual('reference');
   else if (name === 'translate') await views.openTranslate();
   else if (name === 'languages') await views.openLanguages();
+  else if (name === 'controls') views.showControls();
   await new Promise((resolve) => setTimeout(resolve, 300));
   return measureLayout(name);
 }
