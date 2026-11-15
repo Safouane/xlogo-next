@@ -1,5 +1,5 @@
 {
-  "date": "2026-11-14",
+  "date": "2026-11-15",
   "glossary": {
     "turtle": "χελωνάκι",
     "procedure": "διαδικασία",
@@ -1651,6 +1651,38 @@
     "instrument.101": {
       "sourceHash": "d7c9e97ad58478cb",
       "text": "Εφέ 6 (καρλιπότηδες)"
+    },
+    "error.network": {
+      "sourceHash": "c84d1c0f25a2e097",
+      "text": "Δεν ήταν δυνατή η επικοινωνία με τον υπολογιστή {detail} μέσω του δικτύου."
+    },
+    "error.networkPort": {
+      "sourceHash": "f09ce88a8a3f29c3",
+      "text": "Ένα άλλο πρόγραμμα χρησιμοποιεί ήδη τη θύρα δικτύου {detail}."
+    },
+    "net.listening": {
+      "sourceHash": "13d2f9ed7a03e9cd",
+      "text": "Αναμονή για άλλο υπολογιστή…"
+    },
+    "net.listening.tooltip": {
+      "sourceHash": "175636368eb97f1a",
+      "text": "Αναμονή σύνδεσης άλλου υπολογιστή. Το STOP τερματίζει την αναμονή."
+    },
+    "chat.title": {
+      "sourceHash": "65387c26418e071b",
+      "text": "Συνομιλία"
+    },
+    "chat.empty": {
+      "sourceHash": "1c78e1325a203dee",
+      "text": "Δεν υπάρχουν μηνύματα ακόμα."
+    },
+    "chat.sent": {
+      "sourceHash": "dd8718f77ce33693",
+      "text": "Προς {computer}"
+    },
+    "chat.received": {
+      "sourceHash": "41cb3d24e79da7bf",
+      "text": "Από {computer}"
     }
   }
 }

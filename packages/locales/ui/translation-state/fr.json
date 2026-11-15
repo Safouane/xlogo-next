@@ -1,5 +1,5 @@
 {
-  "date": "2026-11-14",
+  "date": "2026-11-15",
   "glossary": {
     "turtle": "tortue",
     "procedure": "procédure",
@@ -1352,12 +1352,12 @@
       "text": "Cordes synthétiques 2"
     },
     "instrument.52": {
-      "sourceHash": "b8b9b1e665a62ad8",
-      "text": "Chœur aah"
+      "sourceHash": "7162ec5e50d4003c",
+      "text": "Chœur aahs"
     },
     "instrument.53": {
-      "sourceHash": "eb73042c6d53d69d",
-      "text": "Voix ooh"
+      "sourceHash": "f79c2fe550f01e63",
+      "text": "Voix oohs"
     },
     "instrument.54": {
       "sourceHash": "5998027e739744db",
@@ -1464,99 +1464,99 @@
       "text": "Ocarina"
     },
     "instrument.80": {
-      "sourceHash": "b8501d4f11a668dd",
-      "text": "Lead 1 (carrée)"
+      "sourceHash": "ada83450cca484a1",
+      "text": "Lead 1 (carré)"
     },
     "instrument.81": {
-      "sourceHash": "a0e69f9c222872ba",
+      "sourceHash": "8980276d09c19d7c",
       "text": "Lead 2 (dents de scie)"
     },
     "instrument.82": {
-      "sourceHash": "d1b99a5d6d64149a",
+      "sourceHash": "017e26f75c374511",
       "text": "Lead 3 (calliope)"
     },
     "instrument.83": {
-      "sourceHash": "29fe166489d769f8",
+      "sourceHash": "18dda36e275c68f5",
       "text": "Lead 4 (chiff)"
     },
     "instrument.84": {
-      "sourceHash": "985d3d6142af6238",
+      "sourceHash": "c2f01381092c98e0",
       "text": "Lead 5 (charang)"
     },
     "instrument.85": {
-      "sourceHash": "fa5568209939ad90",
+      "sourceHash": "569c1811f8b4645a",
       "text": "Lead 6 (voix)"
     },
     "instrument.86": {
-      "sourceHash": "7f1210ccd8e4c918",
+      "sourceHash": "024111a9b00b438f",
       "text": "Lead 7 (quintes)"
     },
     "instrument.87": {
-      "sourceHash": "b165c6cb60648c57",
+      "sourceHash": "672a5a0b550a7eab",
       "text": "Lead 8 (basse et lead)"
     },
     "instrument.88": {
-      "sourceHash": "848ab89dd1df8804",
+      "sourceHash": "a3c2cdf1681590ae",
       "text": "Pad 1 (nouvel âge)"
     },
     "instrument.89": {
-      "sourceHash": "70bcbf56fb0c431e",
+      "sourceHash": "249530c5769c2d27",
       "text": "Pad 2 (chaleureux)"
     },
     "instrument.90": {
-      "sourceHash": "e54934b942c938da",
-      "text": "Pad 3 (polysynthé)"
+      "sourceHash": "393e1db6001b00fc",
+      "text": "Pad 3 (polysynth)"
     },
     "instrument.91": {
-      "sourceHash": "f7b2d5c2a5fc8007",
+      "sourceHash": "0a38d8f67ae07ea1",
       "text": "Pad 4 (chœur)"
     },
     "instrument.92": {
-      "sourceHash": "c01fee426c07a8a0",
+      "sourceHash": "c4b511e382c5a8e6",
       "text": "Pad 5 (archet)"
     },
     "instrument.93": {
-      "sourceHash": "e81ebbf0f66ad75a",
+      "sourceHash": "dc9eeeb4e6949f46",
       "text": "Pad 6 (métallique)"
     },
     "instrument.94": {
-      "sourceHash": "99e0e8061a826c3f",
+      "sourceHash": "2b3810a392fd0e96",
       "text": "Pad 7 (halo)"
     },
     "instrument.95": {
-      "sourceHash": "a5427ebfc05e9677",
+      "sourceHash": "8ef723e1c48fd5a6",
       "text": "Pad 8 (balayage)"
     },
     "instrument.96": {
-      "sourceHash": "d6addce2699019d3",
+      "sourceHash": "8975237cc13c2891",
       "text": "FX 1 (pluie)"
     },
     "instrument.97": {
-      "sourceHash": "89e66b9ba8504166",
+      "sourceHash": "5b5565e443820d50",
       "text": "FX 2 (bande originale)"
     },
     "instrument.98": {
-      "sourceHash": "0c33fcbe518a2d8c",
+      "sourceHash": "453d7749e79a5131",
       "text": "FX 3 (cristal)"
     },
     "instrument.99": {
-      "sourceHash": "6ae0a42ab7d4746a",
+      "sourceHash": "743f75853f47552b",
       "text": "FX 4 (atmosphère)"
     },
     "instrument.100": {
-      "sourceHash": "f82b63a21cd6429d",
-      "text": "FX 5 (luminosité)"
+      "sourceHash": "2f0760e87905ac4f",
+      "text": "FX 5 (brillance)"
     },
     "instrument.101": {
-      "sourceHash": "e9c593244f477cc4",
-      "text": "FX 6 (goblins)"
+      "sourceHash": "d7c9e97ad58478cb",
+      "text": "FX 6 (gobelins)"
     },
     "instrument.102": {
-      "sourceHash": "e64fd9b548202cd0",
+      "sourceHash": "7db1c88945bd088b",
       "text": "FX 7 (échos)"
     },
     "instrument.103": {
-      "sourceHash": "6d8e1e1ca98b0e0f",
+      "sourceHash": "29caf071fce026eb",
       "text": "FX 8 (science-fiction)"
     },
     "instrument.104": {
@@ -1654,6 +1654,39 @@
     "instrument.127": {
       "sourceHash": "876bc2cfa7a2c064",
       "text": "Coup de feu"
+    },
+    "error.network": {
+      "sourceHash": "c84d1c0f25a2e097",
+      "text": "Impossible de joindre l'ordinateur {detail} sur le réseau."
+    },
+    "error.networkPort": {
+      "sourceHash": "f09ce88a8a3f29c3",
+      "text": "Un autre programme utilise déjà le port réseau {detail}."
+    },
+    "net.listening": {
+      "sourceHash": "13d2f9ed7a03e9cd",
+      "text": "En attente d'un autre PC…",
+      "meaningCheck": "The English uses 'computer', but the translation uses 'PC', changing the meaning slightly."
+    },
+    "net.listening.tooltip": {
+      "sourceHash": "175636368eb97f1a",
+      "text": "En attente de la connexion d'un autre ordinateur. STOP arrête l'attente."
+    },
+    "chat.title": {
+      "sourceHash": "65387c26418e071b",
+      "text": "Discussion"
+    },
+    "chat.empty": {
+      "sourceHash": "1c78e1325a203dee",
+      "text": "Aucun message pour l'instant."
+    },
+    "chat.sent": {
+      "sourceHash": "dd8718f77ce33693",
+      "text": "À {computer}"
+    },
+    "chat.received": {
+      "sourceHash": "41cb3d24e79da7bf",
+      "text": "De {computer}"
     }
   }
 }
