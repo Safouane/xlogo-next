@@ -11,6 +11,7 @@
     series        Optionally install a build, run a benchmark series with restarts
                   (Run-Benchmark-Series.ps1), then send all its reports.
     port-test     Listen on a TCP port (1948) for a while and report whether the PC connected.
+    net-test      Run XLogo-Next listening on port 1948, then sending to the PC (6.19).
     layout        Optionally install a build, run its layout check (section 7.1) in some
                   languages, and send the screenshots and reports.
     update-agent  Replace this script or the series script with newer copies, then restart.
@@ -28,7 +29,7 @@ param([switch] $Once)
 
 $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'
-$AgentVersion = '3'
+$AgentVersion = '4'
 $AgentHome = Split-Path -Parent $PSCommandPath
 $Config = Get-Content -LiteralPath (Join-Path $AgentHome 'agent-config.json') -Raw | ConvertFrom-Json
 $Headers = @{ 'X-Link-Key' = [string] $Config.key }
@@ -187,6 +188,30 @@ function Invoke-LayoutCheck($Job) {
   return "Layout check of $(Get-InstalledVersion) in $(@($Job.languages) -join ', '): $($files.Count) file(s), $problems problem(s)"
 }
 
+# The network test (6.19): XLogo-Next runs a program that listens three times on
+# port 1948 and then sends to the PC. What it received and the PC's reply land
+# in the home folder, where the program's files go; they are sent back.
+function Invoke-NetTest($Job) {
+  $program = Get-JobFile $Job.program
+  $outputs = @('net-execute.txt', 'net-reply.txt') | ForEach-Object { Join-Path $env:USERPROFILE $_ }
+  foreach ($output in $outputs) { Remove-Item -LiteralPath $output -Force -ErrorAction SilentlyContinue }
+  Send-Status "Network test: XLogo-Next listening on TCP 1948 for up to $($Job.seconds) s" $Job.id
+  $process = Start-Process -FilePath $AppPath -ArgumentList '-a', "`"$program`"" -PassThru
+  $finished = $process.WaitForExit([int] $Job.seconds * 1000)
+  if (-not $finished) { Stop-Process -Id $process.Id -Force -ErrorAction SilentlyContinue }
+  $found = @()
+  foreach ($output in $outputs) {
+    if (Test-Path -LiteralPath $output) {
+      Send-File $Job $output
+      $found += "$(Split-Path -Leaf $output): $((Get-Content -LiteralPath $output -Raw).Trim())"
+      Remove-Item -LiteralPath $output -Force
+    }
+  }
+  $outcome = if ($found.Count -eq 2) { 'both directions worked' } else { 'incomplete' }
+  $ending = if ($finished) { 'the program ended' } else { 'the program was stopped after the time limit' }
+  Complete-Job $Job ($found.Count -eq 2) "Network test $outcome; $ending. $($found -join '; ')"
+}
+
 function Invoke-PortTest($Job) {
   $port = [int] $Job.port
   $listener = [System.Net.Sockets.TcpListener]::new([System.Net.IPAddress]::Any, $port)
@@ -212,6 +237,7 @@ function Invoke-LinkJob($Job) {
   Send-Status "Starting $($Job.type)" $Job.id
   switch ($Job.type) {
     'port-test' { Invoke-PortTest $Job; return }
+    'net-test' { Invoke-NetTest $Job; return }
     'layout' {
       Install-Build $Job.installer
       $warm = Invoke-WarmUp ([int] $Job.warmups) $Job.id

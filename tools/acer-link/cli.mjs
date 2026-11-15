@@ -4,6 +4,9 @@
 //   node tools/acer-link/cli.mjs submit series [--installer <setup.exe>] [--warmup 5] [--runs 5] [--wait 120] [--quick] [--no-restart]
 //   node tools/acer-link/cli.mjs submit quick [--installer <setup.exe>] [--warmup 5]
 //   node tools/acer-link/cli.mjs submit port-test [--seconds 120]
+//   node tools/acer-link/cli.mjs submit net-test [--seconds 420] [--pc 192.168.x.y]
+//     XLogo-Next on the laptop listens three times on port 1948, then sends to
+//     this PC; run apps/desktop/e2e/acer-network.spec.ts here at the same time.
 //   node tools/acer-link/cli.mjs submit layout [--installer <setup.exe>] [--languages fr,de,ar]
 //   node tools/acer-link/cli.mjs submit update-agent
 //
@@ -30,6 +33,13 @@ const flag = (name) => args.includes(`--${name}`);
 
 function sha256(file) {
   return createHash('sha256').update(readFileSync(file)).digest('hex');
+}
+
+/** This PC's address on the local network. */
+function localAddress() {
+  return (
+    Object.values(networkInterfaces()).flat().find((entry) => entry && entry.family === 'IPv4' && !entry.internal && entry.address.startsWith('192.168.'))?.address ?? '127.0.0.1'
+  );
 }
 
 function newJob(type, extra) {
@@ -105,10 +115,14 @@ if (command === 'submit') {
   } else if (type === 'layout') {
     const languages = (option('languages', 'fr,de,ar') ?? '').split(',').filter((code) => /^[a-z]{2}(-[A-Z]{2})?$/.test(code));
     job = newJob('layout', { installer, warmups, languages });
+  } else if (type === 'net-test') {
+    const pc = option('pc', localAddress());
+    const program = readFileSync(join(here, 'net-test.lgo'), 'utf8').replaceAll('@PC@', pc);
+    job = newJob('net-test', { seconds: Number(option('seconds', 420)), program: offerText('net-test.lgo', crlf(program)) });
   } else if (type === 'update-agent') {
     job = newJob('update-agent', { files: agentFiles().map(([name, text]) => offerText(name, text)) });
   } else {
-    throw new Error('submit series | quick | port-test | layout | update-agent');
+    throw new Error('submit series | quick | port-test | layout | net-test | update-agent');
   }
   console.log(`Queued ${job.id}`);
 } else if (command === 'status') {
@@ -138,10 +152,7 @@ if (command === 'submit') {
   for (const name of readdirSync(folder).filter((name) => !name.startsWith('benchmark-'))) console.log(`Also received: ${name}`);
 } else if (command === 'package') {
   const config = readConfig();
-  const address =
-    Object.values(networkInterfaces()).flat().find((entry) => entry && entry.family === 'IPv4' && !entry.internal && entry.address.startsWith('192.168.'))?.address ??
-    '127.0.0.1';
-  const server = option('server', `http://${address}:${config.port}`);
+  const server = option('server', `http://${localAddress()}:${config.port}`);
   const target = resolve(here, '../../carry-agent');
   rmSync(target, { recursive: true, force: true });
   mkdirSync(target);
@@ -152,5 +163,5 @@ if (command === 'submit') {
   writeFileSync(join(target, 'agent-config.json'), JSON.stringify({ server, key: config.key }, null, 2));
   console.log(`Agent package for the laptop: ${target}\nServer address in it: ${server}`);
 } else {
-  console.log('Commands: submit series|quick|port-test|update-agent, status, results <job id>, package');
+  console.log('Commands: submit series|quick|port-test|layout|net-test|update-agent, status, results <job id>, package');
 }
