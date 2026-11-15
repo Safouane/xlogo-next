@@ -14,6 +14,7 @@ export default defineConfig({
       input: {
         main: resolve(import.meta.dirname, 'index.html'),
         viewer3d: resolve(import.meta.dirname, 'viewer3d.html'),
+        chat: resolve(import.meta.dirname, 'chat.html'),
       },
     },
   },

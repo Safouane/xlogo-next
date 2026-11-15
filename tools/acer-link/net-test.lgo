@@ -1,0 +1,11 @@
+# Commande principale: essai
+pour essai
+ecoutetcp
+ecoutetcp
+ecoutetcp
+attends 300
+ouvreflux 2 "net-reply.txt
+ecrisligneflux 2 envoietcp "@PC@ [bonjour depuis l Acer]
+fermeflux 2
+aurevoir
+fin

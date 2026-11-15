@@ -2,6 +2,7 @@
 import { DisplayTable, type DrawingDefaults, SharedSurface } from '@xlogo-next/graphics';
 import type { LanguageCode } from '@xlogo-next/locales';
 import type { ControlView, Scene } from '@xlogo-next/core';
+import type { NetReply, NetRequest } from '@xlogo-next/host-api';
 import type { EngineRequest, RunResult, WorkerRequest, WorkerResponse } from './engine-protocol';
 import { type BridgeRequest, FileBridgeServer, type SoundBridge } from './file-bridge';
 import type { HistoryLine } from './history-text';
@@ -51,6 +52,8 @@ export class EngineClient {
   onSurface: (surface: SharedSurface) => void = () => {};
   /** Plays the sound commands' notes and MP3s (6.15); set before `start`. */
   sound: SoundBridge | undefined;
+  /** The network commands' requests (6.19); set before `start`. */
+  net: ((request: NetRequest) => Promise<NetReply>) | undefined;
   /** STOP was pressed: the interface silences the sound at once. */
   onStop: () => void = () => {};
 
@@ -72,6 +75,7 @@ export class EngineClient {
               this.fontFamilies,
               (request) => this.dialogs(request),
               this.sound,
+              this.net,
             );
             resolve();
             break;

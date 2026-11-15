@@ -10,7 +10,9 @@ import {
   listSource,
   loadLgo,
   LogoError,
+  type NetHost,
   type Note,
+  type Received,
   type Rgb,
   type Scene,
   type SoundHost,
@@ -285,9 +287,28 @@ class WorkerSound implements SoundHost {
   }
 }
 
-/** Everything the engine needs: the drawing, plus history, time, randomness, files and sound. */
+/** The network (6.19, 9.3), spoken by the main process. */
+class WorkerNet implements NetHost {
+  constructor(private readonly files: WorkerFileHost) {}
+  send(computer: string, data: string): string {
+    return String(this.files.net({ op: 'send', computer, data }));
+  }
+  execute(computer: string, procedures: string, instructions: string): void {
+    this.files.net({ op: 'execute', computer, procedures, instructions });
+  }
+  chat(computer: string, message: string): void {
+    this.files.net({ op: 'chat', computer, message });
+  }
+  listen(): Received {
+    flushPrinted();
+    return this.files.net({ op: 'listen' }) as Received;
+  }
+}
+
+/** Everything the engine needs: the drawing, plus history, time, randomness, files, sound and network. */
 class WorkerHost extends Drawing implements EngineHost {
   readonly sound: WorkerSound;
+  readonly net: WorkerNet;
 
   constructor(
     readonly target: SharedDrawingSurface,
@@ -312,6 +333,7 @@ class WorkerHost extends Drawing implements EngineHost {
       },
     });
     this.sound = new WorkerSound(files);
+    this.net = new WorkerNet(files);
   }
 
   /** The drawing speed (4.8), 0 to 10: below 10, each turtle step waits a little. */

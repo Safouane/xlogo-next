@@ -502,13 +502,13 @@
       ]
     },
     "reference/6.19": {
-      "sourceHash": "da4540071663bec6",
+      "sourceHash": "0c730c49f116a410",
       "segments": [
         "Rete",
-        "Aspetta un altro computer e gestisci ciò che invia.",
-        "Esegui le istruzioni sul computer specificato, che deve essere in ascolto.",
-        "Apri le finestre di chat su entrambi i computer, mostrando il messaggio.",
-        "Invia dati e restituisci la risposta. Un altro XLogo risponde OK; un robot potrebbe rispondere in modo diverso."
+        "Aspetta che un altro computer invii qualcosa, poi mostralo o eseguilo. La barra degli strumenti mostra che il programma è in attesa; {{ui:button.stop}} ferma l'attesa. Dopo un messaggio, il computer smette di ascoltare. La prima volta, Windows potrebbe chiedere se XLogo-Next può usare la rete.",
+        "Esegui istruzioni su un altro computer, che deve essere in attesa con {{prim:listentcp}}. Le tue procedure partono insieme ad esse e funzionano lì solo mentre le istruzioni sono in esecuzione. Scrivi prima il nome o l'indirizzo dell'altro computer.",
+        "Invia un messaggio a un altro computer, che deve essere in attesa con {{prim:listentcp}}. Una finestra di chat lo mostra su entrambi i computer.",
+        "Invia parole a un altro computer, che deve essere in attesa con {{prim:listentcp}}, e restituisci la sua risposta come lista. Un altro XLogo-Next risponde OK; un robot potrebbe rispondere qualcos'altro."
       ]
     },
     "reference/6.2": {
