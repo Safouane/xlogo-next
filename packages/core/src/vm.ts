@@ -120,6 +120,8 @@ export class Vm implements Resolver {
   fileState: unknown;
   /** State owned by the sound commands. */
   soundState: unknown;
+  /** State owned by the on-screen control commands. */
+  controlState: unknown;
 
   constructor(
     readonly host: EngineHost,

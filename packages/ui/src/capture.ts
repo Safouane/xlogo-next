@@ -45,6 +45,8 @@ export class CaptureSelection {
 
   private start(event: PointerEvent): void {
     if (event.button !== 0 || event.ctrlKey || this.programRunning()) return;
+    // A press on an on-screen control (6.17) is the control's, not the start of a selection.
+    if ((event.target as Element | null)?.closest('.logo-control')) return;
     const origin = { x: event.clientX, y: event.clientY };
     this.stage.setPointerCapture(event.pointerId);
     const move = (moved: PointerEvent): void => this.show(origin, moved);

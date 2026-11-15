@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
+import type { ControlView } from '@xlogo-next/core';
 import type { DisplaySnapshot, DisplayTable, Rgb, SharedSurface, TurtleView } from '@xlogo-next/graphics';
 import type { FrameStats } from '@xlogo-next/host-api';
 import { createTurtleElement } from './turtle-shapes';
@@ -72,6 +73,10 @@ export class Stage {
   private lastAnimation = false;
   /** Called when animation mode starts or ends, to show or hide the camera icon. */
   onAnimationChange: (on: boolean) => void = () => {};
+  /** The on-screen controls of section 6.17, by identifier. */
+  private readonly controls = new Map<string, { element: HTMLButtonElement | HTMLSelectElement; view: ControlView; transform: string }>();
+  /** A control was clicked: a button (index 0), or a menu item chosen. */
+  onControl: (id: string, index: number) => void = () => {};
 
   constructor(
     private readonly scroller: HTMLElement,
@@ -131,6 +136,74 @@ export class Stage {
     this.scroller.scrollLeft += this.originX - (x - logicalX * next);
     this.scroller.scrollTop += this.originY - (y - logicalY * next);
     this.reportView();
+  }
+
+  /**
+   * Shows these on-screen controls, and only these (6.17). They are real
+   * buttons and lists above the drawing, placed at drawing coordinates, so
+   * they move with zoom and scrolling. They keep their normal size when the
+   * drawing is shrunk to fit the window, where scaled down they would be
+   * unreadable, and grow when it is zoomed in. Captures of the drawing leave
+   * them out.
+   */
+  setControls(views: readonly ControlView[]): void {
+    const wanted = new Set(views.map((view) => view.id));
+    for (const [id, control] of this.controls) {
+      if (wanted.has(id)) continue;
+      control.element.remove();
+      this.controls.delete(id);
+    }
+    for (const view of views) {
+      const old = this.controls.get(view.id);
+      if (old && old.view.kind === view.kind && old.view.caption === view.caption && old.view.items.join('\n') === view.items.join('\n')) {
+        old.view = view;
+        continue;
+      }
+      old?.element.remove();
+      const element = view.kind === 'button' ? this.makeButton(view) : this.makeMenu(view);
+      this.turtleLayer.append(element);
+      this.controls.set(view.id, { element, view, transform: '' });
+    }
+    this.placeControls();
+  }
+
+  private makeButton(view: ControlView): HTMLButtonElement {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'button logo-control';
+    button.dir = 'auto';
+    button.textContent = view.caption;
+    button.dataset.control = view.id;
+    button.addEventListener('click', () => this.onControl(view.id, 0));
+    return button;
+  }
+
+  private makeMenu(view: ControlView): HTMLSelectElement {
+    const select = document.createElement('select');
+    select.className = 'logo-control';
+    select.dir = 'auto';
+    select.dataset.control = view.id;
+    select.setAttribute('aria-label', view.id);
+    // The identifier shows until an item is chosen, so that choosing any item, the first too, is a change.
+    const placeholder = new Option(view.id, '', true, true);
+    placeholder.disabled = true;
+    placeholder.hidden = true;
+    select.append(placeholder, ...view.items.map((item, index) => new Option(item, String(index))));
+    select.addEventListener('change', () => this.onControl(view.id, Number(select.value)));
+    return select;
+  }
+
+  /** Each control's upper-left corner at its drawing point; the drawing's upper-left corner by default. */
+  private placeControls(): void {
+    for (const control of this.controls.values()) {
+      const [x, y] = control.view.position ?? [-this.logicalWidth / 2, this.logicalHeight / 2];
+      const left = (this.originX + x * this.scale).toFixed(1);
+      const top = (this.originY - y * this.scale).toFixed(1);
+      const transform = `translate(${left}px, ${top}px) scale(${Math.max(1, this.scale).toFixed(4)})`;
+      if (transform === control.transform) continue;
+      control.element.style.transform = transform;
+      control.transform = transform;
+    }
   }
 
   /** A point of the window in drawing coordinates, for `mouseposition` (6.16). */
@@ -283,6 +356,7 @@ export class Stage {
       -(height - this.originY) / this.scale,
     ];
     this.sources.display().setView(this.scale, zone);
+    this.placeControls();
   }
 
   /** Grid and axes, redrawn only when they or the layout change. */

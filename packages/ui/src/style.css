@@ -193,6 +193,9 @@ body {
 .overlay { position: absolute; left: 0; top: 0; pointer-events: none; overflow: hidden; }
 /* Each turtle is its own small element: a stage-sized layer would cost GPU memory. */
 .turtle { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; will-change: transform; }
+/* On-screen controls (6.17): placed at drawing coordinates and scaled with the zoom, above the turtles. */
+.logo-control { position: absolute; left: 0; top: 0; z-index: 1; transform-origin: 0 0; white-space: nowrap; pointer-events: auto; }
+select.logo-control { font: inherit; padding: 2px var(--space-2); border: 1px solid var(--border); border-radius: var(--radius-1); background: var(--panel); color: var(--ink); }
 
 .history-area { flex: 1; position: relative; min-height: 0; display: flex; }
 .history { flex: 1; min-height: 0; overflow-y: auto; padding: var(--space-2) var(--space-3); font: calc(var(--code-size) - 0.5px) / 1.45 var(--font-code); white-space: pre-wrap; overflow-wrap: anywhere; }

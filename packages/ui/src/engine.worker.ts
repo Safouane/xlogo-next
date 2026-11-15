@@ -1,10 +1,13 @@
 // SPDX-License-Identifier: Apache-2.0
 /// <reference lib="webworker" />
 import {
+  controlAction,
+  type ControlView,
   coreCommands,
   type EngineHost,
   type InterfaceHost,
   lgoText,
+  listSource,
   loadLgo,
   LogoError,
   type Note,
@@ -193,6 +196,10 @@ class WorkerInterface implements InterfaceHost {
   setSeparation(share: number): void {
     this.share = share;
     post({ type: 'separation', share });
+  }
+
+  showControls(controls: readonly ControlView[]): void {
+    post({ type: 'controls', controls });
   }
 
   separation(): number {
@@ -599,5 +606,9 @@ scope.onmessage = (event: MessageEvent<WorkerRequest>): void => {
     }
   }
   else if (message.type === 'language') void loadLanguage(message.language).then((language) => vm?.setLanguage(language));
-  else void runProgram(message.id, message.source);
+  else if (message.control && vm) {
+    // A click on a control runs its action; a control or action that has gone runs nothing.
+    const action = controlAction(vm, message.control.id, message.control.index);
+    void runProgram(message.id, action ? listSource(action) : '');
+  } else void runProgram(message.id, message.source);
 };
