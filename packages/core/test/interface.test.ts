@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 import { describe, expect, it } from 'vitest';
-import type { InterfaceHost, Rgb, TextStyle } from '../src/index';
+import { type ControlView, controlAction, type InterfaceHost, listSource, type Rgb, type TextStyle } from '../src/index';
 import { STANDARD_DEFAULTS } from '../../graphics/src/index';
 import { session } from './harness';
 
@@ -76,6 +76,10 @@ class FakeInterface implements InterfaceHost {
   }
   edit(names: readonly string[] | undefined): void {
     this.edits.push(names);
+  }
+  shown: (readonly ControlView[])[] = [];
+  showControls(controls: readonly ControlView[]): void {
+    this.shown.push(controls);
   }
   setSeparation(share: number): void {
     this.share = share;
@@ -232,5 +236,59 @@ describe('preference defaults for resetall (4.3, 8.2)', () => {
     s.host.setDefaults({ ...STANDARD_DEFAULTS, maxPenWidth: -1 });
     s.run('setpenwidth 500');
     expect(s.value('penwidth')).toBe('500');
+  });
+});
+
+describe('on-screen controls (6.17)', () => {
+  it('makes, places, draws and removes buttons and menus', () => {
+    const { s, fake } = withInterface();
+    s.run('guibutton "go [Go on] guimenu "speed [slow fast] guiposition "go [-100 50]');
+    // Nothing shows until guidraw.
+    expect(fake.shown).toEqual([]);
+    s.run('guidraw "go guidraw "Speed');
+    expect(fake.shown.at(-1)).toEqual([
+      { id: 'go', kind: 'button', caption: 'Go on', items: [], position: [-100, 50] },
+      { id: 'speed', kind: 'menu', caption: '', items: ['slow', 'fast'] },
+    ]);
+    s.run('guiposition "speed [0 0]');
+    expect(fake.shown.at(-1)![1]).toMatchObject({ id: 'speed', position: [0, 0] });
+    s.run('guiremove "go');
+    expect(fake.shown.at(-1)!.map((control) => control.id)).toEqual(['speed']);
+  });
+
+  it('keeps the actions for the interface to run, one list per menu item', () => {
+    const { s } = withInterface();
+    s.run('guibutton "b "Draw guiaction "b [fd 100 rt 90] guimenu "m [a b] guiaction "m [[print "a] [print "b]]');
+    expect(listSource(controlAction(s.vm, 'B', 0)!)).toBe('fd 100 rt 90');
+    expect(listSource(controlAction(s.vm, 'm', 1)!)).toBe('print "b');
+    expect(controlAction(s.vm, 'm', 5)).toBeUndefined();
+    expect(controlAction(s.vm, 'none', 0)).toBeUndefined();
+  });
+
+  it('resetall removes controls; clearscreen leaves them (decision G2)', () => {
+    const { s, fake } = withInterface();
+    s.run('guibutton "b "Draw guidraw "b clearscreen');
+    expect(fake.shown.at(-1)).toHaveLength(1);
+    s.run('resetall');
+    expect(fake.shown.at(-1)).toEqual([]);
+    expect(s.errorOf('guidraw "b')).toBe('error.wrongType');
+  });
+
+  it('a new control with the same identifier replaces the old one', () => {
+    const { s, fake } = withInterface();
+    s.run('guibutton "b "One guidraw "b guibutton "b "Two');
+    expect(fake.shown.at(-1)).toEqual([]);
+    s.run('guidraw "b');
+    expect(fake.shown.at(-1)![0]!.caption).toBe('Two');
+  });
+
+  it('rejects unknown controls, empty menus, bad positions and menu actions that are not lists', () => {
+    const { s } = withInterface();
+    expect(s.errorOf('guidraw "nothing')).toBe('error.wrongType');
+    expect(s.errorOf('guimenu "m []')).toBe('error.wrongType');
+    s.run('guimenu "m [a b]');
+    expect(s.errorOf('guiposition "m [1]')).toBe('error.wrongType');
+    expect(s.errorOf('guiaction "m [print 1]')).toBe('error.wrongType');
+    expect(session().errorOf('guibutton "b "B')).toBe('error.notAvailable');
   });
 });

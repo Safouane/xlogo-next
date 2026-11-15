@@ -98,6 +98,7 @@ class QuietInterface implements InterfaceHost {
   }
   quit(): void {}
   edit(): void {}
+  showControls(): void {}
   setSeparation(): void {}
   separation(): number {
     return 0.6;

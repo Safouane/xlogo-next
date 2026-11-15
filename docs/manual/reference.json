@@ -2850,7 +2850,8 @@
           ],
           "inputs": "word word",
           "outputs": false,
-          "behaviour": "Create a button with an identifier and a caption."
+          "behaviour": "Make a button with a name, to use in the other commands, and the text it shows. It appears on the drawing after {{prim:ui.guidraw}}.",
+          "example": "guibutton \"hello [Say hello] guidraw \"hello"
         },
         {
           "key": "guimenu",
@@ -2859,7 +2860,8 @@
           ],
           "inputs": "word list",
           "outputs": false,
-          "behaviour": "Create a drop-down list with an identifier and items."
+          "behaviour": "Make a drop-down list with a name and its items. It appears on the drawing after {{prim:ui.guidraw}}.",
+          "example": "guimenu \"colour [red green blue] guidraw \"colour"
         },
         {
           "key": "guiposition",
@@ -2868,7 +2870,8 @@
           ],
           "inputs": "word list",
           "outputs": false,
-          "behaviour": "Place it at drawing coordinates. Default is the upper-left corner."
+          "behaviour": "Place a button or list on the drawing: the list gives the point, in steps, where its upper-left corner goes. Without it, the control goes to the upper-left corner of the drawing.",
+          "example": "guibutton \"go [Go] guiposition \"go [-200 150] guidraw \"go"
         },
         {
           "key": "guiaction",
@@ -2877,7 +2880,8 @@
           ],
           "inputs": "word list",
           "outputs": false,
-          "behaviour": "For a button, the instructions to run on click. For a menu, one instruction list per item."
+          "behaviour": "Choose what happens when a button is clicked: the instructions to run. For a drop-down list, give one list of instructions for each item, in order. If a program is running, the click waits until it ends.",
+          "example": "guibutton \"square [Square] guiaction \"square [repeat 4 [forward 100 right 90]] guidraw \"square"
         },
         {
           "key": "guidraw",
@@ -2886,7 +2890,8 @@
           ],
           "inputs": "word",
           "outputs": false,
-          "behaviour": "Show the control on the drawing."
+          "behaviour": "Show a button or list on the drawing. It stays when the screen is cleared, until {{prim:ui.guiremove}} or {{prim:drawing.resetall}}.",
+          "example": "guibutton \"b [Hello] guidraw \"b"
         },
         {
           "key": "guiremove",
@@ -2895,7 +2900,8 @@
           ],
           "inputs": "word",
           "outputs": false,
-          "behaviour": "Delete the control."
+          "behaviour": "Remove a button or list.",
+          "example": "guibutton \"b [Hello] guidraw \"b guiremove \"b"
         }
       ]
     },

@@ -1,5 +1,5 @@
 {
-  "date": "2026-11-14",
+  "date": "2026-11-15",
   "sections": {
     "colours/": {
       "sourceHash": "3a38bbeb6cf458a6",
@@ -478,15 +478,15 @@
       ]
     },
     "reference/6.17": {
-      "sourceHash": "4accfebe9dcefa1f",
+      "sourceHash": "5d5ed3e7b9d77b46",
       "segments": [
-        "Commandes à l'écran",
-        "Crée un bouton avec un identifiant et un libellé.",
-        "Crée une liste déroulante avec un identifiant et des éléments.",
-        "Place-le aux coordonnées sur l'aire de dessin. Par défaut, c'est le coin supérieur gauche.",
-        "Pour un bouton, les instructions à exécuter au clic. Pour un menu, une liste d'instructions par élément.",
-        "Affiche le contrôle sur le dessin.",
-        "Supprime le contrôle."
+        "Commandes sur l'écran",
+        "Crée un bouton avec un nom, à utiliser dans les autres commandes, et le texte qu'il affiche. Il apparaît sur l'aire de dessin après {{prim:guidraw}}.",
+        "Crée une liste déroulante avec un nom et ses éléments. Elle apparaît sur l'aire de dessin après {{prim:guidraw}}.",
+        "Place un bouton ou une liste sur l'aire de dessin : la liste indique le point, en pas, où va son coin supérieur gauche. Sans cela, le contrôle va dans le coin supérieur gauche de l'aire de dessin.",
+        "Choisis ce qui se passe quand on clique sur un bouton : les instructions à exécuter. Pour une liste déroulante, donne une liste d'instructions pour chaque élément, dans l'ordre. Si un programme s'exécute, le clic attend qu'il se termine.",
+        "Affiche un bouton ou une liste sur l'aire de dessin. Il y reste quand l'écran est effacé, jusqu'à {{prim:guiremove}} ou {{prim:resetall}}.",
+        "Supprime un bouton ou une liste."
       ]
     },
     "reference/6.18": {

@@ -292,3 +292,44 @@ test('Preferences > Sound lists the 128 instruments, and programs follow the cho
   await xlogo.run('finstr 12 ecris instr');
   await expect.poll(async () => (await xlogo.history()).at(-1)).toBe('12');
 });
+
+test('on-screen controls sit on the drawing, run their actions, and wait while a program runs (6.17)', async () => {
+  xlogo = await launch();
+  const { page } = xlogo;
+  await xlogo.run('guibouton "b [Bonjour] guiaction "b [ecris "clic] guiposition "b [-100 100] guidessine "b');
+  const button = page.locator('[data-control="b"]');
+  await expect(button).toHaveText('Bonjour');
+  await button.click();
+  await expect.poll(() => xlogo.history()).toContain('clic');
+  // A drop-down list runs the chosen item's instructions.
+  await xlogo.run('guimenu "m [un deux] guiaction "m [[ecris "un] [ecris "deux]] guidessine "m');
+  const menu = page.locator('[data-control="m"]');
+  await expect(menu).toHaveValue('');
+  await menu.selectOption('deux');
+  await expect.poll(async () => (await xlogo.history()).at(-1)).toBe('deux');
+  // A click while a program runs waits until it ends (decision G1).
+  await page.locator('#command').fill('attends 90 ecris "fin');
+  await page.locator('#command').press('Enter');
+  await button.click();
+  await expect.poll(async () => (await xlogo.history()).slice(-2), { timeout: 10_000 }).toEqual(['fin', 'clic']);
+  // The control follows the zoom: its upper-left corner stays on its drawing point, here (-100, 100).
+  const corner = async (): Promise<[number, number]> => {
+    const box = (await button.boundingBox())!;
+    return [box.x, box.y];
+  };
+  const before = await corner();
+  for (let step = 0; step < 4; step++) await page.locator('[data-action="zoomIn"]').click();
+  const after = await corner();
+  expect(after).not.toEqual(before);
+  const drawingPoint = await page.evaluate(([x, y]) => {
+    const canvas = document.getElementById('drawing')!.getBoundingClientRect();
+    return [((x - canvas.left) / canvas.width) * 1600 - 800, 500 - ((y - canvas.top) / canvas.height) * 1000];
+  }, after);
+  expect(Math.abs(drawingPoint[0]! + 100)).toBeLessThan(2);
+  expect(Math.abs(drawingPoint[1]! - 100)).toBeLessThan(2);
+  // clearscreen leaves controls; resetall removes them (decision G2).
+  await xlogo.run('ve');
+  await expect(button).toBeVisible();
+  await xlogo.run('init');
+  await expect(page.locator('.logo-control')).toHaveCount(0);
+});

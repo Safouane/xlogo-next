@@ -1,5 +1,5 @@
 {
-  "date": "2026-11-14",
+  "date": "2026-11-15",
   "sections": {
     "colours/": {
       "sourceHash": "3a38bbeb6cf458a6",
@@ -478,15 +478,15 @@
       ]
     },
     "reference/6.17": {
-      "sourceHash": "4accfebe9dcefa1f",
+      "sourceHash": "5d5ed3e7b9d77b46",
       "segments": [
         "Controles en pantalla",
-        "Crea un botón con un identificador y un texto.",
-        "Crea una lista desplegable con un identificador y elementos.",
-        "Colócala en las coordenadas de dibujo. El valor predeterminado es la esquina superior izquierda.",
-        "Para un botón, las instrucciones que se ejecutarán al hacer clic. Para un menú, una lista de instrucciones por cada elemento.",
-        "Muestra el control en el dibujo.",
-        "Elimina el control."
+        "Crea un botón con un nombre, para usarlo en las otras instrucciones, y el texto que muestra. Aparece en el área de dibujo después de {{prim:guidraw}}.",
+        "Crea una lista desplegable con un nombre y sus elementos. Aparece en el área de dibujo después de {{prim:guidraw}}.",
+        "Coloca un botón o una lista en el área de dibujo: la lista indica el punto, en pasos, a donde va su esquina superior izquierda. Sin ella, el control va a la esquina superior izquierda del área de dibujo.",
+        "Elige qué ocurre al hacer clic en un botón: las instrucciones que se ejecutan. Para una lista desplegable, da una lista de instrucciones para cada elemento, en orden. Si hay un programa en marcha, el clic espera hasta que termina.",
+        "Muestra un botón o una lista en el área de dibujo. Se queda cuando se borra la pantalla, hasta {{prim:guiremove}} o {{prim:resetall}}.",
+        "Elimina un botón o una lista."
       ]
     },
     "reference/6.18": {

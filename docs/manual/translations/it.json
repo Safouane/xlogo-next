@@ -1,5 +1,5 @@
 {
-  "date": "2026-11-14",
+  "date": "2026-11-15",
   "sections": {
     "colours/": {
       "sourceHash": "3a38bbeb6cf458a6",
@@ -478,15 +478,15 @@
       ]
     },
     "reference/6.17": {
-      "sourceHash": "4accfebe9dcefa1f",
+      "sourceHash": "5d5ed3e7b9d77b46",
       "segments": [
         "Controlli sullo schermo",
-        "Crea un pulsante con un identificatore e un'etichetta.",
-        "Crea una lista a discesa con un identificatore e degli elementi.",
-        "Posizionalo alle coordinate di disegno. L'impostazione predefinita è l'angolo in alto a sinistra.",
-        "Per un pulsante, le istruzioni da eseguire al clic. Per un menu, una lista di istruzioni per ogni elemento.",
-        "Mostra il controllo sul disegno.",
-        "Elimina il controllo."
+        "Crea un pulsante con un nome, da usare negli altri comandi, e il testo che mostra. Compare sul disegno dopo {{prim:guidraw}}.",
+        "Crea un elenco a discesa con un nome e i suoi elementi. Compare sul disegno dopo {{prim:guidraw}}.",
+        "Posiziona un pulsante o un elenco sul disegno: l'elenco dà il punto, in passi, in cui va il suo angolo in alto a sinistra. Senza di esso, il controllo va nell'angolo in alto a sinistra del disegno.",
+        "Scegli cosa succede quando fai clic su un pulsante: le istruzioni da eseguire. Per un elenco a discesa, dai un elenco di istruzioni per ciascun elemento, in ordine. Se un programma è in esecuzione, il clic attende fino alla fine.",
+        "Mostra un pulsante o un elenco sul disegno. Rimane quando lo schermo viene pulito, fino a {{prim:guiremove}} o {{prim:resetall}}.",
+        "Rimuovi un pulsante o un elenco."
       ]
     },
     "reference/6.18": {
