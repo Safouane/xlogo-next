@@ -1680,14 +1680,12 @@
       "text": "Még nincsenek üzenetek."
     },
     "chat.sent": {
-      "sourceHash": "dd8718f77ce33693",
-      "text": "Ide: {computer}",
-      "meaningCheck": "The translation 'Ide: {computer}' literally means 'Here: {computer}', which changes the meaning from 'To {computer}'."
+      "sourceHash": "2eacdfb91ea70179",
+      "text": "Elküldve erre: {computer}"
     },
     "chat.received": {
-      "sourceHash": "41cb3d24e79da7bf",
-      "text": "Ettől: {computer}",
-      "meaningCheck": "The translation 'Ettől: {computer}' literally means 'From this: {computer}' or 'From it: {computer}', which is unnatural and changes the meaning slightly compared to 'From {computer}'."
+      "sourceHash": "b24c1eaedea9ffaa",
+      "text": "Fogadva ettől: {computer}"
     }
   }
 }

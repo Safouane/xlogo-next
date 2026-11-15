@@ -413,6 +413,6 @@
   "net.listening.tooltip": "في انتظار اتصال حاسوب آخر. توقف ينهي الانتظار.",
   "chat.title": "الدردشة",
   "chat.empty": "لا توجد رسائل بعد.",
-  "chat.sent": "إلى {computer}",
-  "chat.received": "من {computer}"
+  "chat.sent": "تم الإرسال إلى {computer}",
+  "chat.received": "تم الاستلام من {computer}"
 }

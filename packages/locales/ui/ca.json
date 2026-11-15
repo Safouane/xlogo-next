@@ -413,6 +413,6 @@
   "net.listening.tooltip": "S'està esperant que un altre ordinador es connecti. STOP atura l'espera.",
   "chat.title": "Xat",
   "chat.empty": "Encara no hi ha missatges.",
-  "chat.sent": "A {computer}",
-  "chat.received": "De {computer}"
+  "chat.sent": "Enviat a {computer}",
+  "chat.received": "Rebut de {computer}"
 }
