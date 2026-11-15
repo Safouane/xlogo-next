@@ -413,6 +413,6 @@
   "net.listening.tooltip": "Várakozás egy másik számítógép csatlakozására. A STOP gomb befejezi a várakozást.",
   "chat.title": "Csevegés",
   "chat.empty": "Még nincsenek üzenetek.",
-  "chat.sent": "Ide: {computer}",
-  "chat.received": "Ettől: {computer}"
+  "chat.sent": "Elküldve erre: {computer}",
+  "chat.received": "Fogadva ettől: {computer}"
 }

@@ -1681,12 +1681,12 @@
       "text": "Aucun message pour l'instant."
     },
     "chat.sent": {
-      "sourceHash": "dd8718f77ce33693",
-      "text": "À {computer}"
+      "sourceHash": "2eacdfb91ea70179",
+      "text": "Envoyé à {computer}"
     },
     "chat.received": {
-      "sourceHash": "41cb3d24e79da7bf",
-      "text": "De {computer}"
+      "sourceHash": "b24c1eaedea9ffaa",
+      "text": "Reçu de {computer}"
     }
   }
 }

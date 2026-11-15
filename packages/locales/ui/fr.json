@@ -413,6 +413,6 @@
   "net.listening.tooltip": "En attente de la connexion d'un autre ordinateur. STOP arrête l'attente.",
   "chat.title": "Discussion",
   "chat.empty": "Aucun message pour l'instant.",
-  "chat.sent": "À {computer}",
-  "chat.received": "De {computer}"
+  "chat.sent": "Envoyé à {computer}",
+  "chat.received": "Reçu de {computer}"
 }

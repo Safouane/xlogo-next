@@ -413,6 +413,6 @@
   "net.listening.tooltip": "Αναμονή σύνδεσης άλλου υπολογιστή. Το STOP τερματίζει την αναμονή.",
   "chat.title": "Συνομιλία",
   "chat.empty": "Δεν υπάρχουν μηνύματα ακόμα.",
-  "chat.sent": "Προς {computer}",
-  "chat.received": "Από {computer}"
+  "chat.sent": "Στάλθηκε στο {computer}",
+  "chat.received": "Λήφθηκε από το {computer}"
 }
