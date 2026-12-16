@@ -3,15 +3,14 @@ import type { LanguageCode } from './build';
 import { englishStrings } from './ui';
 
 /**
- * What the translation pipeline recorded for a language (section 10.4): the
- * machine translation of each interface string and what its back-translation
- * flagged. The Translate editor shows flagged strings first (decision M6).
- * Loaded only when the editor opens.
+ * Translation review notes recorded for a language: the initial translation
+ * of each interface string and any flagged review comments. The Translate
+ * editor shows flagged strings first and loads notes only when opened.
  */
 export interface TranslationNotes {
-  /** The machine translation of each key, before the project's corrections. */
-  readonly machine: Readonly<Record<string, string>>;
-  /** Keys whose back-translation suggested a change of meaning, with the reviewer's note in English. */
+  /** The initial translation of each key, before project corrections. */
+  readonly baseline: Readonly<Record<string, string>>;
+  /** Keys flagged for review, with the reviewer's note in English. */
   readonly flagged: Readonly<Record<string, string>>;
 }
 
@@ -28,21 +27,20 @@ const states: Readonly<Record<Exclude<LanguageCode, 'en'>, () => Promise<{ defau
 };
 
 export async function loadTranslationNotes(language: LanguageCode): Promise<TranslationNotes> {
-  if (language === 'en') return { machine: {}, flagged: {} };
+  if (language === 'en') return { baseline: {}, flagged: {} };
   const state = (await states[language]()).default as { entries?: Record<string, { text: string; meaningCheck?: string }> };
-  const machine: Record<string, string> = {};
+  const baseline: Record<string, string> = {};
   const flagged: Record<string, string> = {};
   for (const [key, entry] of Object.entries(state.entries ?? {})) {
-    machine[key] = entry.text;
+    baseline[key] = entry.text;
     if (isRealNote(entry.meaningCheck, (englishStrings as Record<string, string>)[key])) flagged[key] = entry.meaningCheck;
   }
-  return { machine, flagged };
+  return { baseline, flagged };
 }
 
 /**
- * Whether a back-translation note says something: the model sometimes
- * answered with an empty object, or with the English text itself, for a
- * string it found correct.
+ * Whether a review note contains meaningful text rather than empty braces
+ * or a verbatim copy of the English source string.
  */
 export function isRealNote(note: unknown, english: string | undefined): note is string {
   // Words, not only braces or punctuation: one note was the text "{}".

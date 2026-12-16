@@ -65,16 +65,16 @@ describe('the network commands (6.19)', () => {
 
   it('runs received instructions with the received procedures, then restores the listener\'s own (decision N1)', () => {
     const { s, fake } = withNet();
-    s.run('to square\nprint "mine\nend');
+    s.run('to square\nprint "mine\nend\nto caller\nsquare\nend');
     fake.incoming.push({
       kind: 'execute',
       from: '192.168.1.7',
       procedures: 'to square\nprint "theirs\nend\n\nto extra\nprint "extra\nend',
-      instructions: 'square extra',
+      instructions: 'caller extra',
     });
     s.run('listentcp');
     expect(s.host.lines).toEqual(['theirs', 'extra']);
-    s.run('square');
+    s.run('caller');
     expect(s.host.lines.at(-1)).toBe('mine');
     expect(s.errorOf('extra')).toBe('error.unknownName');
   });

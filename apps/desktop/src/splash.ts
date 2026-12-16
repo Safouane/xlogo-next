@@ -21,7 +21,8 @@ export class NativeSplash {
       // splash@2x.png beside it is picked up automatically on scaled displays.
       const image = nativeImage.createFromPath(path.join(__dirname, 'assets', 'splash.png'));
       if (image.isEmpty()) return undefined;
-      // The interface is light-only for now. In dark mode Windows would first draw the empty window dark.
+      // Keep the splash window light until the main window applies the user's theme,
+      // so Windows does not flash an empty dark frame behind the light splash card.
       nativeTheme.themeSource = 'light';
       const window = new BaseWindow({
         width: WIDTH,

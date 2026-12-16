@@ -4,9 +4,6 @@
 ; so in the user's language. docs/windows-support.md records how the minimum was
 ; chosen.
 ;
-; The translations other than English are provisional drafts, to be replaced by
-; the translation pipeline (specification section 10.4).
-;
 ; /SimulateWindowsBuild=N is a test hook. It can only lower the detected build,
 ; so the worst it can do is refuse an installation. /SimulateUiLanguage=N picks
 ; the language of the refusal message, for the same tests.

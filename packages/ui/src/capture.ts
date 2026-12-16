@@ -50,15 +50,24 @@ export class CaptureSelection {
     const origin = { x: event.clientX, y: event.clientY };
     this.stage.setPointerCapture(event.pointerId);
     const move = (moved: PointerEvent): void => this.show(origin, moved);
-    const end = (ended: PointerEvent): void => {
+    const cleanup = (): void => {
       this.stage.removeEventListener('pointermove', move);
       this.stage.removeEventListener('pointerup', end);
+      this.stage.removeEventListener('pointercancel', cancel);
+    };
+    const cancel = (): void => {
+      cleanup();
+      this.clear();
+    };
+    const end = (ended: PointerEvent): void => {
+      cleanup();
       if (Math.abs(ended.clientX - origin.x) < MIN_DRAG && Math.abs(ended.clientY - origin.y) < MIN_DRAG) this.clear();
       else this.region = this.toCanvas(origin, ended);
       if (this.region && (this.region.width < 1 || this.region.height < 1)) this.clear();
     };
     this.stage.addEventListener('pointermove', move);
     this.stage.addEventListener('pointerup', end);
+    this.stage.addEventListener('pointercancel', cancel);
   }
 
   private show(origin: { x: number; y: number }, at: PointerEvent): void {
@@ -105,11 +114,14 @@ export async function printImage(png: Uint8Array): Promise<void> {
   const image = document.createElement('img');
   image.className = 'print-sheet print-image';
   image.src = url;
-  await image.decode();
-  document.body.append(image);
-  document.body.classList.add('printing');
-  window.print();
-  document.body.classList.remove('printing');
-  image.remove();
-  URL.revokeObjectURL(url);
+  try {
+    await image.decode();
+    document.body.append(image);
+    document.body.classList.add('printing');
+    window.print();
+  } finally {
+    document.body.classList.remove('printing');
+    image.remove();
+    URL.revokeObjectURL(url);
+  }
 }

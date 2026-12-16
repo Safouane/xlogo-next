@@ -61,7 +61,7 @@ const HIGHLIGHT_TOKENS: Readonly<Record<HighlightKind, readonly string[]>> = {
  */
 export function applyAppearance(settings: Settings, stage: HTMLElement, borderImage: string | undefined): void {
   const root = document.documentElement.style;
-  root.setProperty('--font-code', settings.codeFont ? `"${settings.codeFont.replace(/"/g, '')}", ${CODE_FONTS}` : CODE_FONTS);
+  root.setProperty('--font-code', settings.codeFont ? `"${settings.codeFont.replace(/['"<>&;\\{}]/g, '')}", ${CODE_FONTS}` : CODE_FONTS);
   root.setProperty('--code-size', `${settings.codeFontSize}px`);
   for (const [kind, tokens] of Object.entries(HIGHLIGHT_TOKENS) as [HighlightKind, readonly string[]][]) {
     const style = settings.highlight[kind];

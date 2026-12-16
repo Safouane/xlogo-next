@@ -48,8 +48,6 @@ export class EngineClient {
   dialogs: (request: DialogRequest) => Promise<string | undefined> = () => Promise.resolve(undefined);
   /** Lists the system's font families when a program first needs them. */
   fontFamilies: () => Promise<readonly string[]> = () => Promise.resolve([]);
-  /** Called when `setscreensize` gives the drawing a new pixel buffer. */
-  onSurface: (surface: SharedSurface) => void = () => {};
   /** Plays the sound commands' notes and MP3s (6.15); set before `start`. */
   sound: SoundBridge | undefined;
   /** The network commands' requests (6.19); set before `start`. */
@@ -82,7 +80,6 @@ export class EngineClient {
           }
           case 'surface':
             this.surface = new SharedSurface(message.buffer, message.width, message.height, this.surface.stopBuffer);
-            this.onSurface(this.surface);
             break;
           case 'display': {
             const previous = this.display;

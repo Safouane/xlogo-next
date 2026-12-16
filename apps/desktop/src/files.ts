@@ -3,6 +3,7 @@ import { appendFileSync, readdirSync, readFileSync, statSync, writeFileSync } fr
 import os from 'node:os';
 import path from 'node:path';
 import type { FileReply, FileRequest, HomeReply } from '@xlogo-next/host-api';
+import { readLimitedBytes } from './program-files';
 
 /**
  * The main-process side of the Logo file commands. Requests are checked with
@@ -61,10 +62,8 @@ export async function fetchBytes(url: string): Promise<FileReply> {
   try {
     const response = await fetch(url, { signal: AbortSignal.timeout(FETCH_TIMEOUT_MS), redirect: 'follow' });
     if (!response.ok) return { ok: false, key: response.status === 404 ? 'error.fileNotFound' : 'error.fileAccess', detail: url };
-    const declared = Number(response.headers.get('content-length') ?? 0);
-    if (declared > MAX_FETCH_BYTES) return { ok: false, key: 'error.fileAccess', detail: url };
-    const bytes = new Uint8Array(await response.arrayBuffer());
-    if (bytes.length > MAX_FETCH_BYTES) return { ok: false, key: 'error.fileAccess', detail: url };
+    const bytes = await readLimitedBytes(response, MAX_FETCH_BYTES);
+    if (!bytes) return { ok: false, key: 'error.fileAccess', detail: url };
     return { ok: true, value: bytes };
   } catch {
     return { ok: false, key: 'error.fileAccess', detail: url };

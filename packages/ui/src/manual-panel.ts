@@ -190,8 +190,8 @@ export class ManualPanel {
     const names = command.names.map((name) => `<code class="cmd">${escape(name)}</code>`).join(' ');
     const inputs = command.inputs ? `<span class="manual-inputs">${escape(this.t('manual.inputs'))} <code>${escape(command.inputs)}</code></span>` : '';
     const outputs = command.outputs ? `<span class="manual-outputs">${escape(this.t('manual.outputs'))}</span>` : '';
-    const example = command.example ? this.sampleHtml(command.example, `example-${command.key}`) : '';
-    return `<div class="manual-command" id="command-${CSS.escape(command.key)}"><p class="manual-names">${names} ${inputs} ${outputs}</p><p dir="auto">${inlineHtml(command.behaviour)}</p>${example}</div>`;
+    const example = command.example ? this.sampleHtml(command.example, `example-${escape(command.key)}`) : '';
+    return `<div class="manual-command" id="command-${escape(command.key)}"><p class="manual-names">${names} ${inputs} ${outputs}</p><p dir="auto">${inlineHtml(command.behaviour)}</p>${example}</div>`;
   }
 
   private wireTryIt(): void {

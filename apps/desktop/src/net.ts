@@ -32,6 +32,10 @@ function exchange(computer: string, port: number, talk: (socket: Socket, readLin
     socket.setEncoding('utf8');
     socket.on('data', (chunk: string) => {
       received += chunk;
+      if (received.length > MAX_EXCHANGE_BYTES) {
+        fail(new Error('reply too large'));
+        return;
+      }
       const line = firstLine(received);
       if (line !== undefined && waiting) {
         const deliver = waiting;
@@ -118,6 +122,8 @@ export async function chatTcp(computer: string, port: number, message: string): 
 /** One `listentcp` wait at a time; `cancel` ends it. */
 export class Listener {
   private server: Server | undefined;
+  private activeSocket: Socket | undefined;
+  private activeTimer: NodeJS.Timeout | undefined;
   private finish: ((reply: NetReply) => void) | undefined;
 
   get listening(): boolean {
@@ -134,28 +140,32 @@ export class Listener {
       const server = createServer({ allowHalfOpen: true });
       this.server = server;
       let settled = false;
-      const settle = (reply: NetReply): void => {
+      const settle = (reply: NetReply, destroySocket = false): void => {
         if (settled) return;
         settled = true;
+        clearTimeout(this.activeTimer);
+        this.activeTimer = undefined;
+        if (destroySocket) this.activeSocket?.destroy();
+        this.activeSocket = undefined;
         this.finish = undefined;
         if (this.server === server) this.server = undefined;
         server.close();
         resolve(reply);
       };
-      this.finish = settle;
+      this.finish = (reply) => settle(reply, true);
       server.on('error', (error: NodeJS.ErrnoException) =>
         settle({ ok: false, key: error.code === 'EADDRINUSE' ? 'error.networkPort' : 'error.network', detail: String(port) }),
       );
       server.once('connection', (socket) => {
         // One exchange: later callers are turned away while this one is read.
         server.close();
+        this.activeSocket = socket;
         const from = (socket.remoteAddress ?? '').replace(/^::ffff:/, '');
         const parser = new ListenerParser(from);
         let text = '';
         let closed = false;
-        const timer = setTimeout(() => {
-          socket.destroy();
-          settle({ ok: false, key: 'error.network', detail: from });
+        this.activeTimer = setTimeout(() => {
+          settle({ ok: false, key: 'error.network', detail: from }, true);
         }, EXCHANGE_TIMEOUT_MS);
         const advance = (): void => {
           for (;;) {
@@ -165,7 +175,6 @@ export class Listener {
               socket.write(step.text, 'utf8');
               continue;
             }
-            clearTimeout(timer);
             if (step.reply) socket.end(step.reply, 'utf8');
             else socket.end();
             settle({ ok: true, value: step.exchange satisfies ReceivedExchange });
@@ -176,8 +185,7 @@ export class Listener {
         socket.on('data', (chunk: string) => {
           text += chunk;
           if (text.length > MAX_EXCHANGE_BYTES) {
-            socket.destroy();
-            settle({ ok: false, key: 'error.network', detail: from });
+            settle({ ok: false, key: 'error.network', detail: from }, true);
             return;
           }
           advance();
@@ -186,7 +194,7 @@ export class Listener {
           closed = true;
           advance();
         });
-        socket.on('error', () => settle({ ok: false, key: 'error.network', detail: from }));
+        socket.on('error', () => settle({ ok: false, key: 'error.network', detail: from }, true));
       });
       if (host) server.listen(port, host);
       else server.listen(port);

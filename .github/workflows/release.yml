@@ -1,0 +1,148 @@
+# SPDX-License-Identifier: Apache-2.0
+# Builds, tests and publishes the Windows installer to GitHub Releases.
+# Runs automatically when a version tag (v*) is pushed, or manually via Actions.
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag (leave empty to use v<version> from apps/desktop/package.json)
+        required: false
+        default: ''
+      prerelease:
+        description: Mark as pre-release
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release-windows:
+    name: Build and publish Windows installer
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm run check
+      - run: pnpm run dist
+      - run: ./tools/ci-test-installer.ps1
+        shell: pwsh
+
+      - name: Prepare release assets
+        id: assets
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $pkg = Get-Content 'apps/desktop/package.json' -Raw | ConvertFrom-Json
+          $version = $pkg.version
+          $tag = if ('${{ github.event_name }}' -eq 'push') {
+            '${{ github.ref_name }}'
+          } elseif ('${{ inputs.tag }}' -ne '') {
+            '${{ inputs.tag }}'
+          } else {
+            "v$version"
+          }
+
+          $versioned = "XLogo-Next-Setup-$version-x64.exe"
+          $source = Join-Path 'apps/desktop/release' $versioned
+          if (-not (Test-Path $source)) {
+            throw "Installer not found at $source"
+          }
+
+          $outDir = 'release-assets'
+          New-Item -ItemType Directory -Force -Path $outDir | Out-Null
+          Copy-Item $source (Join-Path $outDir $versioned)
+          # Stable filename so README 1-click download links always resolve to the latest installer.
+          Copy-Item $source (Join-Path $outDir 'XLogo-Next-Setup-x64.exe')
+
+          $hash = (Get-FileHash $source -Algorithm SHA256).Hash.ToLowerInvariant()
+          @(
+            "$hash  $versioned"
+            "$hash  XLogo-Next-Setup-x64.exe"
+          ) | Set-Content (Join-Path $outDir 'SHA256SUMS.txt') -Encoding ascii
+
+          $notesTemplate = @'
+          ## Français — Installer XLogo-Next __VERSION__
+
+          1. Cliquez sur **`XLogo-Next-Setup-x64.exe`** ci-dessous pour télécharger le programme d'installation (Windows 10 ou Windows 11, 64 bits).
+          2. Double-cliquez sur le fichier téléchargé.
+          3. Si Windows affiche *« Windows a protégé votre ordinateur »* (SmartScreen), cliquez sur **Informations complémentaires**, puis **Exécuter quand même**.
+          4. Suivez l'assistant d'installation (aucune connexion Internet ni Java requis).
+
+          ---
+
+          <div dir="rtl">
+
+          ## العربية — تثبيت XLogo-Next __VERSION__
+
+          1. اضغط على **`XLogo-Next-Setup-x64.exe`** أدناه لتنزيل برنامج التثبيت (نظام Windows 10 أو Windows 11 بمعمارية 64 بت).
+          2. انقر نقراً مزدوجاً على الملف الذي تم تنزيله.
+          3. إذا عرض Windows رسالة *«قام Windows بحماية الكمبيوتر الخاص بك»* (SmartScreen)، اضغط على **معلومات إضافية** ثم **التشغيل على أي حال**.
+          4. اتبع خطوات معالج التثبيت (لا يحتاج إلى اتصال بالإنترنت ولا إلى Java).
+
+          </div>
+
+          ---
+
+          ## English — Install XLogo-Next __VERSION__
+
+          1. Click **`XLogo-Next-Setup-x64.exe`** below to download the installer (Windows 10 or Windows 11, 64-bit).
+          2. Double-click the downloaded file.
+          3. If Windows shows *"Windows protected your PC"* (SmartScreen), click **More info**, then **Run anyway**.
+          4. Follow the setup wizard (works offline, no Java required).
+          '@
+          $notes = $notesTemplate.Replace('__VERSION__', $version)
+          Set-Content (Join-Path $outDir 'release-notes.md') $notes -Encoding utf8
+
+          "tag=$tag" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
+          "version=$version" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
+          "versioned=$versioned" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
+
+      - name: Publish GitHub Release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $tag = '${{ steps.assets.outputs.tag }}'
+          $version = '${{ steps.assets.outputs.version }}'
+          $versioned = '${{ steps.assets.outputs.versioned }}'
+          $files = @(
+            "release-assets/XLogo-Next-Setup-x64.exe",
+            "release-assets/$versioned",
+            "release-assets/SHA256SUMS.txt"
+          )
+
+          $exists = $true
+          gh release view $tag *> $null
+          if ($LASTEXITCODE -ne 0) { $exists = $false }
+
+          if ($exists) {
+            gh release upload $tag @files --clobber
+            gh release edit $tag --title "XLogo-Next $version" --notes-file 'release-assets/release-notes.md'
+          } else {
+            $releaseArgs = @('release', 'create', $tag) + $files + @(
+              '--title', "XLogo-Next $version",
+              '--notes-file', 'release-assets/release-notes.md',
+              '--target', '${{ github.sha }}'
+            )
+            if ('${{ inputs.prerelease }}' -eq 'true') {
+              $releaseArgs += '--prerelease'
+            }
+            & gh @releaseArgs
+          }

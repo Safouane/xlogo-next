@@ -85,10 +85,6 @@ export class ProgramDialogs {
   closeAll(): void {
     for (const dialog of [...this.open]) dialog.close();
   }
-
-  setTranslator(t: () => Translator): void {
-    this.t = t;
-  }
 }
 
 /** Asks a yes-or-no question; resolves true when the user chooses `ok`. Cancel has the focus. */

@@ -37,6 +37,7 @@ fileAssociations:
     description: Logo program
     role: Editor
 win:
+  icon: build/icon.ico
   target:
     - target: nsis
       arch: [x64]
@@ -48,5 +49,8 @@ nsis:
   selectPerMachineByDefault: true
   allowElevation: true
   allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: XLogo-Next
   differentialPackage: false
   include: build/installer.nsh

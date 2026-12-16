@@ -7,7 +7,6 @@ import { promisify } from 'node:util';
 import { app, screen } from 'electron';
 
 const run = promisify(execFile);
-const MB = 1048576;
 const GB = 1073741824;
 
 export interface WindowsVersion {
@@ -173,5 +172,3 @@ export async function saveDiagnostics(report: DiagnosticsReport): Promise<string
   await writeFile(file, formatDiagnostics(report), 'utf8');
   return file;
 }
-
-export const bytesToMb = (bytes: number): number => bytes / MB;

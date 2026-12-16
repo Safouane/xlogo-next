@@ -179,8 +179,6 @@ describe('translating the manual by section (10.4)', () => {
 
   it('names interface labels as the interface does', () => {
     const manual = buildManual('fr', [page], { groups: [] }, {
-      model: 'm',
-      promptVersion: 1,
       date: '',
       sections: Object.fromEntries(pageSections(page).map((section) => [section.id, { sourceHash: sectionHash(section), segments: section.segments.map((segment) => segment.text) }])),
     });

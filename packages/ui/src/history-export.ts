@@ -80,7 +80,7 @@ function htmlStyle(style: HistoryStyle | undefined, line: HistoryLine): string {
   const rgb = style?.color ?? lineColor(line);
   if (rgb) rules.push(`color:rgb(${rgb.join(',')})`);
   if (style?.size !== undefined) rules.push(`font-size:${(style.size / DEFAULT_TEXT_SIZE).toFixed(3)}em`);
-  if (style?.font) rules.push(`font-family:'${style.font.replace(/['"<>]/g, '')}'`);
+  if (style?.font) rules.push(`font-family:'${style.font.replace(/['"<>&;\\{}]/g, '')}'`);
   const decorations: string[] = [];
   for (const name of style?.styles ?? []) {
     if (name === 'bold') rules.push('font-weight:bold');

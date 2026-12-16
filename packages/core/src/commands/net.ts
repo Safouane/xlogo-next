@@ -52,6 +52,7 @@ function runReceived(vm: Vm, received: Extract<Received, { kind: 'execute' }>, n
       if (previous) vm.workspace.procedures.set(key, previous);
       else vm.workspace.procedures.delete(key);
     }
+    vm.workspace.generation++;
   };
   try {
     for (const definition of definitions) vm.defineProcedure(definition);

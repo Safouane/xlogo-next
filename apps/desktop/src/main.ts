@@ -138,7 +138,8 @@ function denyRemoteContent(): void {
   );
   // Only the system font list (setfontname, section 6.4) and MIDI output without system-exclusive
   // messages (Preferences > Sound, 8.2) are allowed, and only for the app's own pages.
-  const fontsAllowed = (permission: string, origin: string): boolean => (permission === 'local-fonts' || permission === 'midi') && origin.startsWith(APP_ORIGIN);
+  const fontsAllowed = (permission: string, origin: string): boolean =>
+    (permission === 'local-fonts' || permission === 'midi') && (origin === APP_ORIGIN || origin.startsWith(`${APP_ORIGIN}/`));
   defaultSession.setPermissionRequestHandler((contents, permission, respond) => respond(fontsAllowed(permission, contents.getURL())));
   defaultSession.setPermissionCheckHandler((_contents, permission, origin) => fontsAllowed(permission, origin));
 }
@@ -224,6 +225,7 @@ function createMainWindow(): BrowserWindow {
     mainWindow = undefined;
     splash?.close();
     viewerWindow?.close();
+    chatWindow?.close();
   });
   void window.loadURL(`${APP_ORIGIN}/index.html`);
   return window;
@@ -426,7 +428,7 @@ function registerIpc(): void {
   ipcMain.handle('viewer:close', (event) => {
     if (isTrustedSender(event)) viewerWindow?.close();
   });
-  ipcMain.handle('viewer:options', () => viewerOptions);
+  ipcMain.handle('viewer:options', (event) => (isTrustedSender(event) ? viewerOptions : {}));
   ipcMain.handle('net:request', (event, request: unknown) => (isTrustedSender(event) ? performNetRequest(request) : { ok: false, key: 'error.network', detail: 'refused' }));
   ipcMain.handle('chat:lines', (event) => (isTrustedSender(event) ? chatLines : []));
   ipcMain.on('viewer:report', (event, report: ViewerReport) => {

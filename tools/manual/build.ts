@@ -6,7 +6,7 @@
  *
  * It reads the English pages in `docs/manual/en` and the command reference
  * in `docs/manual/reference.json`, with the translated sections of
- * `docs/manual/translations/<language>.json` (made by `pnpm translate:manual`), and writes
+ * `docs/manual/translations/<language>.json`, and writes
  * `packages/locales/manual/<language>.json`, with each language's command
  * names and its Logo converted by the Code Translator. The output is
  * committed; a test checks that it is up to date.

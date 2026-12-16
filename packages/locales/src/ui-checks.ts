@@ -5,11 +5,10 @@ import { argumentNames, type Message, type MessagePart, parseMessage, pluralCase
 import { englishStrings, type UiKey } from './ui';
 
 /**
- * The automated checks of section 10.4 for interface translations: every key known,
- * valid ICU, placeholders kept, every plural category the language needs,
- * length limits, and no English left in Arabic or Greek. The translation
- * tool runs them on every result, and the tests run them on the committed
- * files.
+ * Automated checks for interface translations: every key known, valid ICU,
+ * placeholders kept, every plural category the language needs, length limits,
+ * and no English left in Arabic or Greek. The tests run them on all committed
+ * translation files.
  */
 
 export interface TranslationProblem {
@@ -90,10 +89,14 @@ function coveredExactly(rules: Intl.PluralRules, category: string, cases: Readon
   return members > 0;
 }
 
+const PLURAL_ORDER = ['zero', 'one', 'two', 'few', 'many', 'other'] as const;
+
 export function checkTranslation(language: LanguageCode, strings: Readonly<Record<string, string>>): TranslationProblem[] {
   const problems: TranslationProblem[] = [];
   const rules = new Intl.PluralRules(language);
-  const needed = rules.resolvedOptions().pluralCategories;
+  const needed = [...rules.resolvedOptions().pluralCategories].sort(
+    (a, b) => PLURAL_ORDER.indexOf(a as (typeof PLURAL_ORDER)[number]) - PLURAL_ORDER.indexOf(b as (typeof PLURAL_ORDER)[number]),
+  );
   for (const [key, text] of Object.entries(strings)) {
     const englishText = (englishStrings as Record<string, string>)[key];
     if (englishText === undefined) {

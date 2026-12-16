@@ -157,8 +157,8 @@ export class TranslatePanel {
     const attention = (key: UiKey): Attention => {
       const shipped = this.shipped[key];
       if (shipped === undefined) return 'missing';
-      // A note on the machine text no longer applies once the project has corrected it.
-      return notes.flagged[key] && shipped === notes.machine[key] ? 'flagged' : 'none';
+      // A review note on the initial text no longer applies once the project has corrected it.
+      return notes.flagged[key] && shipped === notes.baseline[key] ? 'flagged' : 'none';
     };
     const order: Record<Attention, number> = { missing: 0, flagged: 1, none: 2 };
     const keys = (Object.keys(englishStrings) as UiKey[]).map((key, index) => ({ key, index, attention: attention(key) }));

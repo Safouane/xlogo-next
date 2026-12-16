@@ -28,7 +28,7 @@ const SECURITY_HEADERS: Readonly<Record<string, string>> = {
   'Cross-Origin-Resource-Policy': 'same-origin',
   'X-Content-Type-Options': 'nosniff',
   'Content-Security-Policy':
-    "default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self' blob:; connect-src 'self'; base-uri 'none'; form-action 'none'",
+    "default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; media-src 'self' blob:; connect-src 'self'; base-uri 'none'; form-action 'none'",
 };
 
 /** Must run before the app is ready. */
@@ -40,9 +40,15 @@ export function registerAppScheme(): void {
 
 /** Resolves a request path inside the bundle, or undefined if it tries to leave it. */
 export function resolveBundlePath(root: string, requestUrl: string): string | undefined {
-  const url = new URL(requestUrl);
-  if (url.host !== 'bundle') return undefined;
-  const relative = decodeURIComponent(url.pathname).replace(/^\/+/, '');
+  let url: URL;
+  let relative: string;
+  try {
+    url = new URL(requestUrl);
+    if (url.host !== 'bundle') return undefined;
+    relative = decodeURIComponent(url.pathname).replace(/^\/+/, '');
+  } catch {
+    return undefined;
+  }
   const target = path.resolve(root, relative);
   const prefix = root.endsWith(path.sep) ? root : root + path.sep;
   return target.startsWith(prefix) ? target : undefined;

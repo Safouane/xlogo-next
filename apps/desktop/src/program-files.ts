@@ -5,7 +5,7 @@ import type { FileFilter, ProgramFile } from '@xlogo-next/host-api';
 import { isProgramLocation } from './cli';
 
 /** The file types the interface may offer in dialogs. */
-const ALLOWED_EXTENSIONS = new Set(['lgo', 'png', 'jpg', 'jpeg', 'gif', 'webp', 'rtf', 'html', 'htm', 'txt']);
+const ALLOWED_EXTENSIONS = new Set(['lgo', 'png', 'jpg', 'jpeg', 'gif', 'webp', 'rtf', 'html', 'htm', 'txt', 'json']);
 const MAX_IMAGE_BYTES = 10 * 1024 * 1024;
 const IMAGE_TYPES: Readonly<Record<string, string>> = { '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.gif': 'image/gif', '.webp': 'image/webp' };
 
@@ -22,6 +22,43 @@ export function imageDataUrl(file: string): string | undefined {
 }
 const MAX_PROGRAM_BYTES = 5 * 1024 * 1024;
 const FETCH_TIMEOUT_MS = 15_000;
+
+/** Reads a fetch response up to `maxBytes`, aborting early if the stream exceeds the cap. */
+export async function readLimitedBytes(response: Response, maxBytes: number): Promise<Uint8Array | undefined> {
+  const declared = Number(response.headers.get('content-length') ?? 0);
+  if (declared > maxBytes) {
+    await response.body?.cancel();
+    return undefined;
+  }
+  if (!response.body) {
+    const bytes = new Uint8Array(await response.arrayBuffer());
+    return bytes.length <= maxBytes ? bytes : undefined;
+  }
+  const reader = response.body.getReader();
+  const chunks: Uint8Array[] = [];
+  let total = 0;
+  try {
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      total += value.byteLength;
+      if (total > maxBytes) {
+        await reader.cancel();
+        return undefined;
+      }
+      chunks.push(value);
+    }
+  } finally {
+    reader.releaseLock();
+  }
+  const combined = new Uint8Array(total);
+  let offset = 0;
+  for (const chunk of chunks) {
+    combined.set(chunk, offset);
+    offset += chunk.byteLength;
+  }
+  return combined;
+}
 
 /** Keeps only the known file types, with labels of a sensible length. */
 export function sanitizeFilters(filters: unknown): Electron.FileFilter[] {
@@ -44,15 +81,15 @@ export async function readProgram(location: string): Promise<ProgramFile> {
     if (/^https?:\/\//i.test(location)) {
       const response = await fetch(location, { signal: AbortSignal.timeout(FETCH_TIMEOUT_MS), redirect: 'follow' });
       if (!response.ok) return { ok: false, location, detail: `HTTP ${response.status}` };
-      const bytes = new Uint8Array(await response.arrayBuffer());
-      if (bytes.length > MAX_PROGRAM_BYTES) return { ok: false, location, detail: 'too large' };
+      const bytes = await readLimitedBytes(response, MAX_PROGRAM_BYTES);
+      if (!bytes) return { ok: false, location, detail: 'too large' };
       text = new TextDecoder('utf-8').decode(bytes);
     } else {
       const bytes = readFileSync(path.resolve(location));
       if (bytes.length > MAX_PROGRAM_BYTES) return { ok: false, location, detail: 'too large' };
       text = bytes.toString('utf8');
     }
-    return { ok: true, location, text: text.replace(/^﻿/, '') };
+    return { ok: true, location, text: text.replace(/^\uFEFF/, '') };
   } catch (error) {
     return { ok: false, location, detail: error instanceof Error ? error.message : String(error) };
   }

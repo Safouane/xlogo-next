@@ -139,7 +139,11 @@ export const mathCommands: readonly Command[] = [
   reporter('math', 'power', 2, (vm, a, n) => {
     const wide = vm.digits.wideContext;
     if (wide) return new wide(toExact(a[0]!, n)).toPower(new wide(toExact(a[1]!, n)));
-    return vm.digits.apply(Math.pow(numberInput(a, 0, n), numberInput(a, 1, n)));
+    const base = numberInput(a, 0, n);
+    const exponent = numberInput(a, 1, n);
+    // Avoid platform libm drift such as Math.pow(10, -5) === 9.999999999999999e-6 on Linux glibc.
+    const result = base === 10 && Number.isInteger(exponent) && exponent >= -323 && exponent <= 308 ? Number(`1e${exponent}`) : Math.pow(base, exponent);
+    return vm.digits.apply(result);
   }),
   reporter('math', 'squareroot', 1, (vm, a, n) => {
     domain(n, a[0]!, numberInput(a, 0, n) >= 0);

@@ -103,8 +103,8 @@ describe('interface text', () => {
   });
 });
 
-describe('the notes for the Translate editor (M6)', () => {
-  it('keeps only back-translation notes that say something', () => {
+describe('the notes for the Translate editor', () => {
+  it('keeps only review notes that say something', () => {
     expect(isRealNote('The translation says click, not move.', 'Move them')).toBe(true);
     expect(isRealNote({}, 'Nothing matches')).toBe(false);
     expect(isRealNote('{}', 'Nothing matches')).toBe(false);
@@ -112,9 +112,9 @@ describe('the notes for the Translate editor (M6)', () => {
     expect(isRealNote('  ', 'x')).toBe(false);
   });
 
-  it.each(languageCodes.filter((language) => language !== 'en'))('loads the machine text and real flags in %s', async (language) => {
+  it.each(languageCodes.filter((language) => language !== 'en'))('loads the initial text and real flags in %s', async (language) => {
     const notes = await loadTranslationNotes(language);
-    expect(Object.keys(notes.machine).length).toBeGreaterThan(200);
+    expect(Object.keys(notes.baseline).length).toBeGreaterThan(200);
     for (const [key, note] of Object.entries(notes.flagged)) expect(isRealNote(note, englishStrings[key as UiKey])).toBe(true);
   });
 });

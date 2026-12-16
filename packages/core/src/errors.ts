@@ -30,19 +30,6 @@ export type ErrorKey =
   | 'error.network'
   | 'error.networkPort';
 
-/** Keys that the engine added beyond section 3.9, listed for the specifier. */
-export const engineAddedErrorKeys: readonly ErrorKey[] = [
-  'error.syntax',
-  'error.notInProcedure',
-  'error.isPrimitive',
-  'error.ambiguousName',
-  'error.notAvailable',
-  'error.screenTooLarge',
-  'error.only3d',
-  'error.network',
-  'error.networkPort',
-];
-
 /** An error thrown by a host, such as the drawing, that the engine reports as a Logo error. */
 export interface HostError {
   readonly logoKey: ErrorKey;

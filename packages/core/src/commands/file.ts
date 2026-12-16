@@ -63,14 +63,15 @@ export function lgoText(vm: Vm, procedures: readonly Procedure[]): string {
 /** Defines the procedures of a `.lgo` text and reads its main command. */
 export function loadLgo(vm: Vm, text: string): void {
   const { words } = vm.language;
-  const firstLine = text.split(/\r?\n/, 1)[0]!.trim();
+  const clean = text.replace(/^\uFEFF/, '');
+  const firstLine = clean.split(/\r?\n/, 1)[0]!.trim();
   if (firstLine.startsWith('#')) {
     const comment = firstLine.slice(1).trim();
     if (comment.toLowerCase().startsWith(words.mainCommandLabel.toLowerCase())) {
       vm.mainCommand = comment.slice(words.mainCommandLabel.length).trim();
     }
   }
-  const split = splitDefinitions(text.replace(/^﻿/, ''), words.to, words.end);
+  const split = splitDefinitions(clean, words.to, words.end);
   for (const definition of split.definitions) vm.defineProcedure(definition);
 }
 

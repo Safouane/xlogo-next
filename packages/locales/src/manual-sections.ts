@@ -38,8 +38,6 @@ export interface Section {
 
 /** A language's translated sections, in `docs/manual/translations/<language>.json`. */
 export interface ManualTranslation {
-  model: string;
-  promptVersion: number;
   date: string;
   sections: Record<string, TranslatedSection>;
 }
@@ -48,7 +46,7 @@ export interface TranslatedSection {
   /** The hash of the English section it translates. */
   sourceHash: string;
   segments: string[];
-  /** Set when the back-translation suggested a change of meaning. */
+  /** Optional reviewer note when a section should be checked. */
   meaningCheck?: string;
 }
 

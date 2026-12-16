@@ -139,7 +139,7 @@ export function tokenize(source: string): Token[] {
 
 /** Reads text as the contents of a list, as `readlineflow` does with a line. */
 export function readListContents(text: string): LogoList {
-  const scanner = new Scanner(`${text}]`);
+  const scanner = new Scanner(`${text}\n]`);
   return scanner.readList();
 }
 

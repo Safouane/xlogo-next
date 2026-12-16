@@ -36,7 +36,6 @@ import { INITIAL_BRIDGE_BYTES, WorkerFileHost } from './file-bridge';
 import { DEFAULT_TEXT_SIZE, type HistoryLine, type HistoryStyle, type Segment } from './history-text';
 import { InputState } from './input-state';
 
-const LOGICAL_SIZE = 1000;
 /** Operations between STOP checks. Roughly 20 microseconds of work. */
 const SLICE_OPERATIONS = 2048;
 /** How long the worker may run before it lets queued messages through. */

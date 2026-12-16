@@ -4,6 +4,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { performFileRequest } from '../src/files';
+import { readLimitedBytes, sanitizeFilters } from '../src/program-files';
 
 describe('main-process file requests', () => {
   let folder: string;
@@ -55,5 +56,13 @@ describe('main-process file requests', () => {
 
   it('refuses relative paths', () => {
     expect(performFileRequest({ op: 'read', path: 'relative.txt' })).toMatchObject({ ok: false, key: 'error.fileAccess' });
+  });
+
+  it('keeps json filters for translation exports and caps streamed downloads', async () => {
+    expect(sanitizeFilters([{ name: 'JSON', extensions: ['json', 'exe'] }])).toEqual([{ name: 'JSON', extensions: ['json'] }]);
+    const small = await readLimitedBytes(new Response('hello'), 10);
+    expect(new TextDecoder().decode(small)).toBe('hello');
+    const oversized = await readLimitedBytes(new Response('0123456789!'), 10);
+    expect(oversized).toBeUndefined();
   });
 });
