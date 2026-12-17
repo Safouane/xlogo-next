@@ -101,6 +101,12 @@ You can switch languages at any time in **Tools → Preferences**.
 
 ---
 
+## Contact
+
+For questions, suggestions, or classroom feedback, you can reach out to **[Safouane](mailto:safouane.boudakkou@taalim.ma)**.
+
+---
+
 ## Attribution & Licence
 
 XLogo-Next takes inspiration from **XLogo** by **Loïc Le Coq**, and uses XLogo as its compatibility target. XLogo-Next is an independent reimplementation and contains none of the code of XLogo.

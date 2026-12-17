@@ -101,6 +101,12 @@ Vous pouvez changer de langue à tout moment dans **Outils → Préférences**.
 
 ---
 
+## Contact
+
+Pour toute question, suggestion ou retour d'utilisation en classe, vous pouvez contacter **[Safouane](mailto:safouane.boudakkou@taalim.ma)**.
+
+---
+
 ## Remerciements et licence
 
 XLogo-Next s'inspire de **XLogo** créé par **Loïc Le Coq** et l'utilise comme cible de compatibilité. XLogo-Next est une réimplémentation indépendante et ne contient aucun code de XLogo.
