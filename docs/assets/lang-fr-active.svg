@@ -1,0 +1,5 @@
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="32" viewBox="0 0 96 32" role="img" aria-label="Français">
+  <rect width="96" height="32" rx="6" fill="#1f7a5c" />
+  <text x="48.0" y="21" fill="#ffffff" font-family='"Segoe UI", Tahoma, Arial, sans-serif' font-size="14" font-weight="600" text-anchor="middle">Français</text>
+</svg>

@@ -1,7 +1,7 @@
 <p align="center">
-  <a href="README.md"><img src="https://img.shields.io/badge/Fran%C3%A7ais-475569?style=for-the-badge" alt="Français" /></a>
-  <a href="README.ar.md"><img src="https://img.shields.io/badge/%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9-1f7a5c?style=for-the-badge" alt="العربية" /></a>
-  <a href="README.en.md"><img src="https://img.shields.io/badge/English-475569?style=for-the-badge" alt="English" /></a>
+  <a href="README.md"><img src="docs/assets/lang-fr.svg" alt="Français" /></a>
+  <a href="README.ar.md"><img src="docs/assets/lang-ar-active.svg" alt="العربية" /></a>
+  <a href="README.en.md"><img src="docs/assets/lang-en.svg" alt="English" /></a>
 </p>
 
 <p align="center">
@@ -16,7 +16,7 @@
 
 <p align="center">
   <a href="https://github.com/Safouane/xlogo-next/releases/latest/download/XLogo-Next-Setup-x64.exe">
-    <img src="https://img.shields.io/badge/%D8%AA%D9%86%D8%B2%D9%8A%D9%84_%D9%84%D9%86%D8%B8%D8%A7%D9%85_Windows_(64_%D8%A8%D8%AA)-1f7a5c?style=for-the-badge&logo=windows&logoColor=white" alt="تنزيل XLogo-Next لنظام Windows" height="44" />
+    <img src="docs/assets/download-ar.svg" alt="تنزيل XLogo-Next لنظام Windows" />
   </a>
 </p>
 
